@@ -1,3 +1,4 @@
+#include <QTimer>
 #include "ros.h"
 #include <QLibraryInfo>
 #include <QTranslator>
@@ -71,6 +72,17 @@ static int Y(double v) { return qRound(v * 13 / 8.0); }
 static QJsonObject dlg(const char *m, const QString &id) { return mod(m)["dialogs"][id].toObject(); }
 QSize dialogSize(const char *m, const QString &id) { auto s = dlg(m, id)["size"].toArray(); return {X(s[0].toDouble()), Y(s[1].toDouble())}; }
 
+// Wymiary okien są policzone pod Tahomę 8: szersza czcionka motywu jest zmniejszana tam, gdzie tekst by się nie zmieścił
+static void fitText(QWidget *host) {
+    for (auto w : host->findChildren<QWidget *>(Qt::FindDirectChildrenOnly)) {
+        auto l = qobject_cast<QLabel *>(w); auto b = qobject_cast<QAbstractButton *>(w); if ((!l && !b) || (l && (l->text().isEmpty() || l->textFormat() == Qt::RichText))) continue;
+        auto fits = [&] {
+            if (l) return l->wordWrap() ? l->heightForWidth(l->width()) <= l->height() + 2 : l->sizeHint().width() <= l->width() + 1;
+            return QFontMetrics(b->font()).size(Qt::TextShowMnemonic, b->text()).width() + (qobject_cast<QPushButton *>(b) ? 8 : 22) <= b->width();
+        };
+        QFont f = w->font(); while (!fits() && f.pointSizeF() > 7.5) { f.setPointSizeF(f.pointSizeF() - 0.5); w->setFont(f); }
+    }
+}
 void fill(QWidget *host, const char *module, const QString &id) {
     QLabel *pending = nullptr;
     QFont f("Tahoma"); f.setPointSize(8); if (Theme::get().flat()) f = Theme::get().font("sysmetrics", "msgboxfont"); host->setFont(f);
@@ -116,6 +128,7 @@ void fill(QWidget *host, const char *module, const QString &id) {
     }
     if (pending) pending->setText(strip(pending->text()));
     if (first) first->setFocus();
+    if (Theme::get().flat()) QTimer::singleShot(0, host, [host] { fitText(host); });   // po uzupełnieniu tekstów przez program
 }
 Dialog::Dialog(const char *module, const QString &id, QWidget *parent) : QDialog(parent) {
     fill(this, module, id);

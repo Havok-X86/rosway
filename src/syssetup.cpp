@@ -100,7 +100,7 @@ public:
     void show_() { if (edited) return; busy = true; auto n = QDateTime::currentDateTimeUtc().toTimeZone(QTimeZone(zone->currentData().toString().toUtf8())); date->setDate(n.date()); time->setTime(n.time()); busy = false; }
     void theme(Page *p) {
         themes = p->put("IDC_THEMEPICKER", new QListWidget); int h = p->body->height(); themes->setGeometry(22, 4, p->width() - 44, h - 36); themes->setViewMode(QListView::IconMode); themes->setMovement(QListView::Static); themes->setIconSize({180, 163}); themes->setGridSize({194, 192}); themes->setWordWrap(true);
-        QString cur = cfg().value("theme", "Mizu").toString(); for (auto &t : Theme::available()) { bool cl = t == Theme::classicName(); auto i = new QListWidgetItem(QIcon(bmp("syssetup_thm" + (cl ? QString("classic") : t.toLower().remove(' ')))), Theme::title(t), themes); i->setData(Qt::UserRole, t); if (t == cur) themes->setCurrentItem(i); }
+        QString cur = cfg().value("theme", Theme::defaultName()).toString(); for (auto &t : Theme::available()) { bool cl = t == Theme::classicName(); auto i = new QListWidgetItem(QIcon(bmp("syssetup_thm" + (cl ? QString("classic") : t.toLower().remove(' ')))), Theme::title(t), themes); i->setData(Qt::UserRole, t); if (t == cur) themes->setCurrentItem(i); }
         auto al = new QLabel(TR("&Programy GTK i Qt:"), p->body); apps->setParent(p->body); al->setBuddy(apps); apps->addItems({TR("Jasne"), TR("Ciemne")}); apps->setCurrentIndex(cfg().value("apps/dark", false).toBool()); al->setGeometry(22, h - 24, 120, 16); apps->setGeometry(146, h - 27, 130, 22); al->show(); apps->show();
     }
     bool call(const char *m, const QVariantList &a) { return td.callWithArgumentList(QDBus::Block, m, a).type() != QDBusMessage::ErrorMessage; }
@@ -120,7 +120,7 @@ public:
         bool n = ntp->isChecked(); if (n != ntp0) { if (!call("SetNTP", {n, false})) root << QString("timedatectl set-ntp %1").arg(n ? "true" : "false"); done << (n ? TR("Zegar synchronizowany z internetem") : TR("Zegar ustawiany ręcznie")); }
         if (edited && !n) { QDateTime t(date->date(), time->time(), QTimeZone(Z.toUtf8())); if (!call("SetTime", {qlonglong(t.toMSecsSinceEpoch() * 1000), false, false})) root << "timedatectl set-time '" + t.toString("yyyy-MM-dd HH:mm:ss") + "'"; done << TR("Data i godzina: ") + QLocale().toString(t, "d MMMM yyyy, HH:mm"); }
         QString T = themes->currentItem() ? themes->currentItem()->data(Qt::UserRole).toString() : QString(); bool cl = T == Theme::classicName();
-        if (!T.isEmpty() && T != cfg().value("theme", "Mizu").toString()) { cfg().setValue("theme", T); int sc = cfg().value("scheme", 0).toInt(); if (sc >= Theme::schemesOf(T).size()) sc = 0; cfg().setValue("scheme", sc); cfg().sync(); applyLabwcTheme(Theme::labwcName(T, sc)); done << TR("Motyw: ") + T; }
+        if (!T.isEmpty() && T != cfg().value("theme", Theme::defaultName()).toString()) { cfg().setValue("theme", T); int sc = cfg().value("scheme", 0).toInt(); if (sc >= Theme::schemesOf(T).size()) sc = 0; cfg().setValue("scheme", sc); cfg().sync(); applyLabwcTheme(Theme::labwcName(T, sc)); done << TR("Motyw: ") + T; }
         if (bool dk = apps->currentIndex() == 1; dk != cfg().value("apps/dark", false).toBool()) { cfg().setValue("apps/dark", dk); cfg().sync(); applyAppScheme(); done << QString(TR("Programy GTK i Qt: ")) + (dk ? "ciemne" : "jasne"); }
         QApplication::restoreOverrideCursor(); bool ok = true;
         if (!root.isEmpty()) { fin->setText(TR("Dokończ w oknie wiersza poleceń…")); ok = runRoot(root.join(" && ")); }
@@ -147,8 +147,9 @@ public:
     }
     void hold(QWidget *w) {
         auto f = new QFrame(this); f->setFrameStyle(QFrame::Panel | QFrame::Raised); f->setLineWidth(1); f->setAutoFillBackground(true); f->setPalette(QApplication::palette()); auto v = new QVBoxLayout(f); v->setContentsMargins(2, 2, 2, 2); v->setSpacing(0); v->setSizeConstraint(QLayout::SetFixedSize);
-        auto t = new QWidget; t->setFixedHeight(26); t->setAutoFillBackground(true); t->setBackgroundRole(QPalette::Highlight); auto h = new QHBoxLayout(t); h->setContentsMargins(6, 0, 6, 0); h->setSpacing(6);
-        auto i = new QLabel; i->setPixmap(w->windowIcon().pixmap(16, 16)); auto n = new QLabel(w->windowTitle()); QFont b = n->font(); b.setBold(true); n->setFont(b); n->setForegroundRole(QPalette::HighlightedText); h->addWidget(i); h->addWidget(n); h->addStretch();
+        auto t = new QWidget; t->setFixedHeight(26); t->setAutoFillBackground(true); const bool li = Theme::get().liber(); t->setFixedHeight(li ? 34 : 26); t->setBackgroundRole(li ? QPalette::Window : QPalette::Highlight);   // LiberNT: belka w kolorze okna
+        auto h = new QHBoxLayout(t); h->setContentsMargins(6, 0, 6, 0); h->setSpacing(6);
+        auto i = new QLabel; i->setPixmap(w->windowIcon().pixmap(16, 16)); auto n = new QLabel(w->windowTitle()); QFont b = n->font(); b.setBold(!li); n->setFont(b); n->setForegroundRole(li ? QPalette::WindowText : QPalette::HighlightedText); h->addWidget(i); h->addWidget(n); h->addStretch();
         v->addWidget(t); w->setParent(f, Qt::Widget); v->addWidget(w); w->show(); box = f; place();
     }
     void place() { if (box) { box->adjustSize(); box->move((width() - box->width()) / 2, (height() - box->height()) / 2); } }
@@ -168,4 +169,12 @@ int setupMain() {
   return rc;
 }
 // pierwsze uruchomienie: konto bez żadnych ustawień RosWay
-void startSetup() { if (cfg().contains("setup/done")) return; bool fresh = !cfg().contains("theme") && !cfg().contains("wallpaper") && !cfg().contains("quicklaunch/items"); if (fresh) { bool en = !qEnvironmentVariable("LC_ALL", qEnvironmentVariable("LANG")).startsWith("pl"); cfg().setValue("ui/language", en ? "en" : "pl"); cfg().sync(); setLanguage(en); QProcess::startDetached("rosway", {"setup"}); } else cfg().setValue("setup/done", true); }
+void startSetup() {
+    bool fresh = !cfg().contains("setup/done") && !cfg().contains("theme") && !cfg().contains("wallpaper") && !cfg().contains("quicklaunch/items");
+    if (!cfg().contains("theme")) {   // nowe konto dostaje motyw domyślny; kto używał RosWay przed zmianą domyślnego, zostaje przy Mizu
+        cfg().setValue("theme", fresh ? Theme::defaultName() : QString("Mizu")); if (fresh) cfg().setValue("apps/dark", Theme::defaultName() == Theme::liberDarkName());
+        cfg().sync(); applyTheme(); if (fresh) applyLabwcTheme(Theme::labwcName(Theme::defaultName(), 0));
+    }
+    if (cfg().contains("setup/done")) return;
+    if (fresh) { bool en = !qEnvironmentVariable("LC_ALL", qEnvironmentVariable("LANG")).startsWith("pl"); cfg().setValue("ui/language", en ? "en" : "pl"); cfg().sync(); setLanguage(en); QProcess::startDetached("rosway", {"setup"}); } else cfg().setValue("setup/done", true);
+}

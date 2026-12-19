@@ -3,7 +3,7 @@
   <core><decoration>server</decoration><gap>0</gap></core>
   <placement><policy>cascade</policy></placement>
   <theme>
-    <name>ReactOS-Mizu</name><cornerRadius>0</cornerRadius><dropShadows>yes</dropShadows>
+    <name>ReactOS-Earzu-1</name><cornerRadius>12</cornerRadius><dropShadows>yes</dropShadows>
     <titlebar><layout>icon:iconify,max,close</layout><showTitle>yes</showTitle></titlebar>
     <font place="ActiveWindow"><name>Source Sans Pro</name><size>10</size></font>
     <font place="InactiveWindow"><name>Source Sans Pro</name><size>10</size></font>

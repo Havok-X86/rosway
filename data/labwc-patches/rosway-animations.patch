@@ -28,7 +28,7 @@ index 2da4475..009cee0 100644
  	} on;
  
 diff --git a/include/ssd-internal.h b/include/ssd-internal.h
-index 600b907..3d6d52b 100644
+index 600b907..c1551e6 100644
 --- a/include/ssd-internal.h
 +++ b/include/ssd-internal.h
 @@ -64,6 +64,7 @@ struct ssd {
@@ -39,6 +39,18 @@ index 600b907..3d6d52b 100644
  
  		/*
  		 * Corners need to be (un)rounded and borders need be shown/hidden
+@@ -168,6 +169,11 @@ struct ssd_button *attach_ssd_button(struct wl_list *button_parts,
+ 	struct lab_img *imgs[LAB_BS_ALL + 1], int x, int y,
+ 	struct view *view);
+ 
++/* rosway: window icons are always small, so their button can be narrower too */
++#define SSD_WINDOW_ICON_SIZE 16
++struct theme;
++int ssd_button_width(struct theme *theme, enum lab_node_type type);
++
+ /* SSD internal */
+ void ssd_titlebar_create(struct ssd *ssd);
+ void ssd_titlebar_update(struct ssd *ssd);
 diff --git a/include/theme.h b/include/theme.h
 index 58ea3e1..9d0a758 100644
 --- a/include/theme.h
@@ -770,7 +782,7 @@ index 0000000..a664168
 +	}
 +}
 diff --git a/src/desktop-entry.c b/src/desktop-entry.c
-index 5ba8a2f..b067194 100644
+index 5ba8a2f..77e0e37 100644
 --- a/src/desktop-entry.c
 +++ b/src/desktop-entry.c
 @@ -5,7 +5,9 @@
@@ -783,10 +795,24 @@ index 5ba8a2f..b067194 100644
  #include <strings.h>
  #include <wlr/util/log.h>
  #include "common/mem.h"
-@@ -226,10 +228,32 @@ out:
+@@ -226,10 +228,49 @@ out:
  	return ret;
  }
  
++/* rosway: own icons are drawn separately for 16, 24, 32 and 48 px; take the closest one, not a scaled 48 */
++static char *
++rosway_icon_size(const char *path, int size)
++{
++	const char *p = strstr(path, "/icons/48/");
++	if (!p || !strstr(path, "/rosway/") || size > 32) {
++		return xstrdup(path);
++	}
++	char buf[4096];
++	snprintf(buf, sizeof(buf), "%.*s/icons/%d/%s", (int)(p - path), path,
++		size <= 16 ? 16 : size <= 24 ? 24 : 32, p + strlen("/icons/48/"));
++	return xstrdup(access(buf, R_OK) ? path : buf);
++}
++
 +/* rosway: own icons have ReactOS and Papirus variants, picked with <theme><icon> */
 +static char *
 +rosway_icon_variant(const char *path)
@@ -807,16 +833,29 @@ index 5ba8a2f..b067194 100644
 +}
 +
  static int
- process_abs_name(struct icon_ctx *ctx, const char *icon_name)
+-process_abs_name(struct icon_ctx *ctx, const char *icon_name)
++process_abs_name(struct icon_ctx *ctx, const char *icon_name, int size)
  {
 -	ctx->path = xstrdup(icon_name);
-+	ctx->path = rosway_icon_variant(icon_name);
-+	if (!ctx->path) {
-+		ctx->path = xstrdup(icon_name);
++	char *sized = rosway_icon_size(icon_name, size);
++	ctx->path = rosway_icon_variant(sized);
++	if (ctx->path) {
++		free(sized);
++	} else {
++		ctx->path = sized;
 +	}
  	if (str_endswith_ignore_case(icon_name, ".png")) {
  		ctx->format = SFDO_ICON_FILE_FORMAT_PNG;
  	} else if (str_endswith_ignore_case(icon_name, ".svg")) {
+@@ -370,7 +411,7 @@ desktop_entry_load_icon(struct server *server, const char *icon_name, int size,
+ 	struct icon_ctx ctx = {0};
+ 	int ret;
+ 	if (icon_name[0] == '/') {
+-		ret = process_abs_name(&ctx, icon_name);
++		ret = process_abs_name(&ctx, icon_name, lroundf(size * scale));
+ 	} else {
+ 		ret = process_rel_name(&ctx, icon_name, sfdo, lookup_size, lookup_scale);
+ 	}
 diff --git a/src/foreign-toplevel/wlr-foreign.c b/src/foreign-toplevel/wlr-foreign.c
 index f5b5811..8dad3c5 100644
 --- a/src/foreign-toplevel/wlr-foreign.c
@@ -881,6 +920,39 @@ index f5b5811..8dad3c5 100644
  	wlr_toplevel->on.handle_destroy.notify = handle_handle_destroy;
  	wl_signal_add(&wlr_toplevel->handle->events.destroy, &wlr_toplevel->on.handle_destroy);
  
+diff --git a/src/input/cursor.c b/src/input/cursor.c
+index 29409be..480b68f 100644
+--- a/src/input/cursor.c
++++ b/src/input/cursor.c
+@@ -3,6 +3,7 @@
+ #include "input/cursor.h"
+ #include <assert.h>
+ #include <time.h>
++#include <linux/input-event-codes.h>
+ #include <wlr/backend/libinput.h>
+ #include <wlr/types/wlr_cursor.h>
+ #include <wlr/types/wlr_cursor_shape_v1.h>
+@@ -1150,6 +1151,20 @@ cursor_process_button_press(struct seat *seat, uint32_t button, uint32_t time_ms
+ 	}
+ 
+ 	if (server->input_mode == LAB_INPUT_STATE_MENU) {
++		/*
++		 * rosway: the first click on the window icon opens the window
++		 * menu, the second one of a double-click closes the window
++		 */
++		if (ctx.type == LAB_NODE_BUTTON_WINDOW_ICON && ctx.view
++				&& button == BTN_LEFT
++				&& is_double_click(rc.doubleclick_time, button, &ctx)) {
++			struct view *view = ctx.view;
++			menu_close_root(server);
++			cursor_update_focus(server);
++			lab_set_add(&seat->bound_buttons, button);
++			view_close(view);
++			return false;
++		}
+ 		/*
+ 		 * If menu was already opened on press, set a very small value
+ 		 * so subsequent release always closes menu or selects menu item.
 diff --git a/src/interactive.c b/src/interactive.c
 index 03c4ad5..9a350e3 100644
 --- a/src/interactive.c
@@ -935,8 +1007,69 @@ index 9f271b1..8aeec5e 100644
  	wlr_ext_image_copy_capture_manager_v1_create(server->wl_display, 1);
  	wlr_ext_output_image_capture_source_manager_v1_create(server->wl_display, 1);
  	wlr_data_control_manager_v1_create(server->wl_display);
+diff --git a/src/ssd/ssd-button.c b/src/ssd/ssd-button.c
+index 50131a1..8c94bde 100644
+--- a/src/ssd/ssd-button.c
++++ b/src/ssd/ssd-button.c
+@@ -31,30 +31,26 @@ attach_ssd_button(struct wl_list *button_parts, enum lab_node_type type,
+ 
+ 	/* Hitbox */
+ 	float invisible[4] = { 0, 0, 0, 0 };
+-	wlr_scene_rect_create(root, rc.theme->window_button_width,
++	wlr_scene_rect_create(root, ssd_button_width(rc.theme, type),
+ 		rc.theme->window_button_height, invisible);
+ 
+ 	/* Icons */
+-	int button_width = rc.theme->window_button_width;
+ 	int button_height = rc.theme->window_button_height;
+-	/*
+-	 * Ensure a small amount of horizontal padding within the button
+-	 * area (2px on each side with the default 26px button width).
+-	 * A new theme setting could be added to configure this. Using
+-	 * an existing setting (padding.width or window.button.spacing)
+-	 * was considered, but these settings have distinct purposes
+-	 * already and are zero by default.
+-	 */
+-	int icon_padding = button_width / 10;
+ 
+ 	if (type == LAB_NODE_BUTTON_WINDOW_ICON) {
++		/*
++		 * rosway: always the small (16px) icon, like in ReactOS,
++		 * instead of one stretched to the height of the button
++		 */
++		int slot = ssd_button_width(rc.theme, type);
++		int size = MIN(SSD_WINDOW_ICON_SIZE, MIN(slot, button_height));
+ 		struct scaled_icon_buffer *icon_buffer =
+-			scaled_icon_buffer_create(root, view->server,
+-				button_width - 2 * icon_padding, button_height);
++			scaled_icon_buffer_create(root, view->server, size, size);
+ 		assert(icon_buffer);
+ 		struct wlr_scene_node *icon_node = &icon_buffer->scene_buffer->node;
+ 		scaled_icon_buffer_set_view(icon_buffer, view);
+-		wlr_scene_node_set_position(icon_node, icon_padding, 0);
++		wlr_scene_node_set_position(icon_node, (slot - size) / 2,
++			(button_height - size) / 2);
+ 		button->window_icon = icon_buffer;
+ 	} else {
+ 		for (uint8_t state_set = LAB_BS_DEFAULT;
+@@ -78,6 +74,15 @@ attach_ssd_button(struct wl_list *button_parts, enum lab_node_type type,
+ 	return button;
+ }
+ 
++int
++ssd_button_width(struct theme *theme, enum lab_node_type type)
++{
++	if (type == LAB_NODE_BUTTON_WINDOW_ICON) {
++		return MIN(theme->window_button_width, SSD_WINDOW_ICON_SIZE + 12);
++	}
++	return theme->window_button_width;
++}
++
+ /* called from node descriptor destroy */
+ void ssd_button_free(struct ssd_button *button)
+ {
 diff --git a/src/ssd/ssd-titlebar.c b/src/ssd/ssd-titlebar.c
-index 09f5362..e4219cf 100644
+index 09f5362..98606c0 100644
 --- a/src/ssd/ssd-titlebar.c
 +++ b/src/ssd/ssd-titlebar.c
 @@ -30,6 +30,8 @@ ssd_titlebar_create(struct ssd *ssd)
@@ -948,6 +1081,15 @@ index 09f5362..e4219cf 100644
  
  	ssd->titlebar.tree = wlr_scene_tree_create(ssd->tree);
  	node_descriptor_create(&ssd->titlebar.tree->node,
+@@ -95,7 +97,7 @@ ssd_titlebar_create(struct ssd *ssd)
+ 				theme->window[active].button_imgs[type];
+ 			attach_ssd_button(&subtree->buttons_left, type, parent,
+ 				imgs, x, y, view);
+-			x += theme->window_button_width + theme->window_button_spacing;
++			x += ssd_button_width(theme, type) + theme->window_button_spacing;
+ 		}
+ 
+ 		x = width - theme->window_titlebar_padding_width + theme->window_button_spacing;
 @@ -106,6 +108,11 @@ ssd_titlebar_create(struct ssd *ssd)
  				theme->window[active].button_imgs[type];
  			attach_ssd_button(&subtree->buttons_right, type, parent,
@@ -993,7 +1135,17 @@ index 09f5362..e4219cf 100644
  
  	update_visible_buttons(ssd);
  
-@@ -329,6 +344,9 @@ ssd_titlebar_update(struct ssd *ssd)
+@@ -320,7 +335,8 @@ ssd_titlebar_update(struct ssd *ssd)
+ 		struct ssd_button *button;
+ 		wl_list_for_each(button, &subtree->buttons_left, link) {
+ 			wlr_scene_node_set_position(button->node, x, y);
+-			x += theme->window_button_width + theme->window_button_spacing;
++			x += ssd_button_width(theme, button->type)
++				+ theme->window_button_spacing;
+ 		}
+ 
+ 		x = width - corner_width;
+@@ -329,6 +345,9 @@ ssd_titlebar_update(struct ssd *ssd)
  
  		x = width - theme->window_titlebar_padding_width + theme->window_button_spacing;
  		wl_list_for_each(button, &subtree->buttons_right, link) {
@@ -1003,6 +1155,16 @@ index 09f5362..e4219cf 100644
  			x -= theme->window_button_width + theme->window_button_spacing;
  			wlr_scene_node_set_position(button->node, x, y);
  		}
+@@ -422,7 +441,8 @@ get_title_offsets(struct ssd *ssd, int *offset_left, int *offset_right)
+ 	struct ssd_button *button;
+ 	wl_list_for_each(button, &subtree->buttons_left, link) {
+ 		if (button->node->enabled) {
+-			*offset_left += button_width + button_spacing;
++			*offset_left += ssd_button_width(ssd->view->server->theme,
++				button->type) + button_spacing;
+ 		}
+ 	}
+ 	wl_list_for_each(button, &subtree->buttons_right, link) {
 diff --git a/src/ssd/ssd.c b/src/ssd/ssd.c
 index d1381c1..6d67538 100644
 --- a/src/ssd/ssd.c

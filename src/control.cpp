@@ -12,6 +12,14 @@ void applyLabwcTheme(const QString &t) { // ta sama nazwa motywu w dekoracjach o
     s.remove(QRegularExpression("<icon>Papirus[\\w-]*</icon>")); if (papirus()) s.replace("<theme>", QString("<theme><icon>Papirus%1</icon>").arg(t == "Materia-1" || t == "Earzu-1" ? "-Dark" : ""));   // ikony na belkach okien
     s.replace(QRegularExpression("<name>ReactOS-[\\w-]+</name>"), "<name>ReactOS-" + t + "</name>"); bool cl = t.startsWith(Theme::classicName()); s.replace(QRegularExpression("(<font place=\"\\w+\">)<name>[^<]*</name><size>\\d+</size>(<weight>\\w+</weight>)?"), cl ? "\\1<name>Tahoma</name><size>8</size><weight>bold</weight>" : "\\1<name>Source Sans Pro</name><size>10</size>"); QSaveFile o(f.fileName()); if (o.open(QIODevice::WriteOnly)) { o.write(s.toUtf8()); if (o.commit()) QProcess::startDetached("labwc", {"--reconfigure"}); }
 }
+// Dwuklik ikony na belce zamyka okno. labwc z łatką RosWay robi to sam (pojedyncze kliknięcie otwiera menu okna); zwykły labwc po pierwszym kliknięciu
+// otwierałby menu, które połyka drugie, więc tam lewy przycisk dostaje tylko dwuklik, a menu zostaje pod prawym. Własne ustawienia myszy zostają nietknięte.
+void applyIconClicks() {
+    const QString plain = "<mouse><default/></mouse>", own = "<mouse><default/><context name=\"Icon\"><mousebind button=\"Left\" action=\"Click\"><action name=\"None\"/></mousebind><mousebind button=\"Left\" action=\"DoubleClick\"><action name=\"Close\"/></mousebind></context></mouse>";
+    QFile f(qEnvironmentVariable("ROSWAY_LABWC_DIR", QDir::homePath() + "/.config/labwc") + "/rc.xml"); if (!f.open(QIODevice::ReadOnly)) return; QString s = f.readAll(); f.close();
+    const bool patched = flip3dSupported(); const QString &from = patched ? own : plain; if (!s.contains(from)) return; s.replace(from, patched ? plain : own);
+    QSaveFile o(f.fileName()); if (o.open(QIODevice::WriteOnly)) { o.write(s.toUtf8()); if (o.commit()) QProcess::startDetached("labwc", {"--reconfigure"}); }
+}
 // ---------------------------------------------------------------- ekrany (wlr-randr)
 struct Mode { int w = 0, h = 0; double hz = 0; bool cur = false, pref = false; QString arg() const { return QString("%1x%2@%3Hz").arg(w).arg(h).arg(hz, 0, 'f', 3); } };
 struct Output { QString name, desc; bool on = false; QList<Mode> modes; Mode cur() const { for (auto &m : modes) if (m.cur) return m; return {}; } };

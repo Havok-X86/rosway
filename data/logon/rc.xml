@@ -3,7 +3,7 @@
 <labwc_config>
   <core><decoration>server</decoration><gap>0</gap></core>
   <theme>
-    <name>ReactOS-Mizu</name><cornerRadius>0</cornerRadius><dropShadows>yes</dropShadows>
+    <name>ReactOS-Earzu-1</name><cornerRadius>12</cornerRadius><dropShadows>yes</dropShadows>
     <titlebar><layout>icon:close</layout><showTitle>yes</showTitle></titlebar>
   </theme>
   <placement><policy>center</policy></placement>

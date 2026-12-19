@@ -336,7 +336,7 @@ QStyle *createStyle() { return Theme::get().liber() ? static_cast<QStyle *>(new 
 
 void applyTheme() {
     static QFileSystemWatcher *fw = nullptr;
-    QString n = cfg().value("theme", "Mizu").toString();
+    QString n = cfg().value("theme", Theme::defaultName()).toString();
     int sch = cfg().value("scheme", 0).toInt();
     if (n != Theme::get().name() || (Theme::get().classic() && sch != Theme::get().scheme())) {
         Theme::get().load(n, sch);

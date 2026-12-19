@@ -73,9 +73,9 @@ public:
     Node n; QSlider *vol, *bal; QCheckBox *mute; QLabel *name; qint64 touched = 0; bool busy = false;
     Line(const Node &node, bool master, QWidget *p) : QWidget(p), n(node) {
         const char *id = master ? "IDD_NORMAL_MASTER" : "IDD_NORMAL_LINE"; fill(this, "sndvol32", id); QSize s = dialogSize("sndvol32", id);
-        auto adv = findChild<QWidget *>("IDC_LINE_ADVANCED"); adv->hide(); resize(s.width(), adv->geometry().top()); rescale(this, size());
+        auto adv = findChild<QWidget *>("IDC_LINE_ADVANCED"); adv->hide(); setFixedSize(s.width(), adv->geometry().top());
         name = findChild<QLabel *>("IDC_LINE_NAME"); vol = findChild<QSlider *>("IDC_LINE_SLIDER_VERT"); bal = findChild<QSlider *>("IDC_LINE_SLIDER_HORZ"); mute = findChild<QCheckBox *>("IDC_LINE_SWITCH");
-        if (auto sep = findChild<QLabel *>("IDC_LINE_SEP")) { sep->setFrameStyle(QFrame::VLine | QFrame::Sunken); sep->resize(sep->width(), height() - sep->y()); }
+        if (auto sep = findChild<QLabel *>("IDC_LINE_SEP")) { sep->setFrameStyle(QFrame::VLine | QFrame::Sunken); sep->setFixedHeight(height() - sep->y()); sep->move(width() - 2, sep->y()); }
         for (auto l : findChildren<QLabel *>()) if (l->text().isEmpty() && l->size() == QSize(32, 32)) {   // ikony głośników przy balansie
             bool left = l->x() < bal->x(); l->setPixmap(icon(left ? "sndvol32_left" : "sndvol32_right").pixmap(16)); l->resize(16, 16); l->move(l->x(), bal->y() + (bal->height() - 16) / 2);
         }
@@ -97,14 +97,15 @@ public:
 
 class Mixer : public QMainWindow {
 public:
-    bool rec; QHBoxLayout *row; QList<Line *> lines; QString key; QProcess dump; QLabel *status;
+    bool rec; QHBoxLayout *row; QList<Line *> lines; QString key = "-"; QProcess dump; QLabel *status; QWidget *none = nullptr;
     explicit Mixer(bool recording) : rec(recording) {
         setWindowTitle(str("sndvol32", "IDS_SNDVOL32")); setWindowIcon(icon("sndvol32"));
         Menus m; m.build(menuBar(), "sndvol32", "IDM_MAINMENU");
         m.on("IDM_PROPERTIES", [this] { properties(); }); m.on("IDM_EXIT", [this] { close(); });
         m.on("IDM_ABOUT", [this] { about(this, windowTitle(), icon("sndvol32")); });
-        auto c = new QWidget; row = new QHBoxLayout(c); row->setContentsMargins(4, 4, 4, 4); row->setSpacing(0); setCentralWidget(c);
+        auto c = new QWidget; row = new QHBoxLayout(c); row->setContentsMargins(4, 4, 4, 4); row->setSpacing(0); row->setSizeConstraint(QLayout::SetFixedSize); setCentralWidget(c);
         status = new QLabel; statusBar()->addWidget(status, 1); statusBar()->setSizeGripEnabled(false);
+        layout()->setSizeConstraint(QLayout::SetFixedSize);
         connect(&dump, &QProcess::finished, this, [this] { update(readGraph(dump.readAllStandardOutput())); });
         auto t = new QTimer(this); connect(t, &QTimer::timeout, this, [this] { if (dump.state() == QProcess::NotRunning) dump.start("pw-dump", {}); }); t->start(700);
         update(graphNow());
@@ -121,7 +122,8 @@ public:
             key = k; qDeleteAll(lines); lines.clear();
             if (dev && !hidden().contains("@master")) lines << new Line(*dev, true, this);
             for (const auto &a : apps) lines << new Line(a, false, this);
-            for (auto l : lines) row->addWidget(l, 1); centralWidget()->setMinimumSize(lines.isEmpty() ? QSize(220, 120) : QSize(0, 0)); shrink(this);
+            for (auto l : lines) row->addWidget(l);
+            delete none; none = nullptr; if (lines.isEmpty()) { none = new QWidget; none->setFixedSize(260, 120); row->addWidget(none); }   // bez urządzeń okno nie zapada się do zera
             if (!lines.isEmpty()) if (auto sep = lines.last()->findChild<QLabel *>("IDC_LINE_SEP")) sep->hide();
             if (dev && !lines.isEmpty() && lines.first()->n.id == dev->id) lines.first()->name->setText(rec ? TR("Nagrywanie") : TR("Głośniki"));
             status->setText(dev ? dev->desc : str("sndvol32", "IDS_NOMIXERDEVICES").section('!', 0, 0));

@@ -22,11 +22,10 @@ QString humanSize(qint64 b);
 // ---- okna z plików .rc
 void fill(QWidget *host, const char *module, const QString &id);
 QSize dialogSize(const char *module, const QString &id);
-// rescale.cpp: zawartość dopasowana do rozmiaru okna; własne elementy opisuje właściwość „rescale”: grow (w obu kierunkach) albo tall (w pionie)
-void rescale(QWidget *host, QSize base, bool zoom = false);
-QWidget *rcPage(const char *module, const QString &id);
+// rescale.cpp: okna rozciągane i stałe jak w ReactOS
+QWidget *rcPage(const char *module, const QString &id);       // strona .rc dopasowana do rozmiaru; właściwość „rescale”: grow albo tall (tylko w pionie)
 void onResize(QWidget *w, std::function<void()> f);
-void shrink(QWidget *w);
+void guardFixedWindows();
 class Dialog : public QDialog {
 public:
     Dialog(const char *module, const QString &id, QWidget *parent = nullptr);

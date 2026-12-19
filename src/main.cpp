@@ -18,7 +18,7 @@ int main(int argc, char **argv) {
     setlocale(LC_NUMERIC, "C");  // strtold/snprintf mają używać kropki; w oknach i tak pokazujemy przecinek
     setLanguage(english());
     QGuiApplication::setDesktopFileName(me); QCoreApplication::setApplicationName(me);
-    applyTheme();
+    applyTheme(); guardFixedWindows();
     if (me == "shell") return desktopMain();
     if (me == "logon") return logonMain();
     if (me == "lock") return lockMain(a);

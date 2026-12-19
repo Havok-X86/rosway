@@ -64,6 +64,8 @@ Kreator w stylu instalatora ReactOS pyta o język okien, język programów, ukł
 - **Alt+Tab** ma okno z ReactOS albo tryb **Flip 3D** jak w Windows 7, z żywymi podglądami okien ustawionymi w perspektywie (ostatni w stosie jest pulpit). Włącza się go w Ekran → Wygląd → Efekty. Wymaga labwc z łatką RosWay (paczka dla Ubuntu 26.04 albo `tools/build-labwc.sh`); bez niej zostaje zwykłe okno.
 - **Panel sterowania** otwiera się w Eksploratorze.
 
+Tak jak w ReactOS, stały rozmiar mają okna dialogowe, karty właściwości, Kalkulator, Saper, Tablica znaków i Regulacja głośności. Rozciągać i maksymalizować można Menedżera zadań, Eksplorator, Notatnik, Painta i podgląd obrazów.
+
 ## Aktualizacje
 
 Panel sterowania → **Aktualizacje automatyczne** sprawdza nowe wersje RosWay na GitHubie i nowe pakiety w apt. Raz na dobę RosWay sprawdza je sam i pokazuje powiadomienie. Nic nie instaluje się bez zgody i hasła administratora, a pobrany plik musi zgadzać się z sumą SHA-256.

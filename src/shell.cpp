@@ -59,22 +59,22 @@ void taskbarProperties() {
     QDialog d; d.setWindowTitle(TR("Właściwości: pasek zadań i menu Start")); d.setWindowIcon(icon("shell40"));
     auto v = new QVBoxLayout(&d); auto tabs = new QTabWidget; v->addWidget(tabs); v->setContentsMargins(7, 7, 7, 7);
     QHash<QString, QCheckBox *> cb;
-    auto page = [&](const char *id) { return rcPage("explorer", id); };
+    auto page = [&](const char *id) { auto w = new QWidget; fill(w, "explorer", id); w->setFixedSize(dialogSize("explorer", id)); return w; };
     auto p1 = page("IDD_TASKBARPROP_TASKBAR"), p2 = page("IDD_TASKBARPROP_NOTIFY");
     tabs->addTab(p1, TR("Pasek zadań")); tabs->addTab(p2, TR("Pasek powiadomień"));
     // ---- motywy paska z RetroBar: lista i podgląd rysowany tym samym kodem co pasek
-    auto p3 = new QWidget; p3->setMinimumSize(p1->size()); tabs->addTab(p3, TR("Motyw paska"));
+    auto p3 = new QWidget; p3->setFixedSize(p1->size()); tabs->addTab(p3, TR("Motyw paska"));
     auto v3 = new QVBoxLayout(p3); v3->setContentsMargins(8, 8, 8, 8);
     auto skinBox = new QComboBox; skinBox->addItem(TR("Motyw systemu (ReactOS)"), QString());
     for (auto &[n, dir] : Skin::list()) skinBox->addItem(n, dir);
     skinBox->setCurrentIndex(qMax(0, skinBox->findData(cfg().value("taskbar/skin").toString())));
-    auto prev = new QLabel; prev->setFrameShape(QFrame::StyledPanel); prev->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    auto prev = new QLabel; prev->setFrameShape(QFrame::StyledPanel);
     auto info = new QLabel(TR("Motywy pochodzą z projektu RetroBar (github.com/dremin/RetroBar, licencja Apache 2.0).")); info->setWordWrap(true);
     v3->addWidget(new QLabel(TR("&Wygląd paska zadań:"))); v3->addWidget(skinBox); v3->addSpacing(6); v3->addWidget(prev); v3->addStretch(); v3->addWidget(info);
     static_cast<QLabel *>(v3->itemAt(0)->widget())->setBuddy(skinBox);
     auto posBox = new QComboBox; posBox->addItems({TR("Dół ekranu"), TR("Góra ekranu"), TR("Lewa krawędź"), TR("Prawa krawędź")}); posBox->setCurrentIndex(taskbarPos()); auto pl = new QLabel(TR("&Położenie na ekranie:")); pl->setBuddy(posBox); v3->insertWidget(4, pl); v3->insertWidget(5, posBox);
     auto preview = [=] {
-        int w = qMax(p3->width(), p3->minimumWidth()) - 18, h = 30; QPixmap pm(w, h); pm.fill(Qt::transparent); QPainter p(&pm);
+        int w = p3->width() - 18, h = 30; QPixmap pm(w, h); pm.fill(Qt::transparent); QPainter p(&pm);
         QString dir = skinBox->currentData().toString();
         if (dir.isEmpty()) {   // motyw ReactOS
             auto &t = Theme::get(); if (!t.draw(&p, pm.rect(), "TaskBar.BackgroundBottom")) p.fillRect(pm.rect(), QColor(0, 80, 135));
@@ -96,7 +96,7 @@ void taskbarProperties() {
         }
         p.end(); prev->setPixmap(pm);
     };
-    QObject::connect(skinBox, &QComboBox::currentIndexChanged, p3, preview); onResize(p3, preview); preview();
+    QObject::connect(skinBox, &QComboBox::currentIndexChanged, p3, preview); preview();
     auto bind = [&](QWidget *p, const char *id, const char *key, bool def) { auto c = p->findChild<QCheckBox *>(id); c->setEnabled(true); c->setChecked(cfg().value(key, def).toBool()); cb[key] = c; };
     for (auto p : {p1, p2}) for (auto w : p->findChildren<QWidget *>()) if (qobject_cast<QAbstractButton *>(w)) w->setEnabled(false);
     bind(p1, "IDC_TASKBARPROP_LOCK", "taskbar/locked", true); bind(p1, "IDC_TASKBARPROP_GROUP", "taskbar/group", true); bind(p1, "IDC_TASKBARPROP_SHOWQL", "taskbar/quickLaunch", true); bind(p1, "IDC_TASKBARPROP_ONTOP", "taskbar/onTop", true);
@@ -106,7 +106,7 @@ void taskbarProperties() {
     auto save = [&] { for (auto i = cb.begin(); i != cb.end(); ++i) cfg().setValue(i.key(), i.value()->isChecked()); cfg().setValue("taskbar/skin", skinBox->currentData().toString()); cfg().setValue("taskbar/position", kEdges[posBox->currentIndex()]); cfg().sync(); };
     QObject::connect(bb, &QDialogButtonBox::accepted, &d, [&] { save(); d.accept(); }); QObject::connect(bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
     QObject::connect(bb->button(QDialogButtonBox::Apply), &QPushButton::clicked, &d, save);
-    d.exec();
+    v->setSizeConstraint(QLayout::SetFixedSize); d.exec();
 }
 
 // ------------------------------------------------------------------ pulpit

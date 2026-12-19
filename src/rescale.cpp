@@ -1,12 +1,15 @@
-// Dopasowanie okien z plików .rc do rozmiaru: układy ReactOS mają stałe współrzędne, więc przy powiększaniu
+// Okna rozciągane i stałe, jak w ReactOS. Stały rozmiar mają wszystkie okna dialogowe z plików .rc, karty właściwości, Kalkulator,
+// Saper, Tablica znaków i Regulacja głośności; rozciągać można te z WS_THICKFRAME: Menedżer zadań, Eksplorator, Notatnik, Paint
+// i podgląd obrazów (oraz okna, których w ReactOS nie było).
+// Dopasowanie stron z plików .rc do rozmiaru: układy ReactOS mają stałe współrzędne, więc przy powiększaniu
 // współrzędne przechodzą przez rosnącą funkcję odcinkowo liniową. Rosną tylko odcinki zajęte przez listy, wykresy i podglądy
 // (bez nich: cała szerokość pól), dzięki czemu elementy nigdy na siebie nie nachodzą, a przyciski zachowują rozmiar.
 #include "ros.h"
 namespace ros {
 class Rescaler : public QObject {
     enum Kind { Grow, Tall, Wide, Button, Icon, VLine };
-    struct Item { QPointer<QWidget> w; QRect r; Kind k; int dx = 0, font = 0; };
-    QWidget *h; QSize base; bool zoom, ready = false; QList<Item> it; QList<QPair<int, int>> gx, gy; int ins = -1; bool hasGrow = false;
+    struct Item { QPointer<QWidget> w; QRect r; Kind k; int dx = 0; };
+    QWidget *h; QSize base; bool ready = false; QList<Item> it; QList<QPair<int, int>> gx, gy; int ins = -1; bool hasGrow = false;
     static Kind kind(QWidget *w) {
         QString p = w->property("rescale").toString();
         if (p == "grow" || qobject_cast<QAbstractItemView *>(w) || qobject_cast<QPlainTextEdit *>(w)) return Grow;
@@ -29,7 +32,7 @@ class Rescaler : public QObject {
     void capture() {
         ready = true; QList<QPair<int, int>> ax, ay; int lo = base.width(), hi = 0;
         for (auto o : h->children()) if (auto w = qobject_cast<QWidget *>(o); w && !w->isWindow() && !qobject_cast<QSizeGrip *>(w)) {
-            Item i{w, w->geometry(), kind(w), 0, QFontInfo(w->font()).pixelSize()}; it << i; if (w->isHidden()) continue;
+            Item i{w, w->geometry(), kind(w)}; it << i; if (w->isHidden()) continue;
             if (i.k == Grow) { hasGrow = true; ax << qMakePair(i.r.left(), i.r.right() + 1); }
             if (i.k == Grow || i.k == Tall) ay << qMakePair(i.r.top(), i.r.bottom() + 1);
             if (i.k != VLine) { lo = qMin(lo, i.r.left()); hi = qMax(hi, i.r.right() + 1); }
@@ -47,11 +50,6 @@ class Rescaler : public QObject {
         if (h->layout()) return;
         if (!ready) { if (h->size().width() < base.width() || h->size().height() < base.height()) return; capture(); }
         int W = h->width(), H = h->height(), ox = 0, oy = 0;
-        if (zoom) {   // kalkulator: rosną przyciski i czcionka
-            double kx = double(W) / base.width(), ky = double(H) / base.height(), k = qMin(kx, ky);
-            for (auto &i : it) if (i.w) { QFont f = i.w->font(); f.setPixelSize(qMax(1, int(i.font * k))); i.w->setFont(f); i.w->setGeometry(QRect(QPoint(qRound(i.r.left() * kx), qRound(i.r.top() * ky)), QPoint(qRound((i.r.right() + 1) * kx) - 1, qRound((i.r.bottom() + 1) * ky) - 1))); }
-            return;
-        }
         if (!hasGrow) { int w = qMin(W, base.width() * 8 / 5); ox = (W - w) / 2; W = w; if (gy.isEmpty()) { int v = qMin(H, base.height() * 8 / 5); oy = h->isWindow() ? (H - v) / 2 : 0; H = v; } }   // same pola: nie rozciągamy ich na cały szeroki ekran
         int ex = qMax(0, W - base.width()), ey = qMax(0, H - base.height());
         auto X = [&](int v) { return qRound(map(gx, v, ex)); }; auto Y = [&](int v) { return gy.isEmpty() ? v + (ins >= 0 && v >= ins ? ey : 0) : qRound(map(gy, v, ey)); };
@@ -69,16 +67,23 @@ class Rescaler : public QObject {
         }
     }
 public:
-    Rescaler(QWidget *w, QSize b, bool z) : QObject(w), h(w), base(b), zoom(z) { w->installEventFilter(this); }
+    Rescaler(QWidget *w, QSize b) : QObject(w), h(w), base(b) { w->installEventFilter(this); }
     bool eventFilter(QObject *, QEvent *e) override { if (e->type() == QEvent::Resize && (ready || h->testAttribute(Qt::WA_WState_Created))) apply(); else if (e->type() == QEvent::Show) apply(); return false; }
 };
-void rescale(QWidget *host, QSize base, bool zoom) { host->setMinimumSize(base); new Rescaler(host, base, zoom); }
-QWidget *rcPage(const char *module, const QString &id) { auto w = new QWidget; fill(w, module, id); w->resize(dialogSize(module, id)); rescale(w, dialogSize(module, id)); return w; }
+QWidget *rcPage(const char *module, const QString &id) { auto w = new QWidget; QSize s = dialogSize(module, id); fill(w, module, id); w->resize(s); w->setMinimumSize(s); new Rescaler(w, s); return w; }
 // wywołuje f po każdej zmianie rozmiaru (podglądy rysowane do QPixmap)
 void onResize(QWidget *w, std::function<void()> f) {
     struct F : QObject { std::function<void()> f; F(QWidget *p, std::function<void()> g) : QObject(p), f(g) {} bool eventFilter(QObject *, QEvent *e) override { if (e->type() == QEvent::Resize) f(); return false; } };
     w->installEventFilter(new F(w, f));
 }
-// po zmianie zawartości okno wraca do najmniejszego rozmiaru, chyba że jest zmaksymalizowane
-void shrink(QWidget *w) { QTimer::singleShot(0, w, [w] { if (!w->isMaximized() && !w->isFullScreen()) w->resize(w->minimumSizeHint().expandedTo(w->minimumSize())); }); }
+// okno o stałym rozmiarze nie daje się zmaksymalizować: kompozytor bez łatki RosWay potrafi je powiększyć (przycisk, dwuklik, przyciąganie do krawędzi)
+void guardFixedWindows() {
+    struct F : QObject { using QObject::QObject; bool eventFilter(QObject *o, QEvent *e) override {
+        if ((e->type() != QEvent::WindowStateChange && e->type() != QEvent::Resize) || !o->isWidgetType()) return false;
+        QPointer<QWidget> w = static_cast<QWidget *>(o); if (!w->isWindow() || w->minimumSize() != w->maximumSize()) return false;
+        if (e->type() == QEvent::WindowStateChange) { if (w->isMaximized()) QTimer::singleShot(0, w, [w] { w->showNormal(); }); }
+        else if (w->isVisible() && w->size() != w->maximumSize()) QTimer::singleShot(80, w, [w] { if (!w->isMaximized() && w->minimumSize() == w->maximumSize() && w->size() != w->maximumSize()) w->resize(w->maximumSize()); });   // przyciągnięte do krawędzi; maksymalizację cofa zmiana stanu
+        return false; } };
+    qApp->installEventFilter(new F(qApp));
+}
 }

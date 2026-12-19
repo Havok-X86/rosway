@@ -120,7 +120,7 @@ void fill(QWidget *host, const char *module, const QString &id) {
 Dialog::Dialog(const char *module, const QString &id, QWidget *parent) : QDialog(parent) {
     fill(this, module, id);
     setWindowTitle(dlg(module, id)["caption"].toString());
-    resize(dialogSize(module, id)); rescale(this, dialogSize(module, id));
+    setFixedSize(dialogSize(module, id));   // w ReactOS żadne z tych okien nie ma WS_THICKFRAME
     for (auto n : {"IDOK", "1"}) if (auto b = get<QPushButton>(n)) connect(b, &QPushButton::clicked, this, &QDialog::accept);
     for (auto n : {"IDCANCEL", "2"}) if (auto b = get<QPushButton>(n)) connect(b, &QPushButton::clicked, this, &QDialog::reject);
 }

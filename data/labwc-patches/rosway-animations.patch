@@ -27,6 +27,18 @@ index 2da4475..009cee0 100644
  		struct wl_listener handle_destroy;
  	} on;
  
+diff --git a/include/ssd-internal.h b/include/ssd-internal.h
+index 600b907..3d6d52b 100644
+--- a/include/ssd-internal.h
++++ b/include/ssd-internal.h
+@@ -64,6 +64,7 @@ struct ssd {
+ 		/* Button icons need to be swapped on shade or omnipresent toggles */
+ 		bool was_shaded;
+ 		bool was_omnipresent;
++		bool was_fixed_size;
+ 
+ 		/*
+ 		 * Corners need to be (un)rounded and borders need be shown/hidden
 diff --git a/include/theme.h b/include/theme.h
 index 58ea3e1..9d0a758 100644
 --- a/include/theme.h
@@ -55,10 +67,19 @@ index 0000000..03bab02
 +
 +#endif /* LABWC_THUMBNAILS_H */
 diff --git a/include/view.h b/include/view.h
-index fae462d..cae4d01 100644
+index fae462d..7adce8f 100644
 --- a/include/view.h
 +++ b/include/view.h
-@@ -179,6 +179,9 @@ struct view {
+@@ -97,6 +97,8 @@ struct mappable {
+ struct view_size_hints {
+ 	int min_width;
+ 	int min_height;
++	int max_width;
++	int max_height;
+ 	int width_inc;
+ 	int height_inc;
+ 	int base_width;
+@@ -179,6 +181,9 @@ struct view {
  	enum ssd_preference ssd_preference;
  	bool shaded;
  	bool minimized;
@@ -68,6 +89,15 @@ index fae462d..cae4d01 100644
  	enum view_axis maximized;
  	bool fullscreen;
  	bool tearing_hint;
+@@ -575,6 +580,8 @@ void view_set_icon(struct view *view, const char *icon_name,
+ 	struct wl_array *buffers);
+ 
+ struct view_size_hints view_get_size_hints(struct view *view);
++/* rosway: the client does not allow resizing (min size == max size) */
++bool view_is_fixed_size(struct view *view);
+ void view_adjust_size(struct view *view, int *w, int *h);
+ 
+ void view_evacuate_region(struct view *view);
 diff --git a/protocols/meson.build b/protocols/meson.build
 index 80269be..a4da890 100644
 --- a/protocols/meson.build
@@ -851,6 +881,19 @@ index f5b5811..8dad3c5 100644
  	wlr_toplevel->on.handle_destroy.notify = handle_handle_destroy;
  	wl_signal_add(&wlr_toplevel->handle->events.destroy, &wlr_toplevel->on.handle_destroy);
  
+diff --git a/src/interactive.c b/src/interactive.c
+index 03c4ad5..9a350e3 100644
+--- a/src/interactive.c
++++ b/src/interactive.c
+@@ -102,7 +102,7 @@ interactive_begin(struct view *view, enum input_mode mode, enum lab_edge edges)
+ 		cursor_shape = LAB_CURSOR_GRAB;
+ 		break;
+ 	case LAB_INPUT_STATE_RESIZE: {
+-		if (view->shaded || view->fullscreen ||
++		if (view->shaded || view->fullscreen || view_is_fixed_size(view) ||
+ 				view->maximized == VIEW_AXIS_BOTH) {
+ 			/*
+ 			 * We don't allow resizing while shaded,
 diff --git a/src/meson.build b/src/meson.build
 index a9afdc4..195940b 100644
 --- a/src/meson.build
@@ -892,6 +935,88 @@ index 9f271b1..8aeec5e 100644
  	wlr_ext_image_copy_capture_manager_v1_create(server->wl_display, 1);
  	wlr_ext_output_image_capture_source_manager_v1_create(server->wl_display, 1);
  	wlr_data_control_manager_v1_create(server->wl_display);
+diff --git a/src/ssd/ssd-titlebar.c b/src/ssd/ssd-titlebar.c
+index 09f5362..e4219cf 100644
+--- a/src/ssd/ssd-titlebar.c
++++ b/src/ssd/ssd-titlebar.c
+@@ -30,6 +30,8 @@ ssd_titlebar_create(struct ssd *ssd)
+ 	struct theme *theme = view->server->theme;
+ 	int width = view->current.width;
+ 	int corner_width = ssd_get_corner_width();
++	bool fixed = view_is_fixed_size(view);
++	ssd->state.was_fixed_size = fixed;
+ 
+ 	ssd->titlebar.tree = wlr_scene_tree_create(ssd->tree);
+ 	node_descriptor_create(&ssd->titlebar.tree->node,
+@@ -106,6 +108,11 @@ ssd_titlebar_create(struct ssd *ssd)
+ 				theme->window[active].button_imgs[type];
+ 			attach_ssd_button(&subtree->buttons_right, type, parent,
+ 				imgs, x, y, view);
++			if (type == LAB_NODE_BUTTON_MAXIMIZE && fixed) {
++				/* not shown, the next button takes its place */
++				x += theme->window_button_width
++					+ theme->window_button_spacing;
++			}
+ 		}
+ 	}
+ 
+@@ -226,6 +233,7 @@ update_visible_buttons(struct ssd *ssd)
+ 	int button_spacing = theme->window_button_spacing;
+ 	int button_count_left = rc.nr_title_buttons_left;
+ 	int button_count_right = rc.nr_title_buttons_right;
++	bool fixed = view_is_fixed_size(view);
+ 
+ 	/* Make sure infinite loop never occurs */
+ 	assert(button_width > 0);
+@@ -260,6 +268,10 @@ update_visible_buttons(struct ssd *ssd)
+ 
+ 		button_count = 0;
+ 		wl_list_for_each(button, &subtree->buttons_right, link) {
++			if (button->type == LAB_NODE_BUTTON_MAXIMIZE && fixed) {
++				wlr_scene_node_set_enabled(button->node, false);
++				continue;
++			}
+ 			wlr_scene_node_set_enabled(button->node,
+ 				button_count < button_count_right);
+ 			button_count++;
+@@ -299,9 +311,12 @@ ssd_titlebar_update(struct ssd *ssd)
+ 		ssd->state.was_omnipresent = view->visible_on_all_workspaces;
+ 	}
+ 
+-	if (width == ssd->state.geometry.width) {
++	bool fixed = view_is_fixed_size(view);
++	if (width == ssd->state.geometry.width
++			&& fixed == ssd->state.was_fixed_size) {
+ 		return;
+ 	}
++	ssd->state.was_fixed_size = fixed;
+ 
+ 	update_visible_buttons(ssd);
+ 
+@@ -329,6 +344,9 @@ ssd_titlebar_update(struct ssd *ssd)
+ 
+ 		x = width - theme->window_titlebar_padding_width + theme->window_button_spacing;
+ 		wl_list_for_each(button, &subtree->buttons_right, link) {
++			if (button->type == LAB_NODE_BUTTON_MAXIMIZE && fixed) {
++				continue;
++			}
+ 			x -= theme->window_button_width + theme->window_button_spacing;
+ 			wlr_scene_node_set_position(button->node, x, y);
+ 		}
+diff --git a/src/ssd/ssd.c b/src/ssd/ssd.c
+index d1381c1..6d67538 100644
+--- a/src/ssd/ssd.c
++++ b/src/ssd/ssd.c
+@@ -226,7 +226,8 @@ ssd_update_geometry(struct ssd *ssd)
+ 	bool state_changed = ssd->state.was_maximized != maximized
+ 		|| ssd->state.was_shaded != view->shaded
+ 		|| ssd->state.was_squared != squared
+-		|| ssd->state.was_omnipresent != view->visible_on_all_workspaces;
++		|| ssd->state.was_omnipresent != view->visible_on_all_workspaces
++		|| ssd->state.was_fixed_size != view_is_fixed_size(view);
+ 
+ 	/*
+ 	 * (Un)maximization updates titlebar visibility with
 diff --git a/src/theme.c b/src/theme.c
 index f6684ee..ef48825 100644
 --- a/src/theme.c
@@ -1306,7 +1431,7 @@ index 0000000..1563955
 +		1, server, bind);
 +}
 diff --git a/src/view.c b/src/view.c
-index c439b44..f4ba10c 100644
+index c439b44..f5b38ff 100644
 --- a/src/view.c
 +++ b/src/view.c
 @@ -1,5 +1,6 @@
@@ -1316,7 +1441,51 @@ index c439b44..f4ba10c 100644
  #include <assert.h>
  #include <strings.h>
  #include <wlr/types/wlr_cursor.h>
-@@ -2403,11 +2404,13 @@ mappable_disconnect(struct mappable *mappable)
+@@ -677,6 +678,14 @@ view_get_size_hints(struct view *view)
+ 	return (struct view_size_hints){0};
+ }
+ 
++bool
++view_is_fixed_size(struct view *view)
++{
++	struct view_size_hints h = view_get_size_hints(view);
++	return h.min_width > 0 && h.min_height > 0
++		&& h.min_width == h.max_width && h.min_height == h.max_height;
++}
++
+ static void
+ substitute_nonzero(int *a, int *b)
+ {
+@@ -1389,6 +1398,10 @@ view_maximize(struct view *view, enum view_axis axis,
+ 		return;
+ 	}
+ 
++	if (axis != VIEW_AXIS_NONE && view_is_fixed_size(view)) {
++		return;
++	}
++
+ 	view_set_shade(view, false);
+ 
+ 	if (axis != VIEW_AXIS_NONE) {
+@@ -2068,7 +2081,7 @@ view_snap_to_edge(struct view *view, enum lab_edge edge,
+ {
+ 	assert(view);
+ 
+-	if (view->fullscreen) {
++	if (view->fullscreen || view_is_fixed_size(view)) {
+ 		return;
+ 	}
+ 
+@@ -2145,7 +2158,7 @@ view_snap_to_region(struct view *view, struct region *region,
+ 	assert(view);
+ 	assert(region);
+ 
+-	if (view->fullscreen) {
++	if (view->fullscreen || view_is_fixed_size(view)) {
+ 		return;
+ 	}
+ 
+@@ -2403,11 +2416,13 @@ mappable_disconnect(struct mappable *mappable)
  void
  view_update_visibility(struct view *view)
  {
@@ -1330,7 +1499,7 @@ index c439b44..f4ba10c 100644
  	wlr_scene_node_set_enabled(&view->scene_tree->node, visible);
  	struct server *server = view->server;
  
-@@ -2532,6 +2535,7 @@ view_destroy(struct view *view)
+@@ -2532,6 +2547,7 @@ view_destroy(struct view *view)
  	struct server *server = view->server;
  
  	wl_signal_emit_mutable(&view->events.destroy, NULL);
@@ -1338,3 +1507,47 @@ index c439b44..f4ba10c 100644
  	snap_constraints_invalidate(view);
  
  	if (view->mappable.connected) {
+diff --git a/src/xdg.c b/src/xdg.c
+index 9ff2454..3be6add 100644
+--- a/src/xdg.c
++++ b/src/xdg.c
+@@ -20,6 +20,7 @@
+ #include "menu/menu.h"
+ #include "node.h"
+ #include "output.h"
++#include "ssd.h"
+ #include "snap-constraints.h"
+ #include "view.h"
+ #include "view-impl-common.h"
+@@ -66,6 +67,8 @@ xdg_toplevel_view_get_size_hints(struct view *view)
+ 	return (struct view_size_hints){
+ 		.min_width = state->min_width,
+ 		.min_height = state->min_height,
++		.max_width = state->max_width,
++		.max_height = state->max_height,
+ 	};
+ }
+ 
+@@ -330,6 +333,9 @@ handle_commit(struct wl_listener *listener, void *data)
+ 			toplevel->scheduled.height = view->current.height;
+ 		}
+ 	}
++
++	/* rosway: the maximize button follows the size limits */
++	ssd_update_geometry(view->ssd);
+ }
+ 
+ static int
+diff --git a/src/xwayland.c b/src/xwayland.c
+index 17eb995..70d2a05 100644
+--- a/src/xwayland.c
++++ b/src/xwayland.c
+@@ -110,6 +110,8 @@ xwayland_view_get_size_hints(struct view *view)
+ 	return (struct view_size_hints){
+ 		.min_width = hints->min_width,
+ 		.min_height = hints->min_height,
++		.max_width = hints->max_width,
++		.max_height = hints->max_height,
+ 		.width_inc = hints->width_inc,
+ 		.height_inc = hints->height_inc,
+ 		.base_width = hints->base_width,

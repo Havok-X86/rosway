@@ -1,0 +1,282 @@
+{
+ "strings": {
+  "IDS_LICENSE": "This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.\n\nYou should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.",
+  "IDS_ABOUT": "A&bout...",
+  "IDS_TITLE": "Character Map",
+  "IDS_UNICODE": "Unicode",
+  "IDS_ALL": "All"
+ },
+ "menus": {},
+ "dialogs": {
+  "IDD_CHARMAP": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Font:",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      7,
+      24,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_FONTCOMBO",
+     "rect": [
+      36,
+      5,
+      210,
+      210
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Help",
+     "id": "IDC_CMHELP",
+     "rect": [
+      249,
+      5,
+      35,
+      13
+     ]
+    },
+    {
+     "cls": "fontmapwnd",
+     "text": "",
+     "id": "IDC_FONTMAP",
+     "rect": [
+      20,
+      22,
+      266,
+      156
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ch&aracters to copy:",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      188,
+      66,
+      9
+     ]
+    },
+    {
+     "cls": "richedit_class",
+     "text": "",
+     "id": "IDC_TEXTBOX",
+     "rect": [
+      74,
+      186,
+      114,
+      13
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Select",
+     "id": "IDC_SELECT",
+     "rect": [
+      194,
+      186,
+      44,
+      13
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Copy",
+     "id": "IDC_COPY",
+     "rect": [
+      242,
+      186,
+      44,
+      13
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "Ad&vanced view",
+     "id": "IDC_CHECK_ADVANCED",
+     "rect": [
+      8,
+      208,
+      95,
+      10
+     ]
+    }
+   ],
+   "size": [
+    292,
+    224
+   ],
+   "font": 8
+  },
+  "IDD_ADVANCED": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Charse&t:",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      8,
+      48,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_COMBO_CHARSET",
+     "rect": [
+      72,
+      4,
+      116,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Group by:",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      28,
+      50,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_COMBO_GROUPBY",
+     "rect": [
+      72,
+      24,
+      116,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "Sea&rch",
+     "id": "IDC_BUTTON_SEARCH",
+     "rect": [
+      200,
+      44,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDIT_SEARCH",
+     "rect": [
+      72,
+      44,
+      116,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "S&earch for:",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      48,
+      42,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Unicode:",
+     "id": "IDC_STATIC",
+     "rect": [
+      200,
+      8,
+      30,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDIT_UNICODE",
+     "rect": [
+      236,
+      4,
+      28,
+      12
+     ]
+    }
+   ],
+   "size": [
+    292,
+    64
+   ],
+   "font": 8
+  },
+  "IDD_ABOUTBOX": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Character Map v0.1\nCopyright (C) 2007 Ged Murphy (gedmurphy@reactos.org)",
+     "id": "IDC_STATIC",
+     "rect": [
+      48,
+      7,
+      150,
+      36
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Close",
+     "id": "IDOK",
+     "rect": [
+      75,
+      162,
+      44,
+      15
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_ICON",
+     "id": "IDC_STATIC",
+     "rect": [
+      10,
+      10,
+      7,
+      30
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_LICENSE_EDIT",
+     "rect": [
+      8,
+      44,
+      194,
+      107
+     ],
+     "multi": true
+    }
+   ],
+   "size": [
+    210,
+    182
+   ],
+   "caption": "About Character Map",
+   "font": 8
+  }
+ }
+}

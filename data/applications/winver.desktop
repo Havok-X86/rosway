@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Informacje o systemie
+Name=About the System
+Name[pl]=Informacje o systemie
 Exec=winver
 Icon=/usr/share/rosway/icons/48/explorer100.png
 Categories=System;

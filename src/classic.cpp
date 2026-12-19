@@ -108,10 +108,14 @@ bool Theme::drawClassic(QPainter *p, const QRect &r, const QString &cls, int st)
     // pasek zadań
     if (c == "taskband::toolbar.button") { QRect q = r.adjusted(0, 1, 0, -2); bool in = st == 3 || st >= 5; if (in) dither(q); else p->fillRect(q, face); edge(p, q, in ? Pressed : Button); return true; }
     if (c == "taskbar.backgroundbottom") { p->fillRect(r, face); p->setPen(sys("light3d")); p->drawLine(r.topLeft(), r.topRight()); p->setPen(sys("btnhighlight")); p->drawLine(r.left(), r.top() + 1, r.right(), r.top() + 1); return true; }
+    if (c == "taskbar.backgroundtop") { p->fillRect(r, face); p->fillRect(r.x(), r.bottom(), r.width(), 1, sys("dkshadow3d")); p->fillRect(r.x(), r.bottom() - 1, r.width(), 1, sys("btnshadow")); return true; }
+    if (c == "taskbar.backgroundleft") { p->fillRect(r, face); p->fillRect(r.right(), r.y(), 1, r.height(), sys("dkshadow3d")); p->fillRect(r.right() - 1, r.y(), 1, r.height(), sys("btnshadow")); return true; }
+    if (c == "taskbar.backgroundright") { p->fillRect(r, face); p->fillRect(r.x(), r.y(), 1, r.height(), sys("light3d")); p->fillRect(r.x() + 1, r.y(), 1, r.height(), sys("btnhighlight")); return true; }
     if (c == "start::button") {
         QRect q = r.adjusted(2, 4, -1, -3); bool in = st == 3; p->fillRect(q, face); edge(p, q, in ? Pressed : Button); QPixmap im = bmp("start"); int d = in ? 1 : 0;
         p->drawPixmap(q.x() + 3 + d, q.y() + (q.height() - im.height()) / 2 + d, im); p->setFont(startFont()); p->setPen(sys("btntext")); p->drawText(q.adjusted(im.width() + 5 + d, d, 0, d), Qt::AlignVCenter | Qt::AlignLeft, "Start"); return true;
     }
+    if (c == "traynotifyvert::traynotify.background") { edge(p, r.adjusted(4, 1, -4, -2), ThinSunken); return true; }
     if (c == "traynotifyhoriz::traynotify.background") { edge(p, r.adjusted(0, 4, -2, -3), ThinSunken); return true; }
 
     // podgląd okna w Właściwościach ekranu

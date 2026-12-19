@@ -12,10 +12,17 @@ mkdir -p "$ROSWAY_LABWC_DIR"
 # rc.xml zostaje po pierwszym uruchomieniu (motyw okien zmieniany z Panelu sterowania); reszta zawsze świeża
 [ -f "$ROSWAY_LABWC_DIR/rc.xml" ] || cp /opt/rosway/share/labwc/rc.xml "$ROSWAY_LABWC_DIR/"
 for f in menu.xml environment autostart; do cp /opt/rosway/share/labwc/$f "$ROSWAY_LABWC_DIR/"; done
+# język i klawiatura z Kreatora ustawień (Panel sterowania)
+C="${XDG_CONFIG_HOME:-$HOME/.config}/rosway/locale.conf"
+if [ -f "$C" ]; then
+  L=$(sed -n 's/^LANG=\([A-Za-z0-9_.@-]*\)$/\1/p' "$C"); K=$(sed -n 's/^XKB_DEFAULT_LAYOUT=\([A-Za-z0-9_,-]*\)$/\1/p' "$C")
+  if [ -n "$L" ]; then unset LC_ALL LANGUAGE LC_CTYPE LC_NUMERIC LC_TIME LC_COLLATE LC_MONETARY LC_MESSAGES LC_PAPER LC_NAME LC_ADDRESS LC_TELEPHONE LC_MEASUREMENT LC_IDENTIFICATION; export LANG="$L"; fi
+  [ -z "$K" ] || sed -i "s/^XKB_DEFAULT_LAYOUT=.*/XKB_DEFAULT_LAYOUT=$K/" "$ROSWAY_LABWC_DIR/environment"
+fi
 # obrazy otwiera przeglądarka z ReactOS; plik działa tylko w sesji RosWay i po utworzeniu można go zmieniać
 M="${XDG_CONFIG_HOME:-$HOME/.config}/rosway-mimeapps.list"
 [ -e "$M" ] || { echo "[Default Applications]"; for t in png jpeg gif bmp webp tiff svg+xml x-icon vnd.microsoft.icon; do echo "image/$t=shimgvw.desktop"; done; } > "$M"
-LANG=pl_PL.UTF-8 xdg-user-dirs-update 2>/dev/null
+xdg-user-dirs-update 2>/dev/null
 # portale mogły zostać po poprzedniej sesji (np. GNOME) z jej ustawieniami: uruchomią się na nowo z ustawieniami RosWay
 P="xdg-desktop-portal.service xdg-desktop-portal-gtk.service xdg-desktop-portal-wlr.service xdg-desktop-portal-gnome.service"
 systemctl --user stop $P 2>/dev/null

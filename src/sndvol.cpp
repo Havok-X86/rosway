@@ -124,7 +124,7 @@ public:
             for (const auto &a : apps) lines << new Line(a, false, this);
             for (auto l : lines) row->addWidget(l);
             if (!lines.isEmpty()) if (auto sep = lines.last()->findChild<QLabel *>("IDC_LINE_SEP")) sep->hide();
-            if (dev && !lines.isEmpty() && lines.first()->n.id == dev->id) lines.first()->name->setText(rec ? "Nagrywanie" : "Głośniki");
+            if (dev && !lines.isEmpty() && lines.first()->n.id == dev->id) lines.first()->name->setText(rec ? TR("Nagrywanie") : TR("Głośniki"));
             status->setText(dev ? dev->desc : str("sndvol32", "IDS_NOMIXERDEVICES").section('!', 0, 0));
         } else {
             for (auto l : lines) for (const auto &n : g.nodes) if (n.id == l->n.id) l->show(n);
@@ -141,13 +141,13 @@ public:
             bool r = recb->isChecked(); dev->clear();
             for (const auto &n : g.nodes) if (r ? n.source() : n.sink()) { dev->addItem(n.desc, n.id); if (n.name == (r ? g.defSource : g.defSink)) dev->setCurrentIndex(dev->count() - 1); }
             QStringList h = cfg().value(r ? "sndvol/hiddenRec" : "sndvol/hidden").toStringList(); list->clear();
-            QStringList names = {r ? "Nagrywanie" : "Głośniki"}; for (const auto &n : g.nodes) if (n.cls == (r ? "Stream/Input/Audio" : "Stream/Output/Audio") && !names.contains(n.title())) names << n.title();
+            QStringList names = {r ? TR("Nagrywanie") : TR("Głośniki")}; for (const auto &n : g.nodes) if (n.cls == (r ? "Stream/Input/Audio" : "Stream/Output/Audio") && !names.contains(n.title())) names << n.title();
             for (const QString &x : h) if (x != "@master" && !names.contains(x)) names << x;   // ukryte, choć teraz nie grają
             for (int i = 0; i < names.size(); i++) {
                 auto it = new QTreeWidgetItem(list, {names[i]}); it->setData(0, Qt::UserRole, i ? names[i] : QString("@master"));
                 it->setCheckState(0, h.contains(it->data(0, Qt::UserRole).toString()) ? Qt::Unchecked : Qt::Checked);
             }
-            d.get<QLabel>("IDC_LABELCONTROLS")->setText("Pokaż następujące kontrolki głośności:");
+            d.get<QLabel>("IDC_LABELCONTROLS")->setText(TR("Pokaż następujące kontrolki głośności:"));
         };
         fillDev(); connect(play, &QRadioButton::toggled, &d, fillDev);
         d.press("IDOK", [&] {

@@ -1,0 +1,671 @@
+{
+ "strings": {
+  "STRING_PAGESETUP_HEADERVALUE": "&f",
+  "STRING_PAGESETUP_FOOTERVALUE": "Page &p",
+  "STRING_NOTEPAD": "Notepad",
+  "STRING_ERROR": "ERROR",
+  "STRING_WARNING": "WARNING",
+  "STRING_INFO": "Information",
+  "STRING_UNTITLED": "Untitled",
+  "STRING_ALL_FILES": "All files (*.*)",
+  "STRING_TEXT_FILES_TXT": "Text files (*.txt)",
+  "STRING_TOOLARGE": "File '%s' is too large for notepad.\n\\\nPlease use a different editor.",
+  "STRING_NOTEXT": "You didn't enter any text.\n\\\nPlease type something and try again",
+  "STRING_DOESNOTEXIST": "File '%s'\ndoes not exist\n\n\\\nDo you want to create a new file?",
+  "STRING_NOTSAVED": "File '%s'\nhas been modified\n\n\\\nWould you like to save the changes?",
+  "STRING_NOTFOUND": "'%s' can not be found.",
+  "STRING_OUT_OF_MEMORY": "Not enough memory to complete this task.\n\\\nClose one or more applications to increase the amount of\nfree memory.",
+  "STRING_CANNOTFIND": "Cannot find '%s'",
+  "STRING_ANSI": "ANSI",
+  "STRING_UNICODE": "Unicode",
+  "STRING_UNICODE_BE": "Unicode (big endian)",
+  "STRING_UTF8": "UTF-8",
+  "STRING_UTF8_BOM": "UTF-8 with BOM",
+  "STRING_CRLF": "Windows (CR + LF)",
+  "STRING_LF": "Unix (LF)",
+  "STRING_CR": "Mac (CR)",
+  "STRING_LINE_COLUMN": "Line %d, column %d",
+  "STRING_PRINTERROR": "Cannot print the file '%s'.\n\nMake sure that the printer is turned on and is configured properly.",
+  "STRING_DEFAULTFONT": "Lucida Console",
+  "STRING_LINE_NUMBER_OUT_OF_RANGE": "The specified line number is out of range.",
+  "STRING_NOWPRINTING": "Now printing page...",
+  "STRING_PRINTCANCELING": "The print job is being canceled...",
+  "STRING_PRINTCOMPLETE": "Printing is successfully done.",
+  "STRING_PRINTCANCELED": "Printing has been canceled.",
+  "STRING_PRINTFAILED": "Printing failed.",
+  "STRING_TEXT_DOCUMENT": "Text Document",
+  "STRING_NOTEPAD_AUTHORS": "Copyright 1997,98 Marcel Baur, 2000 Mike McCormack, 2002 Sylvain Petreolle, 2002 Andriy Palamarchuk\n"
+ },
+ "menus": {
+  "MAIN_MENU": [
+   {
+    "text": "&File",
+    "items": [
+     {
+      "text": "&New\tCtrl+N",
+      "id": "CMD_NEW"
+     },
+     {
+      "text": "New &Window\tCtrl+Shift+N",
+      "id": "CMD_NEW_WINDOW"
+     },
+     {
+      "text": "&Open...\tCtrl+O",
+      "id": "CMD_OPEN"
+     },
+     {
+      "text": "&Save\tCtrl+S",
+      "id": "CMD_SAVE"
+     },
+     {
+      "text": "Save &As...",
+      "id": "CMD_SAVE_AS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Page Set&up...",
+      "id": "CMD_PAGE_SETUP"
+     },
+     {
+      "text": "&Print...\tCtrl+P",
+      "id": "CMD_PRINT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "E&xit",
+      "id": "CMD_EXIT"
+     }
+    ]
+   },
+   {
+    "text": "&Edit",
+    "items": [
+     {
+      "text": "&Undo\tCtrl+Z",
+      "id": "CMD_UNDO"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Cu&t\tCtrl+X",
+      "id": "CMD_CUT"
+     },
+     {
+      "text": "&Copy\tCtrl+C",
+      "id": "CMD_COPY"
+     },
+     {
+      "text": "&Paste\tCtrl+V",
+      "id": "CMD_PASTE"
+     },
+     {
+      "text": "De&lete\tDel",
+      "id": "CMD_DELETE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Find...\tCtrl+F",
+      "id": "CMD_SEARCH"
+     },
+     {
+      "text": "Find &Next\tF3",
+      "id": "CMD_SEARCH_NEXT"
+     },
+     {
+      "text": "&Replace...\tCtrl+H",
+      "id": "CMD_REPLACE"
+     },
+     {
+      "text": "&Go To...\tCtrl+G",
+      "id": "CMD_GOTO"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Select &All\tCtrl+A",
+      "id": "CMD_SELECT_ALL"
+     },
+     {
+      "text": "Time/&Date\tF5",
+      "id": "CMD_TIME_DATE"
+     }
+    ]
+   },
+   {
+    "text": "F&ormat",
+    "items": [
+     {
+      "text": "&Word Wrap",
+      "id": "CMD_WRAP"
+     },
+     {
+      "text": "&Font...",
+      "id": "CMD_FONT"
+     }
+    ]
+   },
+   {
+    "text": "&View",
+    "items": [
+     {
+      "text": "&Status Bar",
+      "id": "CMD_STATUSBAR"
+     }
+    ]
+   },
+   {
+    "text": "&Help",
+    "items": [
+     {
+      "text": "View &Help",
+      "id": "CMD_HELP_CONTENTS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&About Notepad",
+      "id": "CMD_HELP_ABOUT_NOTEPAD"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "DIALOG_PAGESETUP": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Preview",
+     "id": "0",
+     "rect": [
+      240,
+      6,
+      120,
+      153
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "rct1",
+     "rect": [
+      260,
+      42,
+      80,
+      80
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "rct2",
+     "rect": [
+      340,
+      46,
+      4,
+      80
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "rct3",
+     "rect": [
+      264,
+      122,
+      80,
+      4
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Paper",
+     "id": "grp2",
+     "rect": [
+      8,
+      6,
+      224,
+      56
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Size:",
+     "id": "stc2",
+     "rect": [
+      16,
+      22,
+      36,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "cmb2",
+     "rect": [
+      64,
+      20,
+      160,
+      160
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Tray:",
+     "id": "stc3",
+     "rect": [
+      16,
+      42,
+      36,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "cmb3",
+     "rect": [
+      64,
+      40,
+      160,
+      160
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Orientation",
+     "id": "grp1",
+     "rect": [
+      8,
+      66,
+      64,
+      56
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Portrait",
+     "id": "rad1",
+     "rect": [
+      16,
+      80,
+      52,
+      12
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Landscape",
+     "id": "rad2",
+     "rect": [
+      16,
+      100,
+      52,
+      12
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Borders",
+     "id": "grp4",
+     "rect": [
+      80,
+      66,
+      152,
+      56
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "L&eft:",
+     "id": "stc15",
+     "rect": [
+      88,
+      82,
+      30,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "edt4",
+     "rect": [
+      119,
+      80,
+      36,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Right:",
+     "id": "stc16",
+     "rect": [
+      159,
+      82,
+      30,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "edt6",
+     "rect": [
+      190,
+      80,
+      36,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "T&op:",
+     "id": "stc17",
+     "rect": [
+      88,
+      102,
+      30,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "edt5",
+     "rect": [
+      119,
+      100,
+      36,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Bottom:",
+     "id": "stc18",
+     "rect": [
+      159,
+      102,
+      30,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "edt7",
+     "rect": [
+      190,
+      100,
+      36,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Header:",
+     "id": "320",
+     "rect": [
+      8,
+      132,
+      40,
+      15
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "321",
+     "rect": [
+      58,
+      130,
+      173,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Footer:",
+     "id": "322",
+     "rect": [
+      8,
+      149,
+      40,
+      15
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "323",
+     "rect": [
+      58,
+      147,
+      173,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Help",
+     "id": "IDHELP",
+     "rect": [
+      8,
+      170,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      198,
+      170,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      254,
+      170,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "P&rinter...",
+     "id": "psh3",
+     "rect": [
+      310,
+      170,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    365,
+    193
+   ],
+   "font": 8,
+   "caption": "Page Setup"
+  },
+  "DIALOG_ENCODING": {
+   "ctl": [
+    {
+     "cls": "combo",
+     "id": "ID_ENCODING",
+     "rect": [
+      124,
+      0,
+      125,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Encoding:",
+     "id": "341",
+     "rect": [
+      65,
+      2,
+      41,
+      12
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "ID_EOLN",
+     "rect": [
+      124,
+      18,
+      125,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Endlines:",
+     "id": "342",
+     "rect": [
+      65,
+      20,
+      41,
+      12
+     ]
+    }
+   ],
+   "size": [
+    256,
+    44
+   ],
+   "font": 8,
+   "caption": "Encoding"
+  },
+  "DIALOG_GOTO": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Line number:",
+     "id": "341",
+     "rect": [
+      5,
+      12,
+      41,
+      12
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "ID_LINENUMBER",
+     "rect": [
+      54,
+      10,
+      106,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      75,
+      30,
+      40,
+      15
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      120,
+      30,
+      40,
+      15
+     ]
+    }
+   ],
+   "size": [
+    165,
+    50
+   ],
+   "font": 8,
+   "caption": "Goto line"
+  },
+  "DIALOG_PRINTING": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Print job is starting...",
+     "id": "IDC_PRINTING_STATUS",
+     "rect": [
+      5,
+      10,
+      150,
+      15
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "(Filename)",
+     "id": "IDC_PRINTING_FILENAME",
+     "rect": [
+      5,
+      35,
+      150,
+      15
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Page %u",
+     "id": "IDC_PRINTING_PAGE",
+     "rect": [
+      5,
+      55,
+      150,
+      15
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      50,
+      75,
+      60,
+      20
+     ]
+    }
+   ],
+   "size": [
+    160,
+    100
+   ],
+   "caption": "Now printing",
+   "font": 8
+  }
+ }
+}

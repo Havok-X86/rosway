@@ -96,19 +96,19 @@ public:
     bool write(const QString &f, const QImage &im) {   // najpierw plik tymczasowy, żeby błąd zapisu nie zniszczył oryginału
         QSaveFile o(f); QString e; QByteArray fmt = QFileInfo(f).suffix().toLower().toLatin1();
         if (o.open(QIODevice::WriteOnly)) { QImageWriter w(&o, fmt); if (fmt == "jpg" || fmt == "jpeg") w.setQuality(95); if (w.write(im) && o.commit()) return true; e = w.error() ? w.errorString() : o.errorString(); } else e = o.errorString();
-        QMessageBox::critical(this, S("IDS_APPTITLE"), "Nie można zapisać pliku „" + QFileInfo(f).fileName() + "”.\n\n" + e); return false;
+        QMessageBox::critical(this, S("IDS_APPTITLE"), TR("Nie można zapisać pliku „") + QFileInfo(f).fileName() + "”.\n\n" + e); return false;
     }
     void turnSave(int d) { QImage n = z->im.transformed(QTransform().rotate(90 * d)); if (!write(file(), n)) return; z->base = n; z->rot = 0; z->refresh(); z->best(); }
     void saveAs() {
-        QStringList f; auto sup = QImageWriter::supportedImageFormats(); const QList<std::pair<QByteArray, QString>> all = {{"png", S("IDS_PNG_FILE") + " (*.png)"}, {"jpg", S("IDS_JPG_FILE") + " (*.jpg *.jpeg)"}, {"bmp", S("IDS_BMP_FILE") + " (*.bmp)"}, {"tiff", S("IDS_TIF_FILE") + " (*.tif *.tiff)"}, {"webp", "Obraz WebP (*.webp)"}};
+        QStringList f; auto sup = QImageWriter::supportedImageFormats(); const QList<std::pair<QByteArray, QString>> all = {{"png", S("IDS_PNG_FILE") + " (*.png)"}, {"jpg", S("IDS_JPG_FILE") + " (*.jpg *.jpeg)"}, {"bmp", S("IDS_BMP_FILE") + " (*.bmp)"}, {"tiff", S("IDS_TIF_FILE") + " (*.tif *.tiff)"}, {"webp", TR("Obraz WebP (*.webp)")}};
         QString ext = QFileInfo(file()).suffix().toLower(), pick, start = file(); for (auto &x : all) if (sup.contains(x.first)) { f << x.second; if (x.second.contains("*." + ext + ")") || x.second.contains("*." + ext + " ")) pick = x.second; }
         if (pick.isEmpty()) { pick = f.value(0); start = QFileInfo(file()).path() + "/" + QFileInfo(file()).completeBaseName() + ".png"; }
         QString p = QFileDialog::getSaveFileName(this, {}, start, f.join(";;"), &pick); if (p.isEmpty()) return; if (QFileInfo(p).suffix().isEmpty()) p += "." + pick.section("*.", 1, 1).section(QRegularExpression("[ )]"), 0, 0); write(p, z->im);
     }
     void del(bool trwale) {
-        if (at < 0) return; QString q = str("shell32", "IDS_DELETEITEM_TEXT").replace("%1", QFileInfo(file()).fileName()); if (trwale) q += "\n\nElementy zostaną usunięte trwale.";
+        if (at < 0) return; QString q = str("shell32", "IDS_DELETEITEM_TEXT").replace("%1", QFileInfo(file()).fileName()); if (trwale) q += TR("\n\nElementy zostaną usunięte trwale.");
         bool sl = show_.isActive(); show_.stop(); bool yes = QMessageBox::question(this, str("shell32", "IDS_DELETEITEM_CAPTION"), q) == QMessageBox::Yes; if (sl) show_.start(); if (!yes) return;
-        if (!(trwale ? QFile::remove(file()) : QFile::moveToTrash(file()))) { QMessageBox::critical(this, "Błąd", "Nie udało się usunąć pliku."); return; }
+        if (!(trwale ? QFile::remove(file()) : QFile::moveToTrash(file()))) { QMessageBox::critical(this, TR("Błąd"), TR("Nie udało się usunąć pliku.")); return; }
         playSound("ReactOS_Recycle.wav"); files.removeAt(at); if (at >= files.size()) at = files.isEmpty() ? -1 : 0; load();
     }
     void print() {

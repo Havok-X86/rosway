@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Przeglądarka obrazów i faksów
+Name=Picture and Fax Viewer
+Name[pl]=Przeglądarka obrazów i faksów
 TryExec=shimgvw
 Exec=shimgvw %f
 Icon=/usr/share/rosway/icons/48/shimgvw.png

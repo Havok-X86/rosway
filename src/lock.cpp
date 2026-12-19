@@ -95,7 +95,7 @@ public:
         QString lm = str("msgina", "IDS_LOCKMSG").replace("%s", who);
         locked = new Dialog("msgina", "IDD_LOCKED"); banner(locked);
         if (auto l = locked->get<QLabel>("IDC_LOCKED_MESSAGE")) { l->setText(lm); l->setWordWrap(true); }
-        for (auto l : locked->findChildren<QLabel *>()) if (l->text().contains("Ctrl-Alt-Del")) l->setText("Naciśnij dowolny klawisz, aby odblokować ten komputer.");
+        for (auto l : locked->findChildren<QLabel *>()) if (l->text().contains("Ctrl-Alt-Del")) l->setText(TR("Naciśnij dowolny klawisz, aby odblokować ten komputer."));
         unlock = new Dialog("msgina", "IDD_UNLOCK"); banner(unlock);
         if (auto l = unlock->get<QLabel>("IDC_UNLOCK_MESSAGE")) { l->setText(lm); l->setWordWrap(true); }
         auto u = unlock->get<QLineEdit>("IDC_UNLOCK_USERNAME"); u->setText(QString::fromLocal8Bit(user)); u->setReadOnly(true); u->setFocusPolicy(Qt::NoFocus);

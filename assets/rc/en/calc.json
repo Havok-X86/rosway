@@ -1,0 +1,2230 @@
+{
+ "strings": {
+  "IDS_MATH_ERROR": "Error",
+  "IDS_QUICKHELP": "Quick help",
+  "IDS_CALC_NAME": "ReactOS Calculator",
+  "IDS_AUTHOR": "Written by Carlo Bramini",
+  "IDS_CONV_ANGLE": "Angle",
+  "IDS_CONV_AREA": "Area",
+  "IDS_CONV_CONSUMPTION": "Consumption (engines)",
+  "IDS_CONV_CURRENCY": "Currencies",
+  "IDS_CONV_ENERGY": "Energy",
+  "IDS_CONV_LENGTH": "Lengths",
+  "IDS_CONV_POWER": "Power",
+  "IDS_CONV_PRESSURE": "Pressure",
+  "IDS_CONV_TEMPERATURE": "Temperature",
+  "IDS_CONV_TIME": "Time",
+  "IDS_CONV_VELOCITY": "Velocity",
+  "IDS_CONV_VOLUME": "Volume",
+  "IDS_CONV_WEIGHT": "Weights",
+  "IDS_ANGLE_ARCMINUTES": "Minute of arc",
+  "IDS_ANGLE_ARCSECONDS": "Second of arc",
+  "IDS_ANGLE_DEGREES": "Degrees",
+  "IDS_ANGLE_GRADIANS": "Gradians",
+  "IDS_ANGLE_RADIANS": "Radians",
+  "IDS_AREA_ACRES": "Acres",
+  "IDS_AREA_ACRES_BRAZIL": "Acres (Brazil)",
+  "IDS_AREA_ACRES_FRANCE": "Acres (France)",
+  "IDS_AREA_ACRES_SCOTS": "Acres (Scots)",
+  "IDS_AREA_ACRES_US": "Acres (US)",
+  "IDS_AREA_ARES": "Ares",
+  "IDS_AREA_CHOU": "Chou",
+  "IDS_AREA_DANBO": "Danbo",
+  "IDS_AREA_HECTARES": "Hectares",
+  "IDS_AREA_JEONGBO": "Jeongbo",
+  "IDS_AREA_MORGEN_HUNGARY": "Morgen (Hungary)",
+  "IDS_AREA_MU": "Mu",
+  "IDS_AREA_PING": "Ping",
+  "IDS_AREA_PYEONG": "Pyeong",
+  "IDS_AREA_PYEONGBANGJA": "Pyeongbangja",
+  "IDS_AREA_RAI": "Rai",
+  "IDS_AREA_SE": "Se",
+  "IDS_AREA_SQUARE_CENTIMETERS": "Square centimeters",
+  "IDS_AREA_SQUARE_CHR": "Square chr",
+  "IDS_AREA_SQUARE_FATHOMS": "Square fathoms",
+  "IDS_AREA_SQUARE_FATHOMS_HUNGARY": "Square fathoms (Hungary)",
+  "IDS_AREA_SQUARE_FEET": "Square feet",
+  "IDS_AREA_SQUARE_INCHES": "Square inches",
+  "IDS_AREA_SQUARE_KILOMETERS": "Square kilometers",
+  "IDS_AREA_SQUARE_LAR": "Square lar",
+  "IDS_AREA_SQUARE_METER": "Square meter",
+  "IDS_AREA_SQUARE_MILES": "Square miles",
+  "IDS_AREA_SQUARE_MILLIMETERS": "Square millimeters",
+  "IDS_AREA_SQUARE_SHAKU": "Square shaku",
+  "IDS_AREA_SQUARE_TSUEN": "Square tsuen",
+  "IDS_AREA_SQUARE_VA": "Square va",
+  "IDS_AREA_SQUARE_YARD": "Square yard",
+  "IDS_AREA_TAN": "Tan",
+  "IDS_AREA_TSUBO": "Tsubo",
+  "IDS_CONSUMPTION_KM_PER_L": "Kilometer/liter",
+  "IDS_CONSUMPTION_L_PER_100_KM": "Liters/100 kilometers",
+  "IDS_CONSUMPTION_MILES_GALLON_UK": "Miles/gallon (UK)",
+  "IDS_CONSUMPTION_MILES_GALLON_US": "Miles/gallon (US)",
+  "IDS_CURRENCY_AUSTRIAN_SCHILLING": "Austrian schilling",
+  "IDS_CURRENCY_BELGIAN_FRANC": "Belgian franc",
+  "IDS_CURRENCY_CYPRIOT_POUND": "Cypriot pound",
+  "IDS_CURRENCY_CZECH_KORUNA": "Czech koruna",
+  "IDS_CURRENCY_DEUTSCHE_MARK": "Deutsche Mark",
+  "IDS_CURRENCY_DUTCH_GUILDER": "Dutch guilder",
+  "IDS_CURRENCY_ESTONIAN_KROON": "Estonian kroon",
+  "IDS_CURRENCY_EURO": "Euro",
+  "IDS_CURRENCY_FINNISH_MARKKA": "Finnish markka",
+  "IDS_CURRENCY_FRENCH_FRANC": "French franc",
+  "IDS_CURRENCY_GREEK_DRACHMA": "Greek Drachma",
+  "IDS_CURRENCY_IRISH_POUND": "Irish pound",
+  "IDS_CURRENCY_ITALIAN_LIRA": "Italian lira",
+  "IDS_CURRENCY_LATVIAN_LATS": "Latvian lats",
+  "IDS_CURRENCY_LITHUANIAN_LITAS": "Lithuanian litas",
+  "IDS_CURRENCY_LUXEMBOURG_FRANC": "Luxembourg franc",
+  "IDS_CURRENCY_MALTESE_LIRA": "Maltese lira",
+  "IDS_CURRENCY_PORTUGUESE_ESCUDO": "Portuguese escudo",
+  "IDS_CURRENCY_SLOVAK_KORUNA": "Slovak koruna",
+  "IDS_CURRENCY_SLOVENIAN_TOLAR": "Slovenian tolar",
+  "IDS_CURRENCY_SPANISH_PESETA": "Spanish peseta",
+  "IDS_ENERGY_15_C_CALORIES": "15 °C calories",
+  "IDS_ENERGY_BTUS": "British Thermal Units",
+  "IDS_ENERGY_ERGS": "Ergs",
+  "IDS_ENERGY_EVS": "Electron-Volts",
+  "IDS_ENERGY_FOOT_POUNDS": "Foot-Pounds",
+  "IDS_ENERGY_IT_CALORIES": "International Table calories",
+  "IDS_ENERGY_IT_KILOCALORIES": "International Table kilocalories",
+  "IDS_ENERGY_JOULES": "Joules",
+  "IDS_ENERGY_KILOJOULES": "Kilojoules",
+  "IDS_ENERGY_KILOWATT_HOURS": "Kilowatt hours",
+  "IDS_ENERGY_NUTRITION_CALORIES": "Nutrition calories",
+  "IDS_ENERGY_TH_CALORIES": "Thermochemical calorie",
+  "IDS_LENGTH_ANGSTROMS": "Ångströms",
+  "IDS_LENGTH_ASTRONOMICAL_UNITS": "Astronomical units",
+  "IDS_LENGTH_BARLEYCORNS": "Barleycorns",
+  "IDS_LENGTH_CENTIMETERS": "Centimeters",
+  "IDS_LENGTH_CHAINS_UK": "Chains (UK)",
+  "IDS_LENGTH_CHI": "Chi",
+  "IDS_LENGTH_CHOU": "Chou",
+  "IDS_LENGTH_CHR": "Chr",
+  "IDS_LENGTH_CUN": "Cun",
+  "IDS_LENGTH_FATHOMS": "Fathoms",
+  "IDS_LENGTH_FATHOMS_HUNGARY": "Fathoms (Hungary)",
+  "IDS_LENGTH_FEET": "Feet",
+  "IDS_LENGTH_FURLONGS": "Furlongs",
+  "IDS_LENGTH_GAN": "Gan",
+  "IDS_LENGTH_HANDS": "Hands",
+  "IDS_LENGTH_HUNH": "Hunh",
+  "IDS_LENGTH_INCHES": "Inches",
+  "IDS_LENGTH_JA": "Ja",
+  "IDS_LENGTH_JEONG": "Jeong",
+  "IDS_LENGTH_KABIET": "Kabiet",
+  "IDS_LENGTH_KEN": "Ken",
+  "IDS_LENGTH_KEUB": "Keub",
+  "IDS_LENGTH_KILOMETERS": "Kilometers",
+  "IDS_LENGTH_LAR": "Lar",
+  "IDS_LENGTH_LIGHT_YEARS": "Light years",
+  "IDS_LENGTH_LINKS_UK": "Links (UK)",
+  "IDS_LENGTH_METERS": "Meters",
+  "IDS_LENGTH_MICRONS": "Microns",
+  "IDS_LENGTH_MILES": "Miles",
+  "IDS_LENGTH_MILLIMETERS": "Millimeters",
+  "IDS_LENGTH_NAUTICAL_MILES": "Nautical miles",
+  "IDS_LENGTH_NIEU": "Nieu",
+  "IDS_LENGTH_PARSECS": "Parsecs",
+  "IDS_LENGTH_PICAS": "Picas",
+  "IDS_LENGTH_RI_JAPAN": "Ri (Japan)",
+  "IDS_LENGTH_RI_KOREA": "Ri (Korea)",
+  "IDS_LENGTH_RODS": "Rods",
+  "IDS_LENGTH_SAWK": "Sawk",
+  "IDS_LENGTH_SEN": "Sen",
+  "IDS_LENGTH_SHAKU": "Shaku",
+  "IDS_LENGTH_SPAN": "Span",
+  "IDS_LENGTH_SUN": "Sun",
+  "IDS_LENGTH_TSUEN": "Tsuen",
+  "IDS_LENGTH_VA": "Va",
+  "IDS_LENGTH_YARDS": "Yards",
+  "IDS_LENGTH_YOTE": "Yote",
+  "IDS_LENGTH_ZHANG": "Zhang",
+  "IDS_POWER_BTUS_PER_MINUTE": "British Thermal Units per minute",
+  "IDS_POWER_FPS_PER_MINUTE": "Foot-Pounds per minute",
+  "IDS_POWER_HORSEPOWER": "Horsepower",
+  "IDS_POWER_KILOWATTS": "Kilowatts",
+  "IDS_POWER_MEGAWATTS": "Megawatts",
+  "IDS_POWER_WATTS": "Watts",
+  "IDS_PRESSURE_ATMOSPHERES": "Atmospheres",
+  "IDS_PRESSURE_BARS": "Bars",
+  "IDS_PRESSURE_HECTOPASCALS": "Hectopascals",
+  "IDS_PRESSURE_KILOPASCALS": "Kilopascals",
+  "IDS_PRESSURE_MM_OF_MERCURY": "Millimeters of mercury",
+  "IDS_PRESSURE_PASCALS": "Pascals",
+  "IDS_PRESSURE_PSI": "Pounds-force per square inch",
+  "IDS_TEMPERATURE_CELSIUS": "Celsius",
+  "IDS_TEMPERATURE_FAHRENHEIT": "Fahrenheit",
+  "IDS_TEMPERATURE_KELVIN": "Kelvin",
+  "IDS_TEMPERATURE_RANKINE": "Rankine",
+  "IDS_TIME_DAYS": "Days",
+  "IDS_TIME_HOURS": "Hours",
+  "IDS_TIME_NANOSECONDS": "Nanoseconds",
+  "IDS_TIME_MICROSECONDS": "Microseconds",
+  "IDS_TIME_MILLISECONDS": "Milliseconds",
+  "IDS_TIME_MINUTES": "Minutes",
+  "IDS_TIME_SECONDS": "Seconds",
+  "IDS_TIME_WEEKS": "Weeks",
+  "IDS_TIME_YEARS": "Years",
+  "IDS_VELOCITY_CMS_SECOND": "Centimeters/hour",
+  "IDS_VELOCITY_FEET_HOUR": "Feet/hour",
+  "IDS_VELOCITY_FEET_SECOND": "Feet/second",
+  "IDS_VELOCITY_KILOMETERS_HOUR": "Kilometers/hour",
+  "IDS_VELOCITY_KNOTS": "Knots",
+  "IDS_VELOCITY_MACH": "Mach",
+  "IDS_VELOCITY_METERS_SECOND": "Meters/second",
+  "IDS_VELOCITY_MILES_HOUR": "Miles/hour",
+  "IDS_VOLUME_BARRELS_UK": "Barrels (UK)",
+  "IDS_VOLUME_BARRELS_OIL": "Barrels oil",
+  "IDS_VOLUME_BUN": "Bun",
+  "IDS_VOLUME_BUSHELS_UK": "Bushels (UK)",
+  "IDS_VOLUME_BUSHELS_US": "Bushels (US)",
+  "IDS_VOLUME_CUBIC_CENTIMETERS": "Cubic centimeters",
+  "IDS_VOLUME_CUBIC_FEET": "Cubic feet",
+  "IDS_VOLUME_CUBIC_INCHES": "Cubic inches",
+  "IDS_VOLUME_CUBIC_METERS": "Cubic meters",
+  "IDS_VOLUME_CUBIC_YARDS": "Cubic yards",
+  "IDS_VOLUME_DOE": "Doe",
+  "IDS_VOLUME_FLUID_OUNCES_UK": "Fluid ounces (UK)",
+  "IDS_VOLUME_FLUID_OUNCES_US": "Fluid ounces (US)",
+  "IDS_VOLUME_GALLONS_UK": "Gallons (UK)",
+  "IDS_VOLUME_GALLONS_DRY_US": "Gallons, dry (US)",
+  "IDS_VOLUME_GALLONS_LIQUID_US": "Gallons, liquid (US)",
+  "IDS_VOLUME_GOU": "Gou",
+  "IDS_VOLUME_HOP": "Hop",
+  "IDS_VOLUME_ICCE": "Icce",
+  "IDS_VOLUME_KWIAN": "Kwian",
+  "IDS_VOLUME_LITERS": "Liters",
+  "IDS_VOLUME_MAL": "Mal",
+  "IDS_VOLUME_MILLILITERS": "Milliliters",
+  "IDS_VOLUME_PINTS_UK": "Pints (UK)",
+  "IDS_VOLUME_PINTS_DRY_US": "Pints, dry (US)",
+  "IDS_VOLUME_PINTS_LIQUID_US": "Pints, liquid (US)",
+  "IDS_VOLUME_QUARTS_UK": "Quarts (UK)",
+  "IDS_VOLUME_QUARTS_DRY_US": "Quarts, dry (US)",
+  "IDS_VOLUME_QUARTS_LIQUID_US": "Quarts, liquid (US)",
+  "IDS_VOLUME_SEKI": "Seki",
+  "IDS_VOLUME_SYOU": "Syou",
+  "IDS_VOLUME_TANANLOUNG": "Tananloung",
+  "IDS_VOLUME_TANG": "Tang",
+  "IDS_VOLUME_TO": "To",
+  "IDS_WEIGHT_BAHT": "Baht",
+  "IDS_WEIGHT_CARATS": "Carats",
+  "IDS_WEIGHT_CHUNG": "Chung",
+  "IDS_WEIGHT_DON": "Don",
+  "IDS_WEIGHT_GEUN": "Geun",
+  "IDS_WEIGHT_GRAMS": "Grams",
+  "IDS_WEIGHT_GWAN": "Gwan",
+  "IDS_WEIGHT_HARB": "Harb",
+  "IDS_WEIGHT_JIN_CHINA": "Jin (China)",
+  "IDS_WEIGHT_JIN_TAIWAN": "Jin (Taiwan)",
+  "IDS_WEIGHT_KAN": "Kan",
+  "IDS_WEIGHT_KILOGRAMS": "Kilograms",
+  "IDS_WEIGHT_KIN": "Kin",
+  "IDS_WEIGHT_LIANG_CHINA": "Liang (China)",
+  "IDS_WEIGHT_LIANG_TAIWAN": "Liang (Taiwan)",
+  "IDS_WEIGHT_MONME": "Monme",
+  "IDS_WEIGHT_OUNCES_AVOIRDUPOIS": "Ounces, avoirdupois",
+  "IDS_WEIGHT_OUNCES_TROY": "Ounces, troy",
+  "IDS_WEIGHT_POUNDS": "Pounds",
+  "IDS_WEIGHT_QUINTAL_METRIC": "Quintal (metric)",
+  "IDS_WEIGHT_SALOUNG": "Saloung",
+  "IDS_WEIGHT_STONES": "Stones",
+  "IDS_WEIGHT_TAMLUNG": "Tamlung",
+  "IDS_WEIGHT_TONNES": "Tonnes",
+  "IDS_WEIGHT_TONS_UK": "Tons (UK)",
+  "IDS_WEIGHT_TONS_US": "Tons (US)"
+ },
+ "menus": {
+  "IDR_MENU_SCIENTIFIC_1": [
+   {
+    "text": "&Edit",
+    "items": [
+     {
+      "text": "&Copy\tCtrl+C",
+      "id": "IDM_EDIT_COPY"
+     },
+     {
+      "text": "&Paste\tCtrl+V",
+      "id": "IDM_EDIT_PASTE"
+     }
+    ]
+   },
+   {
+    "text": "&View",
+    "items": [
+     {
+      "text": "S&tandard",
+      "id": "IDM_VIEW_STANDARD"
+     },
+     {
+      "text": "&Scientific",
+      "id": "IDM_VIEW_SCIENTIFIC"
+     },
+     {
+      "text": "C&onversion",
+      "id": "IDM_VIEW_CONVERSION"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Hex\tF5",
+      "id": "IDM_VIEW_HEX",
+      "checked": true
+     },
+     {
+      "text": "&Decimal\tF6",
+      "id": "IDM_VIEW_DEC",
+      "checked": true
+     },
+     {
+      "text": "&Octal\tF7",
+      "id": "IDM_VIEW_OCT",
+      "checked": true
+     },
+     {
+      "text": "&Binary\tF8",
+      "id": "IDM_VIEW_BIN",
+      "checked": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "D&egrees\tF2",
+      "id": "IDM_VIEW_DEG",
+      "checked": true
+     },
+     {
+      "text": "&Radians\tF3",
+      "id": "IDM_VIEW_RAD",
+      "checked": true
+     },
+     {
+      "text": "&Gradians\tF4",
+      "id": "IDM_VIEW_GRAD",
+      "checked": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Group d&igits",
+      "id": "IDM_VIEW_GROUP",
+      "checked": true
+     }
+    ]
+   },
+   {
+    "text": "&Help",
+    "items": [
+     {
+      "text": "&Help Topics",
+      "id": "IDM_HELP_HELP"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&About ReactOS Calc",
+      "id": "IDM_HELP_ABOUT"
+     }
+    ]
+   }
+  ],
+  "IDR_MENU_SCIENTIFIC_2": [
+   {
+    "text": "&Edit",
+    "items": [
+     {
+      "text": "&Copy\tCtrl+C",
+      "id": "IDM_EDIT_COPY"
+     },
+     {
+      "text": "&Paste\tCtrl+V",
+      "id": "IDM_EDIT_PASTE"
+     }
+    ]
+   },
+   {
+    "text": "&View",
+    "items": [
+     {
+      "text": "S&tandard",
+      "id": "IDM_VIEW_STANDARD"
+     },
+     {
+      "text": "&Scientific",
+      "id": "IDM_VIEW_SCIENTIFIC"
+     },
+     {
+      "text": "C&onversion",
+      "id": "IDM_VIEW_CONVERSION"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Hex\tF5",
+      "id": "IDM_VIEW_HEX",
+      "checked": true
+     },
+     {
+      "text": "&Decimal\tF6",
+      "id": "IDM_VIEW_DEC",
+      "checked": true
+     },
+     {
+      "text": "&Octal\tF7",
+      "id": "IDM_VIEW_OCT",
+      "checked": true
+     },
+     {
+      "text": "&Binary\tF8",
+      "id": "IDM_VIEW_BIN",
+      "checked": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Qword\tF12",
+      "id": "IDM_VIEW_QWORD",
+      "checked": true
+     },
+     {
+      "text": "&Dword\tF2",
+      "id": "IDM_VIEW_DWORD",
+      "checked": true
+     },
+     {
+      "text": "&Word\tF3",
+      "id": "IDM_VIEW_WORD",
+      "checked": true
+     },
+     {
+      "text": "B&yte\tF4",
+      "id": "IDM_VIEW_BYTE",
+      "checked": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Group d&igits",
+      "id": "IDM_VIEW_GROUP",
+      "checked": true
+     }
+    ]
+   },
+   {
+    "text": "&Help",
+    "items": [
+     {
+      "text": "&Help Topics",
+      "id": "IDM_HELP_HELP"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&About ReactOS Calc",
+      "id": "IDM_HELP_ABOUT"
+     }
+    ]
+   }
+  ],
+  "IDR_MENU_STANDARD": [
+   {
+    "text": "&Edit",
+    "items": [
+     {
+      "text": "&Copy\tCtrl+C",
+      "id": "IDM_EDIT_COPY"
+     },
+     {
+      "text": "&Paste\tCtrl+V",
+      "id": "IDM_EDIT_PASTE"
+     }
+    ]
+   },
+   {
+    "text": "&View",
+    "items": [
+     {
+      "text": "S&tandard",
+      "id": "IDM_VIEW_STANDARD"
+     },
+     {
+      "text": "&Scientific",
+      "id": "IDM_VIEW_SCIENTIFIC"
+     },
+     {
+      "text": "C&onversion",
+      "id": "IDM_VIEW_CONVERSION"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Group d&igits",
+      "id": "IDM_VIEW_GROUP",
+      "checked": true
+     }
+    ]
+   },
+   {
+    "text": "&Help",
+    "items": [
+     {
+      "text": "&Help Topics",
+      "id": "IDM_HELP_HELP"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&About ReactOS Calc",
+      "id": "IDM_HELP_ABOUT"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_DIALOG_SCIENTIFIC": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      14,
+      141,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Hex",
+     "id": "IDC_RADIO_HEX",
+     "rect": [
+      8,
+      21,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Dec",
+     "id": "IDC_RADIO_DEC",
+     "rect": [
+      41,
+      21,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Oct",
+     "id": "IDC_RADIO_OCT",
+     "rect": [
+      74,
+      21,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Bin",
+     "id": "IDC_RADIO_BIN",
+     "rect": [
+      107,
+      21,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      34,
+      84,
+      20
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Inv",
+     "id": "IDC_CHECK_INV",
+     "rect": [
+      8,
+      41,
+      26,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Hyp",
+     "id": "IDC_CHECK_HYP",
+     "rect": [
+      49,
+      41,
+      29,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_PARENT",
+     "rect": [
+      93,
+      38,
+      18,
+      16
+     ],
+     "align": "c",
+     "sunken": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_MEMORY",
+     "rect": [
+      126,
+      38,
+      18,
+      16
+     ],
+     "align": "c",
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "Sta",
+     "id": "IDC_BUTTON_STA",
+     "rect": [
+      5,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Ave",
+     "id": "IDC_BUTTON_AVE",
+     "rect": [
+      5,
+      80,
+      24,
+      18
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "Sum",
+     "id": "IDC_BUTTON_SUM",
+     "rect": [
+      5,
+      100,
+      24,
+      18
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "s",
+     "id": "IDC_BUTTON_S",
+     "rect": [
+      5,
+      120,
+      24,
+      18
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "Dat",
+     "id": "IDC_BUTTON_DAT",
+     "rect": [
+      5,
+      140,
+      24,
+      18
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "F-E",
+     "id": "IDC_BUTTON_FE",
+     "rect": [
+      38,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "dms",
+     "id": "IDC_BUTTON_DMS",
+     "rect": [
+      38,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "sin",
+     "id": "IDC_BUTTON_SIN",
+     "rect": [
+      38,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "cos",
+     "id": "IDC_BUTTON_COS",
+     "rect": [
+      38,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "tan",
+     "id": "IDC_BUTTON_TAN",
+     "rect": [
+      38,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "(",
+     "id": "IDC_BUTTON_LEFTPAR",
+     "rect": [
+      64,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Exp",
+     "id": "IDC_BUTTON_EXP",
+     "rect": [
+      64,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "x^y",
+     "id": "IDC_BUTTON_XeY",
+     "rect": [
+      64,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "x^2",
+     "id": "IDC_BUTTON_Xe2",
+     "rect": [
+      64,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "x^3",
+     "id": "IDC_BUTTON_Xe3",
+     "rect": [
+      64,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": ")",
+     "id": "IDC_BUTTON_RIGHTPAR",
+     "rect": [
+      90,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "ln",
+     "id": "IDC_BUTTON_LN",
+     "rect": [
+      90,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "log",
+     "id": "IDC_BUTTON_LOG",
+     "rect": [
+      90,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "n!",
+     "id": "IDC_BUTTON_NF",
+     "rect": [
+      90,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "1/x",
+     "id": "IDC_BUTTON_RX",
+     "rect": [
+      90,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "MC",
+     "id": "IDC_BUTTON_MC",
+     "rect": [
+      123,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "MR",
+     "id": "IDC_BUTTON_MR",
+     "rect": [
+      123,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "MS",
+     "id": "IDC_BUTTON_MS",
+     "rect": [
+      123,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "M+",
+     "id": "IDC_BUTTON_MP",
+     "rect": [
+      123,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "pi",
+     "id": "IDC_BUTTON_PI",
+     "rect": [
+      123,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "7",
+     "id": "IDC_BUTTON_7",
+     "rect": [
+      156,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "4",
+     "id": "IDC_BUTTON_4",
+     "rect": [
+      156,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "1",
+     "id": "IDC_BUTTON_1",
+     "rect": [
+      156,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "0",
+     "id": "IDC_BUTTON_0",
+     "rect": [
+      156,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "A",
+     "id": "IDC_BUTTON_A",
+     "rect": [
+      156,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "8",
+     "id": "IDC_BUTTON_8",
+     "rect": [
+      182,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "5",
+     "id": "IDC_BUTTON_5",
+     "rect": [
+      182,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "2",
+     "id": "IDC_BUTTON_2",
+     "rect": [
+      182,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "+/-",
+     "id": "IDC_BUTTON_SIGN",
+     "rect": [
+      182,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "B",
+     "id": "IDC_BUTTON_B",
+     "rect": [
+      182,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "9",
+     "id": "IDC_BUTTON_9",
+     "rect": [
+      208,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "6",
+     "id": "IDC_BUTTON_6",
+     "rect": [
+      208,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "3",
+     "id": "IDC_BUTTON_3",
+     "rect": [
+      208,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": ",",
+     "id": "IDC_BUTTON_DOT",
+     "rect": [
+      208,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "C",
+     "id": "IDC_BUTTON_C",
+     "rect": [
+      208,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "/",
+     "id": "IDC_BUTTON_DIV",
+     "rect": [
+      234,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "*",
+     "id": "IDC_BUTTON_MULT",
+     "rect": [
+      234,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "-",
+     "id": "IDC_BUTTON_SUB",
+     "rect": [
+      234,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "+",
+     "id": "IDC_BUTTON_ADD",
+     "rect": [
+      234,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "D",
+     "id": "IDC_BUTTON_D",
+     "rect": [
+      234,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Mod",
+     "id": "IDC_BUTTON_MOD",
+     "rect": [
+      260,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Or",
+     "id": "IDC_BUTTON_OR",
+     "rect": [
+      260,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Lsh",
+     "id": "IDC_BUTTON_LSH",
+     "rect": [
+      260,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "=",
+     "id": "IDC_BUTTON_EQU",
+     "rect": [
+      260,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "E",
+     "id": "IDC_BUTTON_E",
+     "rect": [
+      260,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "And",
+     "id": "IDC_BUTTON_AND",
+     "rect": [
+      286,
+      60,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Xor",
+     "id": "IDC_BUTTON_XOR",
+     "rect": [
+      286,
+      80,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Not",
+     "id": "IDC_BUTTON_NOT",
+     "rect": [
+      286,
+      100,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Int",
+     "id": "IDC_BUTTON_INT",
+     "rect": [
+      286,
+      120,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "F",
+     "id": "IDC_BUTTON_F",
+     "rect": [
+      286,
+      140,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      147,
+      14,
+      163,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Qword",
+     "id": "IDC_RADIO_QWORD",
+     "rect": [
+      150,
+      21,
+      38,
+      10
+     ],
+     "hidden": true
+    },
+    {
+     "cls": "radio",
+     "text": "Dword",
+     "id": "IDC_RADIO_DWORD",
+     "rect": [
+      190,
+      21,
+      38,
+      10
+     ],
+     "hidden": true
+    },
+    {
+     "cls": "radio",
+     "text": "Word",
+     "id": "IDC_RADIO_WORD",
+     "rect": [
+      230,
+      21,
+      38,
+      10
+     ],
+     "hidden": true
+    },
+    {
+     "cls": "radio",
+     "text": "Byte",
+     "id": "IDC_RADIO_BYTE",
+     "rect": [
+      270,
+      21,
+      38,
+      10
+     ],
+     "hidden": true
+    },
+    {
+     "cls": "radio",
+     "text": "Degrees",
+     "id": "IDC_RADIO_DEG",
+     "rect": [
+      150,
+      21,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Radians",
+     "id": "IDC_RADIO_RAD",
+     "rect": [
+      204,
+      21,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Gradians",
+     "id": "IDC_RADIO_GRAD",
+     "rect": [
+      258,
+      21,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "C",
+     "id": "IDC_BUTTON_CANC",
+     "rect": [
+      267,
+      38,
+      43,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "CE",
+     "id": "IDC_BUTTON_CE",
+     "rect": [
+      222,
+      38,
+      43,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Back",
+     "id": "IDC_BUTTON_BACK",
+     "rect": [
+      177,
+      38,
+      43,
+      18
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_OUTPUT",
+     "rect": [
+      5,
+      1,
+      305,
+      14
+     ],
+     "align": "r",
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "",
+     "id": "IDC_BUTTON_FOCUS",
+     "rect": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "hidden": true,
+     "def": true
+    }
+   ],
+   "size": [
+    316,
+    163
+   ],
+   "caption": "Calculator",
+   "menu": "IDR_MENU_SCIENTIFIC_1",
+   "font": 8
+  },
+  "IDD_DIALOG_STANDARD": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "C",
+     "id": "IDC_BUTTON_CANC",
+     "rect": [
+      123,
+      23,
+      41,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "CE",
+     "id": "IDC_BUTTON_CE",
+     "rect": [
+      80,
+      23,
+      41,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Back",
+     "id": "IDC_BUTTON_BACK",
+     "rect": [
+      36,
+      23,
+      42,
+      18
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_OUTPUT",
+     "rect": [
+      5,
+      1,
+      159,
+      14
+     ],
+     "align": "r",
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "7",
+     "id": "IDC_BUTTON_7",
+     "rect": [
+      36,
+      45,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "4",
+     "id": "IDC_BUTTON_4",
+     "rect": [
+      36,
+      65,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "1",
+     "id": "IDC_BUTTON_1",
+     "rect": [
+      36,
+      85,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "0",
+     "id": "IDC_BUTTON_0",
+     "rect": [
+      36,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "8",
+     "id": "IDC_BUTTON_8",
+     "rect": [
+      62,
+      45,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "5",
+     "id": "IDC_BUTTON_5",
+     "rect": [
+      62,
+      65,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "2",
+     "id": "IDC_BUTTON_2",
+     "rect": [
+      62,
+      85,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "+/-",
+     "id": "IDC_BUTTON_SIGN",
+     "rect": [
+      62,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "9",
+     "id": "IDC_BUTTON_9",
+     "rect": [
+      88,
+      45,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "6",
+     "id": "IDC_BUTTON_6",
+     "rect": [
+      88,
+      65,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "3",
+     "id": "IDC_BUTTON_3",
+     "rect": [
+      88,
+      85,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": ",",
+     "id": "IDC_BUTTON_DOT",
+     "rect": [
+      88,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "/",
+     "id": "IDC_BUTTON_DIV",
+     "rect": [
+      114,
+      45,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "*",
+     "id": "IDC_BUTTON_MULT",
+     "rect": [
+      114,
+      65,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "-",
+     "id": "IDC_BUTTON_SUB",
+     "rect": [
+      114,
+      85,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "+",
+     "id": "IDC_BUTTON_ADD",
+     "rect": [
+      114,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Sqrt",
+     "id": "IDC_BUTTON_SQRT",
+     "rect": [
+      140,
+      45,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "%",
+     "id": "IDC_BUTTON_PERCENT",
+     "rect": [
+      140,
+      65,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "1/x",
+     "id": "IDC_BUTTON_RX",
+     "rect": [
+      140,
+      85,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "=",
+     "id": "IDC_BUTTON_EQU",
+     "rect": [
+      140,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_MEMORY",
+     "rect": [
+      8,
+      24,
+      18,
+      16
+     ],
+     "align": "c",
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "MC",
+     "id": "IDC_BUTTON_MC",
+     "rect": [
+      5,
+      45,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "MR",
+     "id": "IDC_BUTTON_MR",
+     "rect": [
+      5,
+      65,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "MS",
+     "id": "IDC_BUTTON_MS",
+     "rect": [
+      5,
+      85,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "M+",
+     "id": "IDC_BUTTON_MP",
+     "rect": [
+      5,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "",
+     "id": "IDC_BUTTON_FOCUS",
+     "rect": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "hidden": true,
+     "def": true
+    }
+   ],
+   "size": [
+    169,
+    128
+   ],
+   "caption": "Calculator",
+   "menu": "IDR_MENU_STANDARD",
+   "font": 8
+  },
+  "IDD_DIALOG_CONVERSION": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "Convert",
+     "id": "IDC_BUTTON_CONVERT",
+     "rect": [
+      35,
+      105,
+      76,
+      17
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_COMBO_CATEGORY",
+     "rect": [
+      5,
+      31,
+      140,
+      168
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Category:",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      20,
+      56,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_COMBO_FROM",
+     "rect": [
+      5,
+      60,
+      140,
+      168
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Convert from:",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      49,
+      56,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_COMBO_TO",
+     "rect": [
+      5,
+      87,
+      140,
+      168
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Convert to:",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      76,
+      56,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "C",
+     "id": "IDC_BUTTON_CANC",
+     "rect": [
+      276,
+      24,
+      40,
+      17
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "CE",
+     "id": "IDC_BUTTON_CE",
+     "rect": [
+      232,
+      24,
+      40,
+      17
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Back",
+     "id": "IDC_BUTTON_BACK",
+     "rect": [
+      188,
+      24,
+      40,
+      17
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_OUTPUT",
+     "rect": [
+      5,
+      1,
+      312,
+      14
+     ],
+     "align": "r",
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "7",
+     "id": "IDC_BUTTON_7",
+     "rect": [
+      188,
+      48,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "4",
+     "id": "IDC_BUTTON_4",
+     "rect": [
+      188,
+      67,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "1",
+     "id": "IDC_BUTTON_1",
+     "rect": [
+      188,
+      86,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "0",
+     "id": "IDC_BUTTON_0",
+     "rect": [
+      188,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "8",
+     "id": "IDC_BUTTON_8",
+     "rect": [
+      214,
+      48,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "5",
+     "id": "IDC_BUTTON_5",
+     "rect": [
+      214,
+      67,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "2",
+     "id": "IDC_BUTTON_2",
+     "rect": [
+      214,
+      86,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "+/-",
+     "id": "IDC_BUTTON_SIGN",
+     "rect": [
+      214,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "9",
+     "id": "IDC_BUTTON_9",
+     "rect": [
+      240,
+      48,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "6",
+     "id": "IDC_BUTTON_6",
+     "rect": [
+      240,
+      67,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "3",
+     "id": "IDC_BUTTON_3",
+     "rect": [
+      240,
+      86,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": ",",
+     "id": "IDC_BUTTON_DOT",
+     "rect": [
+      240,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "/",
+     "id": "IDC_BUTTON_DIV",
+     "rect": [
+      266,
+      48,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "*",
+     "id": "IDC_BUTTON_MULT",
+     "rect": [
+      266,
+      67,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "-",
+     "id": "IDC_BUTTON_SUB",
+     "rect": [
+      266,
+      86,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "+",
+     "id": "IDC_BUTTON_ADD",
+     "rect": [
+      266,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Sqrt",
+     "id": "IDC_BUTTON_SQRT",
+     "rect": [
+      292,
+      48,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "%",
+     "id": "IDC_BUTTON_PERCENT",
+     "rect": [
+      292,
+      67,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "1/x",
+     "id": "IDC_BUTTON_RX",
+     "rect": [
+      292,
+      86,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "=",
+     "id": "IDC_BUTTON_EQU",
+     "rect": [
+      292,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_MEMORY",
+     "rect": [
+      152,
+      24,
+      24,
+      18
+     ],
+     "align": "c",
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "MC",
+     "id": "IDC_BUTTON_MC",
+     "rect": [
+      152,
+      48,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "MR",
+     "id": "IDC_BUTTON_MR",
+     "rect": [
+      152,
+      67,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "MS",
+     "id": "IDC_BUTTON_MS",
+     "rect": [
+      152,
+      86,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "M+",
+     "id": "IDC_BUTTON_MP",
+     "rect": [
+      152,
+      105,
+      24,
+      18
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "",
+     "id": "IDC_BUTTON_FOCUS",
+     "rect": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "hidden": true,
+     "def": true
+    }
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "caption": "Calculator",
+   "menu": "IDR_MENU_STANDARD",
+   "font": 8
+  },
+  "IDD_DIALOG_STAT": {
+   "ctl": [
+    {
+     "cls": "list",
+     "id": "IDC_LIST_STAT",
+     "rect": [
+      4,
+      4,
+      156,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "RET",
+     "id": "IDC_BUTTON_RET",
+     "rect": [
+      4,
+      48,
+      36,
+      16
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "LOAD",
+     "id": "IDC_BUTTON_LOAD",
+     "rect": [
+      44,
+      48,
+      36,
+      16
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "CD",
+     "id": "IDC_BUTTON_CD",
+     "rect": [
+      84,
+      48,
+      36,
+      16
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "CAD",
+     "id": "IDC_BUTTON_CAD",
+     "rect": [
+      124,
+      48,
+      36,
+      16
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "n=0",
+     "id": "IDC_TEXT_NITEMS",
+     "rect": [
+      4,
+      68,
+      156,
+      12
+     ],
+     "align": "c",
+     "sunken": true
+    }
+   ],
+   "size": [
+    163,
+    85
+   ],
+   "caption": "Statistics box",
+   "font": 8
+  }
+ }
+}

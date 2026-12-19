@@ -42,6 +42,7 @@ protected:
         connect(t, &Toplevel::gone, this, [this](Toplevel *x) { list.removeAll(x); Q_EMIT changed(); x->deleteLater(); });
     }
 };
+bool flip3d(bool back, std::function<QList<Toplevel *>()> source, QWidget *desktop);   // Alt+Tab z Aero; false = użyj zwykłego
 struct AppEntry { QString name, exec, icon, category, file; bool terminal = false; };
 QList<AppEntry> &appEntries(bool reload = false);
 QIcon entryIcon(const QString &icon);

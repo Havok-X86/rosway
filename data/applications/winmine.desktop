@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Saper
+Name=Minesweeper
+Name[pl]=Saper
 Exec=winmine
 Icon=/usr/share/rosway/icons/48/winmine.png
 Categories=Game;

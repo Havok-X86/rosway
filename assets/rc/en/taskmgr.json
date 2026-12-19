@@ -1,0 +1,1778 @@
+{
+ "strings": {
+  "IDS_APP_TITLE": "Task Manager",
+  "IDC_TASKMGR": "Task Manager",
+  "IDS_IDLE_PROCESS": "System Idle Process",
+  "ID_FILE_NEW": "Runs a new program",
+  "ID_OPTIONS_ALWAYSONTOP": "Task Manager remains in front of all other windows unless minimized",
+  "ID_OPTIONS_MINIMIZEONUSE": "Task Manager is minimized when a SwitchTo operation is performed",
+  "ID_OPTIONS_HIDEWHENMINIMIZED": "Hide the Task Manager when it is minimized",
+  "ID_VIEW_REFRESH": "Force Task Manager to update now, regardless of Update Speed setting",
+  "ID_VIEW_LARGE": "Displays tasks by using large icons",
+  "ID_VIEW_SMALL": "Displays tasks by using small icons",
+  "ID_VIEW_DETAILS": "Displays information about each task",
+  "ID_VIEW_UPDATESPEED_HIGH": "Updates the display twice per second",
+  "ID_VIEW_UPDATESPEED_NORMAL": "Updates the display every two seconds",
+  "ID_VIEW_UPDATESPEED_LOW": "Updates the display every four seconds",
+  "ID_VIEW_UPDATESPEED_PAUSED": "Does not automatically update",
+  "ID_WINDOWS_TILEHORIZONTALLY": "Tiles the windows horizontally on the desktop",
+  "ID_WINDOWS_TILEVERTICALLY": "Tiles the windows vertically on the desktop",
+  "ID_WINDOWS_MINIMIZE": "Minimizes the windows",
+  "ID_WINDOWS_MAXIMIZE": "Maximizes the windows",
+  "ID_WINDOWS_CASCADE": "Cascades the windows diagonally on the desktop",
+  "ID_WINDOWS_BRINGTOFRONT": "Brings the window front, but does not switch to it",
+  "ID_HELP_TOPICS": "Displays Task Manager help topics",
+  "ID_HELP_ABOUT": "Displays program information, version number, and copyright",
+  "ID_FILE_EXIT": "Exits the Task Manager application",
+  "ID_OPTIONS_SHOW16BITTASKS": "Shows 16-bit tasks under the associated ntvdm.exe",
+  "ID_VIEW_SELECTCOLUMNS": "Select which columns will be visible on the Process page",
+  "ID_VIEW_SHOWKERNELTIMES": "Displays kernel time in the performance graphs",
+  "ID_VIEW_CPUHISTORY_ONEGRAPHALL": "A single history graph shows total CPU usage",
+  "ID_VIEW_CPUHISTORY_ONEGRAPHPERCPU": "Each CPU has its own history graph",
+  "ID_APPLICATION_PAGE_SWITCHTO": "Brings a task to the foreground, switch focus to that task",
+  "ID_ENDTASK": "Tells the selected tasks to close",
+  "ID_GOTOPROCESS": "Switches the focus to the process of the selected task",
+  "ID_RESTORE": "Restores the Task Manager from its hidden state",
+  "ID_PROCESS_PAGE_ENDPROCESS": "Removes the process from the system",
+  "ID_PROCESS_PAGE_ENDPROCESSTREE": "Removes this process and all descendants from the system",
+  "ID_PROCESS_PAGE_DEBUG": "Attaches the debugger to this process",
+  "ID_PROCESS_PAGE_SETAFFINITY": "Controls which processors the process will be allowed to run on",
+  "ID_PROCESS_PAGE_SETPRIORITY_REALTIME": "Sets process to the REALTIME priority class",
+  "ID_PROCESS_PAGE_SETPRIORITY_HIGH": "Sets process to the HIGH priority class",
+  "ID_PROCESS_PAGE_SETPRIORITY_ABOVENORMAL": "Sets process to the ABOVE NORMAL priority class",
+  "ID_PROCESS_PAGE_SETPRIORITY_NORMAL": "Sets process to the NORMAL priority class",
+  "ID_PROCESS_PAGE_SETPRIORITY_BELOWNORMAL": "Sets process to the BELOW NORMAL priority class",
+  "ID_PROCESS_PAGE_SETPRIORITY_LOW": "Sets process to the LOW priority class",
+  "ID_PROCESS_PAGE_PROPERTIES": "Shows process file properties",
+  "ID_PROCESS_PAGE_OPENFILELOCATION": "Opens process file location",
+  "IDS_TAB_APPS": "Applications",
+  "IDS_TAB_PROCESSES": "Processes",
+  "IDS_TAB_PERFORMANCE": "Performance",
+  "IDS_TAB_TASK": "Task",
+  "IDS_TAB_STATUS": "Status",
+  "IDS_TAB_IMAGENAME": "Image Name",
+  "IDS_TAB_PID": "PID",
+  "IDS_TAB_USERNAME": "Username",
+  "IDS_TAB_SESSIONID": "Session ID",
+  "IDS_TAB_CPU": "CPU",
+  "IDS_TAB_CPUTIME": "CPU Time",
+  "IDS_TAB_MEMUSAGE": "Mem Usage",
+  "IDS_TAB_PEAKMEMUSAGE": "Peak Mem Usage",
+  "IDS_TAB_MEMDELTA": "Mem Delta",
+  "IDS_TAB_PAGEFAULT": "Page Faults",
+  "IDS_TAB_PFDELTA": "PF Delta",
+  "IDS_TAB_VMSIZE": "VM Size",
+  "IDS_TAB_PAGEDPOOL": "Paged Pool",
+  "IDS_TAB_NPPOOL": "NP Pool",
+  "IDS_TAB_BASEPRI": "Base Pri",
+  "IDS_TAB_HANDLES": "Handles",
+  "IDS_TAB_THREADS": "Threads",
+  "IDS_TAB_USERPBJECTS": "USER Objects",
+  "IDS_TAB_GDIOBJECTS": "GDI Objects",
+  "IDS_TAB_IOREADS": "I/O Reads",
+  "IDS_TAB_IOWRITES": "I/O Writes",
+  "IDS_TAB_IOOTHER": "I/O Other",
+  "IDS_TAB_IOREADBYTES": "I/O Read Bytes",
+  "IDS_TAB_IOWRITESBYTES": "I/O Write Bytes",
+  "IDS_TAB_IOOTHERBYTES": "I/O Other Bytes",
+  "IDS_TAB_COMMANDLINE": "Command Line",
+  "IDS_MENU_SELECTCOLUMNS": "&Select Columns...",
+  "IDS_MENU_16BITTASK": "&Show 16-bit tasks",
+  "IDS_MENU_WINDOWS": "&Windows",
+  "IDS_MENU_LARGEICONS": "Lar&ge Icons",
+  "IDS_MENU_SMALLICONS": "S&mall Icons",
+  "IDS_MENU_DETAILS": "&Details",
+  "IDS_MENU_ONEGRAPHALLCPUS": "&One Graph, All CPUs",
+  "IDS_MENU_ONEGRAPHPERCPU": "One Graph &Per CPU",
+  "IDS_MENU_CPUHISTORY": "&CPU History",
+  "IDS_MENU_SHOWKERNELTIMES": "&Show Kernel Times",
+  "IDS_CREATENEWTASK": "Create New Task",
+  "IDS_CREATENEWTASK_DESC": "Type the name of a program, folder, document, or Internet resource, and Task Manager will open it for you.",
+  "IDS_MSG_ACCESSPROCESSAFF": "Unable to Access or Set Process Affinity",
+  "IDS_MSG_PROCESSONEPRO": "The process must have affinity with at least one processor.",
+  "IDS_MSG_INVALIDOPTION": "Invalid Option",
+  "IDS_MSG_UNABLEDEBUGPROCESS": "Unable to Debug Process",
+  "IDS_MSG_WARNINGDEBUG": "WARNING: Debugging this process may result in loss of data.\nAre you sure you wish to attach the debugger?",
+  "IDS_MSG_TASKMGRWARNING": "Task Manager Warning",
+  "IDS_MSG_WARNINGTERMINATING": "WARNING: Terminating a process can cause undesired\nresults including loss of data and system instability. The\nprocess will not be given the chance to save its state or\ndata before it is terminated. Are you sure you want to\nterminate the process?",
+  "IDS_MSG_UNABLETERMINATEPRO": "Unable to Terminate Process",
+  "IDS_MSG_CLOSESYSTEMPROCESS": "This is a critical system process. Task Manager will not end this process.",
+  "IDS_MSG_UNABLECHANGEPRIORITY": "Unable to Change Priority",
+  "IDS_MSG_WARNINGCHANGEPRIORITY": "WARNING: Changing the priority class of this process may\ncause undesired results including system instability. Are you\nsure you want to change the priority class?",
+  "IDS_MSG_TRAYICONCPUUSAGE": "CPU Usage: %d%%",
+  "IDS_STATUS_MEMUSAGE": "Commit Charge: %s / %s (%d%%)",
+  "IDS_STATUS_CPUUSAGE": "CPU: %3d%%",
+  "IDS_STATUS_PROCESSES": "Processes: %d",
+  "IDS_NOT_RESPONDING": "Not Responding",
+  "IDS_RUNNING": "Running"
+ },
+ "menus": {
+  "IDR_TASKMANAGER": [
+   {
+    "text": "&File",
+    "items": [
+     {
+      "text": "&New Task (Run...)",
+      "id": "ID_FILE_NEW"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "E&xit Task Manager",
+      "id": "ID_FILE_EXIT"
+     }
+    ]
+   },
+   {
+    "text": "&Options",
+    "items": [
+     {
+      "text": "&Always On Top",
+      "id": "ID_OPTIONS_ALWAYSONTOP",
+      "checked": true
+     },
+     {
+      "text": "&Minimize On Use",
+      "id": "ID_OPTIONS_MINIMIZEONUSE",
+      "checked": true
+     },
+     {
+      "text": "&Hide When Minimized",
+      "id": "ID_OPTIONS_HIDEWHENMINIMIZED",
+      "checked": true
+     },
+     {
+      "text": "",
+      "id": "ID_OPTIONS_SHOW16BITTASKS",
+      "checked": true
+     }
+    ]
+   },
+   {
+    "text": "&View",
+    "items": [
+     {
+      "text": "&Refresh Now",
+      "id": "ID_VIEW_REFRESH"
+     },
+     {
+      "text": "&Update Speed",
+      "items": [
+       {
+        "text": "&High",
+        "id": "ID_VIEW_UPDATESPEED_HIGH"
+       },
+       {
+        "text": "&Normal",
+        "id": "ID_VIEW_UPDATESPEED_NORMAL",
+        "checked": true
+       },
+       {
+        "text": "&Low",
+        "id": "ID_VIEW_UPDATESPEED_LOW"
+       },
+       {
+        "text": "&Paused",
+        "id": "ID_VIEW_UPDATESPEED_PAUSED"
+       }
+      ]
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_LARGE"
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_SMALL"
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_DETAILS",
+      "checked": true
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_SELECTCOLUMNS"
+     },
+     {
+      "text": "",
+      "items": [
+       {
+        "text": "",
+        "id": "ID_VIEW_CPUHISTORY_ONEGRAPHALL"
+       },
+       {
+        "text": "",
+        "id": "ID_VIEW_CPUHISTORY_ONEGRAPHPERCPU",
+        "checked": true
+       }
+      ]
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_SHOWKERNELTIMES"
+     }
+    ]
+   },
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "Tile &Horizontally",
+      "id": "ID_WINDOWS_TILEHORIZONTALLY"
+     },
+     {
+      "text": "Tile &Vertically",
+      "id": "ID_WINDOWS_TILEVERTICALLY"
+     },
+     {
+      "text": "&Minimize",
+      "id": "ID_WINDOWS_MINIMIZE"
+     },
+     {
+      "text": "Ma&ximize",
+      "id": "ID_WINDOWS_MAXIMIZE"
+     },
+     {
+      "text": "&Cascade",
+      "id": "ID_WINDOWS_CASCADE"
+     },
+     {
+      "text": "&Bring To Front",
+      "id": "ID_WINDOWS_BRINGTOFRONT"
+     }
+    ]
+   },
+   {
+    "text": "Sh&ut Down",
+    "items": [
+     {
+      "text": "Stand &By",
+      "id": "ID_SHUTDOWN_STANDBY"
+     },
+     {
+      "text": "&Hibernate",
+      "id": "ID_SHUTDOWN_HIBERNATE"
+     },
+     {
+      "text": "T&urn Off",
+      "id": "ID_SHUTDOWN_POWEROFF"
+     },
+     {
+      "text": "&Restart",
+      "id": "ID_SHUTDOWN_REBOOT"
+     },
+     {
+      "text": "&Log Off %s",
+      "id": "ID_SHUTDOWN_LOGOFF"
+     },
+     {
+      "text": "&Switch User\tWinKey+L",
+      "id": "ID_SHUTDOWN_SWITCHUSER",
+      "grayed": true
+     },
+     {
+      "text": "Loc&k Computer\tWinKey+L",
+      "id": "ID_SHUTDOWN_LOCKCOMPUTER"
+     },
+     {
+      "text": "&Disconnect",
+      "id": "ID_SHUTDOWN_DISCONNECT",
+      "grayed": true
+     },
+     {
+      "text": "&Eject Computer",
+      "id": "ID_SHUTDOWN_EJECT_COMPUTER",
+      "grayed": true
+     }
+    ]
+   },
+   {
+    "text": "&Help",
+    "items": [
+     {
+      "text": "Task Manager &Help Topics",
+      "id": "ID_HELP_TOPICS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&About Task Manager",
+      "id": "ID_HELP_ABOUT"
+     }
+    ]
+   }
+  ],
+  "IDR_WINDOWSMENU": [
+   {
+    "text": "Tile &Horizontally",
+    "id": "ID_WINDOWS_TILEHORIZONTALLY"
+   },
+   {
+    "text": "Tile &Vertically",
+    "id": "ID_WINDOWS_TILEVERTICALLY"
+   },
+   {
+    "text": "&Minimize",
+    "id": "ID_WINDOWS_MINIMIZE"
+   },
+   {
+    "text": "Ma&ximize",
+    "id": "ID_WINDOWS_MAXIMIZE"
+   },
+   {
+    "text": "&Cascade",
+    "id": "ID_WINDOWS_CASCADE"
+   },
+   {
+    "text": "&Bring To Front",
+    "id": "ID_WINDOWS_BRINGTOFRONT"
+   }
+  ],
+  "IDR_APPLICATION_PAGE_CONTEXT1": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&New Task (Run...)",
+      "id": "ID_FILE_NEW"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Lar&ge Icons",
+      "id": "ID_VIEW_LARGE"
+     },
+     {
+      "text": "S&mall Icons",
+      "id": "ID_VIEW_SMALL"
+     },
+     {
+      "text": "&Details",
+      "id": "ID_VIEW_DETAILS",
+      "checked": true
+     }
+    ]
+   }
+  ],
+  "IDR_APPLICATION_PAGE_CONTEXT2": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Switch To",
+      "id": "ID_APPLICATION_PAGE_SWITCHTO"
+     },
+     {
+      "text": "&Bring To Front",
+      "id": "ID_WINDOWS_BRINGTOFRONT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Tile &Horizontally",
+      "id": "ID_WINDOWS_TILEHORIZONTALLY"
+     },
+     {
+      "text": "Tile &Vertically",
+      "id": "ID_WINDOWS_TILEVERTICALLY"
+     },
+     {
+      "text": "&Minimize",
+      "id": "ID_WINDOWS_MINIMIZE"
+     },
+     {
+      "text": "Ma&ximize",
+      "id": "ID_WINDOWS_MAXIMIZE"
+     },
+     {
+      "text": "&Cascade",
+      "id": "ID_WINDOWS_CASCADE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&End Task",
+      "id": "ID_APPLICATION_PAGE_ENDTASK"
+     },
+     {
+      "text": "&Go To Process",
+      "id": "ID_APPLICATION_PAGE_GOTOPROCESS"
+     }
+    ]
+   }
+  ],
+  "IDR_TRAY_POPUP": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Restore",
+      "id": "ID_RESTORE"
+     },
+     {
+      "text": "&Close",
+      "id": "ID_FILE_EXIT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Always On Top",
+      "id": "ID_OPTIONS_ALWAYSONTOP"
+     }
+    ]
+   }
+  ],
+  "IDR_PROCESS_PAGE_CONTEXT": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&End Process",
+      "id": "ID_PROCESS_PAGE_ENDPROCESS"
+     },
+     {
+      "text": "End Process &Tree",
+      "id": "ID_PROCESS_PAGE_ENDPROCESSTREE"
+     },
+     {
+      "text": "&Debug",
+      "id": "ID_PROCESS_PAGE_DEBUG"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Set &Priority",
+      "items": [
+       {
+        "text": "&Realtime",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_REALTIME"
+       },
+       {
+        "text": "&High",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_HIGH"
+       },
+       {
+        "text": "&AboveNormal",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_ABOVENORMAL"
+       },
+       {
+        "text": "&Normal",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_NORMAL"
+       },
+       {
+        "text": "&BelowNormal",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_BELOWNORMAL"
+       },
+       {
+        "text": "&Low",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_LOW"
+       }
+      ]
+     },
+     {
+      "text": "Set &Affinity...",
+      "id": "ID_PROCESS_PAGE_SETAFFINITY"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "P&roperties",
+      "id": "ID_PROCESS_PAGE_PROPERTIES"
+     },
+     {
+      "text": "&Open File Location",
+      "id": "ID_PROCESS_PAGE_OPENFILELOCATION"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_TASKMGR_DIALOG": {
+   "ctl": [
+    {
+     "cls": "tab",
+     "text": "",
+     "id": "IDC_TAB",
+     "rect": [
+      3,
+      3,
+      257,
+      228
+     ]
+    }
+   ],
+   "size": [
+    264,
+    246
+   ],
+   "caption": "Task Manager",
+   "menu": "IDR_TASKMANAGER",
+   "font": 8
+  },
+  "IDD_APPLICATION_PAGE": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_APPLIST",
+     "rect": [
+      5,
+      7,
+      235,
+      177
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&End Task",
+     "id": "IDC_ENDTASK",
+     "rect": [
+      75,
+      189,
+      53,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "&Switch To",
+     "id": "IDC_SWITCHTO",
+     "rect": [
+      131,
+      189,
+      53,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "&New Task...",
+     "id": "IDC_NEWTASK",
+     "rect": [
+      187,
+      189,
+      53,
+      14
+     ]
+    }
+   ],
+   "size": [
+    247,
+    210
+   ],
+   "font": 8
+  },
+  "IDD_PROCESS_PAGE": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_PROCESSLIST",
+     "rect": [
+      5,
+      7,
+      235,
+      177
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Show processes from all users",
+     "id": "IDC_SHOWALLPROCESSES",
+     "rect": [
+      5,
+      191,
+      111,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&End Process",
+     "id": "IDC_ENDPROCESS",
+     "rect": [
+      171,
+      189,
+      69,
+      14
+     ]
+    }
+   ],
+   "size": [
+    247,
+    210
+   ],
+   "font": 8
+  },
+  "IDD_PERFORMANCE_PAGE": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "CPU Usage",
+     "id": "IDC_CPU_USAGE_FRAME",
+     "rect": [
+      5,
+      5,
+      60,
+      54
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "MEM Usage",
+     "id": "IDC_MEM_USAGE_FRAME",
+     "rect": [
+      5,
+      63,
+      60,
+      54
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Totals",
+     "id": "IDC_TOTALS_FRAME",
+     "rect": [
+      5,
+      122,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Commit Charge (K)",
+     "id": "IDC_COMMIT_CHARGE_FRAME",
+     "rect": [
+      5,
+      166,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Physical Memory (K)",
+     "id": "IDC_PHYSICAL_MEMORY_FRAME",
+     "rect": [
+      128,
+      122,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Kernel Memory (K)",
+     "id": "IDC_KERNEL_MEMORY_FRAME",
+     "rect": [
+      128,
+      166,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Handles",
+     "id": "IDS_TOTALS_HANDLE_COUNT",
+     "rect": [
+      12,
+      131,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Threads",
+     "id": "IDS_TOTALS_THREAD_COUNT",
+     "rect": [
+      12,
+      140,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Processes",
+     "id": "IDS_TOTALS_PROCESS_COUNT",
+     "rect": [
+      12,
+      149,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_TOTALS_HANDLE_COUNT",
+     "rect": [
+      69,
+      131,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_TOTALS_THREAD_COUNT",
+     "rect": [
+      69,
+      140,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_TOTALS_PROCESS_COUNT",
+     "rect": [
+      69,
+      149,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Total",
+     "id": "IDS_COMMIT_CHARGE_TOTAL",
+     "rect": [
+      12,
+      175,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Limit",
+     "id": "IDS_COMMIT_CHARGE_LIMIT",
+     "rect": [
+      12,
+      184,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Peak",
+     "id": "IDS_COMMIT_CHARGE_PEAK",
+     "rect": [
+      12,
+      193,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMMIT_CHARGE_TOTAL",
+     "rect": [
+      69,
+      174,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMMIT_CHARGE_LIMIT",
+     "rect": [
+      69,
+      184,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMMIT_CHARGE_PEAK",
+     "rect": [
+      69,
+      193,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Total",
+     "id": "IDS_PHYSICAL_MEMORY_TOTAL",
+     "rect": [
+      134,
+      131,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Available",
+     "id": "IDS_PHYSICAL_MEMORY_AVAILABLE",
+     "rect": [
+      134,
+      140,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "System Cache",
+     "id": "IDS_PHYSICAL_MEMORY_SYSTEM_CACHE",
+     "rect": [
+      134,
+      149,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PHYSICAL_MEMORY_TOTAL",
+     "rect": [
+      192,
+      131,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PHYSICAL_MEMORY_AVAILABLE",
+     "rect": [
+      192,
+      140,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PHYSICAL_MEMORY_SYSTEM_CACHE",
+     "rect": [
+      192,
+      149,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Total",
+     "id": "IDS_KERNEL_MEMORY_TOTAL",
+     "rect": [
+      134,
+      174,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Paged",
+     "id": "IDS_KERNEL_MEMORY_PAGED",
+     "rect": [
+      134,
+      184,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nonpaged",
+     "id": "IDS_KERNEL_MEMORY_NONPAGED",
+     "rect": [
+      134,
+      193,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_KERNEL_MEMORY_TOTAL",
+     "rect": [
+      192,
+      174,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_KERNEL_MEMORY_PAGED",
+     "rect": [
+      192,
+      184,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_KERNEL_MEMORY_NONPAGED",
+     "rect": [
+      192,
+      193,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "CPU Usage History",
+     "id": "IDC_CPU_USAGE_HISTORY_FRAME",
+     "rect": [
+      74,
+      5,
+      168,
+      54
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Memory Usage History",
+     "id": "IDC_MEMORY_USAGE_HISTORY_FRAME",
+     "rect": [
+      74,
+      63,
+      168,
+      54
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "CPU Usage Display",
+     "id": "IDC_CPU_USAGE_GRAPH",
+     "rect": [
+      12,
+      17,
+      47,
+      37
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "MEM Usage Display",
+     "id": "IDC_MEM_USAGE_GRAPH",
+     "rect": [
+      12,
+      75,
+      47,
+      37
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "CPU Usage History",
+     "id": "IDC_CPU_USAGE_HISTORY_GRAPH",
+     "rect": [
+      81,
+      17,
+      153,
+      37
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "MEM Usage History",
+     "id": "IDC_MEM_USAGE_HISTORY_GRAPH",
+     "rect": [
+      81,
+      75,
+      153,
+      37
+     ],
+     "sunken": true
+    }
+   ],
+   "size": [
+    247,
+    210
+   ],
+   "font": 8
+  },
+  "IDD_AFFINITY_DIALOG": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      120,
+      133,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      174,
+      133,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "The Processor Affinity setting controls which CPUs the process will be allowed to execute on.",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      5,
+      220,
+      16
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "CPU 0",
+     "id": "IDC_CPU0",
+     "rect": [
+      11,
+      28,
+      37,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "CPU 1",
+     "id": "IDC_CPU1",
+     "rect": [
+      11,
+      41,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 2",
+     "id": "IDC_CPU2",
+     "rect": [
+      11,
+      54,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 3",
+     "id": "IDC_CPU3",
+     "rect": [
+      11,
+      67,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 4",
+     "id": "IDC_CPU4",
+     "rect": [
+      11,
+      80,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 5",
+     "id": "IDC_CPU5",
+     "rect": [
+      11,
+      93,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 6",
+     "id": "IDC_CPU6",
+     "rect": [
+      11,
+      106,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 7",
+     "id": "IDC_CPU7",
+     "rect": [
+      11,
+      119,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 8",
+     "id": "IDC_CPU8",
+     "rect": [
+      61,
+      28,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 9",
+     "id": "IDC_CPU9",
+     "rect": [
+      61,
+      41,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 10",
+     "id": "IDC_CPU10",
+     "rect": [
+      61,
+      54,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 11",
+     "id": "IDC_CPU11",
+     "rect": [
+      61,
+      67,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 12",
+     "id": "IDC_CPU12",
+     "rect": [
+      61,
+      80,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 13",
+     "id": "IDC_CPU13",
+     "rect": [
+      61,
+      93,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 14",
+     "id": "IDC_CPU14",
+     "rect": [
+      61,
+      106,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 15",
+     "id": "IDC_CPU15",
+     "rect": [
+      61,
+      119,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 16",
+     "id": "IDC_CPU16",
+     "rect": [
+      116,
+      28,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 17",
+     "id": "IDC_CPU17",
+     "rect": [
+      116,
+      41,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 18",
+     "id": "IDC_CPU18",
+     "rect": [
+      116,
+      54,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 19",
+     "id": "IDC_CPU19",
+     "rect": [
+      116,
+      67,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 20",
+     "id": "IDC_CPU20",
+     "rect": [
+      116,
+      80,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 21",
+     "id": "IDC_CPU21",
+     "rect": [
+      116,
+      93,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 22",
+     "id": "IDC_CPU22",
+     "rect": [
+      116,
+      106,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 23",
+     "id": "IDC_CPU23",
+     "rect": [
+      116,
+      119,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 24",
+     "id": "IDC_CPU24",
+     "rect": [
+      175,
+      28,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 25",
+     "id": "IDC_CPU25",
+     "rect": [
+      175,
+      41,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 26",
+     "id": "IDC_CPU26",
+     "rect": [
+      175,
+      54,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 27",
+     "id": "IDC_CPU27",
+     "rect": [
+      175,
+      67,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 28",
+     "id": "IDC_CPU28",
+     "rect": [
+      175,
+      80,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 29",
+     "id": "IDC_CPU29",
+     "rect": [
+      175,
+      93,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 30",
+     "id": "IDC_CPU30",
+     "rect": [
+      175,
+      106,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 31",
+     "id": "IDC_CPU31",
+     "rect": [
+      175,
+      119,
+      41,
+      10
+     ],
+     "disabled": true
+    }
+   ],
+   "size": [
+    231,
+    154
+   ],
+   "caption": "Processor Affinity",
+   "font": 8
+  },
+  "IDD_COLUMNS_DIALOG": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      84,
+      178,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      138,
+      178,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select the columns that will appear on the Process page of the Task Manager.",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      181,
+      17
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Image Name",
+     "id": "IDC_IMAGENAME",
+     "rect": [
+      7,
+      28,
+      56,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "&PID (Process Identifier)",
+     "id": "IDC_PID",
+     "rect": [
+      7,
+      39,
+      88,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&CPU Usage",
+     "id": "IDC_CPUUSAGE",
+     "rect": [
+      7,
+      50,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "CPU Tim&e",
+     "id": "IDC_CPUTIME",
+     "rect": [
+      7,
+      61,
+      48,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Memory Usage",
+     "id": "IDC_MEMORYUSAGE",
+     "rect": [
+      7,
+      72,
+      63,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Memory Usage &Delta",
+     "id": "IDC_MEMORYUSAGEDELTA",
+     "rect": [
+      7,
+      83,
+      82,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Pea&k Memory Usage",
+     "id": "IDC_PEAKMEMORYUSAGE",
+     "rect": [
+      7,
+      94,
+      82,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Page &Faults",
+     "id": "IDC_PAGEFAULTS",
+     "rect": [
+      7,
+      105,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&USER Objects",
+     "id": "IDC_USEROBJECTS",
+     "rect": [
+      7,
+      116,
+      62,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I/O Reads",
+     "id": "IDC_IOREADS",
+     "rect": [
+      7,
+      127,
+      49,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I/O Read Bytes",
+     "id": "IDC_IOREADBYTES",
+     "rect": [
+      7,
+      138,
+      65,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Session ID",
+     "id": "IDC_SESSIONID",
+     "rect": [
+      7,
+      149,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "User &Name",
+     "id": "IDC_USERNAME",
+     "rect": [
+      7,
+      160,
+      51,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Page F&aults Delta",
+     "id": "IDC_PAGEFAULTSDELTA",
+     "rect": [
+      107,
+      28,
+      72,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Virtual Memory Size",
+     "id": "IDC_VIRTUALMEMORYSIZE",
+     "rect": [
+      107,
+      39,
+      77,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Pa&ged Pool",
+     "id": "IDC_PAGEDPOOL",
+     "rect": [
+      107,
+      50,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "N&on-paged Pool",
+     "id": "IDC_NONPAGEDPOOL",
+     "rect": [
+      107,
+      61,
+      67,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Base P&riority",
+     "id": "IDC_BASEPRIORITY",
+     "rect": [
+      107,
+      72,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Handle Count",
+     "id": "IDC_HANDLECOUNT",
+     "rect": [
+      107,
+      83,
+      59,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Thread Count",
+     "id": "IDC_THREADCOUNT",
+     "rect": [
+      107,
+      94,
+      59,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "GDI Objects",
+     "id": "IDC_GDIOBJECTS",
+     "rect": [
+      107,
+      105,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I/O Writes",
+     "id": "IDC_IOWRITES",
+     "rect": [
+      107,
+      116,
+      49,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I/O Write Bytes",
+     "id": "IDC_IOWRITEBYTES",
+     "rect": [
+      107,
+      127,
+      65,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I/O Other",
+     "id": "IDC_IOOTHER",
+     "rect": [
+      107,
+      138,
+      46,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I/O Other Bytes",
+     "id": "IDC_IOOTHERBYTES",
+     "rect": [
+      107,
+      149,
+      65,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Command &Line",
+     "id": "IDC_COMMANDLINE",
+     "rect": [
+      107,
+      160,
+      65,
+      10
+     ]
+    }
+   ],
+   "size": [
+    195,
+    199
+   ],
+   "caption": "Select Columns",
+   "font": 8
+  }
+ }
+}

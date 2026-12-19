@@ -15,7 +15,7 @@ HOME = os.path.expanduser('~')
 CONF = os.path.join(HOME, '.config/rosway/shell.conf')
 DEV = os.path.join(HOME, '.local/share/rosway/dev')
 BUILD = os.path.join(HOME, '.cache/rosway-dev-build')
-PROGRAMS = ['explorer', 'notepad', 'calc', 'mspaint', 'shimgvw', 'winmine', 'taskmgr', 'control', 'charmap', 'winver', 'screenshot', 'sndvol32']
+PROGRAMS = ['explorer', 'notepad', 'calc', 'mspaint', 'shimgvw', 'winmine', 'taskmgr', 'control', 'charmap', 'winver', 'screenshot', 'sndvol32', 'wupdmgr']
 
 
 def source_dir():

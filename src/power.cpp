@@ -11,8 +11,8 @@ namespace {
 const QList<int> kMinutes = {1, 2, 3, 5, 10, 15, 20, 25, 30, 45, 60, 120, 180, 240, 300, 0};   // IDS_TIMEOUT1..16 (0 = Nigdy)
 struct Scheme { const char *name; int monAC, monDC, sbAC, sbDC; };
 // domyślne schematy jak w ReactOS/Windows XP (minuty, 0 = nigdy)
-const Scheme kSchemes[] = { {"Domowy/biurowy", 20, 5, 0, 20}, {"Przenośny/laptop", 15, 5, 20, 5}, {"Prezentacja", 0, 0, 0, 15},
-                            {"Zawsze włączony", 20, 15, 0, 0}, {"Minimalne zarządzanie energią", 15, 5, 0, 15}, {"Maksymalna bateria", 15, 1, 20, 1} };
+const Scheme kSchemes[] = { {/*pl*/"Domowy/biurowy", 20, 5, 0, 20}, {/*pl*/"Przenośny/laptop", 15, 5, 20, 5}, {/*pl*/"Prezentacja", 0, 0, 0, 15},
+                            {/*pl*/"Zawsze włączony", 20, 15, 0, 0}, {/*pl*/"Minimalne zarządzanie energią", 15, 5, 0, 15}, {/*pl*/"Maksymalna bateria", 15, 1, 20, 1} };
 bool hasBattery() { return !QDir("/sys/class/power_supply").entryList({"BAT*"}).isEmpty(); }
 bool onAC() {
     if (!hasBattery()) return true;
@@ -83,18 +83,18 @@ int powerButtonMain(const QStringList &a) {
 
 // ------------------------------------------------------------------ okno „Właściwości: Opcje zasilania”
 void powerOptions() {
-    QDialog d; d.setWindowTitle("Właściwości: " + str("powercfg", "IDS_CPLNAME")); d.setWindowIcon(icon("powercfg_acdc"));
+    QDialog d; d.setWindowTitle(TR("Właściwości: ") + str("powercfg", "IDS_CPLNAME")); d.setWindowIcon(icon("powercfg_acdc"));
     auto v = new QVBoxLayout(&d); v->setContentsMargins(7, 7, 7, 7); auto tabs = new QTabWidget; v->addWidget(tabs);
     bool bat = hasBattery(); QString sid = bat ? "IDD_POWERSCHEMESPAGE_ACDC" : "IDD_POWERSCHEMESPAGE_AC";
     auto page = [&](const QString &id) { auto w = new QWidget; fill(w, "powercfg", id); w->setFixedSize(dialogSize("powercfg", id)); return w; };
-    auto s = page(sid), adv = page("IDD_PROPPAGEADVANCED"); tabs->addTab(s, "Schematy zasilania"); tabs->addTab(adv, "Zaawansowane");
+    auto s = page(sid), adv = page("IDD_PROPPAGEADVANCED"); tabs->addTab(s, TR("Schematy zasilania")); tabs->addTab(adv, TR("Zaawansowane"));
     for (auto w : {s, adv}) for (auto l : w->findChildren<QLabel *>()) {
         if (l->objectName() == "IDI_ACDC" || l->text() == "IDI_ACDC") { l->setPixmap(icon("powercfg_acdc").pixmap(32)); l->setFixedSize(32, 32); }
         if (l->objectName() == "IDC_IAC") { l->setPixmap(icon("powercfg_ac").pixmap(32)); l->setFixedSize(32, 32); }
         if (l->objectName() == "IDC_IDC") { l->setPixmap(icon("powercfg_dc").pixmap(32)); l->setFixedSize(32, 32); }
     }
     // --- schematy
-    auto list = s->findChild<QComboBox *>("IDC_ENERGYLIST"); list->setEditable(false); for (auto &x : kSchemes) list->addItem(x.name);
+    auto list = s->findChild<QComboBox *>("IDC_ENERGYLIST"); list->setEditable(false); for (auto &x : kSchemes) list->addItem(TR(x.name));
     for (auto n : {"IDC_SAVEAS_BTN", "IDC_DELETE_BTN"}) if (auto b = s->findChild<QWidget *>(n)) b->setEnabled(false);
     QStringList times; for (int i = 1; i <= 16; i++) times << str("powercfg", QString("IDS_TIMEOUT%1").arg(i));
     struct Row { const char *id; QString key; }; QList<Row> rows{{"IDC_MONITORACLIST", "monAC"}, {"IDC_STANDBYACLIST", "sbAC"}};
@@ -110,7 +110,7 @@ void powerOptions() {
             int m = (*edited)[*sch].value(r.key, cfg().value(QString("power/%1/%2").arg(*sch).arg(r.key), def).toInt()); (*vals)[r.key] = m;
             auto c = s->findChild<QComboBox *>(r.id); QSignalBlocker b(c); c->setCurrentIndex(qMax(0, int(kMinutes.indexOf(m))));
         }
-        if (grp) grp->setTitle(str("powercfg", "IDS_CONFIG1").replace("%s", x.name));
+        if (grp) grp->setTitle(str("powercfg", "IDS_CONFIG1").replace("%s", TR(x.name)));
     };
     for (auto &r : rows) { auto c = s->findChild<QComboBox *>(r.id); c->setEditable(false); c->addItems(times);
         QObject::connect(c, &QComboBox::currentIndexChanged, &d, [=, k = r.key](int i) { (*edited)[*sch][k] = kMinutes.value(i); }); }

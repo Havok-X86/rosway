@@ -39,10 +39,10 @@ QList<AppEntry> &appEntries(bool reload) {
                 int e = s.indexOf('='); if (in && e > 0) k[s.left(e).trimmed()] = s.mid(e + 1).trimmed();
             }
             if (k["Type"] != "Application" || k["NoDisplay"] == "true" || k["Hidden"] == "true" || !shownHere(k)) continue;
-            AppEntry a; a.name = k.value("Name[pl]", k["Name"]); a.exec = k["Exec"].remove(QRegularExpression("\\s*%[a-zA-Z]")); a.icon = k["Icon"]; a.terminal = k["Terminal"] == "true"; a.file = fi.filePath();
+            AppEntry a; a.name = english() ? k["Name"] : k.value("Name[pl]", k["Name"]); a.exec = k["Exec"].remove(QRegularExpression("\\s*%[a-zA-Z]")); a.icon = k["Icon"]; a.terminal = k["Terminal"] == "true"; a.file = fi.filePath();
             QString c = ";" + k["Categories"] + ";";
-            a.category = c.contains(";Game;") ? "Gry" : c.contains(";System;") || c.contains(";Settings;") ? "Narzędzia systemowe" : c.contains(";Office;") ? "Biuro" : c.contains(";Graphics;") ? "Grafika" : c.contains(";Development;") ? "Programowanie" : c.contains(";Network;") ? "Internet"
-                       : c.contains(";AudioVideo;") || c.contains(";Audio;") ? "Multimedia" : "Akcesoria";
+            a.category = c.contains(";Game;") ? TR("Gry") : c.contains(";System;") || c.contains(";Settings;") ? TR("Narzędzia systemowe") : c.contains(";Office;") ? TR("Biuro") : c.contains(";Graphics;") ? TR("Grafika") : c.contains(";Development;") ? TR("Programowanie") : c.contains(";Network;") ? "Internet"
+                       : c.contains(";AudioVideo;") || c.contains(";Audio;") ? TR("Multimedia") : TR("Akcesoria");
             l << a;
         }
     }

@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Tablica znaków
+Name=Character Map
+Name[pl]=Tablica znaków
 Exec=charmap
 Icon=/usr/share/rosway/icons/48/charmap.png
 Categories=Utility;

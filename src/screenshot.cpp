@@ -26,7 +26,7 @@ public:
     QRect sel() const { return QRect(a, b).normalized(); }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); p.drawImage(rect(), img); p.fillRect(rect(), QColor(0, 0, 0, 110));
-        if (!drag) { p.setPen(Qt::white); p.drawText(rect().adjusted(0, 40, 0, 0), Qt::AlignHCenter | Qt::AlignTop, "Przeciągnij myszą, aby zaznaczyć obszar. Esc – anuluj."); return; }
+        if (!drag) { p.setPen(Qt::white); p.drawText(rect().adjusted(0, 40, 0, 0), Qt::AlignHCenter | Qt::AlignTop, TR("Przeciągnij myszą, aby zaznaczyć obszar. Esc – anuluj.")); return; }
         QRect r = sel(); double sx = double(img.width()) / width(), sy = double(img.height()) / height();
         p.drawImage(r, img, QRectF(r.x() * sx, r.y() * sy, r.width() * sx, r.height() * sy));
         p.setPen(QPen(Qt::white, 1, Qt::DashLine)); p.drawRect(r.adjusted(0, 0, -1, -1));
@@ -49,33 +49,33 @@ class Snip : public QMainWindow {
     QLabel *view; QScrollArea *sa; QComboBox *mode, *delay; QImage shot; QString saved; QList<QAction *> needShot;
 public:
     Snip() {
-        setWindowTitle("Zrzut ekranu"); setWindowIcon(icon("mspaint"));
-        auto tb = addToolBar("Narzędzia"); tb->setMovable(false); tb->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-        tb->addAction(icon("shell35"), "&Nowy", this, [this] { take(mode->currentIndex() == 1); });
+        setWindowTitle(TR("Zrzut ekranu")); setWindowIcon(icon("mspaint"));
+        auto tb = addToolBar(TR("Narzędzia")); tb->setMovable(false); tb->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        tb->addAction(icon("shell35"), TR("&Nowy"), this, [this] { take(mode->currentIndex() == 1); });
         tb->addSeparator();
-        mode = new QComboBox; mode->addItems({"Cały ekran", "Zaznaczony obszar"}); mode->setCurrentIndex(cfg().value("screenshot/region", false).toBool());
-        delay = new QComboBox; delay->addItems({"Bez opóźnienia", "Za 3 s", "Za 5 s", "Za 10 s"});
-        tb->addWidget(new QLabel(" Tryb: ")); tb->addWidget(mode); tb->addWidget(new QLabel("  ")); tb->addWidget(delay); tb->addSeparator();
-        needShot << tb->addAction(icon("shell7"), "&Zapisz jako…", this, [this] { saveAs(); });
-        needShot << tb->addAction(icon("shell261"), "&Kopiuj", this, [this] { QGuiApplication::clipboard()->setImage(shot); statusBar()->showMessage("Skopiowano do schowka.", 4000); });
-        needShot << tb->addAction(icon("mspaint"), "&Edytuj w Paint", this, [this] { if (!saved.isEmpty()) launch("mspaint \"" + saved + "\""); });
+        mode = new QComboBox; mode->addItems({TR("Cały ekran"), TR("Zaznaczony obszar")}); mode->setCurrentIndex(cfg().value("screenshot/region", false).toBool());
+        delay = new QComboBox; delay->addItems({TR("Bez opóźnienia"), TR("Za 3 s"), TR("Za 5 s"), TR("Za 10 s")});
+        tb->addWidget(new QLabel(TR(" Tryb: "))); tb->addWidget(mode); tb->addWidget(new QLabel("  ")); tb->addWidget(delay); tb->addSeparator();
+        needShot << tb->addAction(icon("shell7"), TR("&Zapisz jako…"), this, [this] { saveAs(); });
+        needShot << tb->addAction(icon("shell261"), TR("&Kopiuj"), this, [this] { QGuiApplication::clipboard()->setImage(shot); statusBar()->showMessage(TR("Skopiowano do schowka."), 4000); });
+        needShot << tb->addAction(icon("mspaint"), TR("&Edytuj w Paint"), this, [this] { if (!saved.isEmpty()) launch("mspaint \"" + saved + "\""); });
         for (auto a : needShot) a->setEnabled(false);
-        auto m = menuBar()->addMenu("&Plik");
-        m->addAction("&Nowy zrzut", QKeySequence::New, this, [this] { take(mode->currentIndex() == 1); });
-        needShot << m->addAction("Zapisz &jako…", QKeySequence::Save, this, [this] { saveAs(); }); needShot.last()->setEnabled(false);
-        m->addSeparator(); m->addAction("Za&kończ", this, &QWidget::close);
-        auto e = menuBar()->addMenu("&Edycja"); needShot << e->addAction("&Kopiuj", QKeySequence::Copy, this, [this] { QGuiApplication::clipboard()->setImage(shot); }); needShot.last()->setEnabled(false);
-        menuBar()->addMenu("Pomo&c")->addAction("&Zrzut ekranu – informacje", this, [this] { about(this, "Zrzut ekranu", icon("mspaint")); });
-        view = new QLabel("Kliknij „Nowy”, aby wykonać zrzut ekranu.\n\nPrint – cały ekran, Shift+Print – zaznaczony obszar."); view->setAlignment(Qt::AlignCenter);
+        auto m = menuBar()->addMenu(TR("&Plik"));
+        m->addAction(TR("&Nowy zrzut"), QKeySequence::New, this, [this] { take(mode->currentIndex() == 1); });
+        needShot << m->addAction(TR("Zapisz &jako…"), QKeySequence::Save, this, [this] { saveAs(); }); needShot.last()->setEnabled(false);
+        m->addSeparator(); m->addAction(TR("Za&kończ"), this, &QWidget::close);
+        auto e = menuBar()->addMenu(TR("&Edycja")); needShot << e->addAction(TR("&Kopiuj"), QKeySequence::Copy, this, [this] { QGuiApplication::clipboard()->setImage(shot); }); needShot.last()->setEnabled(false);
+        menuBar()->addMenu(TR("Pomo&c"))->addAction(TR("&Zrzut ekranu – informacje"), this, [this] { about(this, TR("Zrzut ekranu"), icon("mspaint")); });
+        view = new QLabel(TR("Kliknij „Nowy”, aby wykonać zrzut ekranu.\n\nPrint – cały ekran, Shift+Print – zaznaczony obszar.")); view->setAlignment(Qt::AlignCenter);
         sa = new QScrollArea; sa->setWidget(view); sa->setWidgetResizable(true); sa->setAlignment(Qt::AlignCenter); setCentralWidget(sa);
-        statusBar()->showMessage("Gotowy"); resize(780, 420);
+        statusBar()->showMessage(TR("Gotowy")); resize(780, 420);
         connect(mode, &QComboBox::currentIndexChanged, this, [](int i) { cfg().setValue("screenshot/region", i == 1); });
     }
     void take(bool region) {
         int wait = QList<int>{0, 3, 5, 10}.value(delay->currentIndex());
         hide(); QEventLoop l; QTimer::singleShot(wait * 1000 + 350, &l, &QEventLoop::quit); l.exec();   // okno musi zniknąć z ekranu
         QImage img = grabScreen();
-        if (img.isNull()) { show(); QMessageBox::warning(this, windowTitle(), "Nie udało się wykonać zrzutu ekranu (grim)."); return; }
+        if (img.isNull()) { show(); QMessageBox::warning(this, windowTitle(), TR("Nie udało się wykonać zrzutu ekranu (grim).")); return; }
         if (region) { QRect r = Region(img).pick(); if (r.isEmpty()) { show(); return; } img = img.copy(r); }
         setShot(img);
     }
@@ -85,17 +85,17 @@ public:
         QGuiApplication::clipboard()->setImage(shot);
         view->setText({}); view->setPixmap(QPixmap::fromImage(shot));
         for (auto a : needShot) a->setEnabled(true);
-        statusBar()->showMessage(ok ? QString("Zapisano: %1  (%2 × %3, skopiowano do schowka)").arg(QFileInfo(saved).fileName()).arg(shot.width()).arg(shot.height()) : "Nie udało się zapisać pliku w folderze Obrazy.");
+        statusBar()->showMessage(ok ? QString(TR("Zapisano: %1  (%2 × %3, skopiowano do schowka)")).arg(QFileInfo(saved).fileName()).arg(shot.width()).arg(shot.height()) : TR("Nie udało się zapisać pliku w folderze Obrazy."));
         QSize want = shot.size().boundedTo(QSize(1100, 700)) + QSize(30, 110); resize(want.expandedTo(QSize(780, 360)));
         show(); raise(); activateWindow(); playSound("ReactOS_Notify.wav");
     }
     void saveAs() {
-        QString f = QFileDialog::getSaveFileName(this, "Zapisz jako", saved.isEmpty() ? picturesDir() : saved, "Obraz PNG (*.png);;Obraz JPEG (*.jpg *.jpeg);;Mapa bitowa (*.bmp)");
+        QString f = QFileDialog::getSaveFileName(this, TR("Zapisz jako"), saved.isEmpty() ? picturesDir() : saved, TR("Obraz PNG (*.png);;Obraz JPEG (*.jpg *.jpeg);;Mapa bitowa (*.bmp)"));
         if (f.isEmpty()) return;
         if (QFileInfo(f).suffix().isEmpty()) f += ".png";
-        if (!shot.save(f)) { QMessageBox::warning(this, windowTitle(), "Nie można zapisać pliku " + f); return; }
+        if (!shot.save(f)) { QMessageBox::warning(this, windowTitle(), TR("Nie można zapisać pliku ") + f); return; }
         if (!saved.isEmpty() && saved != f && QFileInfo(saved).dir() == QFileInfo(f).dir()) QFile::remove(saved);   // zastępuje zapis automatyczny
-        saved = f; statusBar()->showMessage("Zapisano: " + f, 6000);
+        saved = f; statusBar()->showMessage(TR("Zapisano: ") + f, 6000);
     }
 };
 }
@@ -104,7 +104,7 @@ int screenshotMain(const QStringList &a) {
     Snip w;
     if (a.contains("--full") || a.contains("--region")) {
         QImage img = grabScreen();
-        if (img.isNull()) { QMessageBox::warning(nullptr, "Zrzut ekranu", "Nie udało się wykonać zrzutu ekranu (grim)."); return 1; }
+        if (img.isNull()) { QMessageBox::warning(nullptr, TR("Zrzut ekranu"), TR("Nie udało się wykonać zrzutu ekranu (grim).")); return 1; }
         if (a.contains("--region")) { QRect r = Region(img).pick(); if (r.isEmpty()) return 0; img = img.copy(r); }
         w.setShot(img);
     } else w.show();

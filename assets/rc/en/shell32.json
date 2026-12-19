@@ -1,0 +1,5076 @@
+{
+ "strings": {
+  "IDS_SHV_COLUMN_NAME": "Name",
+  "IDS_SHV_COLUMN_SIZE": "Size",
+  "IDS_SHV_COLUMN_TYPE": "Type",
+  "IDS_SHV_COLUMN_MODIFIED": "Modified",
+  "IDS_SHV_COLUMN_ATTRIBUTES": "Attributes",
+  "IDS_SHV_COLUMN_DISK_CAPACITY": "Total Size",
+  "IDS_SHV_COLUMN_DISK_AVAILABLE": "Free Space",
+  "IDS_SHV_COLUMN_OWNER": "Owner",
+  "IDS_SHV_COLUMN_GROUP": "Group",
+  "IDS_SHV_COLUMN_FILENAME": "Filename",
+  "IDS_SHV_COLUMN_CATEGORY": "Category",
+  "IDS_SHV_COLUMN_DELFROM": "Original location",
+  "IDS_SHV_COLUMN_DELDATE": "Date deleted",
+  "IDS_SHV_COLUMN_FONTTYPE": "Fonttype",
+  "IDS_SHV_COLUMN_WORKGROUP": "Workgroup",
+  "IDS_SHV_COLUMN_NETLOCATION": "Network Location",
+  "IDS_SHV_COLUMN_DOCUMENTS": "Documents",
+  "IDS_SHV_COLUMN_STATUS": "Status",
+  "IDS_SHV_COLUMN_COMMENTS": "Comments",
+  "IDS_SHV_COLUMN_LOCATION": "Location",
+  "IDS_SHV_COLUMN_MODEL": "Model",
+  "IDS_DESKTOP": "Desktop",
+  "IDS_MYCOMPUTER": "My Computer",
+  "IDS_RECYCLEBIN_FOLDER_NAME": "Recycle Bin",
+  "IDS_CONTROLPANEL": "Control Panel",
+  "IDS_ADMINISTRATIVETOOLS": "Administrative Tools",
+  "IDS_ADMINISTRATIVETOOLS_DESCRIPTION": "Configure administrative settings for your computer.",
+  "IDS_FOLDER_OPTIONS_DESCRIPTION": "Customize the display of files and folders and change file associations.",
+  "IDS_FONTS_DESCRIPTION": "Add, change, and manage fonts on your computer.",
+  "IDS_PRINTERS_DESCRIPTION": "Shows installed printers and fax printers and helps you add new ones.",
+  "IDS_ABOUT_VERSION_STRING": "Version %S (%S)",
+  "IDS_VIEW_LARGE": "Lar&ge Icons",
+  "IDS_VIEW_SMALL": "S&mall Icons",
+  "IDS_VIEW_LIST": "&List",
+  "IDS_VIEW_DETAILS": "&Details",
+  "IDS_SELECT": "Select",
+  "IDS_OPEN": "Open",
+  "IDS_CREATELINK": "Create &Link",
+  "IDS_COPY": "&Copy",
+  "IDS_DELETE": "Delete",
+  "IDS_PROPERTIES": "Properties",
+  "IDS_CUT": "C&ut",
+  "IDS_RESTORE": "Restore",
+  "IDS_FORMATDRIVE": "Format...",
+  "IDS_RENAME": "Rename",
+  "IDS_PASTE": "Paste",
+  "IDS_EJECT": "Eject",
+  "IDS_DISCONNECT": "Disconnect",
+  "IDS_OPENFILELOCATION": "Open f&ile location",
+  "IDS_SENDTO_MENU": "Se&nd To",
+  "IDS_COPYASPATHMENU": "Copy as path",
+  "IDS_MOVEERRORTITLE": "Error Moving File or Folder",
+  "IDS_COPYERRORTITLE": "Error Copying File or Folder",
+  "IDS_MOVEERRORSAMEFOLDER": "Cannot move '%s': The destination folder is the same as the source folder.",
+  "IDS_MOVEERRORSAME": "Cannot move '%s': The source and destination file names are the same.",
+  "IDS_COPYERRORSAME": "Cannot copy '%s': The source and destination file names are the same.",
+  "IDS_MOVEERRORSUBFOLDER": "Cannot move '%s': The destination folder is a subfolder of the source folder.",
+  "IDS_COPYERRORSUBFOLDER": "Cannot copy '%s': The destination folder is a subfolder of the source folder.",
+  "IDS_MOVEERROR": "Cannot move '%s': %s",
+  "IDS_COPYERROR": "Cannot copy '%s': %s",
+  "IDS_CREATEFILE_DENIED": "Could not create file %1",
+  "IDS_CREATEFILE_CAPTION": "Error creating file",
+  "IDS_CREATEFOLDER_DENIED": "Unable to create the folder '%1'",
+  "IDS_CREATEFOLDER_CAPTION": "Unable to create folder",
+  "IDS_DELETEITEM_CAPTION": "Confirm File Deletion",
+  "IDS_DELETEFOLDER_CAPTION": "Confirm Folder Deletion",
+  "IDS_DELETEITEM_TEXT": "Are you sure you want to delete '%1'?",
+  "IDS_DELETEMULTIPLE_TEXT": "Are you sure you want to delete these %1 items?",
+  "IDS_DELETESELECTED_TEXT": "Are you sure you want to delete the selected item(s)?",
+  "IDS_TRASHITEM_TEXT": "Are you sure that you want to send '%1' to the Recycle Bin?",
+  "IDS_TRASHFOLDER_TEXT": "Are you sure that you want to send '%1' and all its contents to the Recycle Bin?",
+  "IDS_TRASHMULTIPLE_TEXT": "Are you sure that you want to send these %1 items to the Recycle Bin?",
+  "IDS_CANTTRASH_TEXT": "The item '%1' can't be sent to Recycle Bin. Do you want to delete it instead?",
+  "IDS_OVERWRITEFILE_TEXT": "This folder already contains a file called '%1'.\n\nDo you want to replace it?",
+  "IDS_OVERWRITEFILE_CAPTION": "Confirm File Overwrite",
+  "IDS_OVERWRITEFOLDER_TEXT": "This folder already contains a folder named '%1'.\n\nIf the files in the destination folder have the same names as files in the\nselected folder they will be replaced. Do you still want to move or copy\nthe folder?",
+  "IDS_FILEOOP_COPYING": "Copying...",
+  "IDS_FILEOOP_MOVING": "Moving...",
+  "IDS_FILEOOP_DELETING": "Deleting...",
+  "IDS_FILEOOP_FROM_TO": "From %1 to %2",
+  "IDS_FILEOOP_FROM": "From %1",
+  "IDS_FILEOOP_PREFLIGHT": "Preflight",
+  "IDS_RESTART_TITLE": "Restart",
+  "IDS_RESTART_PROMPT": "Do you want to restart the system?",
+  "IDS_SHUTDOWN_TITLE": "Shutdown",
+  "IDS_SHUTDOWN_PROMPT": "Do you want to shutdown?",
+  "IDS_FORMAT_TITLE": "Format Local Disk",
+  "IDS_FORMAT_WARNING": "WARNING: Formatting will erase ALL data on this disk.\nTo format the disk, click OK. To quit, click CANCEL.",
+  "IDS_FORMAT_COMPLETE": "Format Complete.",
+  "IDS_NO_FORMAT_TITLE": "Cannot format this volume",
+  "IDS_NO_FORMAT": "This volume cannot be formatted! It contains important system files in order for ReactOS to run.",
+  "IDS_RUNDLG_ERROR": "Unable to display Run File dialog box (internal error)",
+  "IDS_RUNDLG_BROWSE_ERROR": "Unable to display Browse dialog box (internal error)",
+  "IDS_RUNDLG_BROWSE_CAPTION": "Browse",
+  "IDS_RUNDLG_BROWSE_FILTER": "Executable Files (*.exe)*.exeAll Files (*.*)*.*",
+  "IDS_SHORTCUT_RUN_NORMAL": "Normal window",
+  "IDS_SHORTCUT_RUN_MIN": "Minimized",
+  "IDS_SHORTCUT_RUN_MAX": "Maximized",
+  "IDS_PROGRAMS": "Start Menu\\Programs",
+  "IDS_PERSONAL": "My Documents",
+  "IDS_FAVORITES": "Favorites",
+  "IDS_STARTUP": "Start Menu\\Programs\\StartUp",
+  "IDS_RECENT": "Recent",
+  "IDS_SENDTO": "SendTo",
+  "IDS_STARTMENU": "Start Menu",
+  "IDS_MYMUSIC": "My Music",
+  "IDS_MYVIDEO": "My Videos",
+  "IDS_DESKTOPDIRECTORY": "Desktop",
+  "IDS_NETHOOD": "NetHood",
+  "IDS_TEMPLATES": "Templates",
+  "IDS_APPDATA": "Application Data",
+  "IDS_PRINTHOOD": "PrintHood",
+  "IDS_LOCAL_APPDATA": "Local Settings\\Application Data",
+  "IDS_INTERNET_CACHE": "Local Settings\\Temporary Internet Files",
+  "IDS_COOKIES": "Cookies",
+  "IDS_HISTORY": "Local Settings\\History",
+  "IDS_PROGRAM_FILES": "Program Files",
+  "IDS_MYPICTURES": "My Pictures",
+  "IDS_PROGRAM_FILES_COMMON": "Program Files\\Common Files",
+  "IDS_COMMON_DOCUMENTS": "Documents",
+  "IDS_ADMINTOOLS": "Start Menu\\Programs\\Administrative Tools",
+  "IDS_COMMON_MUSIC": "Documents\\My Music",
+  "IDS_COMMON_PICTURES": "Documents\\My Pictures",
+  "IDS_COMMON_VIDEO": "Documents\\My Videos",
+  "IDS_CDBURN_AREA": "Local Settings\\Application Data\\Microsoft\\CD Burning",
+  "IDS_NETWORKPLACE": "My Network Places",
+  "IDS_NEWFOLDER": "New Folder",
+  "IDS_NEWITEMFORMAT": "New %s",
+  "IDS_DRIVE_FIXED": "Local Disk",
+  "IDS_DRIVE_CDROM": "CD Drive",
+  "IDS_DRIVE_NETWORK": "Network Disk",
+  "IDS_DRIVE_FLOPPY": "3.5 Floppy",
+  "IDS_DRIVE_REMOVABLE": "Removable Disk",
+  "IDS_FS_UNKNOWN": "Unknown",
+  "IDS_OPEN_WITH": "Open With",
+  "IDS_OPEN_WITH_CHOOSE": "Choose Program...",
+  "IDS_OPEN_WITH_RECOMMENDED": "Recommended Programs:",
+  "IDS_OPEN_WITH_OTHER": "Other Programs:",
+  "IDS_SHELL_ABOUT_AUTHORS": "&Authors",
+  "IDS_SHELL_ABOUT_BACK": "< &Back",
+  "FCIDM_SHVIEW_NEW": "Ne&w",
+  "FCIDM_SHVIEW_NEWFOLDER": "New &Folder",
+  "FCIDM_SHVIEW_NEWLINK": "New &Link",
+  "IDS_FOLDER_OPTIONS": "Folder Options",
+  "IDS_TASKBAR_OPTIONS": "Taskbar and Start Menu",
+  "IDS_TASKBAR_OPTIONS_INFOTIP": "Customize the Start Menu and the taskbar, such as the types of items to be displayed and how they should appear.",
+  "IDS_RECYCLEBIN_LOCATION": "Recycle Bin Location",
+  "IDS_RECYCLEBIN_DISKSPACE": "Space Available",
+  "IDS_EMPTY_BITBUCKET": "Empty Recycle Bin",
+  "IDS_PICK_ICON_TITLE": "Choose Icon",
+  "IDS_PICK_ICON_FILTER": "Icon Files (*.ico, *.icl, *.exe, *.dll)*.ico;*.icl;*.exe;*.dllAll Files (*.*)*.*",
+  "IDS_OPEN_WITH_FILTER": "Executable Files (*.exe)*.exeAll Files (*.*)*.*",
+  "IDS_CANTLOCKVOLUME": "Unable to lock volume (Error Code: %lu).",
+  "IDS_CANTDISMOUNTVOLUME": "Unable to dismount volume (Error Code: %lu).",
+  "IDS_CANTEJECTMEDIA": "Unable to eject media (Error Code: %lu).",
+  "IDS_CANTSHOWPROPERTIES": "Unable to show properties (Error Code: %lu).",
+  "IDS_CANTDISCONNECT": "Unable to disconnect (Error Code: %lu).",
+  "IDS_NONE": "(None)",
+  "IDS_EXPAND": "Exp&and",
+  "IDS_COLLAPSE": "Coll&apse",
+  "IDS_DIRECTORY": "Folder",
+  "IDS_BAT_FILE": "ReactOS Batch File",
+  "IDS_CMD_FILE": "ReactOS Command Script",
+  "IDS_COM_FILE": "DOS Application",
+  "IDS_CPL_FILE": "Control Panel Item",
+  "IDS_CUR_FILE": "Cursor",
+  "IDS_DB__FILE": "Database File",
+  "IDS_DLL_FILE": "Application Extension",
+  "IDS_DRV_FILE": "Device Driver",
+  "IDS_EFI_FILE": "Extensible Firmware Interface Executable",
+  "IDS_EXE_FILE": "Application",
+  "IDS_NLS_FILE": "National Language Support File",
+  "IDS_OCX_FILE": "ActiveX Control",
+  "IDS_TLB_FILE": "Type Library",
+  "IDS_FON_FILE": "Font file",
+  "IDS_TTF_FILE": "TrueType Font file",
+  "IDS_OTF_FILE": "OpenType Font file",
+  "IDS_HLP_FILE": "Help File",
+  "IDS_ICO_FILE": "Icon",
+  "IDS_INI_FILE": "Configuration Settings",
+  "IDS_LNK_FILE": "Shortcut",
+  "IDS_NT__FILE": "NT DOS32 Configuration File",
+  "IDS_PIF_FILE": "NT VDM Program Information File",
+  "IDS_SCR_FILE": "Screen Saver",
+  "IDS_SYS_FILE": "System File",
+  "IDS_VXD_FILE": "Virtual Device Driver",
+  "IDS_ANY_FILE": "%s File",
+  "IDS_OPEN_VERB": "&Open",
+  "IDS_EXPLORE_VERB": "E&xplore",
+  "IDS_RUNAS_VERB": "Run as...",
+  "IDS_EDIT_VERB": "Edit",
+  "IDS_FIND_VERB": "Find",
+  "IDS_PRINT_VERB": "Print",
+  "IDS_CMD_VERB": "Command Prompt here",
+  "IDS_MULTIPLETYPES": "Multiple Types",
+  "IDS_VARIOUSFOLDERS": "Various Folders",
+  "IDS_FILE_FOLDER": "%u Files, %u Folders",
+  "IDS_PRINTERS": "Printers",
+  "IDS_FONTS": "Fonts",
+  "IDS_INSTALLNEWFONT": "Install New Font...",
+  "IDS_DEFAULT_CLUSTER_SIZE": "Default allocation size",
+  "IDS_COPY_OF": "Copy of",
+  "IDS_SHLEXEC_NOASSOC": "There is no ReactOS program configured to open this type of file.",
+  "IDS_FILE_DETAILS": "Details for '%s' extension",
+  "IDS_FILE_DETAILSADV": "Files with extension '%s' are of type '%s'. To change settings that affect all '%s' files, click Advanced.",
+  "IDS_FILE_TYPES": "File Types",
+  "IDS_COLUMN_EXTENSION": "Extensions",
+  "IDS_BYTES_FORMAT": "bytes",
+  "IDS_UNKNOWN_APP": "Unknown application",
+  "IDS_EXE_DESCRIPTION": "Description:",
+  "IDS_MENU_EMPTY": "(Empty)",
+  "IDS_OBJECTS": "%d Objects",
+  "IDS_OBJECTS_SELECTED": "%d Objects Selected",
+  "IDS_SEARCH_BROWSEITEM": "Browse...",
+  "IDS_RECYCLE_CLEANER_DISPLAYNAME": "Recycle Bin",
+  "IDS_RECYCLE_CLEANER_DESCRIPTION": "The Recycle Bin contains files you have deleted from your computer. These files are not permanently removed until you empty the Recycle Bin.",
+  "IDS_RECYCLE_CLEANER_BUTTON_TEXT": "&View Files",
+  "IDS_TITLE_MYCOMP": "My Computer",
+  "IDS_TITLE_MYNET": "My Network Places",
+  "IDS_TITLE_BIN_1": "Recycle Bin (full)",
+  "IDS_TITLE_BIN_0": "Recycle Bin (empty)",
+  "IDS_ADVANCED_FOLDER": "Files and Folders",
+  "IDS_ADVANCED_NET_CRAWLER": "Automatically search for network folders and printers",
+  "IDS_ADVANCED_FOLDER_SIZE_TIP": "Display file size information in folder tips",
+  "IDS_ADVANCED_FRIENDLY_TREE": "Display simple folder view in Explorer's Folders list",
+  "IDS_ADVANCED_WEB_VIEW_BARRICADE": "Display the contents of system folders",
+  "IDS_ADVANCED_SHOW_FULL_PATH_ADDRESS": "Display the full path in address bar",
+  "IDS_ADVANCED_SHOW_FULL_PATH": "Display the full path in the title bar",
+  "IDS_ADVANCED_DISABLE_THUMB_CACHE": "Do not cache thumbnails",
+  "IDS_ADVANCED_HIDDEN": "Hidden files and folders",
+  "IDS_ADVANCED_DONT_SHOW_HIDDEN": "Do not show hidden files and folders",
+  "IDS_ADVANCED_SHOW_HIDDEN": "Show hidden files and folders",
+  "IDS_ADVANCED_HIDE_FILE_EXT": "Hide extensions for known file types",
+  "IDS_ADVANCED_SUPER_HIDDEN": "Hide protected operating system files (Recommended)",
+  "IDS_ADVANCED_DESKTOP_PROCESS": "Launch folder windows in a separate process",
+  "IDS_ADVANCED_CLASSIC_VIEW_STATE": "Remember each folder's view settings",
+  "IDS_ADVANCED_PERSIST_BROWSERS": "Restore previous folder windows at logon",
+  "IDS_ADVANCED_CONTROL_PANEL_IN_MY_COMPUTER": "Show Control Panel in My Computer",
+  "IDS_ADVANCED_SHOW_COMP_COLOR": "Show encrypted or compressed NTFS files in color",
+  "IDS_ADVANCED_SHOW_INFO_TIP": "Show pop-up description for folder and desktop items",
+  "IDS_ADVANCED_DISPLAY_FAVORITES": "Display Favorites",
+  "IDS_ADVANCED_DISPLAY_LOG_OFF": "Display Log Off",
+  "IDS_ADVANCED_EXPAND_CONTROL_PANEL": "Expand Control Panel",
+  "IDS_ADVANCED_EXPAND_MY_DOCUMENTS": "Expand My Documents",
+  "IDS_ADVANCED_EXPAND_PRINTERS": "Expand Printers",
+  "IDS_ADVANCED_EXPAND_MY_PICTURES": "Expand My Pictures",
+  "IDS_ADVANCED_EXPAND_NET_CONNECTIONS": "Expand Network Connections",
+  "IDS_ADVANCED_DISPLAY_RUN": "Display Run",
+  "IDS_ADVANCED_DISPLAY_ADMINTOOLS": "Display Administrative Tools",
+  "IDS_ADVANCED_SMALL_START_MENU": "Show Small Icons in Start menu",
+  "IDS_VISEFFECT_DRAGFULL": "Show window contents while dragging",
+  "IDS_VISEFFECT_FONTSMOOTHING": "Smooth edges of screen fonts",
+  "IDS_VISEFFECT_LISTVIEWSHADOW": "Use drop shadows for icon labels on the desktop",
+  "IDS_NEWEXT_ADVANCED_LEFT": "<< Ad&vanced",
+  "IDS_NEWEXT_ADVANCED_RIGHT": "Ad&vanced >>",
+  "IDS_NEWEXT_NEW": "<New>",
+  "IDS_NEWEXT_SPECIFY_EXT": "You must specify an extension.",
+  "IDS_NEWEXT_ALREADY_ASSOC": "Extension %s is already associated with File Type %s. Do you want to unassociate %s with %s and create a new File Type for it?",
+  "IDS_NEWEXT_EXT_IN_USE": "Extension is in use",
+  "IDS_REMOVE_EXT": "If you remove a registered file name extension, you will not be able to open files with this extension by double-clicking their icons.\n\nAre you sure you want to remove this extension?",
+  "IDS_SPECIFY_ACTION": "You must specify an action.",
+  "IDS_INVALID_PROGRAM": "The specified program could not be found. Make sure the file name and path are correct.",
+  "IDS_REMOVE_ACTION": "Are you sure you want to remove this action?",
+  "IDS_ACTION_EXISTS": "The action '%s' is already registered for this file type. Please enter a different name and try again.",
+  "IDS_EXE_FILTER": "Programs*.exeAll Files*.*",
+  "IDS_EDITING_ACTION": "Editing action for type: ",
+  "IDS_NO_ICONS": "The file '%s' contains no icons.\n\nChoose an icon from the list or specify a different file.",
+  "IDS_FILE_NOT_FOUND": "The file '%s' was not found.",
+  "IDS_LINK_INVALID": "The item '%s' that this shortcut refers to has been changed or moved, so this shortcut will no longer work properly.",
+  "IDS_COPYTOMENU": "Copy to &folder...",
+  "IDS_COPYTOTITLE": "Select the place where you want to copy '%s'. Then click the Copy button.",
+  "IDS_COPYITEMS": "Copy Items",
+  "IDS_COPYBUTTON": "Copy",
+  "IDS_MOVETOMENU": "Mo&ve to folder...",
+  "IDS_MOVETOTITLE": "Select the place where you want to move '%s' to. Then click the Move button.",
+  "IDS_MOVEITEMS": "Move Items",
+  "IDS_MOVEBUTTON": "Move",
+  "IDS_SYSTEMFOLDER": "System Folder",
+  "IDS_LOG_OFF_DESC": "Closes your programs and ends your ReactOS session.",
+  "IDS_SWITCH_USER_DESC": "Lets another user log on while your programs and files remain open.\n\n(You can also switch users by pressing the Windows logo key + L.)",
+  "IDS_LOG_OFF_TITLE": "Log Off",
+  "IDS_SWITCH_USER_TITLE": "Switch User"
+ },
+ "menus": {
+  "MENU_001": [
+   {
+    "text": "Lar&ge Icons",
+    "id": "FCIDM_SHVIEW_BIGICON"
+   },
+   {
+    "text": "S&mall Icons",
+    "id": "FCIDM_SHVIEW_SMALLICON"
+   },
+   {
+    "text": "&List",
+    "id": "FCIDM_SHVIEW_LISTVIEW"
+   },
+   {
+    "text": "&Details",
+    "id": "FCIDM_SHVIEW_REPORTVIEW"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Arrange &Icons By",
+    "id": "FCIDM_SHVIEW_ARRANGE",
+    "items": [
+     {
+      "sep": true
+     },
+     {
+      "text": "&Auto Arrange",
+      "id": "FCIDM_SHVIEW_AUTOARRANGE"
+     },
+     {
+      "text": "Align to &Grid",
+      "id": "FCIDM_SHVIEW_ALIGNTOGRID"
+     }
+    ]
+   }
+  ],
+  "MENU_002": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&View",
+      "id": "FCIDM_SHVIEW_VIEW",
+      "items": [
+       {
+        "text": "Lar&ge Icons",
+        "id": "FCIDM_SHVIEW_BIGICON"
+       },
+       {
+        "text": "S&mall Icons",
+        "id": "FCIDM_SHVIEW_SMALLICON"
+       },
+       {
+        "text": "&List",
+        "id": "FCIDM_SHVIEW_LISTVIEW"
+       },
+       {
+        "text": "&Details",
+        "id": "FCIDM_SHVIEW_REPORTVIEW"
+       }
+      ]
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Arrange &Icons By",
+      "id": "FCIDM_SHVIEW_ARRANGE",
+      "items": [
+       {
+        "sep": true
+       },
+       {
+        "text": "&Auto Arrange",
+        "id": "FCIDM_SHVIEW_AUTOARRANGE"
+       },
+       {
+        "text": "Align to &Grid",
+        "id": "FCIDM_SHVIEW_ALIGNTOGRID"
+       }
+      ]
+     },
+     {
+      "text": "R&efresh",
+      "id": "FCIDM_SHVIEW_REFRESH"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Paste",
+      "id": "FCIDM_SHVIEW_INSERT"
+     },
+     {
+      "text": "Paste &shortcut",
+      "id": "FCIDM_SHVIEW_INSERTLINK"
+     }
+    ]
+   }
+  ],
+  "MENU_003": [
+   {
+    "text": "&Undo\tCtrl+Z",
+    "id": "FCIDM_SHVIEW_UNDO"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Cu&t\tCtrl+X",
+    "id": "FCIDM_SHVIEW_CUT"
+   },
+   {
+    "text": "&Copy\tCtrl+C",
+    "id": "FCIDM_SHVIEW_COPY"
+   },
+   {
+    "text": "&Paste\tCtrl+V",
+    "id": "FCIDM_SHVIEW_INSERT"
+   },
+   {
+    "text": "Paste &shortcut",
+    "id": "FCIDM_SHVIEW_INSERTLINK"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Copy to &folder...",
+    "id": "FCIDM_SHVIEW_COPYTO"
+   },
+   {
+    "text": "Mo&ve to folder...",
+    "id": "FCIDM_SHVIEW_MOVETO"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Select &All\tCtrl+A",
+    "id": "FCIDM_SHVIEW_SELECTALL"
+   },
+   {
+    "text": "&Invert Selection",
+    "id": "FCIDM_SHVIEW_INVERTSELECTION"
+   }
+  ],
+  "MENU_SHV_FILE": [
+   {
+    "text": "",
+    "items": [
+     {
+      "sep": true
+     },
+     {
+      "text": "Cu&t",
+      "id": "IDM_CUT"
+     },
+     {
+      "text": "&Copy",
+      "id": "IDM_COPY"
+     },
+     {
+      "text": "Paste",
+      "id": "IDM_INSERT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Create &Link",
+      "id": "IDM_CREATELINK"
+     },
+     {
+      "text": "&Delete",
+      "id": "IDM_DELETE"
+     },
+     {
+      "text": "&Rename",
+      "id": "IDM_RENAME"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Properties",
+      "id": "IDM_PROPERTIES"
+     }
+    ]
+   }
+  ],
+  "IDM_DRAGFILE": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Copy here",
+      "id": "IDM_COPYHERE"
+     },
+     {
+      "text": "&Move here",
+      "id": "IDM_MOVEHERE"
+     },
+     {
+      "text": "Create &shortcuts here",
+      "id": "IDM_LINKHERE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Cancel",
+      "id": "0"
+     }
+    ]
+   }
+  ],
+  "IDM_DVSELECT": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "Se&lect",
+      "id": "0"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_BROWSE_FOR_FOLDER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TITLE",
+     "rect": [
+      4,
+      4,
+      180,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_STATUS",
+     "rect": [
+      4,
+      25,
+      180,
+      12
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TREEVIEW",
+     "rect": [
+      4,
+      40,
+      180,
+      120
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      60,
+      175,
+      60,
+      15
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      125,
+      175,
+      60,
+      15
+     ]
+    }
+   ],
+   "size": [
+    188,
+    192
+   ],
+   "caption": "Browse for Folder",
+   "font": 8
+  },
+  "IDD_BROWSE_FOR_FOLDER_NEW": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TITLE",
+     "rect": [
+      10,
+      8,
+      198,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_STATUS",
+     "rect": [
+      10,
+      25,
+      198,
+      12
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_BROWSE_FOR_FOLDER_FOLDER_TEXT",
+     "rect": [
+      12,
+      38,
+      194,
+      14
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TREEVIEW",
+     "rect": [
+      12,
+      58,
+      194,
+      105
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Make New Folder",
+     "id": "IDC_BROWSE_FOR_FOLDER_NEW_FOLDER",
+     "rect": [
+      12,
+      174,
+      77,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      102,
+      174,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      156,
+      174,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    218,
+    196
+   ],
+   "caption": "Browse for Folder",
+   "font": 8
+  },
+  "IDD_YESTOALL_MSGBOX": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Yes",
+     "id": "IDYES",
+     "rect": [
+      34,
+      69,
+      53,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Yes to &all",
+     "id": "IDC_YESTOALL",
+     "rect": [
+      92,
+      69,
+      65,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&No",
+     "id": "IDNO",
+     "rect": [
+      162,
+      69,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      220,
+      69,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_YESTOALL_ICON",
+     "rect": [
+      10,
+      10,
+      16,
+      16
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_YESTOALL_MESSAGE",
+     "rect": [
+      40,
+      10,
+      238,
+      52
+     ]
+    }
+   ],
+   "size": [
+    280,
+    90
+   ],
+   "caption": "Message",
+   "font": 8
+  },
+  "IDD_ABOUT": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_ABOUT_ICON",
+     "rect": [
+      7,
+      55,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_APPNAME",
+     "rect": [
+      35,
+      55,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_VERSION",
+     "rect": [
+      35,
+      65,
+      250,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Copyright 1996-",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      75,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "COPYRIGHT_YEAR",
+     "id": "IDC_STATIC",
+     "rect": [
+      88,
+      75,
+      17,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": " ReactOS Team",
+     "id": "IDC_STATIC",
+     "rect": [
+      105,
+      75,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_OTHERSTUFF",
+     "rect": [
+      35,
+      90,
+      180,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This ReactOS version is registered to:",
+     "id": "IDC_ABOUT_REG_TO",
+     "rect": [
+      35,
+      115,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_REG_USERNAME",
+     "rect": [
+      45,
+      125,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_REG_ORGNAME",
+     "rect": [
+      45,
+      135,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      147,
+      235,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Installed physical memory:",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      152,
+      130,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_PHYSMEM",
+     "rect": [
+      167,
+      152,
+      88,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      220,
+      178,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "",
+     "id": "IDC_ABOUT_AUTHORS",
+     "rect": [
+      5,
+      178,
+      70,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    198
+   ],
+   "caption": "About %s",
+   "font": 8
+  },
+  "IDD_ABOUT_AUTHORS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "ReactOS was brought to you by:",
+     "id": "IDC_STATIC",
+     "rect": [
+      0,
+      0,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_ABOUT_AUTHORS_LISTBOX",
+     "rect": [
+      0,
+      10,
+      165,
+      75
+     ]
+    }
+   ],
+   "size": [
+    235,
+    85
+   ],
+   "font": 8
+  },
+  "IDD_RUN": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_RUNDLG_ICON",
+     "rect": [
+      7,
+      11,
+      18,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Type the name of a program, folder, document, or Internet resource, and ReactOS will open it for you.",
+     "id": "12289",
+     "rect": [
+      36,
+      11,
+      185,
+      18
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Open:",
+     "id": "12305",
+     "rect": [
+      7,
+      39,
+      24,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "text": "",
+     "id": "IDC_RUNDLG_EDITPATH",
+     "rect": [
+      36,
+      37,
+      184,
+      100
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      36,
+      70,
+      59,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      98,
+      70,
+      59,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Browse...",
+     "id": "12288",
+     "rect": [
+      160,
+      70,
+      59,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    95
+   ],
+   "caption": "Run",
+   "font": 8
+  },
+  "IDD_SHORTCUT_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_SHORTCUT_ICON",
+     "rect": [
+      8,
+      8,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_TEXT",
+     "rect": [
+      49,
+      10,
+      180,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      31,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Target type:",
+     "id": "IDC_SHORTCUT_TYPE",
+     "rect": [
+      8,
+      38,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_TYPE_EDIT",
+     "rect": [
+      79,
+      37,
+      150,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Target location:",
+     "id": "IDC_SHORTCUT_LOCATION",
+     "rect": [
+      8,
+      55,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_LOCATION_EDIT",
+     "rect": [
+      79,
+      53,
+      150,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Target:",
+     "id": "IDC_SHORTCUT_TARGET",
+     "rect": [
+      8,
+      71,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_TARGET_TEXT",
+     "rect": [
+      79,
+      69,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      88,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Start in:",
+     "id": "IDC_SHORTCUT_START_IN",
+     "rect": [
+      8,
+      98,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_START_IN_EDIT",
+     "rect": [
+      79,
+      96,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Shortcut &key:",
+     "id": "IDC_SHORTCUT_KEY",
+     "rect": [
+      8,
+      117,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "msctls_hotkey32",
+     "text": "",
+     "id": "IDC_SHORTCUT_KEY_HOTKEY",
+     "rect": [
+      79,
+      115,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Run:",
+     "id": "IDC_SHORTCUT_RUN",
+     "rect": [
+      8,
+      136,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SHORTCUT_RUN_COMBO",
+     "rect": [
+      79,
+      134,
+      150,
+      54
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "C&omment:",
+     "id": "IDC_SHORTCUT_COMMENT",
+     "rect": [
+      8,
+      154,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_COMMENT_EDIT",
+     "rect": [
+      79,
+      152,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Find Target...",
+     "id": "IDC_SHORTCUT_FIND",
+     "rect": [
+      9,
+      172,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Change Icon...",
+     "id": "IDC_SHORTCUT_CHANGE_ICON",
+     "rect": [
+      84,
+      172,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "A&dvanced...",
+     "id": "IDC_SHORTCUT_ADVANCED",
+     "rect": [
+      159,
+      172,
+      70,
+      14
+     ]
+    }
+   ],
+   "size": [
+    235,
+    215
+   ],
+   "caption": "Shortcut",
+   "font": 8
+  },
+  "IDD_SHORTCUT_EXTENDED_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_EXTENDED_PROPERTIES",
+     "id": "IDI_SHELL_EXTENDED_PROPERTIES",
+     "rect": [
+      5,
+      5,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Choose the advanced properties you want for this shortcut.",
+     "id": "-1",
+     "rect": [
+      5,
+      30,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Run with different credentials",
+     "id": "IDC_SHORTEX_RUN_DIFFERENT",
+     "rect": [
+      25,
+      50,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This option can allow you to run the this shortcut as another user, or continue as yourself while protecting your computer and data from unauthorized program activity.",
+     "id": "-1",
+     "rect": [
+      50,
+      60,
+      175,
+      40
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Run in separate memory space",
+     "id": "IDC_SHORTEX_RUN_SEPARATE",
+     "rect": [
+      25,
+      100,
+      150,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      63,
+      124,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      120,
+      124,
+      50,
+      15
+     ]
+    }
+   ],
+   "size": [
+    230,
+    150
+   ],
+   "caption": "Extended Properties",
+   "font": 8
+  },
+  "IDD_FOLDER_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14000",
+     "rect": [
+      16,
+      7,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      58,
+      9,
+      170,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Type:",
+     "id": "14004",
+     "rect": [
+      8,
+      40,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "text": "Folder",
+     "id": "14005",
+     "rect": [
+      58,
+      40,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      31,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Location:",
+     "id": "14008",
+     "rect": [
+      8,
+      56,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14009",
+     "rect": [
+      58,
+      56,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Size:",
+     "id": "14010",
+     "rect": [
+      8,
+      72,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14011",
+     "rect": [
+      58,
+      72,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Size on disk:",
+     "id": "140101",
+     "rect": [
+      8,
+      88,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14012",
+     "rect": [
+      58,
+      88,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Contains:",
+     "id": "14026",
+     "rect": [
+      8,
+      104,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14027",
+     "rect": [
+      58,
+      104,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      120,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Created:",
+     "id": "14014",
+     "rect": [
+      8,
+      128,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14015",
+     "rect": [
+      58,
+      128,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      144,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Attributes:",
+     "id": "14020",
+     "rect": [
+      8,
+      152,
+      46,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Read-only",
+     "id": "14021",
+     "rect": [
+      58,
+      151,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Hidden",
+     "id": "14022",
+     "rect": [
+      126,
+      151,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Archive",
+     "id": "14023",
+     "rect": [
+      181,
+      151,
+      59,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "A&dvanced...",
+     "id": "14028",
+     "rect": [
+      158,
+      170,
+      70,
+      14
+     ]
+    }
+   ],
+   "size": [
+    240,
+    205
+   ],
+   "caption": "General",
+   "font": 8
+  },
+  "IDD_FILE_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14000",
+     "rect": [
+      16,
+      7,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      58,
+      9,
+      170,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      29,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Type of file:",
+     "id": "14004",
+     "rect": [
+      8,
+      35,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "text": "File",
+     "id": "14005",
+     "rect": [
+      58,
+      35,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Opens with:",
+     "id": "14006",
+     "rect": [
+      8,
+      53,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14025",
+     "rect": [
+      58,
+      52,
+      11,
+      10
+     ],
+     "hidden": true
+    },
+    {
+     "cls": "button",
+     "text": "&Change...",
+     "id": "14024",
+     "rect": [
+      168,
+      50,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14007",
+     "rect": [
+      58,
+      53,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      68,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Location:",
+     "id": "14008",
+     "rect": [
+      8,
+      75,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14009",
+     "rect": [
+      58,
+      75,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Size:",
+     "id": "14010",
+     "rect": [
+      8,
+      91,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14011",
+     "rect": [
+      58,
+      91,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Size on disk:",
+     "id": "140112",
+     "rect": [
+      8,
+      107,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14012",
+     "rect": [
+      58,
+      107,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      123,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Created:",
+     "id": "14014",
+     "rect": [
+      8,
+      131,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14015",
+     "rect": [
+      58,
+      131,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Modified:",
+     "id": "14016",
+     "rect": [
+      8,
+      147,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14017",
+     "rect": [
+      58,
+      147,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Accessed:",
+     "id": "14018",
+     "rect": [
+      8,
+      163,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14019",
+     "rect": [
+      58,
+      163,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      179,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Attributes:",
+     "id": "14020",
+     "rect": [
+      8,
+      189,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Read-only",
+     "id": "14021",
+     "rect": [
+      58,
+      188,
+      67,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Hidden",
+     "id": "14022",
+     "rect": [
+      126,
+      188,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Archive",
+     "id": "14023",
+     "rect": [
+      181,
+      188,
+      49,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "A&dvanced...",
+     "id": "14028",
+     "rect": [
+      180,
+      185,
+      50,
+      15
+     ]
+    }
+   ],
+   "size": [
+    240,
+    205
+   ],
+   "caption": "General",
+   "font": 8
+  },
+  "IDD_FILE_VERSION": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "File version:",
+     "id": "14000",
+     "rect": [
+      10,
+      10,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      77,
+      10,
+      152,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Description:",
+     "id": "14002",
+     "rect": [
+      10,
+      27,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14003",
+     "rect": [
+      77,
+      27,
+      152,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Copyright:",
+     "id": "14004",
+     "rect": [
+      10,
+      46,
+      66,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14005",
+     "rect": [
+      77,
+      46,
+      152,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Other version information",
+     "id": "14006",
+     "rect": [
+      6,
+      70,
+      222,
+      115
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Item name:",
+     "id": "14007",
+     "rect": [
+      13,
+      82,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Value:",
+     "id": "14008",
+     "rect": [
+      112,
+      82,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "14009",
+     "rect": [
+      12,
+      94,
+      94,
+      83
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14010",
+     "rect": [
+      112,
+      93,
+      109,
+      83
+     ],
+     "multi": true
+    }
+   ],
+   "size": [
+    235,
+    215
+   ],
+   "caption": "Version",
+   "font": 8
+  },
+  "IDD_DRIVE_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14016",
+     "rect": [
+      10,
+      9,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14000",
+     "rect": [
+      40,
+      11,
+      190,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      32,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Type:",
+     "id": "-1",
+     "rect": [
+      8,
+      38,
+      95,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      110,
+      38,
+      120,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "File system:",
+     "id": "-1",
+     "rect": [
+      8,
+      51,
+      95,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14002",
+     "rect": [
+      110,
+      51,
+      120,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      64,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14013",
+     "rect": [
+      8,
+      69,
+      10,
+      10
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "static",
+     "text": "Used space:",
+     "id": "-1",
+     "rect": [
+      25,
+      69,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14003",
+     "rect": [
+      110,
+      69,
+      86,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14004",
+     "rect": [
+      197,
+      69,
+      33,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14014",
+     "rect": [
+      8,
+      82,
+      10,
+      10
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "static",
+     "text": "Free space:",
+     "id": "-1",
+     "rect": [
+      25,
+      82,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14005",
+     "rect": [
+      110,
+      82,
+      86,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14006",
+     "rect": [
+      197,
+      82,
+      33,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      97,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Capacity:",
+     "id": "-1",
+     "rect": [
+      25,
+      103,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14007",
+     "rect": [
+      110,
+      103,
+      86,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14008",
+     "rect": [
+      197,
+      103,
+      33,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14015",
+     "rect": [
+      70,
+      116,
+      100,
+      40
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Drive %c",
+     "id": "14009",
+     "rect": [
+      95,
+      162,
+      50,
+      10
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "button",
+     "text": "&Disk Cleanup",
+     "id": "14010",
+     "rect": [
+      160,
+      159,
+      70,
+      15
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      176,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Compress drive to save disk space",
+     "id": "14011",
+     "rect": [
+      8,
+      190,
+      222,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "Allow Indexing Service to index this disk for fast file searching",
+     "id": "14012",
+     "rect": [
+      8,
+      204,
+      222,
+      10
+     ],
+     "disabled": true
+    }
+   ],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "General",
+   "font": 8
+  },
+  "IDD_DRIVE_TOOLS": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Error-checking",
+     "id": "-1",
+     "rect": [
+      5,
+      5,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_TOOLS_CHKDSK",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      25,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This option will check the volume for errors.",
+     "id": "-1",
+     "rect": [
+      40,
+      25,
+      160,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Check Now...",
+     "id": "14000",
+     "rect": [
+      130,
+      45,
+      90,
+      15
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Defragmentation",
+     "id": "-1",
+     "rect": [
+      5,
+      65,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_TOOLS_DEFRAG",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      85,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This option will defragment files on the volume.",
+     "id": "-1",
+     "rect": [
+      40,
+      85,
+      160,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Defragment Now...",
+     "id": "14001",
+     "rect": [
+      130,
+      105,
+      90,
+      15
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Backup",
+     "id": "-1",
+     "rect": [
+      5,
+      130,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_TOOLS_BACKUP",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      150,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This option will back up files on the volume.",
+     "id": "-1",
+     "rect": [
+      40,
+      150,
+      160,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Backup Now...",
+     "id": "14002",
+     "rect": [
+      130,
+      170,
+      90,
+      15
+     ]
+    }
+   ],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "Tools",
+   "font": 8
+  },
+  "IDD_DRIVE_HARDWARE": {
+   "ctl": [],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "Hardware",
+   "font": 8
+  },
+  "IDD_RUN_AS": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_SECURITY",
+     "id": "-1",
+     "rect": [
+      7,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Which user account do you want to use to run this program?",
+     "id": "-1",
+     "rect": [
+      32,
+      12,
+      200,
+      16
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Current user %s",
+     "id": "IDC_RUNAS_CURRENT",
+     "rect": [
+      7,
+      35,
+      226,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Protect my computer and data from unauthorized program activity\n\nThis option can prevent computer viruses from harming your computer or personal data, but selecting it might cause the program to function improperly.",
+     "id": "IDC_RUNAS_SAFER",
+     "rect": [
+      18,
+      50,
+      210,
+      62
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "radio",
+     "text": "The &following user:",
+     "id": "IDC_RUNAS_OTHER",
+     "rect": [
+      7,
+      110,
+      226,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&User name:",
+     "id": "-1",
+     "rect": [
+      18,
+      124,
+      54,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_RUNAS_NAME",
+     "rect": [
+      75,
+      122,
+      134,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "...",
+     "id": "IDC_RUNAS_BROWSE",
+     "rect": [
+      213,
+      122,
+      20,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Password:",
+     "id": "-1",
+     "rect": [
+      18,
+      142,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_RUNAS_PWD",
+     "rect": [
+      75,
+      140,
+      134,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      129,
+      161,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      183,
+      161,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    240,
+    182
+   ],
+   "caption": "Run As",
+   "font": 8
+  },
+  "IDD_RECYCLE_BIN_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "14000",
+     "rect": [
+      10,
+      10,
+      220,
+      50
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Settings for selected location",
+     "id": "-1",
+     "rect": [
+      10,
+      72,
+      220,
+      70
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Custom size:",
+     "id": "14001",
+     "rect": [
+      20,
+      90,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14002",
+     "rect": [
+      116,
+      103,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "M&aximum size(MB):",
+     "id": "-1",
+     "rect": [
+      20,
+      105,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Do not move files to the &Recycle Bin. Remove files immediately when deleted.",
+     "id": "14003",
+     "rect": [
+      20,
+      117,
+      170,
+      20
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Display delete confirmation dialog",
+     "id": "14004",
+     "rect": [
+      20,
+      155,
+      140,
+      10
+     ]
+    }
+   ],
+   "size": [
+    240,
+    190
+   ],
+   "caption": "Recycle Bin Properties",
+   "font": 8
+  },
+  "IDD_OPEN_WITH": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_OPEN_WITH",
+     "id": "-1",
+     "rect": [
+      8,
+      12,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Choose the program you want to use to open this file:",
+     "id": "-1",
+     "rect": [
+      44,
+      12,
+      211,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "File:    ",
+     "id": "14001",
+     "rect": [
+      44,
+      25,
+      188,
+      20
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Programs",
+     "id": "-1",
+     "rect": [
+      7,
+      42,
+      249,
+      187
+     ]
+    },
+    {
+     "cls": "wc_treeview",
+     "text": "Programs",
+     "id": "14002",
+     "rect": [
+      16,
+      57,
+      230,
+      130
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Always use the selected program to open this kind of file",
+     "id": "14003",
+     "rect": [
+      16,
+      193,
+      232,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Browse...",
+     "id": "14004",
+     "rect": [
+      188,
+      207,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      150,
+      236,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      206,
+      236,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    256
+   ],
+   "caption": "Open With",
+   "font": 8
+  },
+  "IDD_FOLDER_OPTIONS_GENERAL": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Tasks",
+     "id": "-1",
+     "rect": [
+      7,
+      10,
+      249,
+      40
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDER_OPTIONS_TASKICON",
+     "rect": [
+      14,
+      20,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Show common tasks in &folders",
+     "id": "IDC_FOLDER_OPTIONS_COMMONTASKS",
+     "rect": [
+      40,
+      20,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Use ReactOS class&ic folders",
+     "id": "IDC_FOLDER_OPTIONS_CLASSICFOLDERS",
+     "rect": [
+      40,
+      32,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Browse folders",
+     "id": "-1",
+     "rect": [
+      7,
+      60,
+      249,
+      40
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDER_OPTIONS_FOLDERICON",
+     "rect": [
+      14,
+      70,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Open each folder in the sa&me window",
+     "id": "IDC_FOLDER_OPTIONS_SAMEWINDOW",
+     "rect": [
+      40,
+      70,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Open each folder in its own &window",
+     "id": "IDC_FOLDER_OPTIONS_OWNWINDOW",
+     "rect": [
+      40,
+      82,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Click items as follows",
+     "id": "-1",
+     "rect": [
+      7,
+      110,
+      249,
+      64
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDER_OPTIONS_CLICKICON",
+     "rect": [
+      14,
+      120,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Single-click to open an item (point to select)",
+     "id": "IDC_FOLDER_OPTIONS_SINGLECLICK",
+     "rect": [
+      40,
+      120,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Double-click to open an item (single-click to select)",
+     "id": "IDC_FOLDER_OPTIONS_DOUBLECLICK",
+     "rect": [
+      40,
+      156,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Underline icon titles consistent with my &browser",
+     "id": "IDC_FOLDER_OPTIONS_ULBROWSER",
+     "rect": [
+      50,
+      132,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Underline icon titles only when I &point at them",
+     "id": "IDC_FOLDER_OPTIONS_ULPOINT",
+     "rect": [
+      50,
+      144,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Restore Defaults",
+     "id": "IDC_FOLDER_OPTIONS_RESTORE",
+     "rect": [
+      167,
+      178,
+      90,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    220
+   ],
+   "caption": "General",
+   "font": 8
+  },
+  "IDD_FOLDER_OPTIONS_VIEW": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Folder views",
+     "id": "-1",
+     "rect": [
+      7,
+      10,
+      249,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_PROGRAMS_FOLDER2",
+     "id": "IDC_STATIC",
+     "rect": [
+      14,
+      20,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "You can apply the view (such as Details or Tiles) that you are using for this folder to all folders.",
+     "id": "-1",
+     "rect": [
+      40,
+      20,
+      213,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Apply to A&ll Folders",
+     "id": "IDC_VIEW_APPLY_TO_ALL",
+     "rect": [
+      15,
+      50,
+      115,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Reset All Folders",
+     "id": "IDC_VIEW_RESET_ALL",
+     "rect": [
+      135,
+      50,
+      115,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Advanced settings:",
+     "id": "-1",
+     "rect": [
+      7,
+      80,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "",
+     "id": "IDC_VIEW_TREEVIEW",
+     "rect": [
+      7,
+      90,
+      249,
+      111
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Restore &Defaults",
+     "id": "IDC_VIEW_RESTORE_DEFAULTS",
+     "rect": [
+      167,
+      204,
+      90,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    220
+   ],
+   "caption": "View",
+   "font": 8
+  },
+  "IDD_FOLDER_OPTIONS_FILETYPES": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Registered file &types:",
+     "id": "-1",
+     "rect": [
+      7,
+      10,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_FILETYPES_LISTVIEW",
+     "rect": [
+      7,
+      20,
+      249,
+      99
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&New",
+     "id": "IDC_FILETYPES_NEW",
+     "rect": [
+      140,
+      123,
+      55,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Delete",
+     "id": "IDC_FILETYPES_DELETE",
+     "rect": [
+      200,
+      123,
+      55,
+      14
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Details for '%s' extension",
+     "id": "IDC_FILETYPES_DETAILS_GROUPBOX",
+     "rect": [
+      7,
+      143,
+      249,
+      70
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Opens with:",
+     "id": "-1",
+     "rect": [
+      12,
+      153,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FILETYPES_ICON",
+     "rect": [
+      85,
+      153,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FILETYPES_APPNAME",
+     "rect": [
+      100,
+      153,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Change...",
+     "id": "IDC_FILETYPES_CHANGE",
+     "rect": [
+      200,
+      153,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FILETYPES_DESCRIPTION",
+     "rect": [
+      12,
+      168,
+      160,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Ad&vanced",
+     "id": "IDC_FILETYPES_ADVANCED",
+     "rect": [
+      200,
+      188,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    220
+   ],
+   "caption": "File Types",
+   "font": 8
+  },
+  "IDD_CONFIRM_FILE_REPLACE": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Yes",
+     "id": "IDYES",
+     "rect": [
+      20,
+      122,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Yes to &All",
+     "id": "12807",
+     "rect": [
+      85,
+      122,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&No",
+     "id": "IDNO",
+     "rect": [
+      150,
+      122,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      215,
+      122,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "146",
+     "id": "-1",
+     "rect": [
+      11,
+      10,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This folder already contains a file named '%2'.",
+     "id": "12291",
+     "rect": [
+      44,
+      10,
+      231,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This folder already contains a read-only file named '%2'.",
+     "id": "12292",
+     "rect": [
+      41,
+      10,
+      222,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This folder already contains a system file named '%2'.",
+     "id": "12293",
+     "rect": [
+      41,
+      10,
+      222,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Would you like to replace the existing file",
+     "id": "-1",
+     "rect": [
+      44,
+      35,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "(unknown date and size)",
+     "id": "12302",
+     "rect": [
+      79,
+      51,
+      198,
+      20
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "12300",
+     "rect": [
+      50,
+      49,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "with this one?",
+     "id": "-1",
+     "rect": [
+      44,
+      75,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "(unknown date and size)",
+     "id": "12303",
+     "rect": [
+      79,
+      91,
+      198,
+      20
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "12301",
+     "rect": [
+      50,
+      89,
+      21,
+      20
+     ]
+    }
+   ],
+   "size": [
+    282,
+    143
+   ],
+   "caption": "Confirm File Replace",
+   "font": 8
+  },
+  "IDD_LOG_OFF": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_LOGOFF",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      6,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Are you sure you want to log off?",
+     "id": "-1",
+     "rect": [
+      49,
+      15,
+      132,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Log Off",
+     "id": "IDOK",
+     "rect": [
+      49,
+      38,
+      43,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      99,
+      38,
+      43,
+      14
+     ]
+    }
+   ],
+   "size": [
+    188,
+    60
+   ],
+   "caption": "Log Off ReactOS",
+   "font": 8
+  },
+  "IDD_LOG_OFF_FANCY": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDB_DLG_BG",
+     "id": "IDC_STATIC",
+     "rect": [
+      0,
+      0,
+      208,
+      122
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "IDB_REACTOS_FLAG",
+     "id": "IDC_STATIC",
+     "rect": [
+      176,
+      1,
+      32,
+      26
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Switch User",
+     "id": "IDC_SWITCH_USER_BUTTON",
+     "rect": [
+      55,
+      46,
+      22,
+      20
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "&Log Off",
+     "id": "IDC_LOG_OFF_BUTTON",
+     "rect": [
+      132,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      162,
+      103,
+      40,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Log Off ReactOS",
+     "id": "IDC_LOG_OFF_TEXT_STATIC",
+     "rect": [
+      4,
+      7,
+      130,
+      19
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Switch User",
+     "id": "IDC_SWITCH_USER_STATIC",
+     "rect": [
+      41,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Log Off",
+     "id": "IDC_LOG_OFF_STATIC",
+     "rect": [
+      118,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    }
+   ],
+   "size": [
+    208,
+    122
+   ],
+   "font": 8
+  },
+  "IDD_DISCONNECT": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_DISCONN",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      6,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Are you sure you want to disconnect?",
+     "id": "-1",
+     "rect": [
+      49,
+      15,
+      131,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Disconnect",
+     "id": "IDOK",
+     "rect": [
+      47,
+      38,
+      47,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      99,
+      38,
+      47,
+      14
+     ]
+    }
+   ],
+   "size": [
+    188,
+    60
+   ],
+   "caption": "Disconnect ReactOS",
+   "font": 8
+  },
+  "IDD_AUTOPLAY1": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Select a content type, then choose an action for ReactOS to perform automatically when that type is used in this device:",
+     "id": "1000",
+     "rect": [
+      7,
+      7,
+      215,
+      20
+     ]
+    },
+    {
+     "cls": "comboboxex32",
+     "text": "",
+     "id": "1001",
+     "rect": [
+      7,
+      27,
+      212,
+      200
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Actions",
+     "id": "-1",
+     "rect": [
+      7,
+      45,
+      212,
+      146
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Select an action to &perform:",
+     "id": "1005",
+     "rect": [
+      14,
+      54,
+      202,
+      10
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1002",
+     "rect": [
+      22,
+      66,
+      192,
+      107
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Prompt me each time to &choose an action",
+     "id": "1006",
+     "rect": [
+      14,
+      177,
+      202,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Restore Defaults",
+     "id": "1008",
+     "rect": [
+      108,
+      197,
+      110,
+      14
+     ],
+     "disabled": true
+    }
+   ],
+   "size": [
+    227,
+    218
+   ],
+   "caption": "AutoPlay",
+   "font": 8
+  },
+  "IDD_MIXED_CONTENT1": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1000",
+     "rect": [
+      5,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This disk or device contains more than one type of content.",
+     "id": "1001",
+     "rect": [
+      32,
+      7,
+      191,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "What do you want ReactOS to do?",
+     "id": "1002",
+     "rect": [
+      32,
+      31,
+      188,
+      8
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1003",
+     "rect": [
+      32,
+      43,
+      188,
+      139
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      96,
+      186,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      186,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    207
+   ],
+   "caption": "Mixed Content",
+   "font": 8
+  },
+  "IDD_MIXED_CONTENT2": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1000",
+     "rect": [
+      5,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "ReactOS can perform the same action each time you insert a disk or connect a device with this kind of file:",
+     "id": "1001",
+     "rect": [
+      30,
+      7,
+      193,
+      20
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1005",
+     "rect": [
+      32,
+      27,
+      11,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "1006",
+     "rect": [
+      49,
+      28,
+      177,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "What do you want ReactOS to do?",
+     "id": "1002",
+     "rect": [
+      32,
+      41,
+      190,
+      8
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1003",
+     "rect": [
+      32,
+      55,
+      188,
+      112
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Always do the selected action.",
+     "id": "1004",
+     "rect": [
+      32,
+      171,
+      190,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      96,
+      185,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      185,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    206
+   ],
+   "caption": "Mixed Content",
+   "font": 8
+  },
+  "IDD_AUTOPLAY2": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1000",
+     "rect": [
+      5,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "ReactOS can perform the same action each time you connect this device.",
+     "id": "1001",
+     "rect": [
+      32,
+      7,
+      190,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&What do you want ReactOS to do?",
+     "id": "1002",
+     "rect": [
+      32,
+      31,
+      190,
+      8
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1003",
+     "rect": [
+      32,
+      43,
+      187,
+      96
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Always perform the selected action",
+     "id": "1004",
+     "rect": [
+      32,
+      143,
+      190,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      94,
+      160,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      159,
+      160,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    181
+   ],
+   "caption": "Autoplay",
+   "font": 8
+  },
+  "IDD_SHUTDOWN": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "8240",
+     "id": "-1",
+     "rect": [
+      6,
+      6,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "What do you want the computer to do?",
+     "id": "-1",
+     "rect": [
+      39,
+      7,
+      167,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "8224",
+     "rect": [
+      39,
+      20,
+      165,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Maintains your session, keeping the computer running on low power with data still in memory. The computer wakes up when you press a key or move the mouse.",
+     "id": "8225",
+     "rect": [
+      39,
+      40,
+      167,
+      37
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "1",
+     "rect": [
+      7,
+      82,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      75,
+      82,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Help",
+     "id": "IDHELP",
+     "rect": [
+      144,
+      82,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    211,
+    103
+   ],
+   "caption": "Shut Down ReactOS",
+   "font": 8
+  },
+  "IDD_FORMAT_DRIVE": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Start",
+     "id": "IDOK",
+     "rect": [
+      53,
+      198,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Close",
+     "id": "IDCANCEL",
+     "rect": [
+      118,
+      198,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ca&pacity:",
+     "id": "-1",
+     "rect": [
+      7,
+      6,
+      169,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "28673",
+     "rect": [
+      7,
+      17,
+      170,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&File system",
+     "id": "-1",
+     "rect": [
+      7,
+      35,
+      170,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "28677",
+     "rect": [
+      7,
+      46,
+      170,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "28678",
+     "rect": [
+      7,
+      181,
+      170,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Allocation unit size",
+     "id": "-1",
+     "rect": [
+      7,
+      64,
+      170,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "28680",
+     "rect": [
+      7,
+      75,
+      170,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Volume &label",
+     "id": "-1",
+     "rect": [
+      7,
+      93,
+      170,
+      9
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "28679",
+     "rect": [
+      7,
+      103,
+      170,
+      13
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Format &options",
+     "id": "4610",
+     "rect": [
+      7,
+      121,
+      170,
+      49
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Quick Format",
+     "id": "28674",
+     "rect": [
+      16,
+      135,
+      155,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Enable Compression",
+     "id": "28675",
+     "rect": [
+      16,
+      152,
+      155,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "30000",
+     "rect": [
+      7,
+      198,
+      15,
+      14
+     ]
+    }
+   ],
+   "size": [
+    184,
+    218
+   ],
+   "caption": "Format",
+   "font": 8
+  },
+  "IDD_CHECK_DISK": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "Start",
+     "id": "IDOK",
+     "rect": [
+      63,
+      95,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "group",
+     "text": "Check disk options",
+     "id": "-1",
+     "rect": [
+      7,
+      6,
+      179,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      128,
+      95,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Automatically fix file system errors",
+     "id": "14000",
+     "rect": [
+      12,
+      15,
+      155,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Scan for and attempt recovery of bad sectors",
+     "id": "14001",
+     "rect": [
+      12,
+      30,
+      165,
+      10
+     ]
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "14002",
+     "rect": [
+      7,
+      50,
+      179,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14003",
+     "rect": [
+      60,
+      80,
+      170,
+      10
+     ]
+    }
+   ],
+   "size": [
+    194,
+    115
+   ],
+   "caption": "Check Disk",
+   "font": 8
+  },
+  "IDD_PICK_ICON": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Look for icons in this file:",
+     "id": "-1",
+     "rect": [
+      7,
+      7,
+      179,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDIT_PATH",
+     "rect": [
+      7,
+      17,
+      123,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Browse...",
+     "id": "IDC_BUTTON_PATH",
+     "rect": [
+      135,
+      17,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select an icon from the list below:",
+     "id": "-1",
+     "rect": [
+      7,
+      36,
+      179,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_PICKICON_LIST",
+     "rect": [
+      7,
+      47,
+      181,
+      122
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      81,
+      179,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      135,
+      179,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    193,
+    200
+   ],
+   "caption": "Change Icon",
+   "font": 8
+  },
+  "IDD_NOOPEN": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_SYSTEM_FILE",
+     "id": "IDI_SHELL_SYSTEM_FILE",
+     "rect": [
+      5,
+      5,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This file could either be used by the operating system or by\n\\\nanother application. Modifying this file might damage your\n\\\nsystem or make it less functional.\n\n\\\nAre you sure you want to open this file?",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      5,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Yes",
+     "id": "IDYES",
+     "rect": [
+      125,
+      55,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "No",
+     "id": "IDNO",
+     "rect": [
+      180,
+      55,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    240,
+    75
+   ],
+   "caption": "Caution",
+   "font": 8
+  },
+  "IDD_NEWEXTENSION": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&File Extension:",
+     "id": "-1",
+     "rect": [
+      10,
+      10,
+      85,
+      14
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_NEWEXT_EDIT",
+     "rect": [
+      105,
+      8,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "<< Ad&vanced",
+     "id": "IDC_NEWEXT_ADVANCED",
+     "rect": [
+      185,
+      8,
+      65,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Associated File Type:",
+     "id": "IDC_NEWEXT_ASSOC",
+     "rect": [
+      10,
+      34,
+      85,
+      14
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_NEWEXT_COMBOBOX",
+     "rect": [
+      105,
+      32,
+      145,
+      120
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      125,
+      55,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      190,
+      55,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    260,
+    75
+   ],
+   "caption": "Create New Extension",
+   "font": 8
+  },
+  "IDD_EDITTYPE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_EDITTYPE_ICON",
+     "rect": [
+      5,
+      8,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDITTYPE_TEXT",
+     "rect": [
+      30,
+      10,
+      115,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Change &Icon...",
+     "id": "IDC_EDITTYPE_CHANGE_ICON",
+     "rect": [
+      150,
+      10,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Actions:",
+     "id": "-1",
+     "rect": [
+      5,
+      37,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_EDITTYPE_LISTBOX",
+     "rect": [
+      5,
+      50,
+      140,
+      60
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&New...",
+     "id": "IDC_EDITTYPE_NEW",
+     "rect": [
+      150,
+      50,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Edit...",
+     "id": "IDC_EDITTYPE_EDIT_BUTTON",
+     "rect": [
+      150,
+      65,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Remove",
+     "id": "IDC_EDITTYPE_REMOVE",
+     "rect": [
+      150,
+      80,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Set Default",
+     "id": "IDC_EDITTYPE_SET_DEFAULT",
+     "rect": [
+      150,
+      95,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Confirm &open after download",
+     "id": "IDC_EDITTYPE_CONFIRM_OPEN",
+     "rect": [
+      5,
+      115,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Al&ways show extension",
+     "id": "IDC_EDITTYPE_SHOW_EXT",
+     "rect": [
+      5,
+      130,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Browse in same window",
+     "id": "IDC_EDITTYPE_SAME_WINDOW",
+     "rect": [
+      5,
+      145,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      95,
+      170,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      170,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    190
+   ],
+   "caption": "Edit File Type",
+   "font": 8
+  },
+  "IDD_ACTION": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Action:",
+     "id": "-1",
+     "rect": [
+      5,
+      7,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ACTION_ACTION",
+     "rect": [
+      5,
+      20,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "App&lication used to perform action:",
+     "id": "-1",
+     "rect": [
+      5,
+      42,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ACTION_APP",
+     "rect": [
+      5,
+      55,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "B&rowse...",
+     "id": "IDC_ACTION_BROWSE",
+     "rect": [
+      160,
+      60,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Use DDE",
+     "id": "IDC_ACTION_USE_DDE",
+     "rect": [
+      10,
+      75,
+      103,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      160,
+      20,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      40,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    95
+   ],
+   "caption": "New Action",
+   "font": 8
+  },
+  "IDD_FOLDER_CUSTOMIZE": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "What kind of folder do you want?",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      5,
+      230,
+      65
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Use this &folder type as a template:",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      20,
+      210,
+      12
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_FOLDERCUST_COMBOBOX",
+     "rect": [
+      15,
+      35,
+      210,
+      300
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "Also apply this template to all &subfolders",
+     "id": "IDC_FOLDERCUST_CHECKBOX",
+     "rect": [
+      15,
+      50,
+      210,
+      15
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Folder pictures",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      75,
+      230,
+      85
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "For Thumbnails view, you can put a picture on this folder to remind you of the contents.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      87,
+      115,
+      33
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Choose &Picture...",
+     "id": "IDC_FOLDERCUST_CHOOSE_PIC",
+     "rect": [
+      15,
+      120,
+      115,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Restore Default",
+     "id": "IDC_FOLDERCUST_RESTORE_DEFAULTS",
+     "rect": [
+      15,
+      139,
+      115,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Preview:",
+     "id": "IDC_STATIC",
+     "rect": [
+      139,
+      85,
+      81,
+      11
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDERCUST_PREVIEW_BITMAP",
+     "rect": [
+      150,
+      100,
+      60,
+      60
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Folder icons",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      165,
+      230,
+      50
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "For all views except Thumbnails, you can change the standard \"folder\" icon to another icon.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      175,
+      210,
+      25
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "0",
+     "id": "IDC_FOLDERCUST_ICON",
+     "rect": [
+      175,
+      194,
+      32,
+      30
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Change &Icon...",
+     "id": "IDC_FOLDERCUST_CHANGE_ICON",
+     "rect": [
+      15,
+      195,
+      75,
+      15
+     ]
+    }
+   ],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "Customize",
+   "font": 8
+  },
+  "IDD_LINK_PROBLEM": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "0",
+     "id": "IDC_LINK_PROBLEM_ICON",
+     "rect": [
+      5,
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "The item '%s' that this shortcut refers to has been changed or moved, so this shortcut will no longer work properly.",
+     "id": "IDC_LINK_PROBLEM_LABEL1",
+     "rect": [
+      35,
+      5,
+      210,
+      35
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nearest match based on name, type, size, and date:",
+     "id": "IDC_LINK_PROBLEM_LABEL2",
+     "rect": [
+      35,
+      45,
+      210,
+      35
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Do you want to fix this shortcut to point to this target or do you just want to delete it?",
+     "id": "-1",
+     "rect": [
+      35,
+      85,
+      210,
+      30
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Fix it",
+     "id": "IDOK",
+     "rect": [
+      55,
+      120,
+      60,
+      15
+     ],
+     "disabled": true,
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Delete it",
+     "id": "IDYES",
+     "rect": [
+      120,
+      120,
+      60,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      185,
+      120,
+      60,
+      15
+     ]
+    }
+   ],
+   "size": [
+    250,
+    140
+   ],
+   "caption": "Problem with Shortcut",
+   "font": 8
+  }
+ }
+}

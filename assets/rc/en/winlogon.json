@@ -1,0 +1,190 @@
+{
+ "strings": {
+  "IDS_PREPARENETWORKCONNECTIONS": "Preparing network connections...",
+  "IDS_APPLYINGCOMPUTERSETTINGS": "Applying computer settings...",
+  "IDS_RUNNINGSTARTUPSCRIPTS": "Running startup scripts...",
+  "IDS_RUNNINGSHUTDOWNSCRIPTS": "Running shutdown scripts...",
+  "IDS_APPLYINGYOURPERSONALSETTINGS": "Applying your personal settings...",
+  "IDS_RUNNINGLOGOFFSCRIPTS": "Running logoff scripts...",
+  "IDS_RUNNINGLOGONSCRIPTS": "Running logon scripts...",
+  "IDS_LOADINGYOURPERSONALSETTINGS": "Loading your personal settings...",
+  "IDS_CLOSINGNETWORKCONNECTIONS": "Closing network connections...",
+  "IDS_REACTOSISRESTARTING": "Restarting...",
+  "IDS_REACTOSISSHUTTINGDOWN": "Shutting down...",
+  "IDS_PREPARETOSTANDBY": "Preparing to Standby...",
+  "IDS_PREPARETOHIBERNATE": "Preparing to Hibernate...",
+  "IDS_SAVEYOURSETTINGS": "Saving your settings...",
+  "IDS_REACTOSISSTARTINGUP": "ReactOS is starting up...",
+  "IDS_LOGGINGOFF": "Logging off...",
+  "IDS_TIMEOUTSHORTFORMAT": "%02d:%02d:%02d",
+  "IDS_TIMEOUTLONGFORMAT": "%d days",
+  "IDS_FAILEDACTIVATEUSERSHELL": "Winlogon failed to activate user shell!"
+ },
+ "menus": {},
+ "dialogs": {
+  "IDD_SHUTDOWNCOMPUTER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "It is now safe to turn off your computer.",
+     "id": "IDC_SHUTDOWNCOMPUTER",
+     "rect": [
+      31,
+      13,
+      132,
+      8
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_WINLOGON",
+     "id": "IDC_SHTDOWNICON",
+     "rect": [
+      6,
+      7,
+      18,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Restart",
+     "id": "IDC_BTNSHTDOWNCOMPUTER",
+     "rect": [
+      62,
+      32,
+      40,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    164,
+    52
+   ],
+   "caption": "Shutdown Computer",
+   "font": 8
+  },
+  "IDD_GINALOADFAILED": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "The Logon User Interface DLL %s failed to load.",
+     "id": "IDC_GINALOADFAILED",
+     "rect": [
+      39,
+      16,
+      156,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Contact your system administrator to replace the DLL, or restore the original DLL.",
+     "id": "IDC_GINALOADFAILEDCONTACT",
+     "rect": [
+      39,
+      53,
+      151,
+      25
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Restart",
+     "id": "IDOK",
+     "rect": [
+      80,
+      91,
+      68,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    231,
+    119
+   ],
+   "caption": "User Interface Failure",
+   "font": 8
+  },
+  "IDD_SYSSHUTDOWN": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_WARNING",
+     "id": "IDC_SYSSHUTDOWNICON",
+     "rect": [
+      6,
+      7,
+      18,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "A system shutdown has been initiated. Please save all your work and terminate your session. All unsaved work will be lost when the system shuts down.",
+     "id": "IDC_STATIC",
+     "rect": [
+      38,
+      7,
+      135,
+      40
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "The system shuts down in:",
+     "id": "IDC_STATIC",
+     "rect": [
+      38,
+      50,
+      90,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "00:00:00",
+     "id": "IDC_SYSSHUTDOWNTIMELEFT",
+     "rect": [
+      132,
+      50,
+      41,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Message:",
+     "id": "IDC_STATIC",
+     "rect": [
+      38,
+      65,
+      135,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SYSSHUTDOWNMESSAGE",
+     "rect": [
+      34,
+      75,
+      139,
+      58
+     ],
+     "multi": true
+    }
+   ],
+   "size": [
+    180,
+    140
+   ],
+   "caption": "System Shutdown",
+   "font": 8
+  }
+ }
+}

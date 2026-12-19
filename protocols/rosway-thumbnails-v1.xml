@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="rosway_thumbnails_v1">
+  <interface name="rosway_thumbnails_v1" version="1">
+    <description summary="scaled images of toplevel windows for the RosWay shell">
+      Renders a window, with its decorations and also when it is minimized,
+      into a shared memory image. Used by the Flip 3D window switcher.
+    </description>
+    <request name="destroy" type="destructor"/>
+    <request name="capture">
+      <description summary="render one window">
+        The toplevel is the id of a zwlr_foreign_toplevel_handle_v1 object
+        of the same client. The image keeps the
+        aspect ratio, fits in max_width x max_height and is never enlarged.
+        Answered with either thumbnail or failed with the same serial.
+      </description>
+      <arg name="toplevel" type="uint" summary="object id of the handle"/>
+      <arg name="serial" type="uint"/>
+      <arg name="max_width" type="uint"/>
+      <arg name="max_height" type="uint"/>
+    </request>
+    <event name="thumbnail">
+      <description summary="ARGB8888 image, premultiplied alpha"/>
+      <arg name="serial" type="uint"/>
+      <arg name="fd" type="fd"/>
+      <arg name="width" type="uint"/>
+      <arg name="height" type="uint"/>
+      <arg name="stride" type="uint"/>
+    </event>
+    <event name="failed">
+      <arg name="serial" type="uint"/>
+    </event>
+  </interface>
+</protocol>

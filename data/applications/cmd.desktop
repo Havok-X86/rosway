@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Wiersz poleceń
+Name=Command Prompt
+Name[pl]=Wiersz poleceń
 Exec=cmd
 Icon=/usr/share/rosway/icons/48/shell3.png
 Categories=System;

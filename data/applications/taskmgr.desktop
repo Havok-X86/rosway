@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Menedżer zadań
+Name=Task Manager
+Name[pl]=Menedżer zadań
 Exec=taskmgr
 Icon=/usr/share/rosway/icons/48/taskmgr.png
 Categories=System;

@@ -1,0 +1,1117 @@
+{
+ "strings": {
+  "IDS_START": "Start",
+  "IDS_PROPERTIES": "P&roperties",
+  "IDS_OPEN_ALL_USERS": "O&pen All Users",
+  "IDS_EXPLORE_ALL_USERS": "E&xplore All Users",
+  "IDS_STARTUP_ERROR": "The system cannot start explorer because the registry is corrupted or unavailable.",
+  "IDS_TASKBAR_STARTMENU_PROP_CAPTION": "Taskbar and Start Menu",
+  "IDS_RESTORE_ALL": "&Show Open Windows",
+  "IDS_TRAYWND_UNDO_CASCADE": "&Undo Cascade",
+  "IDS_TRAYWND_UNDO_TILE": "&Undo Tile",
+  "IDS_TRAYDESKBTN_TOOLTIP": "Show Desktop/Windows"
+ },
+ "menus": {
+  "IDM_TRAYWND": [
+   {
+    "text": "",
+    "items": [
+     {
+      "sep": true
+     },
+     {
+      "text": "&Adjust Date/Time",
+      "id": "ID_SHELL_CMD_ADJUST_DAT"
+     },
+     {
+      "text": "&Customize Notifications...",
+      "id": "ID_SHELL_CMD_CUST_NOTIF"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Ca&scade Windows",
+      "id": "ID_SHELL_CMD_CASCADE_WND"
+     },
+     {
+      "text": "Tile Windows &Horizontally",
+      "id": "ID_SHELL_CMD_TILE_WND_H"
+     },
+     {
+      "text": "Tile Windows V&ertically",
+      "id": "ID_SHELL_CMD_TILE_WND_V"
+     },
+     {
+      "text": "&Show the Desktop",
+      "id": "ID_SHELL_CMD_SHOW_DESKTOP"
+     },
+     {
+      "text": "&Undo",
+      "id": "ID_SHELL_CMD_UNDO_ACTION"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Tas&k Manager",
+      "id": "ID_SHELL_CMD_OPEN_TASKMGR"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Lock the Taskbar",
+      "id": "ID_LOCKTASKBAR"
+     },
+     {
+      "text": "P&roperties",
+      "id": "ID_SHELL_CMD_PROPERTIES"
+     }
+    ]
+   }
+  ],
+  "IDM_STARTMENU": [
+   {
+    "text": "",
+    "items": [
+     {
+      "sep": true
+     },
+     {
+      "text": "&Programs",
+      "id": "IDM_PROGRAMS",
+      "items": [
+       {
+        "text": "(Empty)",
+        "id": "-1"
+       }
+      ]
+     },
+     {
+      "text": "F&avorites",
+      "id": "IDM_FAVORITES",
+      "items": [
+       {
+        "text": "(Empty)",
+        "id": "-1"
+       }
+      ]
+     },
+     {
+      "text": "&Documents",
+      "id": "IDM_DOCUMENTS",
+      "items": [
+       {
+        "text": "(Empty)",
+        "id": "-1"
+       }
+      ]
+     },
+     {
+      "text": "&Settings",
+      "id": "IDM_SETTINGS",
+      "items": [
+       {
+        "text": "&Control Panel",
+        "id": "IDM_CONTROLPANEL"
+       },
+       {
+        "sep": true
+       },
+       {
+        "text": "&Security...",
+        "id": "IDM_SECURITY"
+       },
+       {
+        "text": "&Network Connections",
+        "id": "IDM_NETWORKCONNECTIONS"
+       },
+       {
+        "text": "&Printers and Faxes",
+        "id": "IDM_PRINTERSANDFAXES"
+       },
+       {
+        "text": "&Taskbar and Start Menu",
+        "id": "IDM_TASKBARANDSTARTMENU"
+       }
+      ]
+     },
+     {
+      "text": "Sear&ch",
+      "id": "IDM_SEARCH"
+     },
+     {
+      "text": "&Help and Support",
+      "id": "IDM_HELPANDSUPPORT"
+     },
+     {
+      "text": "&Run...",
+      "id": "IDM_RUN"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "S&ynchronize",
+      "id": "IDM_SYNCHRONIZE"
+     },
+     {
+      "text": "&Log Off %s...",
+      "id": "IDM_LOGOFF"
+     },
+     {
+      "text": "D&isconnect...",
+      "id": "IDM_DISCONNECT"
+     },
+     {
+      "text": "Undock Comput&er",
+      "id": "IDM_UNDOCKCOMPUTER"
+     },
+     {
+      "text": "Sh&ut Down...",
+      "id": "IDM_SHUTDOWN"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_TASKBARPROP_TASKBAR": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Taskbar appearance",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      6,
+      240,
+      120
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TASKBARPROP_TASKBARBITMAP",
+     "rect": [
+      12,
+      18,
+      229,
+      24
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "check",
+     "text": "&Lock the taskbar",
+     "id": "IDC_TASKBARPROP_LOCK",
+     "rect": [
+      13,
+      45,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "A&uto-hide the taskbar",
+     "id": "IDC_TASKBARPROP_HIDE",
+     "rect": [
+      13,
+      58,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Keep the &taskbar on top of other windows",
+     "id": "IDC_TASKBARPROP_ONTOP",
+     "rect": [
+      13,
+      71,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Group similar taskbar buttons",
+     "id": "IDC_TASKBARPROP_GROUP",
+     "rect": [
+      13,
+      84,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Show &Quick Launch",
+     "id": "IDC_TASKBARPROP_SHOWQL",
+     "rect": [
+      13,
+      97,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "U&se small icons",
+     "id": "IDC_TASKBARPROP_SMALLICONS",
+     "rect": [
+      13,
+      110,
+      200,
+      10
+     ]
+    }
+   ],
+   "size": [
+    252,
+    218
+   ],
+   "caption": "Taskbar",
+   "font": 8
+  },
+  "IDD_TASKBARPROP_STARTMENU": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TASKBARPROP_STARTMENU_BITMAP",
+     "rect": [
+      7,
+      7,
+      183,
+      108
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "radio",
+     "text": "&Start menu",
+     "id": "IDC_TASKBARPROP_STARTMENU",
+     "rect": [
+      7,
+      135,
+      105,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This menu style gives you easy access to your folders, favorite programs, and search.",
+     "id": "IDC_TASKBARPROP_STARTMENUMODERNTEXT",
+     "rect": [
+      20,
+      145,
+      150,
+      24
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Customize...",
+     "id": "IDC_TASKBARPROP_STARTMENUCUST",
+     "rect": [
+      192,
+      132,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Classic Start &menu",
+     "id": "IDC_TASKBARPROP_STARTMENUCLASSIC",
+     "rect": [
+      7,
+      175,
+      105,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This menu style gives you the classic look and functionality",
+     "id": "IDC_TASKBARPROP_STARTMENUCLASSICTEXT",
+     "rect": [
+      20,
+      185,
+      150,
+      24
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Customize...",
+     "id": "IDC_TASKBARPROP_STARTMENUCLASSICCUST",
+     "rect": [
+      192,
+      172,
+      53,
+      14
+     ]
+    }
+   ],
+   "size": [
+    252,
+    218
+   ],
+   "caption": "Start Menu",
+   "font": 8
+  },
+  "IDD_TASKBARPROP_NOTIFY": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TASKBARPROP_NOTIFICATIONBITMAP",
+     "rect": [
+      12,
+      6,
+      229,
+      24
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "group",
+     "text": "Icons",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      36,
+      240,
+      56
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "You can keep the notification area uncluttered by hiding icons that you have not clicked recently.",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      48,
+      223,
+      16
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Hide inactive icons",
+     "id": "IDC_TASKBARPROP_HIDEICONS",
+     "rect": [
+      13,
+      70,
+      125,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Customize...",
+     "id": "IDC_TASKBARPROP_ICONCUST",
+     "rect": [
+      188,
+      70,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "System icons",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      99,
+      240,
+      56
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select which system icons to always show.",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      113,
+      223,
+      8
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Cloc&k",
+     "id": "IDC_TASKBARPROP_CLOCK",
+     "rect": [
+      13,
+      127,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Show seconds",
+     "id": "IDC_TASKBARPROP_SECONDS",
+     "rect": [
+      120,
+      127,
+      80,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "&Desktop",
+     "id": "IDC_TASKBARPROP_DESKTOP",
+     "rect": [
+      13,
+      140,
+      80,
+      10
+     ]
+    }
+   ],
+   "size": [
+    252,
+    218
+   ],
+   "caption": "Notification Area",
+   "font": 8
+  },
+  "IDD_NOTIFICATIONS_CUSTOMIZE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "ReactOS displays icons for active and urgent notifications, and hides inactive ones. You can change this behavior for items in the list below.",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      6,
+      220,
+      30
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select an item, then choose its notification behavior:",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      40,
+      220,
+      10
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_NOTIFICATION_LIST",
+     "rect": [
+      6,
+      50,
+      220,
+      128
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_NOTIFICATION_BEHAVIOUR",
+     "rect": [
+      103,
+      178,
+      78,
+      200
+     ],
+     "hidden": true,
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Restore Defaults",
+     "id": "IDC_TASKBARPROP_NOTIREST",
+     "rect": [
+      164,
+      188,
+      62,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      122,
+      220,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      176,
+      220,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    232,
+    240
+   ],
+   "caption": "Customize Notifications",
+   "font": 8
+  },
+  "IDD_CLASSICSTART_CUSTOMIZE": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Start menu",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      7,
+      218,
+      114
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_STARTMENU2",
+     "id": "IDC_STATIC",
+     "rect": [
+      19,
+      17,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "You can customize your Start menu by adding or removing items.",
+     "id": "IDC_STATIC",
+     "rect": [
+      48,
+      17,
+      108,
+      39
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "A&dd...",
+     "id": "IDC_CLASSICSTART_ADD",
+     "rect": [
+      162,
+      18,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Remove...",
+     "id": "IDC_CLASSICSTART_REMOVE",
+     "rect": [
+      162,
+      33,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Ad&vanced",
+     "id": "IDC_CLASSICSTART_ADVANCED",
+     "rect": [
+      162,
+      49,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Sort",
+     "id": "IDC_CLASSICSTART_SORT",
+     "rect": [
+      162,
+      65,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_RECYCLEBIN",
+     "id": "IDC_STATIC",
+     "rect": [
+      20,
+      85,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "To remove records of recently accessed documents, programs, and Web sites, click Clear.",
+     "id": "IDC_STATIC",
+     "rect": [
+      49,
+      85,
+      108,
+      33
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Clear",
+     "id": "IDC_CLASSICSTART_CLEAR",
+     "rect": [
+      162,
+      94,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Advanced S&tart menu options:",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      129,
+      150,
+      8
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "StartMenuSe&ttings",
+     "id": "IDC_CLASSICSTART_SETTINGS",
+     "rect": [
+      8,
+      139,
+      218,
+      72
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      122,
+      220,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      176,
+      220,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    232,
+    240
+   ],
+   "caption": "Customize Classic Start Menu",
+   "font": 8
+  },
+  "IDD_FILENAME_WARNING": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Ignore",
+     "id": "IDIGNORE",
+     "rect": [
+      215,
+      60,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Rename",
+     "id": "IDC_FILE_RENAME",
+     "rect": [
+      159,
+      60,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      51,
+      258,
+      1
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Don't perform this check at startup",
+     "id": "IDC_NOTCHECK",
+     "rect": [
+      7,
+      62,
+      139,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "32515",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "There is a file or folder on your computer called %s which could cause certain applications to not function correctly.  Renaming it to %s would solve this problem.  Would you like to rename it now?",
+     "id": "IDC_STATIC",
+     "rect": [
+      34,
+      7,
+      224,
+      37
+     ]
+    }
+   ],
+   "size": [
+    272,
+    81
+   ],
+   "caption": "File Name Warning",
+   "font": 8
+  },
+  "IDD_MODERNSTART_ADVANCED": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Start menu settings ",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      238,
+      42
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Open submenus when I pause on them with my mouse",
+     "id": "IDC_AUTOOPEN",
+     "rect": [
+      14,
+      21,
+      224,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Highlight &newly installed programs",
+     "id": "IDC_HIGHLIGHT",
+     "rect": [
+      14,
+      35,
+      224,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Start &menu items:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      53,
+      238,
+      8
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "StartMenuSe&ttings",
+     "id": "IDC_ITEMS",
+     "rect": [
+      7,
+      63,
+      238,
+      67
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "group",
+     "text": "Recent documents ",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      133,
+      238,
+      56
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select this option to provide quick access to the documents you opened most recently.  Clearing this list does not delete the documents.",
+     "id": "IDC_STATIC",
+     "rect": [
+      14,
+      144,
+      224,
+      21
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "List my most &recently opened documents",
+     "id": "IDC_RECENTLY",
+     "rect": [
+      14,
+      168,
+      147,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Clear List",
+     "id": "IDC_CLEAR",
+     "rect": [
+      182,
+      168,
+      55,
+      14
+     ]
+    }
+   ],
+   "size": [
+    251,
+    198
+   ],
+   "caption": "Advanced",
+   "font": 8
+  },
+  "IDD_MODERNSTART_GENERAL": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Select an icon size for programs ",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      238,
+      37
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDC_LARGEICON",
+     "id": "17",
+     "rect": [
+      18,
+      20,
+      20,
+      "SS_CENTERIMAGE"
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDC_SMALLICON",
+     "id": "151",
+     "rect": [
+      18,
+      20,
+      20,
+      "SS_CENTERIMAGE"
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Large icons",
+     "id": "IDC_CHOOSELARGE",
+     "rect": [
+      43,
+      25,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Small icons",
+     "id": "IDC_CHOOSESMALL",
+     "rect": [
+      177,
+      25,
+      51,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Programs ",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      49,
+      238,
+      70
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "The Start menu contains shortcuts to the programs you use most often.  Clearing the list of shortcuts does not delete the programs.",
+     "id": "IDC_STATIC",
+     "rect": [
+      14,
+      63,
+      224,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Number of programs on Start menu:",
+     "id": "IDC_STATIC",
+     "rect": [
+      14,
+      86,
+      112,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_NUMBEROFPROGRAMS",
+     "rect": [
+      133,
+      84,
+      27,
+      12
+     ]
+    },
+    {
+     "cls": "updown",
+     "text": "",
+     "id": "IDC_NUMBERUPDOWN",
+     "rect": [
+      160,
+      84,
+      11,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Clear List",
+     "id": "IDC_CLEARLIST",
+     "rect": [
+      182,
+      98,
+      57,
+      14
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Show on Start menu ",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      126,
+      238,
+      63
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Internet:",
+     "id": "IDC_SHOWINTERNET",
+     "rect": [
+      14,
+      140,
+      42,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_INTERNETDEFAULTAPP",
+     "rect": [
+      98,
+      138,
+      140,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "&E-mail:",
+     "id": "IDC_SHOWEMAIL",
+     "rect": [
+      14,
+      157,
+      37,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_EMAILDEFAULTAPP",
+     "rect": [
+      98,
+      155,
+      140,
+      200
+     ],
+     "fixed": true
+    }
+   ],
+   "size": [
+    251,
+    198
+   ],
+   "caption": "General",
+   "font": 8
+  }
+ }
+}

@@ -158,7 +158,8 @@ def module(name, d):
     # puste lub brakujące polskie wpisy uzupełnia wersja angielska
     strings = {**en.strings, **{k: v for k, v in pl.strings.items() if v}}
     data = {'strings': strings, 'menus': {**en.menus, **pl.menus}, 'dialogs': {**en.dialogs, **pl.dialogs}}
-    (out / 'rc').mkdir(parents=True, exist_ok=True)
+    (out / 'rc/en').mkdir(parents=True, exist_ok=True)   # wersja angielska: oryginalne en-US z ReactOS
+    (out / 'rc/en' / f'{name}.json').write_text(json.dumps({'strings': en.strings, 'menus': en.menus, 'dialogs': en.dialogs}, ensure_ascii=False, indent=1))
     (out / 'rc' / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f'  {name}: {len(strings)} tekstów, {len(data["menus"])} menu, {len(data["dialogs"])} okien')
 
@@ -167,7 +168,7 @@ for n, d in {'explorer': 'base/shell/explorer', 'shell32': 'dll/win32/shell32', 
              'calc': 'base/applications/calc', 'notepad': 'base/applications/notepad', 'mspaint': 'base/applications/mspaint',
              'taskmgr': 'base/applications/taskmgr', 'winmine': 'base/applications/games/winmine',
              'charmap': 'base/applications/charmap', 'desk': 'dll/cpl/desk', 'sndvol32': 'base/applications/sndvol32',
-             'msgina': 'dll/win32/msgina', 'winlogon': 'base/system/winlogon', 'powercfg': 'dll/cpl/powercfg', 'shimgvw': 'dll/win32/shimgvw'}.items():
+             'msgina': 'dll/win32/msgina', 'winlogon': 'base/system/winlogon', 'powercfg': 'dll/cpl/powercfg', 'shimgvw': 'dll/win32/shimgvw', 'syssetup': 'dll/win32/syssetup'}.items():
     module(n, src / d)
 
 # ------------------------------------------------------------------- ikony
@@ -203,6 +204,7 @@ for p in (src / 'dll/win32/shell32/res/icons').glob('*.ico'): icon(p, f'shell{p.
 for p in (src / 'base/shell/explorer/res/ico').glob('*.ico'): icon(p, f'explorer{p.stem}'); n += 1
 icon(src / 'dll/win32/msgina/resources/109.ico', 'msgina109'); n += 1   # klawiatura z okna powitalnego
 icon(src / 'dll/win32/msgina/resources/115.ico', 'msgina115'); n += 1   # kłódka: komputer zablokowany
+for i in range(1, 6): icon(src / f'dll/win32/syssetup/resources/{i}.ico', f'syssetup_{i}'); n += 1   # kreator
 icon(src / 'dll/win32/shimgvw/res/main.ico', 'shimgvw'); n += 1
 for f in ('left', 'right'): icon(APPS / f'sndvol32/resources/speaker_{f}.ico', f'sndvol32_{f}'); n += 1   # balans w mikserze
 for f in ('ac', 'dc', 'acdc', 'screen'): icon(src / f'dll/cpl/powercfg/resources/{f}.ico', f'powercfg_{f}'); n += 1   # Opcje zasilania
@@ -230,6 +232,7 @@ for x in range(im.width):
 im.save(B / 'start.png')
 keyed(src / 'dll/cpl/desk/resources/monitor.bmp', B / 'monitor.png')
 for p in sorted((src / 'dll/win32/shell32/res/bitmaps').glob('*.bmp')): keyed(p, B / f'shell{p.stem}.png')
+for f in ('header', 'watermark', 'thmclassic', 'thmlautus', 'thmlunar', 'thmmizu'): keyed(src / f'dll/win32/syssetup/resources/{f}.bmp', B / f'syssetup_{f}.png', None)
 for p in (src / 'dll/win32/shimgvw/res').glob('*.bmp'): keyed(p, B / f'shimgvw_{p.stem}.png', (255, 255, 255))   # przeglądarka obrazów
 for p in (src / 'base/shell/explorer/res/bmp').glob('1[45]*.bmp'): keyed(p, B / f'explorer{p.stem}.png', None)
 for f in ('reactos', 'line'): keyed(src / f'dll/win32/msgina/resources/{f}.bmp', B / f'msgina{f}.png', None)   # ekran logowania
@@ -335,8 +338,8 @@ def classic_frame(n, c):
         'window.button.hover.bg.corner-radius: 0', 'window.label.text.justify: left',
         f'menu.items.bg.color: {c[4]}', f'menu.items.text.color: {c[7]}', f'menu.items.active.bg.color: {c[13]}', f'menu.items.active.text.color: {c[14]}', 'menu.border.width: 1', f'menu.border.color: {c[21]}',
         f'osd.bg.color: {c[15]}', f'osd.border.color: {c[21]}', 'osd.border.width: 1', f'osd.label.text.color: {c[18]}', f'snapping.overlay.region.bg.color: {c[13]}40', f'snapping.overlay.edge.bg.color: {c[13]}40',
-        f'window.active.title.bg.color: {c[2]}', f'window.active.border.color: {c[10]}', f'window.active.label.text.color: {c[9]}',
-        f'window.inactive.title.bg.color: {c[3]}', f'window.inactive.border.color: {c[11]}', f'window.inactive.label.text.color: {c[19]}']) + '\n')
+        f'window.active.title.bg.color: {c[2]}', 'window.active.title.bg: Gradient Horizontal', f'window.active.title.bg.colorTo: {c[27]}', f'window.active.border.color: {c[10]}', f'window.active.label.text.color: {c[9]}',
+        f'window.inactive.title.bg.color: {c[3]}', 'window.inactive.title.bg: Gradient Horizontal', f'window.inactive.title.bg.colorTo: {c[28]}', f'window.inactive.border.color: {c[11]}', f'window.inactive.label.text.color: {c[19]}']) + '\n')
     for fn in ('iconify', 'max', 'max_toggled', 'close'):
         im = Image.new('RGBA', (18, 18), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x, y, X, Y = 1, 2, 16, 15
         d.rectangle((x, y, X, Y), c[15]); d.line((x, Y, x, y, X, y), c[20]); d.line((x, Y, X, Y, X, y), c[21]); d.line((x + 1, Y - 1, X - 1, Y - 1, X - 1, y + 1), c[16]); k = c[18]

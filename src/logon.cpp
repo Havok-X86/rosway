@@ -16,16 +16,16 @@ public:
     QJsonObject call(const QJsonObject &o) {
         QByteArray b = QJsonDocument(o).toJson(QJsonDocument::Compact); quint32 n = b.size();
         s.write(reinterpret_cast<const char *>(&n), 4); s.write(b); s.flush();
-        if (!need(4)) return {{"type", "error"}, {"description", "brak odpowiedzi usługi logowania"}};
+        if (!need(4)) return {{"type", "error"}, {"description", TR("brak odpowiedzi usługi logowania")}};
         quint32 m; s.read(reinterpret_cast<char *>(&m), 4);
-        if (!need(m)) return {{"type", "error"}, {"description", "przerwana odpowiedź usługi logowania"}};
+        if (!need(m)) return {{"type", "error"}, {"description", TR("przerwana odpowiedź usługi logowania")}};
         return QJsonDocument::fromJson(s.read(m)).object();
     }
 };
 
 // true: sesja zaakceptowana, greeter ma się zakończyć
 bool authenticate(const QString &user, const QString &pw, QString &err) {
-    Greetd g; if (!g.open()) { err = "Brak połączenia z usługą logowania (greetd)."; return false; }
+    Greetd g; if (!g.open()) { err = TR("Brak połączenia z usługą logowania (greetd)."); return false; }
     QJsonObject r = g.call({{"type", "create_session"}, {"username", user}});
     for (int i = 0; i < 6 && r["type"] == "auth_message"; i++) {
         QString t = r["auth_message_type"].toString();
@@ -84,7 +84,7 @@ public:
         banner(*this);
         for (auto l : findChildren<QLabel *>()) {
             if (l->size() == QSize(32, 32)) l->setPixmap(icon("msgina109").pixmap(32));
-            if (l->text().contains("Ctrl-Alt-Del")) l->setText("Naciśnij dowolny klawisz, aby rozpocząć.");
+            if (l->text().contains("Ctrl-Alt-Del")) l->setText(TR("Naciśnij dowolny klawisz, aby rozpocząć."));
         }
         setFocusPolicy(Qt::StrongFocus);
     }
@@ -99,7 +99,7 @@ public:
 }
 
 int logonMain() {
-    QWidget bg; bg.setWindowTitle("Logowanie"); QPalette pal; pal.setColor(QPalette::Window, logonBackground()); bg.setPalette(pal); bg.setAutoFillBackground(true);
+    QWidget bg; bg.setWindowTitle(TR("Logowanie")); QPalette pal; pal.setColor(QPalette::Window, logonBackground()); bg.setPalette(pal); bg.setAutoFillBackground(true);
     bg.winId(); auto ls = LW::get(bg.windowHandle()); ls->setLayer(LW::LayerBackground); ls->setScope("logon-background");
     ls->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); ls->setExclusiveZone(-1); ls->setKeyboardInteractivity(LW::KeyboardInteractivityNone);
     bg.show();

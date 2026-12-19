@@ -1,0 +1,816 @@
+{
+ "strings": {
+  "IDS_SNDVOL32": "Volume Control",
+  "IDS_NOMIXERDEVICES": "There are no active mixer devices available! The application will now exit.",
+  "IDS_SELECT": "&Select",
+  "IDS_ADVANCED_CONTROLS": "Advanced Controls for %s",
+  "IDS_OTHER_CONTROLS1": "&1  %s",
+  "IDS_OTHER_CONTROLS2": "&2  %s"
+ },
+ "menus": {
+  "IDM_MAINMENU": [
+   {
+    "text": "O&ptions",
+    "items": [
+     {
+      "text": "P&roperties",
+      "id": "IDM_PROPERTIES"
+     },
+     {
+      "text": "&Advanced Controls",
+      "id": "IDM_ADVANCED_CONTROLS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "E&xit",
+      "id": "IDM_EXIT"
+     }
+    ]
+   },
+   {
+    "text": "&Help",
+    "items": [
+     {
+      "text": "&Help Topics",
+      "id": "IDM_HELP_TOPICS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&About Volume Control",
+      "id": "IDM_ABOUT"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_PREFERENCES": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Mixer device:",
+     "id": "-1",
+     "rect": [
+      7,
+      8,
+      48,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_MIXERDEVICE",
+     "rect": [
+      55,
+      8,
+      162,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "group",
+     "text": "Adjust volume for:",
+     "id": "-1",
+     "rect": [
+      7,
+      25,
+      211,
+      77
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Playback",
+     "id": "IDC_PLAYBACK",
+     "rect": [
+      13,
+      43,
+      47,
+      8
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Recording",
+     "id": "IDC_RECORDING",
+     "rect": [
+      13,
+      61,
+      47,
+      8
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Other:",
+     "id": "IDC_OTHER",
+     "rect": [
+      13,
+      80,
+      42,
+      8
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_LINE",
+     "rect": [
+      55,
+      80,
+      155,
+      50
+     ],
+     "disabled": true,
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Show the following volume controls:",
+     "id": "IDC_LABELCONTROLS",
+     "rect": [
+      7,
+      109,
+      162,
+      8
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_CONTROLS",
+     "rect": [
+      7,
+      122,
+      211,
+      96
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      114,
+      226,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      168,
+      226,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    224,
+    250
+   ],
+   "caption": "Properties",
+   "font": 8
+  },
+  "IDD_NORMAL_MASTER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Master",
+     "id": "IDC_LINE_NAME",
+     "rect": [
+      4,
+      7,
+      78,
+      8
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      4,
+      19,
+      82,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Balance",
+     "id": "-1",
+     "rect": [
+      4,
+      25,
+      80,
+      8
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_HORZ",
+     "rect": [
+      25,
+      35,
+      40,
+      17
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SPEAKER_RIGHT",
+     "id": "-1",
+     "rect": [
+      14,
+      38,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SPEAKER_LEFT",
+     "id": "-1",
+     "rect": [
+      66,
+      38,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Volume",
+     "id": "-1",
+     "rect": [
+      4,
+      58,
+      80,
+      8
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_VERT",
+     "rect": [
+      32,
+      67,
+      30,
+      56
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Mute",
+     "id": "IDC_LINE_SWITCH",
+     "rect": [
+      4,
+      123,
+      55,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Advanced",
+     "id": "IDC_LINE_ADVANCED",
+     "rect": [
+      4,
+      138,
+      80,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_LINE_SEP",
+     "rect": [
+      90,
+      1,
+      1,
+      137
+     ]
+    }
+   ],
+   "size": [
+    90,
+    138
+   ],
+   "font": 8
+  },
+  "IDD_NORMAL_LINE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Line",
+     "id": "IDC_LINE_NAME",
+     "rect": [
+      4,
+      7,
+      60,
+      8
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      4,
+      19,
+      72,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Balance",
+     "id": "-1",
+     "rect": [
+      4,
+      25,
+      60,
+      8
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_HORZ",
+     "rect": [
+      15,
+      35,
+      40,
+      17
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SPEAKER_RIGHT",
+     "id": "-1",
+     "rect": [
+      4,
+      38,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SPEAKER_LEFT",
+     "id": "-1",
+     "rect": [
+      56,
+      38,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Volume",
+     "id": "-1",
+     "rect": [
+      4,
+      58,
+      60,
+      8
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_VERT",
+     "rect": [
+      20,
+      67,
+      30,
+      56
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Mute",
+     "id": "IDC_LINE_SWITCH",
+     "rect": [
+      4,
+      123,
+      55,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Advanced",
+     "id": "IDC_LINE_ADVANCED",
+     "rect": [
+      7,
+      138,
+      55,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_LINE_SEP",
+     "rect": [
+      70,
+      25,
+      1,
+      113
+     ]
+    }
+   ],
+   "size": [
+    70,
+    138
+   ],
+   "font": 8
+  },
+  "IDD_SMALL_MASTER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Master",
+     "id": "IDC_LINE_NAME",
+     "rect": [
+      3,
+      3,
+      39,
+      8
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_HORZ",
+     "rect": [
+      2,
+      12,
+      39,
+      18
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_VERT",
+     "rect": [
+      8,
+      30,
+      30,
+      50
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Mute",
+     "id": "IDC_LINE_SWITCH",
+     "rect": [
+      1,
+      85,
+      44,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_LINE_SEP",
+     "rect": [
+      45,
+      1,
+      1,
+      100
+     ]
+    }
+   ],
+   "size": [
+    45,
+    100
+   ],
+   "font": 8
+  },
+  "IDD_SMALL_LINE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Line",
+     "id": "IDC_LINE_NAME",
+     "rect": [
+      3,
+      3,
+      39,
+      8
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_HORZ",
+     "rect": [
+      2,
+      12,
+      39,
+      18
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_VERT",
+     "rect": [
+      8,
+      30,
+      30,
+      50
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Mute",
+     "id": "IDC_LINE_SWITCH",
+     "rect": [
+      1,
+      85,
+      41,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_LINE_SEP",
+     "rect": [
+      42,
+      1,
+      1,
+      100
+     ]
+    }
+   ],
+   "size": [
+    42,
+    100
+   ],
+   "font": 8
+  },
+  "IDD_TRAY_MASTER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Volume",
+     "id": "-1",
+     "rect": [
+      0,
+      4,
+      50,
+      8
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_LINE_SLIDER_VERT",
+     "rect": [
+      16,
+      15,
+      20,
+      50
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Mute",
+     "id": "IDC_LINE_SWITCH",
+     "rect": [
+      4,
+      70,
+      44,
+      8
+     ]
+    }
+   ],
+   "size": [
+    50,
+    80
+   ],
+   "font": 8
+  },
+  "IDD_ADVANCED": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_MAINAPP",
+     "id": "-1",
+     "rect": [
+      7,
+      7,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "These settings can be used to make fine adjustments to your audio.",
+     "id": "-1",
+     "rect": [
+      44,
+      7,
+      200,
+      32
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Tone Controls",
+     "id": "IDC_ADV_TONE_CONTROLS",
+     "rect": [
+      7,
+      33,
+      240,
+      80
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "These settings control how the tone of your audio sounds.",
+     "id": "-1",
+     "rect": [
+      17,
+      48,
+      200,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Bass:",
+     "id": "-1",
+     "rect": [
+      17,
+      62,
+      50,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Low",
+     "id": "IDC_ADV_BASS_LOW",
+     "rect": [
+      77,
+      62,
+      20,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "High",
+     "id": "IDC_ADV_BASS_HIGH",
+     "rect": [
+      182,
+      62,
+      20,
+      8
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_ADV_BASS_SLIDER",
+     "rect": [
+      97,
+      62,
+      80,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Treble:",
+     "id": "-1",
+     "rect": [
+      17,
+      90,
+      50,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Low",
+     "id": "IDC_ADV_TREBLE_LOW",
+     "rect": [
+      77,
+      90,
+      20,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "High",
+     "id": "IDC_ADV_TREBLE_HIGH",
+     "rect": [
+      182,
+      90,
+      20,
+      8
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_ADV_TREBLE_SLIDER",
+     "rect": [
+      97,
+      90,
+      80,
+      20
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Other Controls",
+     "id": "IDC_ADV_OTHER_CONTROLS",
+     "rect": [
+      7,
+      119,
+      240,
+      66
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "These settings make other changes to how your audio sounds. See your hardware documentation for details.",
+     "id": "IDC_ADV_OTHER_TEXT",
+     "rect": [
+      17,
+      135,
+      220,
+      28
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&1 ",
+     "id": "IDC_ADV_OTHER_CHECK1",
+     "rect": [
+      17,
+      159,
+      220,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&2 ",
+     "id": "IDC_ADV_OTHER_CHECK2",
+     "rect": [
+      17,
+      174,
+      220,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Close",
+     "id": "IDOK",
+     "rect": [
+      197,
+      120,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    255,
+    140
+   ],
+   "caption": "Advanced Controls for Volume Control",
+   "font": 8
+  }
+ }
+}

@@ -1,6 +1,8 @@
 # RosWay
 
-Pulpit w stylu ReactOS na Waylandzie: pasek zadań, menu Start, Eksplorator, Panel sterowania, Notatnik, Paint, Saper i inne. Działa na kompozytorze [labwc](https://github.com/labwc/labwc), napisany w C++ i Qt 6. Instaluje się jako dodatkowa sesja obok GNOME, KDE czy innego pulpitu. Interfejs jest po polsku.
+Pulpit w stylu ReactOS na Waylandzie: pasek zadań, menu Start, Eksplorator, Panel sterowania, Notatnik, Paint, Saper i inne. Działa na kompozytorze [labwc](https://github.com/labwc/labwc), napisany w C++ i Qt 6. Instaluje się jako dodatkowa sesja obok GNOME, KDE czy innego pulpitu. Interfejs jest po polsku albo po angielsku.
+
+*RosWay is a ReactOS-style desktop for Wayland (labwc, C++, Qt 6). The interface is available in Polish and English: pick the language on the first page of the setup wizard, or later in Control Panel → Setup Wizard.*
 
 To nie jest ReactOS ani Wine: programy Windows (.exe) nie działają. Projekt nie jest związany z zespołem ReactOS.
 
@@ -13,11 +15,11 @@ To nie jest ReactOS ani Wine: programy Windows (.exe) nie działają. Projekt ni
 Pobierz z [Releases](../../releases) plik dla swojego systemu i w katalogu, w którym leży, wpisz:
 
 ```bash
-sudo apt install ./rosway_1.1_debian13_amd64.deb
+sudo apt install ./rosway_1.2_debian13_amd64.deb
 ```
 
 ```bash
-sudo apt install ./rosway_1.1_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_1.2_ubuntu26.04_amd64.deb
 ```
 
 Wyloguj się i na ekranie logowania wybierz sesję „RosWay”. Każda paczka pasuje tylko do swojego wydania, bo korzysta z prywatnego API tej wersji Qt. Jeśli po aktualizacji Qt apt chce usunąć RosWay, użyj kompilacji ze źródeł.
@@ -52,9 +54,23 @@ Paczka .deb: `sudo apt remove rosway`. Instalacja ze źródeł:
 ./odinstaluj.sh
 ```
 
+## Pierwsze uruchomienie
+
+Kreator w stylu instalatora ReactOS pyta o język okien, język programów, układ klawiatury, strefę czasową i zegar oraz motyw. Na ten czas pulpit, pasek zadań i okna znikają, a potem wracają. Kreator można otworzyć ponownie z Panelu sterowania.
+
+## Pulpit
+
+- **Pasek zadań** może być na dole, na górze, z lewej albo z prawej: prawy przycisk na pasku → Położenie paska, albo przeciągnięcie odblokowanego paska.
+- **Alt+Tab** ma okno z ReactOS albo tryb **Flip 3D** jak w Windows 7, z żywymi podglądami okien ustawionymi w perspektywie. Włącza się go w Ekran → Wygląd → Efekty. Wymaga labwc z łatką RosWay (paczka dla Ubuntu 26.04 albo `tools/build-labwc.sh`); bez niej zostaje zwykłe okno.
+- **Panel sterowania** otwiera się w Eksploratorze.
+
+## Aktualizacje
+
+Panel sterowania → **Aktualizacje automatyczne** sprawdza nowe wersje RosWay na GitHubie i nowe pakiety w apt. Raz na dobę RosWay sprawdza je sam i pokazuje powiadomienie. Nic nie instaluje się bez zgody i hasła administratora, a pobrany plik musi zgadzać się z sumą SHA-256.
+
 ## Dyski i obrazy
 
-- **Mój komputer** pokazuje podłączone dyski, także niezamontowane. Dwuklik montuje dysk i go otwiera, a przy zaszyfrowanym (LUKS) najpierw pyta o hasło. Odmontowanie i bezpieczne odłączenie są w menu pod prawym przyciskiem. Obrazy snap, partycje `/boot` i EFI są ukryte.
+- **Mój komputer** pokazuje podłączone dyski, także niezamontowane. Dwuklik montuje dysk i go otwiera, a przy zaszyfrowanym (LUKS) najpierw pyta o hasło. Odmontowanie i bezpieczne odłączenie są w menu pod prawym przyciskiem. Dyski wymienne montują się same po podłączeniu (można to wyłączyć w menu dysku), a hasło dysku można zapisać w bazie kluczy chronionej hasłem logowania. Kliknięcie pustego napędu CD wysuwa tackę. Obrazy snap, partycje `/boot` i EFI są ukryte.
 - **Przeglądarka obrazów i faksów** (`shimgvw`) otwiera się po dwukliku na obrazie: następny i poprzedni z folderu, powiększanie (Ctrl+kółko), obracanie, pokaz slajdów (F11), drukowanie.
 
 ## Gdy coś nie działa
@@ -66,7 +82,8 @@ Paczka .deb: `sudo apt remove rosway`. Instalacja ze źródeł:
 
 - `src/` – powłoka i programy (jeden plik wykonywalny `rosway`)
 - `assets/` – motywy, ikony, kursory, dźwięki, czcionki i teksty okien z ReactOS oraz motywy paska zadań z RetroBar
-- `data/` – konfiguracja labwc, sesja, PAM, skróty, łatka animacji okien
+- `data/` – konfiguracja labwc, sesja, PAM, skróty, łatka labwc (animacje okien, gradient tytułu, podglądy okien)
+- `assets/lang/` i `assets/rc/en/` – wersja angielska; `tools/teksty.py brak` pokazuje teksty bez tłumaczenia
 - `mcp/` – serwer MCP do zmian na żywo z Claude Code
 - `tools/` – wyciąganie zasobów z ReactOS i RetroBar, budowanie labwc, pakowanie
 

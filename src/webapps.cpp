@@ -15,20 +15,20 @@
 #include <QVBoxLayout>
 
 namespace {
-struct WebApp { const char *id, *name, *generic, *url, *icon, *match; };
+struct WebApp { const char *id; QString name, generic; const char *url, *icon, *match; };
 // match: fragmenty tytułu okna (bez wielkości liter), sprawdzane w tej kolejności
 const QList<WebApp> &apps() {
     static const QList<WebApp> l = {
-        {"home", "Microsoft 365", "Strona główna Microsoft 365", "https://m365.cloud.microsoft/", "applications-office", ""},
-        {"word", "Word", "Edytor tekstu Microsoft Word", "https://word.cloud.microsoft/", "x-office-document", ".docx|.doc |word"},
-        {"excel", "Excel", "Arkusz kalkulacyjny Microsoft Excel", "https://excel.cloud.microsoft/", "x-office-spreadsheet", ".xlsx|.xls |.csv|excel"},
-        {"powerpoint", "PowerPoint", "Prezentacje Microsoft PowerPoint", "https://powerpoint.cloud.microsoft/", "x-office-presentation", ".pptx|.ppt |powerpoint"},
-        {"calendar", "Kalendarz", "Kalendarz Outlook", "https://outlook.office.com/calendar/", "office-calendar", "kalendarz|calendar"},
-        {"outlook", "Outlook", "Poczta Outlook", "https://outlook.office.com/mail/", "internet-mail", "outlook|poczta|mail"},
-        {"onenote", "OneNote", "Notatki Microsoft OneNote", "https://onenote.cloud.microsoft/", "accessories-text-editor", "onenote"},
+        {"home", "Microsoft 365", TR("Strona główna Microsoft 365"), "https://m365.cloud.microsoft/", "applications-office", ""},
+        {"word", "Word", TR("Edytor tekstu Microsoft Word"), "https://word.cloud.microsoft/", "x-office-document", ".docx|.doc |word"},
+        {"excel", "Excel", TR("Arkusz kalkulacyjny Microsoft Excel"), "https://excel.cloud.microsoft/", "x-office-spreadsheet", ".xlsx|.xls |.csv|excel"},
+        {"powerpoint", "PowerPoint", TR("Prezentacje Microsoft PowerPoint"), "https://powerpoint.cloud.microsoft/", "x-office-presentation", ".pptx|.ppt |powerpoint"},
+        {"calendar", TR("Kalendarz"), TR("Kalendarz Outlook"), "https://outlook.office.com/calendar/", "office-calendar", "kalendarz|calendar"},
+        {"outlook", "Outlook", TR("Poczta Outlook"), "https://outlook.office.com/mail/", "internet-mail", "outlook|poczta|mail"},
+        {"onenote", "OneNote", TR("Notatki Microsoft OneNote"), "https://onenote.cloud.microsoft/", "accessories-text-editor", "onenote"},
         {"teams", "Teams", "Microsoft Teams", "https://teams.microsoft.com/", "system-users", "teams"},
-        {"onedrive", "OneDrive", "Pliki w OneDrive", "https://www.microsoft365.com/launch/onedrive", "folder-remote", "onedrive"},
-        {"todo", "To Do", "Zadania Microsoft To Do", "https://to-do.office.com/tasks/", "org.gnome.Todo", "to do"},
+        {"onedrive", "OneDrive", TR("Pliki w OneDrive"), "https://www.microsoft365.com/launch/onedrive", "folder-remote", "onedrive"},
+        {"todo", "To Do", TR("Zadania Microsoft To Do"), "https://to-do.office.com/tasks/", "org.gnome.Todo", "to do"},
     };
     return l;
 }
@@ -56,20 +56,20 @@ void webAppsDialog() {
     auto v = new QVBoxLayout(&d); v->setContentsMargins(11, 11, 11, 11);
     QString br = browser();
     auto info = new QLabel(br.isEmpty()
-        ? "Do programów Microsoft 365 potrzebna jest przeglądarka oparta na Chromium (Brave, Chromium, Google Chrome albo Microsoft Edge)."
-        : QString("Wybrane programy Microsoft 365 działają w osobnych oknach przeglądarki %1, bez pasków przeglądarki, "
+        ? TR("Do programów Microsoft 365 potrzebna jest przeglądarka oparta na Chromium (Brave, Chromium, Google Chrome albo Microsoft Edge).")
+        : QString(TR("Wybrane programy Microsoft 365 działają w osobnych oknach przeglądarki %1, bez pasków przeglądarki, "
                   "i pojawiają się w menu Start (Programy → Biuro). Wszystkie korzystają z jednego profilu, "
-                  "więc logujesz się tylko raz.").arg(QFileInfo(br).fileName()));
+                  "więc logujesz się tylko raz.")).arg(QFileInfo(br).fileName()));
     info->setWordWrap(true); info->setFixedWidth(360); v->addWidget(info);
-    auto g = new QGroupBox("Programy"); auto gl = new QVBoxLayout(g); v->addWidget(g);
+    auto g = new QGroupBox(TR("Programy")); auto gl = new QVBoxLayout(g); v->addWidget(g);
     QList<QPair<const WebApp *, QCheckBox *>> boxes;
     for (auto &a : apps()) {
         auto c = new QCheckBox(QString("%1 — %2").arg(a.name, a.generic)); c->setIcon(entryIcon(a.icon)); c->setChecked(QFile::exists(fileFor(a))); c->setEnabled(!br.isEmpty());
         gl->addWidget(c); boxes << qMakePair(&a, c);
     }
-    auto forget = new QPushButton("&Wyloguj i usuń dane programów…"); forget->setEnabled(QDir(profileDir()).exists());
+    auto forget = new QPushButton(TR("&Wyloguj i usuń dane programów…")); forget->setEnabled(QDir(profileDir()).exists());
     QObject::connect(forget, &QPushButton::clicked, &d, [&] {
-        if (QMessageBox::question(&d, "Microsoft 365", "Usunąć profil programów Microsoft 365 (logowanie, pamięć podręczną i ustawienia)?\nZamknij najpierw wszystkie ich okna.") != QMessageBox::Yes) return;
+        if (QMessageBox::question(&d, "Microsoft 365", TR("Usunąć profil programów Microsoft 365 (logowanie, pamięć podręczną i ustawienia)?\nZamknij najpierw wszystkie ich okna.")) != QMessageBox::Yes) return;
         QDir(profileDir()).removeRecursively(); forget->setEnabled(false);
     });
     v->addWidget(forget, 0, Qt::AlignLeft);
@@ -81,8 +81,8 @@ void webAppsDialog() {
             if (!c->isChecked()) { QFile::remove(f); continue; }
             QFile o(f); if (!o.open(QIODevice::WriteOnly | QIODevice::Truncate)) continue;
             QString exec = QString("\"%1\" --user-data-dir=\"%2\" --class=rosway-m365 --no-first-run --no-default-browser-check --app=%3").arg(br, profileDir(), a->url);
-            o.write(QString("[Desktop Entry]\nType=Application\nName=%1\nGenericName=%2\nComment=%2 (w przeglądarce)\nExec=%3\nIcon=%4\n"
-                            "Categories=Office;\nStartupWMClass=rosway-m365\nStartupNotify=true\nX-RosWay-WebApp=%5\n")
+            o.write(QString(TR("[Desktop Entry]\nType=Application\nName=%1\nGenericName=%2\nComment=%2 (w przeglądarce)\nExec=%3\nIcon=%4\n"
+                            "Categories=Office;\nStartupWMClass=rosway-m365\nStartupNotify=true\nX-RosWay-WebApp=%5\n"))
                     .arg(a->name, a->generic, exec, a->icon, a->id).toUtf8());
         }
         // ikona okien na pasku zadań, gdy tytuł nic nie mówi (rosway-m365.desktop ↔ app_id rosway-m365)

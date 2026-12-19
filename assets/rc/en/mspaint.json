@@ -1,0 +1,1009 @@
+{
+ "strings": {
+  "IDS_PROGRAMNAME": "Paint",
+  "IDS_WINDOWTITLE": "%s - Paint",
+  "IDS_INFOTITLE": "Paint for ReactOS",
+  "IDS_INFOTEXT": "Available under the GNU Lesser General Public License (LGPL, see www.gnu.org)",
+  "IDS_SAVEPROMPTTEXT": "Do you want to save the changes to %s?",
+  "IDS_DEFAULTFILENAME": "Unnamed",
+  "IDS_MINIATURETITLE": "Miniature",
+  "IDS_TOOLTIP1": "Free selection",
+  "IDS_TOOLTIP2": "Selection",
+  "IDS_TOOLTIP3": "Eraser",
+  "IDS_TOOLTIP4": "Fill with color",
+  "IDS_TOOLTIP5": "Select color",
+  "IDS_TOOLTIP6": "Zoom",
+  "IDS_TOOLTIP7": "Pencil",
+  "IDS_TOOLTIP8": "Brush",
+  "IDS_TOOLTIP9": "Airbrush",
+  "IDS_TOOLTIP10": "Text",
+  "IDS_TOOLTIP11": "Line",
+  "IDS_TOOLTIP12": "Bezier curve",
+  "IDS_TOOLTIP13": "Rectangle",
+  "IDS_TOOLTIP14": "Polygon",
+  "IDS_TOOLTIP15": "Ellipse",
+  "IDS_TOOLTIP16": "Rounded rectangle",
+  "IDS_ALLFILES": "All Files",
+  "IDS_ALLPICTUREFILES": "All Picture Files",
+  "IDS_FILESIZE": "%d bytes",
+  "IDS_INTNUMBERS": "Please enter integral numbers only!",
+  "IDS_PERCENTAGE": "The percentage must be between 1 and 500.",
+  "IDS_ANGLE": "The angle must be between -89 and 89.",
+  "IDS_LOADERRORTEXT": "The file %s could not be loaded.",
+  "IDS_ENLARGEPROMPTTEXT": "The image in the clipboard is larger than the bitmap.\nWould you like the bitmap enlarged?",
+  "IDS_BOLD": "Bold",
+  "IDS_ITALIC": "Italic",
+  "IDS_UNDERLINE": "Underline",
+  "IDS_VERTICAL": "Vertical",
+  "IDS_PRINTRES": "%d x %d dots per inch",
+  "IDS_CANTPASTE": "Failed to paste from the clipboard. The data format is either incorrect or not supported.",
+  "IDS_SAVEERROR": "Failed to save the bitmap to file:\n\n%s",
+  "IDS_CANTSENDMAIL": "Failed to send a mail.",
+  "IDS_LOSECOLOR": "The color information will be lost in this operation. Are you sure to proceed?"
+ },
+ "menus": {
+  "ID_MENU": [
+   {
+    "text": "&File",
+    "items": [
+     {
+      "text": "&New\tCtrl+N",
+      "id": "IDM_FILENEW"
+     },
+     {
+      "text": "&Open...\tCtrl+O",
+      "id": "IDM_FILEOPEN"
+     },
+     {
+      "text": "&Save\tCtrl+S",
+      "id": "IDM_FILESAVE"
+     },
+     {
+      "text": "Save &As...",
+      "id": "IDM_FILESAVEAS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "From Scanner or Camera...",
+      "id": "IDM_FILEFROMSCANNERORCAMERA"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Page View",
+      "id": "IDM_FILEPAGEVIEW"
+     },
+     {
+      "text": "Page Setup...",
+      "id": "IDM_FILEPAGESETUP"
+     },
+     {
+      "text": "&Print...\tCtrl+P",
+      "id": "IDM_FILEPRINT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Send...",
+      "id": "IDM_FILESEND"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Set as wallpaper (Tiled)",
+      "id": "IDM_FILEASWALLPAPERPLANE"
+     },
+     {
+      "text": "Set as wallpaper (Centered)",
+      "id": "IDM_FILEASWALLPAPERCENTERED"
+     },
+     {
+      "text": "Set as wallpaper (Stretched)",
+      "id": "IDM_FILEASWALLPAPERSTRETCHED"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Most recently used file",
+      "id": "IDM_FILEMOSTRECENTLYUSEDFILE",
+      "grayed": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "E&xit\tAlt+F4",
+      "id": "IDM_FILEEXIT"
+     }
+    ]
+   },
+   {
+    "text": "&Edit",
+    "items": [
+     {
+      "text": "&Undo\tCtrl+Z",
+      "id": "IDM_EDITUNDO"
+     },
+     {
+      "text": "&Redo\tCtrl+Y",
+      "id": "IDM_EDITREDO"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Cu&t\tCtrl+X",
+      "id": "IDM_EDITCUT"
+     },
+     {
+      "text": "&Copy\tCtrl+C",
+      "id": "IDM_EDITCOPY"
+     },
+     {
+      "text": "&Paste\tCtrl+V",
+      "id": "IDM_EDITPASTE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Crop &selection",
+      "id": "IDM_CROPSELECTION"
+     },
+     {
+      "text": "De&lete selection\tDel",
+      "id": "IDM_EDITDELETESELECTION"
+     },
+     {
+      "text": "&Invert selection",
+      "id": "IDM_EDITINVERTSELECTION"
+     },
+     {
+      "text": "Select &All\tCtrl+A",
+      "id": "IDM_EDITSELECTALL"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "C&opy to...",
+      "id": "IDM_EDITCOPYTO"
+     },
+     {
+      "text": "Paste &from...",
+      "id": "IDM_EDITPASTEFROM"
+     }
+    ]
+   },
+   {
+    "text": "&View",
+    "items": [
+     {
+      "text": "&Tool box\tCtrl+T",
+      "id": "IDM_VIEWTOOLBOX",
+      "checked": true
+     },
+     {
+      "text": "&Color palette\tCtrl+L",
+      "id": "IDM_VIEWCOLORPALETTE",
+      "checked": true
+     },
+     {
+      "text": "&Status bar",
+      "id": "IDM_VIEWSTATUSBAR",
+      "checked": true
+     },
+     {
+      "text": "T&ext Toolbar",
+      "id": "IDM_FORMATICONBAR",
+      "checked": true,
+      "grayed": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Zoom",
+      "items": [
+       {
+        "text": "&User defined",
+        "items": [
+         {
+          "text": "12.5%",
+          "id": "IDM_VIEWZOOM125"
+         },
+         {
+          "text": "25%",
+          "id": "IDM_VIEWZOOM25"
+         },
+         {
+          "text": "50%",
+          "id": "IDM_VIEWZOOM50"
+         },
+         {
+          "text": "100%",
+          "id": "IDM_VIEWZOOM100"
+         },
+         {
+          "text": "200%",
+          "id": "IDM_VIEWZOOM200"
+         },
+         {
+          "text": "400%",
+          "id": "IDM_VIEWZOOM400"
+         },
+         {
+          "text": "800%",
+          "id": "IDM_VIEWZOOM800"
+         }
+        ]
+       },
+       {
+        "sep": true
+       },
+       {
+        "text": "Show &grid\tCtrl+G",
+        "id": "IDM_VIEWSHOWGRID"
+       },
+       {
+        "text": "S&how miniature",
+        "id": "IDM_VIEWSHOWMINIATURE"
+       }
+      ]
+     },
+     {
+      "text": "&Full screen\tCtrl+F",
+      "id": "IDM_VIEWFULLSCREEN"
+     }
+    ]
+   },
+   {
+    "text": "&Image",
+    "items": [
+     {
+      "text": "Rotate/&Mirror...\tCtrl+R",
+      "id": "IDM_IMAGEROTATEMIRROR"
+     },
+     {
+      "text": "&Stretch/Skew...\tCtrl+W",
+      "id": "IDM_IMAGESTRETCHSKEW"
+     },
+     {
+      "text": "C&rop",
+      "id": "IDM_IMAGECROP"
+     },
+     {
+      "text": "&Invert colors\tCtrl+I",
+      "id": "IDM_IMAGEINVERTCOLORS"
+     },
+     {
+      "text": "&Attributes...\tCtrl+E",
+      "id": "IDM_IMAGEATTRIBUTES"
+     },
+     {
+      "text": "&Clear image\tCtrl+Shft+N",
+      "id": "IDM_IMAGEDELETEIMAGE"
+     },
+     {
+      "text": "&Draw opaque",
+      "id": "IDM_IMAGEDRAWOPAQUE"
+     }
+    ]
+   },
+   {
+    "text": "&Colors",
+    "items": [
+     {
+      "text": "&Edit palette...",
+      "id": "IDM_COLORSEDITPALETTE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Modern palette",
+      "id": "IDM_COLORSMODERNPALETTE"
+     },
+     {
+      "text": "Old palette",
+      "id": "IDM_COLORSOLDPALETTE"
+     }
+    ]
+   },
+   {
+    "text": "&Help",
+    "items": [
+     {
+      "text": "&Help Topics",
+      "id": "IDM_HELPHELPTOPICS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Info",
+      "id": "IDM_HELPINFO"
+     }
+    ]
+   }
+  ],
+  "ID_POPUPMENU": [
+   {
+    "text": "Popup #0",
+    "items": [
+     {
+      "text": "Cu&t\tCtrl+X",
+      "id": "IDM_EDITCUT"
+     },
+     {
+      "text": "&Copy\tCtrl+C",
+      "id": "IDM_EDITCOPY"
+     },
+     {
+      "text": "&Paste\tCtrl+V",
+      "id": "IDM_EDITPASTE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Crop &selection",
+      "id": "IDM_CROPSELECTION"
+     },
+     {
+      "text": "De&lete selection\tDel",
+      "id": "IDM_EDITDELETESELECTION"
+     },
+     {
+      "text": "Select &All\tCtrl+A",
+      "id": "IDM_EDITSELECTALL"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "C&opy to...",
+      "id": "IDM_EDITCOPYTO"
+     },
+     {
+      "text": "Paste &from...",
+      "id": "IDM_EDITPASTEFROM"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Rotate/&Mirror...\tCtrl+R",
+      "id": "IDM_IMAGEROTATEMIRROR"
+     },
+     {
+      "text": "&Stretch/Skew...\tCtrl+W",
+      "id": "IDM_IMAGESTRETCHSKEW"
+     },
+     {
+      "text": "&Invert colors\tCtrl+I",
+      "id": "IDM_IMAGEINVERTCOLORS"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_MIRRORROTATE": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Rotate or mirror",
+     "id": "IDD_MIRRORROTATEGROUP",
+     "rect": [
+      6,
+      6,
+      112,
+      86
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Mirror &horizontally",
+     "id": "IDD_MIRRORROTATERB1",
+     "rect": [
+      12,
+      18,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Mirror &vertically",
+     "id": "IDD_MIRRORROTATERB2",
+     "rect": [
+      12,
+      30,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Rotate by an angle of",
+     "id": "IDD_MIRRORROTATERB3",
+     "rect": [
+      12,
+      42,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&90°",
+     "id": "IDD_MIRRORROTATERB4",
+     "rect": [
+      42,
+      54,
+      50,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "radio",
+     "text": "&180°",
+     "id": "IDD_MIRRORROTATERB5",
+     "rect": [
+      42,
+      66,
+      50,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "radio",
+     "text": "&270°",
+     "id": "IDD_MIRRORROTATERB6",
+     "rect": [
+      42,
+      78,
+      50,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      125,
+      8,
+      48,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      125,
+      24,
+      48,
+      14
+     ]
+    }
+   ],
+   "size": [
+    180,
+    100
+   ],
+   "font": 8,
+   "caption": "Rotate and mirror image"
+  },
+  "IDD_ATTRIBUTES": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Width:",
+     "id": "IDD_ATTRIBUTESTEXT1",
+     "rect": [
+      10,
+      42,
+      35,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_ATTRIBUTESEDIT1",
+     "rect": [
+      48,
+      40,
+      35,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Height:",
+     "id": "IDD_ATTRIBUTESTEXT2",
+     "rect": [
+      90,
+      42,
+      35,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_ATTRIBUTESEDIT2",
+     "rect": [
+      128,
+      40,
+      35,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "File date:",
+     "id": "IDD_ATTRIBUTESTEXT3",
+     "rect": [
+      10,
+      5,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "File size:",
+     "id": "IDD_ATTRIBUTESTEXT4",
+     "rect": [
+      10,
+      15,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Resolution:",
+     "id": "IDD_ATTRIBUTESTEXT5",
+     "rect": [
+      10,
+      25,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Not available",
+     "id": "IDD_ATTRIBUTESTEXT6",
+     "rect": [
+      60,
+      5,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Not available",
+     "id": "IDD_ATTRIBUTESTEXT7",
+     "rect": [
+      60,
+      15,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "dpi",
+     "id": "IDD_ATTRIBUTESTEXT8",
+     "rect": [
+      60,
+      25,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Units",
+     "id": "IDD_ATTRIBUTESGROUP1",
+     "rect": [
+      6,
+      57,
+      158,
+      27
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Inches",
+     "id": "IDD_ATTRIBUTESRB1",
+     "rect": [
+      12,
+      69,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "c&m",
+     "id": "IDD_ATTRIBUTESRB2",
+     "rect": [
+      62,
+      69,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Pixels",
+     "id": "IDD_ATTRIBUTESRB3",
+     "rect": [
+      112,
+      69,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Colors",
+     "id": "IDD_ATTRIBUTESGROUP2",
+     "rect": [
+      6,
+      88,
+      158,
+      27
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Black and white",
+     "id": "IDD_ATTRIBUTESRB4",
+     "rect": [
+      12,
+      100,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Co&lors",
+     "id": "IDD_ATTRIBUTESRB5",
+     "rect": [
+      92,
+      100,
+      42,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      170,
+      8,
+      48,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      170,
+      24,
+      48,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Default",
+     "id": "IDD_ATTRIBUTESSTANDARD",
+     "rect": [
+      170,
+      40,
+      48,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    120
+   ],
+   "font": 8,
+   "caption": "Attributes"
+  },
+  "IDD_STRETCHSKEW": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Stretch",
+     "id": "IDD_STRETCHSKEWGROUPSTRETCH",
+     "rect": [
+      6,
+      6,
+      158,
+      66
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_HORZSTRETCH",
+     "id": "IDD_STRETCHSKEWICONHSTRETCH",
+     "rect": [
+      12,
+      18,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Horizontally:",
+     "id": "IDD_STRETCHSKEWTEXTHSTRETCH",
+     "rect": [
+      45,
+      24,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITHSTRETCH",
+     "rect": [
+      90,
+      23,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%",
+     "id": "IDD_STRETCHSKEWTEXTHPERCENT",
+     "rect": [
+      125,
+      24,
+      15,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_VERTSTRETCH",
+     "id": "IDD_STRETCHSKEWICONVSTRETCH",
+     "rect": [
+      12,
+      43,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Vertically:",
+     "id": "IDD_STRETCHSKEWTEXTVSTRETCH",
+     "rect": [
+      45,
+      49,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITVSTRETCH",
+     "rect": [
+      90,
+      48,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%",
+     "id": "IDD_STRETCHSKEWTEXTVPERCENT",
+     "rect": [
+      125,
+      49,
+      15,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Skew",
+     "id": "IDD_STRETCHSKEWGROUPSKEW",
+     "rect": [
+      6,
+      76,
+      158,
+      66
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_HORZSKEW",
+     "id": "IDD_STRETCHSKEWICONHSKEW",
+     "rect": [
+      12,
+      88,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Horizontally:",
+     "id": "IDD_STRETCHSKEWTEXTHSKEW",
+     "rect": [
+      45,
+      94,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITHSKEW",
+     "rect": [
+      90,
+      93,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "degrees",
+     "id": "IDD_STRETCHSKEWTEXTHDEG",
+     "rect": [
+      125,
+      94,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_VERTSKEW",
+     "id": "IDD_STRETCHSKEWICONVSKEW",
+     "rect": [
+      12,
+      113,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Vertically:",
+     "id": "IDD_STRETCHSKEWTEXTVSKEW",
+     "rect": [
+      45,
+      119,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITVSKEW",
+     "rect": [
+      90,
+      118,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "degrees",
+     "id": "IDD_STRETCHSKEWTEXTVDEG",
+     "rect": [
+      125,
+      119,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      170,
+      8,
+      48,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      170,
+      24,
+      48,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    150
+   ],
+   "font": 8,
+   "caption": "Stretch and skew image"
+  },
+  "IDD_FONTS": {
+   "ctl": [
+    {
+     "cls": "combo",
+     "id": "IDD_FONTSNAMES",
+     "rect": [
+      5,
+      5,
+      110,
+      200
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDD_FONTSSIZES",
+     "rect": [
+      120,
+      5,
+      35,
+      250
+     ]
+    },
+    {
+     "cls": "toolbarwindow32",
+     "text": "",
+     "id": "IDD_FONTSTOOLBAR",
+     "rect": [
+      160,
+      5,
+      60,
+      20
+     ]
+    }
+   ],
+   "size": [
+    225,
+    25
+   ],
+   "caption": "Fonts",
+   "font": 8
+  }
+ }
+}

@@ -1,0 +1,1102 @@
+{
+ "strings": {
+  "IDS_ACKTITLE": "Acknowledgements",
+  "IDS_ACKSUBTITLE": "The shoulders ReactOS stands on and license information",
+  "IDS_OWNERTITLE": "Personalize your Software",
+  "IDS_OWNERSUBTITLE": "Setup uses this information about yourself to personalize ReactOS.",
+  "IDS_COMPUTERTITLE": "Computer Name and Administrator Password",
+  "IDS_COMPUTERSUBTITLE": "You must provide a name and an Administrator Password for your computer.",
+  "IDS_LOCALETITLE": "Regional settings",
+  "IDS_LOCALESUBTITLE": "You can customize ReactOS for different regions and languages.",
+  "IDS_LOCALETEXT": "The Standards and formats are set to %s, and the location is set to %s.",
+  "IDS_LAYOUTTEXT": "Your default text input language and method is: %s keyboard layout",
+  "IDS_DATETIMETITLE": "Date and Time",
+  "IDS_DATETIMESUBTITLE": "Set the correct date and time for your computer.",
+  "IDS_PROCESSTITLE": "Finishing the Installation",
+  "IDS_PROCESSSUBTITLE": "Please wait while Setup completes the final steps.",
+  "IDS_THEMESELECTIONTITLE": "Appearance",
+  "IDS_THEMESELECTIONSUBTITLE": "Select the theme you prefer.",
+  "IDS_REACTOS_SETUP": "ReactOS Setup",
+  "IDS_UNKNOWN_ERROR": "Unknown error",
+  "IDS_LOADLIBRARY_FAILED": "LoadLibrary failed: ",
+  "IDS_GETPROCADDR_FAILED": "GetProcAddr failed: ",
+  "IDS_REGSVR_FAILED": "DllRegisterServer failed: ",
+  "IDS_DLLINSTALL_FAILED": "DllInstall failed: ",
+  "IDS_TIMEOUT": "Timeout during registration",
+  "IDS_REASON_UNKNOWN": "",
+  "IDS_ADMINISTRATOR_NAME": "Administrator",
+  "IDS_MACHINE_OWNER_NAME": "Owner",
+  "IDS_WZD_NAME": "Setup cannot continue until you enter your name.",
+  "IDS_WZD_SETCOMPUTERNAME": "Setup failed to set the computer name.",
+  "IDS_WZD_COMPUTERNAME": "Setup cannot continue until you enter the name of your computer.",
+  "IDS_WZD_PASSWORDEMPTY": "You must enter a password!",
+  "IDS_WZD_PASSWORDMATCH": "The passwords you entered do not match. Please enter the desired password again.",
+  "IDS_WZD_PASSWORDCHAR": "The password you entered contains invalid characters. Please enter a cleaned password.",
+  "IDS_WZD_LOCALTIME": "Setup was unable to set the local time.",
+  "IDS_STATUS_INSTALL_DEV": "Installing devices...",
+  "IDS_PROGRAMFILES": "%SystemDrive%\\Program Files",
+  "IDS_COMMONFILES": "Common Files",
+  "IDS_DETECTIONDISABLED": "Detection disabled",
+  "IDS_LOOKFORWHEEL": "Look for wheel",
+  "IDS_ASSUMEPRESENT": "Assume wheel is present",
+  "IDS_CLASSIC": "Classic",
+  "IDS_LAUTUS": "Lautus",
+  "IDS_LUNAR": "Lunar",
+  "IDS_MIZU": "Mizu",
+  "IDS_INSTALLATIONTITLE": "Installation Type",
+  "IDS_INSTALLATIONSUBTITLE": "Choose an installation type that determines how the system is configured.",
+  "IDS_INSTALLATIONSERVERNAME": "ReactOS Server",
+  "IDS_INSTALLATIONSERVERINFO": "The system will be recognized as a server. Private folders \"My Pictures\", \"My Videos\" and \"My Music\" are independent from \"My Documents\".",
+  "IDS_INSTALLATIONWORKSTATIONNAME": "ReactOS Workstation",
+  "IDS_INSTALLATIONWORKSTATIONINFO": "The system will be recognized as a workstation. Private folders \"My Pictures\", \"My Videos\" and \"My Music\" are in \"My Documents\".",
+  "IDS_INSTALLATIONSERVERCORENAME": "ReactOS Server Core",
+  "IDS_INSTALLATIONSERVERCOREINFO": "The system will be recognized as a server. The graphical shell is not installed, and the system starts in a command-line environment to reduce resource usage and attack surface.",
+  "IDS_DEFAULT": "(Default)",
+  "IDS_INSTALLADDONSCAPTION": "Optional Components",
+  "IDS_INSTALLADDONSMESSAGE": "Optional components are available to improve application compatibility.\n\nWould you like to download and install them?",
+  "IDS_INSTALLADDONSFAILEDMESSAGE": "One or more optional components failed to install."
+ },
+ "menus": {},
+ "dialogs": {
+  "IDD_WELCOMEPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Welcome to the ReactOS Setup Wizard",
+     "id": "IDC_WELCOMETITLE",
+     "rect": [
+      115,
+      8,
+      195,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "This wizard installs ReactOS on your computer.\nThe wizard needs to gather some information about you and your computer to set up ReactOS properly.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      40,
+      195,
+      50
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Click Next to continue with Setup.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      169,
+      195,
+      17
+     ]
+    }
+   ],
+   "size": [
+    317,
+    193
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_ACKPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "The ReactOS developers would like to acknowledge the following Open Source projects, (parts of) which were used to create ReactOS:",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      7,
+      286,
+      19
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_PROJECTS",
+     "rect": [
+      15,
+      30,
+      286,
+      75
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "ReactOS is licensed under the GPL, so if you want to reuse or redistribute (parts of) it you must respect the GPL.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      110,
+      227,
+      19
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&View GPL...",
+     "id": "IDC_VIEWGPL",
+     "rect": [
+      251,
+      110,
+      50,
+      19
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Click Next to continue with Setup.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      136,
+      195,
+      17
+     ]
+    }
+   ],
+   "size": [
+    317,
+    145
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_INSTALLATION": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_INSTALLATION_ICON",
+     "rect": [
+      5,
+      5,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Please choose an installation type:",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      7,
+      230,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Installation &Types:",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      32,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_INSTALLATION_TYPES",
+     "rect": [
+      95,
+      30,
+      205,
+      300
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "group",
+     "text": "Installation Summary",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      50,
+      305,
+      85
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Description:",
+     "id": "IDC_STATIC",
+     "rect": [
+      20,
+      65,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_INSTALLATION_DESCRIPTION",
+     "rect": [
+      95,
+      65,
+      205,
+      60
+     ],
+     "multi": true
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_OWNERPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON2",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      7,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Type your full name and the name of your company or organization.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      7,
+      242,
+      21
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Na&me:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      37,
+      44,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_OWNERNAME",
+     "rect": [
+      132,
+      35,
+      163,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Organization:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      57,
+      44,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_OWNERORGANIZATION",
+     "rect": [
+      132,
+      55,
+      163,
+      14
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_COMPUTERPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON1",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      7,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Type a name for your computer that is 15 characters or less. If you are on a network, your computer name must be unique.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      7,
+      241,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Computer Name:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      38,
+      75,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMPUTERNAME",
+     "rect": [
+      147,
+      35,
+      148,
+      14
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_ICON5",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      57,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Setup will create a user account on your computer called Administrator. You can use this account if you need full access to your computer.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      57,
+      241,
+      25
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Type an Administrator Password that is 127 characters or less.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      87,
+      241,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Administrator Password:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      104,
+      90,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ADMINPASSWORD1",
+     "rect": [
+      147,
+      101,
+      148,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "C&onfirm Password:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      123,
+      90,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ADMINPASSWORD2",
+     "rect": [
+      147,
+      120,
+      148,
+      14
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_LOCALEPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON4",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      7,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "The system locale should match the language of the applications you want to use. The user locale controls how numbers, currencies, and dates appear.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      7,
+      253,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%s",
+     "id": "IDC_LOCALETEXT",
+     "rect": [
+      53,
+      29,
+      250,
+      16
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "To change system or user locale settings, click Customize.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      60,
+      196,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Customize...",
+     "id": "IDC_CUSTOMLOCALE",
+     "rect": [
+      250,
+      57,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      79,
+      246,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "The keyboard layout controls the characters that appear when you type.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      86,
+      253,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%s",
+     "id": "IDC_LAYOUTTEXT",
+     "rect": [
+      53,
+      100,
+      250,
+      16
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "To change the keyboard layout, click Customize.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      126,
+      184,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "C&ustomize...",
+     "id": "IDC_CUSTOMLAYOUT",
+     "rect": [
+      250,
+      122,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_DATETIMEPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON3",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      10,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Date and Time:",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      7,
+      253,
+      8
+     ]
+    },
+    {
+     "cls": "sysdatetimepick32",
+     "text": "",
+     "id": "IDC_DATEPICKER",
+     "rect": [
+      53,
+      17,
+      137,
+      14
+     ]
+    },
+    {
+     "cls": "sysdatetimepick32",
+     "text": "",
+     "id": "IDC_TIMEPICKER",
+     "rect": [
+      220,
+      17,
+      74,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Timezone:",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      42,
+      253,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_TIMEZONELIST",
+     "rect": [
+      53,
+      52,
+      241,
+      93
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "Automatically adjust clock for &daylight saving changes",
+     "id": "IDC_AUTODAYLIGHT",
+     "rect": [
+      53,
+      124,
+      230,
+      10
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_THEMEPAGE": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_THEMEPICKER",
+     "rect": [
+      18,
+      8,
+      288,
+      130
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_PROCESSPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Registering components",
+     "id": "IDC_TASKTEXT1",
+     "rect": [
+      65,
+      27,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Installing start menu items",
+     "id": "IDC_TASKTEXT2",
+     "rect": [
+      65,
+      39,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Saving settings",
+     "id": "IDC_TASKTEXT3",
+     "rect": [
+      65,
+      51,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Installing optional components",
+     "id": "IDC_TASKTEXT4",
+     "rect": [
+      65,
+      63,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Removing temporary files",
+     "id": "IDC_TASKTEXT5",
+     "rect": [
+      65,
+      75,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ITEM",
+     "rect": [
+      21,
+      85,
+      275,
+      8
+     ]
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "IDC_PROCESSPROGRESS",
+     "rect": [
+      21,
+      97,
+      275,
+      11
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK1",
+     "rect": [
+      48,
+      26,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK2",
+     "rect": [
+      48,
+      38,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK3",
+     "rect": [
+      48,
+      50,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK4",
+     "rect": [
+      48,
+      62,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK5",
+     "rect": [
+      48,
+      74,
+      10,
+      10
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_FINISHPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Completing the ReactOS Setup Wizard",
+     "id": "IDC_FINISHTITLE",
+     "rect": [
+      115,
+      8,
+      195,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "You have successfully installed ReactOS.\n\nIf there is a CD in a drive, remove it. To restart your computer, click Finish.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      40,
+      195,
+      48
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Your computer will automatically restart in 15 seconds.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      110,
+      195,
+      24
+     ]
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "IDC_RESTART_PROGRESS",
+     "rect": [
+      115,
+      135,
+      188,
+      12
+     ]
+    }
+   ],
+   "size": [
+    317,
+    193
+   ],
+   "caption": "ReactOS Setup",
+   "font": 8
+  },
+  "IDD_GPL": {
+   "ctl": [
+    {
+     "cls": "edit",
+     "id": "IDC_GPL_TEXT",
+     "rect": [
+      7,
+      7,
+      319,
+      190
+     ],
+     "multi": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      141,
+      209,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    333,
+    230
+   ],
+   "caption": "GNU General Public License",
+   "font": 8
+  },
+  "IDD_STATUSWINDOW_DLG": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDB_REACTOS",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BAR",
+     "rect": [
+      0,
+      44,
+      275,
+      4
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_STATUSLABEL",
+     "rect": [
+      7,
+      59,
+      235,
+      12
+     ]
+    }
+   ],
+   "size": [
+    275,
+    78
+   ],
+   "caption": "Please wait...",
+   "font": 8
+  },
+  "IDD_PS2MOUSEPROPERTIES": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "",
+     "id": "IDC_PS2STATIC",
+     "rect": [
+      5,
+      20,
+      242,
+      110
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Sample Rate:",
+     "id": "IDC_STATIC",
+     "rect": [
+      27,
+      35,
+      90,
+      8
+     ],
+     "align": "r"
+    },
+    {
+     "cls": "static",
+     "text": "reports per second",
+     "id": "IDC_STATIC",
+     "rect": [
+      169,
+      35,
+      76,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_PS2MOUSESAMPLERATE",
+     "rect": [
+      124,
+      33,
+      42,
+      41
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Wheel Detection:",
+     "id": "IDC_STATIC",
+     "rect": [
+      27,
+      55,
+      90,
+      8
+     ],
+     "align": "r"
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_PS2MOUSEWHEEL",
+     "rect": [
+      124,
+      53,
+      95,
+      46
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Input buffer length:",
+     "id": "IDC_STATIC",
+     "rect": [
+      27,
+      75,
+      90,
+      8
+     ],
+     "align": "r"
+    },
+    {
+     "cls": "static",
+     "text": "packets",
+     "id": "IDC_STATIC",
+     "rect": [
+      169,
+      75,
+      26,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PS2MOUSEINPUTLEN",
+     "rect": [
+      124,
+      72,
+      40,
+      14
+     ]
+    },
+    {
+     "cls": "updown",
+     "text": "",
+     "id": "IDC_PS2MOUSEINPUTUPDN",
+     "rect": [
+      168,
+      70,
+      10,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Fast Initialization",
+     "id": "IDC_PS2MOUSEFASTINIT",
+     "rect": [
+      124,
+      97,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Defaults",
+     "id": "IDC_PS2MOUSEDEFAULTS",
+     "rect": [
+      195,
+      188,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    252,
+    218
+   ],
+   "caption": "Advanced Settings",
+   "font": 8
+  }
+ }
+}

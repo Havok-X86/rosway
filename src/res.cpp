@@ -1,4 +1,6 @@
 #include "ros.h"
+#include <QLibraryInfo>
+#include <QTranslator>
 namespace ros {
 QString dataDir() {
     // ROSWAY_DATA, potem zasoby wersji rozwojowej (serwer MCP, narzędzie zbuduj), na końcu instalacja
@@ -15,17 +17,19 @@ QIcon icon(const QString &name) {
     return c[name] = i;
 }
 QPixmap bmp(const QString &n) { return QPixmap(dataDir() + "/bmp/" + n + ".png"); }
+static int g_en = -1;
+static QHash<QByteArray, QJsonObject> &modCache() { static QHash<QByteArray, QJsonObject> c; return c; }
 static const QJsonObject &mod(const char *m) {
-    static QHash<QByteArray, QJsonObject> c;
+    auto &c = modCache();
     auto it = c.find(m);
     if (it != c.end()) return *it;
-    QFile f(dataDir() + "/rc/" + m + ".json");
+    QFile f(dataDir() + (english() ? "/rc/en/" : "/rc/") + m + ".json");
     if (!f.open(QIODevice::ReadOnly)) qWarning() << "brak zasobów" << f.fileName();
     return c[m] = QJsonDocument::fromJson(f.readAll()).object();
 }
 QString str(const char *m, const QString &id) { return mod(m)["strings"][id].toString(id); }
 QString strip(QString s) { return s.remove('&'); }
-QSettings &cfg() { static QSettings s(QDir::homePath() + "/.config/rosway/shell.conf", QSettings::IniFormat); return s; }
+QSettings &cfg() { static QSettings s(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/rosway/shell.conf", QSettings::IniFormat); return s; }
 bool launch(const QString &cmd, const QString &dir) {
     QStringList a = QProcess::splitCommand(cmd);
     if (a.isEmpty()) return false;
@@ -118,7 +122,7 @@ void Dialog::press(const QString &id, std::function<void()> f) {
 
 // ------------------------------------------------------------ menu .rc
 static QKeySequence keys(QString k) {
-    k.replace("Shft", "Shift").replace("Ctrl-", "Ctrl+").replace("Strzałka w lewo", "Left").replace("Strzałka w prawo", "Right");
+    k.replace("Shft", "Shift").replace("Ctrl-", "Ctrl+").replace(" Arrow", "").replace("Strzałka w lewo", "Left").replace("Strzałka w prawo", "Right");
     return QKeySequence(k);
 }
 void Menus::add(QMenu *menu, const QJsonArray &items) {
@@ -172,17 +176,31 @@ void about(QWidget *parent, const QString &app, const QIcon &ic, const QString &
     QString pretty = "Debian"; QFile f("/etc/os-release");
     if (f.open(QIODevice::ReadOnly)) for (auto &l : QString(f.readAll()).split('\n')) if (l.startsWith("PRETTY_NAME=")) pretty = l.mid(12).remove('"');
     set("IDC_ABOUT_VERSION", QString("RosWay 1.0, %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
-    set("IDC_ABOUT_OTHERSTUFF", other.isEmpty() ? "Interfejs na podstawie źródeł ReactOS 0.4.16 (GPL/LGPL)." : other);
+    set("IDC_ABOUT_OTHERSTUFF", other.isEmpty() ? TR("Interfejs na podstawie źródeł ReactOS 0.4.16 (GPL/LGPL).") : other);
     // nie jest to kopia ReactOS, więc podpis o rejestracji zastępujemy neutralnym
-    set("IDC_ABOUT_REG_TO", "Użytkownik i komputer:");
+    set("IDC_ABOUT_REG_TO", TR("Użytkownik i komputer:"));
     set("IDC_ABOUT_REG_USERNAME", qEnvironmentVariable("USER")); set("IDC_ABOUT_REG_ORGNAME", QSysInfo::machineHostName());
     for (auto l : d.findChildren<QLabel *>()) if (l->text() == "COPYRIGHT_YEAR") l->setText("2025"); else if (l->text().contains("ReactOS Team")) l->setText("ReactOS Team");
     QFile mi("/proc/meminfo"); mi.open(QIODevice::ReadOnly);
     set("IDC_ABOUT_PHYSMEM", QLocale().toString(mi.readLine().simplified().split(' ').value(1).toLongLong()) + " KB");
     if (auto b = d.get<QPushButton>("IDC_ABOUT_AUTHORS")) {
-        b->setText("&Licencja");
+        b->setText(TR("&Licencja"));
         d.press("IDC_ABOUT_AUTHORS", [] { launch("notepad " + dataDir() + "/licenses/COPYING"); });
     }
     d.exec();
 }
+}
+
+using ros::g_en;
+bool english() { if (g_en < 0) g_en = ros::cfg().value("ui/language", "pl").toString() == "en"; return g_en; }
+QString TR(const char *pl) {
+    if (!english()) return QString::fromUtf8(pl);
+    static const QJsonObject d = [] { QFile f(ros::dataDir() + "/lang/en.json"); if (!f.open(QIODevice::ReadOnly)) qWarning() << "brak tłumaczenia" << f.fileName(); return QJsonDocument::fromJson(f.readAll()).object(); }();
+    QString k = QString::fromUtf8(pl); return d.value(k).toString(k);
+}
+void setLanguage(bool en) {   // daty, liczby i przyciski Qt idą za językiem okien
+    static QTranslator *tr = nullptr; if (int(en) != g_en) ros::modCache().clear(); g_en = en;
+    QLocale::setDefault(en ? QLocale(QLocale::English, QLocale::system().language() == QLocale::English ? QLocale::system().territory() : QLocale::UnitedKingdom) : QLocale(QLocale::Polish, QLocale::Poland));
+    if (tr) { qApp->removeTranslator(tr); delete tr; tr = nullptr; }
+    if (!en) { tr = new QTranslator(qApp); if (tr->load("qtbase_pl", QLibraryInfo::path(QLibraryInfo::TranslationsPath))) qApp->installTranslator(tr); }
 }

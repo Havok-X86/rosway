@@ -32,10 +32,10 @@ struct Dev { QString path; QVariantMap p; int battery = -1;
     QString icon() const { return p.value("Icon").toString(); }
 };
 QString kind(const QString &icon) {
-    if (icon.startsWith("audio-head")) return "Słuchawki"; if (icon.startsWith("audio")) return "Głośnik";
-    if (icon == "input-mouse") return "Mysz"; if (icon == "input-keyboard") return "Klawiatura"; if (icon == "input-gaming") return "Kontroler";
-    if (icon == "input-tablet") return "Tablet"; if (icon == "phone") return "Telefon"; if (icon == "computer") return "Komputer";
-    if (icon.startsWith("camera")) return "Aparat"; if (icon == "printer") return "Drukarka"; return "Urządzenie";
+    if (icon.startsWith("audio-head")) return TR("Słuchawki"); if (icon.startsWith("audio")) return TR("Głośnik");
+    if (icon == "input-mouse") return TR("Mysz"); if (icon == "input-keyboard") return TR("Klawiatura"); if (icon == "input-gaming") return TR("Kontroler");
+    if (icon == "input-tablet") return "Tablet"; if (icon == "phone") return TR("Telefon"); if (icon == "computer") return TR("Komputer");
+    if (icon.startsWith("camera")) return TR("Aparat"); if (icon == "printer") return TR("Drukarka"); return TR("Urządzenie");
 }
 QIcon devIcon(const QString &icon) { QIcon i = icon.isEmpty() ? QIcon() : entryIcon(icon); return i.isNull() ? entryIcon("bluetooth") : i; }
 
@@ -118,36 +118,36 @@ class Agent : public QObject, protected QDBusContext {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.bluez.Agent1")
     QString nameOf(const QDBusObjectPath &p) { auto &m = Model::get(); return m.devs.contains(p.path()) ? m.devs[p.path()].name() : p.path().section('/', -1).mid(4).replace('_', ':'); }
-    void reject() { sendErrorReply("org.bluez.Error.Rejected", "Odrzucono"); }
+    void reject() { sendErrorReply("org.bluez.Error.Rejected", TR("Odrzucono")); }
     bool ask(const QString &text) {
-        QMessageBox b(QMessageBox::Question, "Parowanie Bluetooth", text, QMessageBox::Yes | QMessageBox::No); b.setWindowIcon(entryIcon("bluetooth"));
+        QMessageBox b(QMessageBox::Question, TR("Parowanie Bluetooth"), text, QMessageBox::Yes | QMessageBox::No); b.setWindowIcon(entryIcon("bluetooth"));
         return b.exec() == QMessageBox::Yes;
     }
     QMessageBox *shown = nullptr;
     void display(const QString &text) {
         if (shown) shown->close();
-        shown = new QMessageBox(QMessageBox::Information, "Parowanie Bluetooth", text, QMessageBox::Ok); shown->setAttribute(Qt::WA_DeleteOnClose);
+        shown = new QMessageBox(QMessageBox::Information, TR("Parowanie Bluetooth"), text, QMessageBox::Ok); shown->setAttribute(Qt::WA_DeleteOnClose);
         connect(shown, &QObject::destroyed, this, [this] { shown = nullptr; }); shown->show();
     }
 public slots:
     void Release() {}
     QString RequestPinCode(const QDBusObjectPath &d) {
-        bool ok; QString pin = QInputDialog::getText(nullptr, "Parowanie Bluetooth", QString("Wpisz kod PIN urządzenia „%1”:").arg(nameOf(d)), QLineEdit::Normal, "", &ok);
+        bool ok; QString pin = QInputDialog::getText(nullptr, TR("Parowanie Bluetooth"), QString(TR("Wpisz kod PIN urządzenia „%1”:")).arg(nameOf(d)), QLineEdit::Normal, "", &ok);
         if (!ok || pin.isEmpty()) reject(); return pin;
     }
     uint RequestPasskey(const QDBusObjectPath &d) {
-        bool ok; int k = QInputDialog::getInt(nullptr, "Parowanie Bluetooth", QString("Wpisz klucz (6 cyfr) urządzenia „%1”:").arg(nameOf(d)), 0, 0, 999999, 1, &ok);
+        bool ok; int k = QInputDialog::getInt(nullptr, TR("Parowanie Bluetooth"), QString(TR("Wpisz klucz (6 cyfr) urządzenia „%1”:")).arg(nameOf(d)), 0, 0, 999999, 1, &ok);
         if (!ok) reject(); return uint(k);
     }
-    void DisplayPinCode(const QDBusObjectPath &d, const QString &pin) { display(QString("Wpisz na urządzeniu „%1” kod PIN:\n\n%2").arg(nameOf(d), pin)); }
-    void DisplayPasskey(const QDBusObjectPath &d, uint key, ushort) { display(QString("Wpisz na urządzeniu „%1” klucz i naciśnij Enter:\n\n%2").arg(nameOf(d)).arg(key, 6, 10, QChar('0'))); }
+    void DisplayPinCode(const QDBusObjectPath &d, const QString &pin) { display(QString(TR("Wpisz na urządzeniu „%1” kod PIN:\n\n%2")).arg(nameOf(d), pin)); }
+    void DisplayPasskey(const QDBusObjectPath &d, uint key, ushort) { display(QString(TR("Wpisz na urządzeniu „%1” klucz i naciśnij Enter:\n\n%2")).arg(nameOf(d)).arg(key, 6, 10, QChar('0'))); }
     void RequestConfirmation(const QDBusObjectPath &d, uint key) {
-        if (!ask(QString("Czy urządzenie „%1” pokazuje ten sam kod?\n\n%2").arg(nameOf(d)).arg(key, 6, 10, QChar('0')))) reject();
+        if (!ask(QString(TR("Czy urządzenie „%1” pokazuje ten sam kod?\n\n%2")).arg(nameOf(d)).arg(key, 6, 10, QChar('0')))) reject();
     }
-    void RequestAuthorization(const QDBusObjectPath &d) { if (!ask(QString("Zezwolić na sparowanie z urządzeniem „%1”?").arg(nameOf(d)))) reject(); }
+    void RequestAuthorization(const QDBusObjectPath &d) { if (!ask(QString(TR("Zezwolić na sparowanie z urządzeniem „%1”?")).arg(nameOf(d)))) reject(); }
     void AuthorizeService(const QDBusObjectPath &d, const QString &) {
         auto &m = Model::get(); if (m.devs.contains(d.path()) && (m.devs[d.path()].paired() || m.devs[d.path()].p.value("Trusted").toBool())) return;
-        if (!ask(QString("Urządzenie „%1” chce użyć usługi Bluetooth. Zezwolić?").arg(nameOf(d)))) reject();
+        if (!ask(QString(TR("Urządzenie „%1” chce użyć usługi Bluetooth. Zezwolić?")).arg(nameOf(d)))) reject();
     }
     void Cancel() { if (shown) shown->close(); }
 };
@@ -171,34 +171,34 @@ void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::f
         if (vis) {
             QStringList on; for (auto &d : m.list(false)) if (d.connected()) on << (d.battery >= 0 ? QString("%1 (%2%)").arg(d.name()).arg(d.battery) : d.name());
             btn->setIcon(entryIcon(!m.powered() ? "bluetooth-disabled" : "bluetooth-active"));
-            btn->setToolTip(!m.powered() ? "Bluetooth: wyłączony" : on.isEmpty() ? "Bluetooth: brak połączonych urządzeń" : "Bluetooth: " + on.join(", "));
+            btn->setToolTip(!m.powered() ? TR("Bluetooth: wyłączony") : on.isEmpty() ? TR("Bluetooth: brak połączonych urządzeń") : "Bluetooth: " + on.join(", "));
         }
         if (vis != btn->isVisible()) { btn->setVisible(vis); changed(); }
     };
     QObject::connect(&m, &Model::changed, btn, upd); upd();
     QObject::connect(&m, &Model::connection, btn, [](const QString &path, bool on) {
         auto &m = Model::get(); if (!m.devs.contains(path)) return; const Dev &d = m.devs[path];
-        notify("Bluetooth", d.icon().isEmpty() ? "bluetooth" : d.icon(), on ? "Połączono urządzenie Bluetooth" : "Rozłączono urządzenie Bluetooth", d.name());
+        notify("Bluetooth", d.icon().isEmpty() ? "bluetooth" : d.icon(), on ? TR("Połączono urządzenie Bluetooth") : TR("Rozłączono urządzenie Bluetooth"), d.name());
     });
     QObject::connect(btn, &QToolButton::clicked, btn, [btn, popup] {
         auto &m = Model::get(); auto menu = new QMenu(btn);
-        auto pw = menu->addAction("Bluetooth &włączony", [] { auto &m = Model::get(); m.set(m.adapter, AD, "Powered", !m.powered()); });
+        auto pw = menu->addAction(TR("Bluetooth &włączony"), [] { auto &m = Model::get(); m.set(m.adapter, AD, "Powered", !m.powered()); });
         pw->setCheckable(true); pw->setChecked(m.powered());
         if (m.powered()) {
             menu->addSeparator(); auto l = m.list(false);
-            if (l.isEmpty()) menu->addAction("(brak sparowanych urządzeń)")->setEnabled(false);
+            if (l.isEmpty()) menu->addAction(TR("(brak sparowanych urządzeń)"))->setEnabled(false);
             for (auto &d : l) {
                 QString path = d.path, name = d.name(); bool c = d.connected();
                 auto act = menu->addAction(devIcon(d.icon()), name + (d.battery >= 0 && c ? QString("\t%1%").arg(d.battery) : QString()), [path, name, c] {
-                    auto done = [name, c](QString e) { if (!e.isEmpty()) notify("Bluetooth", "bluetooth-disabled", c ? "Nie można rozłączyć urządzenia" : "Nie można połączyć z urządzeniem", name + ": " + e); };
+                    auto done = [name, c](QString e) { if (!e.isEmpty()) notify("Bluetooth", "bluetooth-disabled", c ? TR("Nie można rozłączyć urządzenia") : TR("Nie można połączyć z urządzeniem"), name + ": " + e); };
                     if (c) Model::get().disconnectDev(path, done); else Model::get().connectDev(path, done);
                 });
-                act->setCheckable(true); act->setChecked(c); act->setToolTip(c ? "Kliknij, aby rozłączyć" : "Kliknij, aby połączyć");
+                act->setCheckable(true); act->setChecked(c); act->setToolTip(c ? TR("Kliknij, aby rozłączyć") : TR("Kliknij, aby połączyć"));
             }
             menu->addSeparator();
-            menu->addAction("&Dodaj urządzenie…", [] { QProcess::startDetached("rosway", {"control", "bluetooth", "scan"}); });
+            menu->addAction(TR("&Dodaj urządzenie…"), [] { QProcess::startDetached("rosway", {"control", "bluetooth", "scan"}); });
         }
-        menu->setDefaultAction(menu->addAction(entryIcon("bluetooth"), "&Urządzenia Bluetooth…", [] { QProcess::startDetached("rosway", {"control", "bluetooth"}); }));
+        menu->setDefaultAction(menu->addAction(entryIcon("bluetooth"), TR("&Urządzenia Bluetooth…"), [] { QProcess::startDetached("rosway", {"control", "bluetooth"}); }));
         popup(menu);
     });
 }
@@ -206,16 +206,16 @@ void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::f
 // ------------------------------------------------------------------ okno „Urządzenia Bluetooth”
 void bluetoothManager(bool scan) {
     auto &m = Model::get();
-    QDialog d; d.setWindowTitle("Urządzenia Bluetooth"); d.setWindowIcon(entryIcon("bluetooth")); d.resize(520, 400);
+    QDialog d; d.setWindowTitle(TR("Urządzenia Bluetooth")); d.setWindowIcon(entryIcon("bluetooth")); d.resize(520, 400);
     auto v = new QVBoxLayout(&d); v->setContentsMargins(11, 11, 11, 6);
     auto top = new QHBoxLayout; v->addLayout(top);
-    auto pw = new QCheckBox("Bluetooth &włączony"), vis = new QCheckBox("&Widoczny dla innych urządzeń"); top->addWidget(pw); top->addWidget(vis); top->addStretch();
+    auto pw = new QCheckBox(TR("Bluetooth &włączony")), vis = new QCheckBox(TR("&Widoczny dla innych urządzeń")); top->addWidget(pw); top->addWidget(vis); top->addStretch();
     auto adName = new QLabel; top->addWidget(adName);
     auto mid = new QHBoxLayout; v->addLayout(mid, 1);
-    auto t = new QTreeWidget; t->setHeaderLabels({"Urządzenie", "Typ", "Stan", "Bateria"}); t->setRootIsDecorated(false); t->setIconSize({16, 16});
+    auto t = new QTreeWidget; t->setHeaderLabels({TR("Urządzenie"), TR("Typ"), TR("Stan"), TR("Bateria")}); t->setRootIsDecorated(false); t->setIconSize({16, 16});
     t->header()->setSectionResizeMode(0, QHeaderView::Stretch); t->header()->setStretchLastSection(false); mid->addWidget(t, 1);
     auto bl = new QVBoxLayout; mid->addLayout(bl);
-    auto bScan = new QPushButton("&Szukaj"), bPair = new QPushButton("&Paruj"), bCon = new QPushButton("&Połącz"), bDis = new QPushButton("&Rozłącz"), bDel = new QPushButton("&Usuń");
+    auto bScan = new QPushButton(TR("&Szukaj")), bPair = new QPushButton(TR("&Paruj")), bCon = new QPushButton(TR("&Połącz")), bDis = new QPushButton(TR("&Rozłącz")), bDel = new QPushButton(TR("&Usuń"));
     for (auto b : {bScan, bPair, bCon, bDis, bDel}) bl->addWidget(b);
     bScan->setCheckable(true); bl->addStretch();
     auto status = new QLabel(" "); status->setFrameShape(QFrame::StyledPanel); status->setFrameShadow(QFrame::Sunken); v->addWidget(status);
@@ -233,13 +233,13 @@ void bluetoothManager(bool scan) {
         auto &m = Model::get(); QString sel = cur();
         pw->setEnabled(m.present); vis->setEnabled(m.present && m.powered());
         { QSignalBlocker b1(pw), b2(vis); pw->setChecked(m.powered()); vis->setChecked(m.ad.value("Discoverable").toBool()); }
-        bool disc = m.ad.value("Discovering").toBool(); { QSignalBlocker b(bScan); bScan->setChecked(disc); } bScan->setText(disc ? "Zatrzymaj &szukanie" : "&Szukaj");
-        adName->setText(m.present ? QString("Ten komputer: %1").arg(m.ad.value("Alias").toString()) : "Nie znaleziono adaptera Bluetooth");
+        bool disc = m.ad.value("Discovering").toBool(); { QSignalBlocker b(bScan); bScan->setChecked(disc); } bScan->setText(disc ? TR("Zatrzymaj &szukanie") : TR("&Szukaj"));
+        adName->setText(m.present ? QString(TR("Ten komputer: %1")).arg(m.ad.value("Alias").toString()) : TR("Nie znaleziono adaptera Bluetooth"));
         t->clear();
         for (auto &dv : m.list(true)) {
             if (!dv.paired() && !disc) continue;
             auto it = new QTreeWidgetItem(t, {dv.name(), kind(dv.icon()),
-                busy.contains(dv.path) ? "Proszę czekać…" : dv.connected() ? "Połączone" : dv.paired() ? "Sparowane" : "Dostępne",
+                busy.contains(dv.path) ? TR("Proszę czekać…") : dv.connected() ? TR("Połączone") : dv.paired() ? TR("Sparowane") : TR("Dostępne"),
                 dv.battery >= 0 ? QString("%1%").arg(dv.battery) : QString()});
             it->setIcon(0, devIcon(dv.icon())); it->setData(0, Qt::UserRole, dv.path);
             if (dv.connected()) { QFont f = it->font(0); f.setBold(true); it->setFont(0, f); }
@@ -252,23 +252,23 @@ void bluetoothManager(bool scan) {
         QString p = cur(); if (p.isEmpty()) return; QString name = Model::get().devs.value(p).name();
         busy << p; status->setText(QString("%1: %2…").arg(what, name)); fill();
         QPointer<QDialog> dp(&d);
-        f(p, [&, dp, p, name, what](QString e) { if (!dp) return; busy.remove(p); status->setText(e.isEmpty() ? QString("%1: %2 — gotowe.").arg(what, name) : QString("%1: %2 — błąd: %3").arg(what, name, e)); fill(); });
+        f(p, [&, dp, p, name, what](QString e) { if (!dp) return; busy.remove(p); status->setText(e.isEmpty() ? QString(TR("%1: %2 — gotowe.")).arg(what, name) : QString(TR("%1: %2 — błąd: %3")).arg(what, name, e)); fill(); });
     };
     QObject::connect(&m, &Model::changed, &d, [&] { fill(); });
     QObject::connect(t, &QTreeWidget::currentItemChanged, &d, [&] { buttons(); });
     QObject::connect(pw, &QCheckBox::toggled, &d, [](bool on) { auto &m = Model::get(); m.set(m.adapter, AD, "Powered", on); });
     QObject::connect(vis, &QCheckBox::toggled, &d, [](bool on) { auto &m = Model::get(); m.set(m.adapter, AD, "Discoverable", on); });
     QObject::connect(bScan, &QPushButton::toggled, &d, [&](bool on) {
-        auto &m = Model::get(); m.call(m.adapter, AD, on ? "StartDiscovery" : "StopDiscovery", {}, [&, on](QString e) { if (!e.isEmpty()) status->setText("Szukanie: " + e); });
-        status->setText(on ? "Szukanie urządzeń… Włącz w urządzeniu tryb parowania." : " "); fill();
+        auto &m = Model::get(); m.call(m.adapter, AD, on ? "StartDiscovery" : "StopDiscovery", {}, [&, on](QString e) { if (!e.isEmpty()) status->setText(TR("Szukanie: ") + e); });
+        status->setText(on ? TR("Szukanie urządzeń… Włącz w urządzeniu tryb parowania.") : " "); fill();
     });
-    QObject::connect(bPair, &QPushButton::clicked, &d, [&] { run("Parowanie", [](auto p, auto done) { Model::get().pair(p, done); }); });
-    QObject::connect(bCon, &QPushButton::clicked, &d, [&] { run("Łączenie", [](auto p, auto done) { Model::get().connectDev(p, done); }); });
-    QObject::connect(bDis, &QPushButton::clicked, &d, [&] { run("Rozłączanie", [](auto p, auto done) { Model::get().disconnectDev(p, done); }); });
+    QObject::connect(bPair, &QPushButton::clicked, &d, [&] { run(TR("Parowanie"), [](auto p, auto done) { Model::get().pair(p, done); }); });
+    QObject::connect(bCon, &QPushButton::clicked, &d, [&] { run(TR("Łączenie"), [](auto p, auto done) { Model::get().connectDev(p, done); }); });
+    QObject::connect(bDis, &QPushButton::clicked, &d, [&] { run(TR("Rozłączanie"), [](auto p, auto done) { Model::get().disconnectDev(p, done); }); });
     QObject::connect(bDel, &QPushButton::clicked, &d, [&] {
         QString n = Model::get().devs.value(cur()).name();
-        if (QMessageBox::question(&d, "Urządzenia Bluetooth", QString("Usunąć urządzenie „%1”? Trzeba będzie sparować je ponownie.").arg(n)) != QMessageBox::Yes) return;
-        run("Usuwanie", [](auto p, auto done) { Model::get().remove(p, done); });
+        if (QMessageBox::question(&d, TR("Urządzenia Bluetooth"), QString(TR("Usunąć urządzenie „%1”? Trzeba będzie sparować je ponownie.")).arg(n)) != QMessageBox::Yes) return;
+        run(TR("Usuwanie"), [](auto p, auto done) { Model::get().remove(p, done); });
     });
     QObject::connect(t, &QTreeWidget::itemActivated, &d, [&] { if (bCon->isEnabled()) bCon->click(); else if (bPair->isEnabled()) bPair->click(); });
     fill();

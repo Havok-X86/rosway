@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Eksplorator
+Name=Explorer
+Name[pl]=Eksplorator
 Exec=explorer %u
 Icon=/usr/share/rosway/icons/48/shell46.png
 Categories=Utility;

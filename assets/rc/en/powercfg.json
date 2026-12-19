@@ -1,0 +1,1698 @@
+{
+ "strings": {
+  "IDS_CPLNAME": "Power Options",
+  "IDS_CPLDESCRIPTION": "Configure energy-saving settings for your computer.",
+  "IDS_PERCENT": "%i%%",
+  "IDS_SOUND": "Sound",
+  "IDS_TEXT": "Text",
+  "IDS_CONFIG1": "Settings for %s power scheme",
+  "IDS_CONFIG2": "Advanced settings for %s",
+  "IDS_NOACTION": "Do nothing",
+  "IDS_PowerActionNone1": "No action",
+  "IDS_PowerActionUnknown": "Unknown",
+  "IDS_PowerActionSleep": "Stand by",
+  "IDS_PowerActionHibernate": "Hibernate",
+  "IDS_PowerActionShutdown": "Shut down",
+  "IDS_PowerActionRestart": "Restart",
+  "IDS_PowerActionShutdownOff": "Shutdown and Turn the Power Off",
+  "IDS_PowerActionWarmEject": "Ask me what to do",
+  "IDS_PowerActionNone2": "None",
+  "IDS_TIMEOUT1": "After 1 min",
+  "IDS_TIMEOUT2": "After 2 mins",
+  "IDS_TIMEOUT3": "After 3 mins",
+  "IDS_TIMEOUT4": "After 5 mins",
+  "IDS_TIMEOUT5": "After 10 mins",
+  "IDS_TIMEOUT6": "After 15 mins",
+  "IDS_TIMEOUT7": "After 20 mins",
+  "IDS_TIMEOUT8": "After 25 mins",
+  "IDS_TIMEOUT9": "After 30 mins",
+  "IDS_TIMEOUT10": "After 45 mins",
+  "IDS_TIMEOUT11": "After 1 hour",
+  "IDS_TIMEOUT12": "After 2 hours",
+  "IDS_TIMEOUT13": "After 3 hours",
+  "IDS_TIMEOUT14": "After 4 hours",
+  "IDS_TIMEOUT15": "After 5 hours",
+  "IDS_TIMEOUT16": "Never",
+  "IDS_DEL_SCHEME": "Are you sure you want to delete the power scheme: \"%s\"?",
+  "IDS_DEL_SCHEME_TITLE": "Delete Scheme",
+  "IDS_DEL_SCHEME_ERROR": "Unable to delete power scheme",
+  "IDS_CHARGING": "Charging",
+  "IDS_DISCHARGING": "Discharging",
+  "IDS_ONLINE": "Online",
+  "IDS_OFFLINE": "Offline",
+  "IDS_DETAILEDBATTERY": "Detailed Information for Battery #%d"
+ },
+ "menus": {},
+ "dialogs": {
+  "IDD_POWERSCHEMESPAGE_ACDC": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ACDC",
+     "id": "IDI_ACDC",
+     "rect": [
+      7,
+      7,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select the power scheme with the most appropriate settings for this computer. Note that changing the settings below will modify the selected scheme.",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      6,
+      208,
+      36
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "P&ower schemes",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      43,
+      240,
+      50
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ENERGYLIST",
+     "rect": [
+      14,
+      54,
+      224,
+      92
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Save As...",
+     "id": "IDC_SAVEAS_BTN",
+     "rect": [
+      85,
+      72,
+      80,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "&Delete",
+     "id": "IDC_DELETE_BTN",
+     "rect": [
+      173,
+      72,
+      64,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "group",
+     "text": "",
+     "id": "IDC_GRPDETAIL",
+     "rect": [
+      6,
+      95,
+      240,
+      119
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "When computer is:",
+     "id": "IDC_SAT",
+     "rect": [
+      12,
+      110,
+      60,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Plugged in",
+     "id": "IDC_SAC",
+     "rect": [
+      100,
+      110,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_AC",
+     "id": "IDC_IAC",
+     "rect": [
+      141,
+      122,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Running on batteries",
+     "id": "IDC_SDC",
+     "rect": [
+      173,
+      110,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_DC",
+     "id": "IDC_IDC",
+     "rect": [
+      218,
+      122,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Turn off &monitor:",
+     "id": "IDC_MONITOR",
+     "rect": [
+      13,
+      148,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_MONITORACLIST",
+     "rect": [
+      100,
+      145,
+      65,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_MONITORDCLIST",
+     "rect": [
+      173,
+      145,
+      65,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Turn off hard d&isks:",
+     "id": "IDC_DISK",
+     "rect": [
+      13,
+      163,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_DISKACLIST",
+     "rect": [
+      100,
+      160,
+      65,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_DISKDCLIST",
+     "rect": [
+      173,
+      160,
+      65,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "System s&tandby:",
+     "id": "IDC_STANDBY",
+     "rect": [
+      13,
+      178,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_STANDBYACLIST",
+     "rect": [
+      100,
+      175,
+      65,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_STANDBYDCLIST",
+     "rect": [
+      173,
+      175,
+      65,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "System &hibernates:",
+     "id": "IDC_HIBERNATE",
+     "rect": [
+      13,
+      193,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_HIBERNATEACLIST",
+     "rect": [
+      100,
+      190,
+      65,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_HIBERNATEDCLIST",
+     "rect": [
+      173,
+      190,
+      65,
+      150
+     ],
+     "fixed": true
+    }
+   ],
+   "size": [
+    252,
+    220
+   ],
+   "caption": "Power Schemes",
+   "font": 8
+  },
+  "IDD_POWERSCHEMESPAGE_AC": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ACDC",
+     "id": "IDI_ACDC",
+     "rect": [
+      7,
+      7,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select the power scheme with the most appropriate settings for this computer. Note that changing the settings below will modify the selected scheme.",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      6,
+      208,
+      36
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "P&ower schemes",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      43,
+      240,
+      50
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ENERGYLIST",
+     "rect": [
+      14,
+      54,
+      224,
+      92
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Save As...",
+     "id": "IDC_SAVEAS_BTN",
+     "rect": [
+      85,
+      72,
+      80,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "&Delete",
+     "id": "IDC_DELETE_BTN",
+     "rect": [
+      173,
+      72,
+      64,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "group",
+     "text": "",
+     "id": "IDC_GRPDETAIL",
+     "rect": [
+      6,
+      95,
+      240,
+      119
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Turn off &monitor:",
+     "id": "IDC_MONITOR",
+     "rect": [
+      13,
+      148,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_MONITORACLIST",
+     "rect": [
+      100,
+      145,
+      140,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Turn off hard d&isks:",
+     "id": "IDC_DISK",
+     "rect": [
+      13,
+      163,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_DISKACLIST",
+     "rect": [
+      100,
+      160,
+      140,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "System s&tandby:",
+     "id": "IDC_STANDBY",
+     "rect": [
+      13,
+      178,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_STANDBYACLIST",
+     "rect": [
+      100,
+      175,
+      140,
+      150
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "System &hibernates:",
+     "id": "IDC_HIBERNATE",
+     "rect": [
+      13,
+      193,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_HIBERNATEACLIST",
+     "rect": [
+      100,
+      190,
+      140,
+      150
+     ],
+     "fixed": true
+    }
+   ],
+   "size": [
+    252,
+    220
+   ],
+   "caption": "Power Schemes",
+   "font": 8
+  },
+  "IDD_PROPPAGEALARMS": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Low battery alarm",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      7,
+      239,
+      99
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Activate &low battery alarm when power level reaches:",
+     "id": "IDC_ALARM1",
+     "rect": [
+      15,
+      17,
+      225,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "xxx%",
+     "id": "IDC_ALARMVALUE1",
+     "rect": [
+      28,
+      32,
+      20,
+      10
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_ALARMBAR1",
+     "rect": [
+      47,
+      32,
+      194,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Alar&m Action...",
+     "id": "IDC_STATIC",
+     "rect": [
+      148,
+      50,
+      88,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "static",
+     "text": "Notification:",
+     "id": "IDC_STATIC",
+     "rect": [
+      28,
+      67,
+      89,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_ALARMMSG1",
+     "rect": [
+      118,
+      67,
+      125,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Action:",
+     "id": "IDC_STATIC",
+     "rect": [
+      28,
+      79,
+      89,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_ALARMAKTION1",
+     "rect": [
+      118,
+      79,
+      125,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Run Program:",
+     "id": "IDC_STATIC",
+     "rect": [
+      28,
+      91,
+      89,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_ALARMPROG1",
+     "rect": [
+      118,
+      91,
+      125,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Critical battery alarm",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      115,
+      239,
+      99
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Activate &critical battery alarm when power level reaches:",
+     "id": "IDC_ALARM2",
+     "rect": [
+      15,
+      125,
+      225,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "xxx%",
+     "id": "IDC_ALARMVALUE2",
+     "rect": [
+      28,
+      140,
+      20,
+      10
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_ALARMBAR2",
+     "rect": [
+      47,
+      140,
+      194,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Alar&m Action...",
+     "id": "IDC_STATIC",
+     "rect": [
+      148,
+      158,
+      88,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "static",
+     "text": "Notification:",
+     "id": "IDC_STATIC",
+     "rect": [
+      28,
+      175,
+      89,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_ALARMMSG2",
+     "rect": [
+      118,
+      175,
+      125,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Action:",
+     "id": "IDC_STATIC",
+     "rect": [
+      28,
+      187,
+      89,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_ALARMAKTION2",
+     "rect": [
+      118,
+      187,
+      125,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Run Program:",
+     "id": "IDC_STATIC",
+     "rect": [
+      28,
+      199,
+      89,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_ALARMPROG2",
+     "rect": [
+      118,
+      199,
+      125,
+      10
+     ]
+    }
+   ],
+   "size": [
+    252,
+    220
+   ],
+   "caption": "Alarms",
+   "font": 8
+  },
+  "IDD_PROPPAGEADVANCED": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ACDC",
+     "id": "IDI_ACDC",
+     "rect": [
+      7,
+      7,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select the power-saving settings you want to use.",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      6,
+      208,
+      20
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Options",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      30,
+      240,
+      65
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Alway&s show icon on the taskbar",
+     "id": "IDC_SYSTRAYBATTERYMETER",
+     "rect": [
+      17,
+      43,
+      220,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Prompt for password when computer resumes from standby",
+     "id": "IDC_PASSWORDLOGON",
+     "rect": [
+      17,
+      60,
+      220,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Dim display when running on batteries",
+     "id": "IDC_VIDEODIMDISPLAY",
+     "rect": [
+      17,
+      78,
+      220,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Power buttons",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      101,
+      240,
+      110
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&When I close the lid of my portable computer:",
+     "id": "IDC_SLIDCLOSE",
+     "rect": [
+      15,
+      115,
+      222,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_LIDCLOSE",
+     "rect": [
+      15,
+      127,
+      220,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Wh&en I press the power button on my computer:",
+     "id": "IDC_SPOWERBUTTON",
+     "rect": [
+      15,
+      145,
+      222,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_POWERBUTTON",
+     "rect": [
+      15,
+      157,
+      220,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Whe&n I press the sleep button on my computer:",
+     "id": "IDC_SSLEEPBUTTON",
+     "rect": [
+      15,
+      175,
+      222,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SLEEPBUTTON",
+     "rect": [
+      15,
+      187,
+      220,
+      90
+     ],
+     "fixed": true
+    }
+   ],
+   "size": [
+    252,
+    220
+   ],
+   "caption": "Advanced",
+   "font": 8
+  },
+  "IDD_PROPPAGEHIBERNATE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_HIBERNATE",
+     "id": "IDI_HIBERNATE",
+     "rect": [
+      7,
+      7,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "When your computer hibernates, it stores whatever it has in memory on your hard disk and then shuts down. When your computer comes out of hibernation, it returns to its previous state.",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      6,
+      208,
+      35
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Hibernate",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      41,
+      240,
+      32
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Enable &hibernation",
+     "id": "IDC_HIBERNATEFILE",
+     "rect": [
+      17,
+      55,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Disk space for hibernation",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      80,
+      240,
+      76
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Free disk space:",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      95,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_FREESPACE",
+     "rect": [
+      170,
+      95,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Disk space required to hibernate:",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      115,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "?",
+     "id": "IDC_SPACEFORHIBERNATEFILE",
+     "rect": [
+      170,
+      115,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "You must free some disk space before your computer can hibernate.",
+     "id": "IDC_TOLESSFREESPACE",
+     "rect": [
+      15,
+      135,
+      224,
+      20
+     ]
+    }
+   ],
+   "size": [
+    252,
+    220
+   ],
+   "caption": "Hibernate",
+   "font": 8
+  },
+  "IDD_SAVEPOWERSCHEME": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Save this power scheme as:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      180,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SCHEMENAME",
+     "rect": [
+      7,
+      18,
+      176,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      79,
+      40,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      133,
+      40,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    190,
+    62
+   ],
+   "caption": "Save Scheme",
+   "font": 8
+  },
+  "IDD_PROPPAGEPOWERMETER": {
+   "ctl": [
+    {
+     "cls": "check",
+     "text": "Show details for each &battery",
+     "id": "IDC_SHOWDETAILS",
+     "rect": [
+      7,
+      10,
+      190,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Power status",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      41,
+      240,
+      170
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_IPOWERSOURCE",
+     "rect": [
+      23,
+      54,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Current power source:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      54,
+      73,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "AC power",
+     "id": "IDC_POWERSOURCE",
+     "rect": [
+      140,
+      54,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Total battery power remaining:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      64,
+      101,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_POWERSTATUS",
+     "rect": [
+      160,
+      64,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "IDC_BATTPROGRESS",
+     "rect": [
+      14,
+      100,
+      226,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#1",
+     "id": "IDC_BATTERY0",
+     "rect": [
+      24,
+      90,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL0",
+     "rect": [
+      20,
+      101,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT0",
+     "rect": [
+      46,
+      104,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING0",
+     "rect": [
+      24,
+      123,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#2",
+     "id": "IDC_BATTERY1",
+     "rect": [
+      80,
+      90,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL1",
+     "rect": [
+      76,
+      101,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT1",
+     "rect": [
+      102,
+      104,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING1",
+     "rect": [
+      80,
+      123,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#3",
+     "id": "IDC_BATTERY2",
+     "rect": [
+      136,
+      90,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL2",
+     "rect": [
+      132,
+      101,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT2",
+     "rect": [
+      158,
+      104,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING2",
+     "rect": [
+      136,
+      123,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#4",
+     "id": "IDC_BATTERY3",
+     "rect": [
+      192,
+      90,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL3",
+     "rect": [
+      188,
+      101,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT3",
+     "rect": [
+      214,
+      104,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING3",
+     "rect": [
+      192,
+      123,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#5",
+     "id": "IDC_BATTERY4",
+     "rect": [
+      24,
+      145,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL4",
+     "rect": [
+      20,
+      156,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT4",
+     "rect": [
+      46,
+      159,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING4",
+     "rect": [
+      24,
+      178,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#6",
+     "id": "IDC_BATTERY5",
+     "rect": [
+      80,
+      145,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL5",
+     "rect": [
+      76,
+      156,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT5",
+     "rect": [
+      102,
+      159,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING5",
+     "rect": [
+      80,
+      178,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#7",
+     "id": "IDC_BATTERY6",
+     "rect": [
+      136,
+      145,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL6",
+     "rect": [
+      132,
+      156,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT6",
+     "rect": [
+      158,
+      159,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING6",
+     "rect": [
+      136,
+      178,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "#8",
+     "id": "IDC_BATTERY7",
+     "rect": [
+      192,
+      145,
+      13,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDI_BATTERYDETAIL7",
+     "rect": [
+      188,
+      156,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "100%",
+     "id": "IDC_BATTERYPERCENT7",
+     "rect": [
+      214,
+      159,
+      21,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Charging",
+     "id": "IDC_BATTERYCHARGING7",
+     "rect": [
+      192,
+      178,
+      38,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Click an individual battery icon for more information.",
+     "id": "IDC_CLICKBATTINFO",
+     "rect": [
+      20,
+      197,
+      215,
+      10
+     ],
+     "align": "c"
+    }
+   ],
+   "size": [
+    252,
+    220
+   ],
+   "caption": "Power Meter",
+   "font": 8
+  },
+  "IDD_POWERMETERDETAILS": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Battery status",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      249,
+      120
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Battery name: ",
+     "id": "IDC_STATIC",
+     "rect": [
+      16,
+      22,
+      48,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BATTERYNAME",
+     "rect": [
+      66,
+      22,
+      179,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Unique ID: ",
+     "id": "IDC_STATIC",
+     "rect": [
+      16,
+      35,
+      48,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BATTERYUNIQUEID",
+     "rect": [
+      66,
+      35,
+      179,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Chemistry: ",
+     "id": "IDC_STATIC",
+     "rect": [
+      16,
+      48,
+      48,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BATTERYCHEMISTRY",
+     "rect": [
+      66,
+      48,
+      179,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Power state: ",
+     "id": "IDC_STATIC",
+     "rect": [
+      16,
+      61,
+      48,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BATTERYPOWERSTATE",
+     "rect": [
+      66,
+      61,
+      179,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Manufacturer: ",
+     "id": "IDC_STATIC",
+     "rect": [
+      16,
+      74,
+      48,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BATTERYMANUFACTURER",
+     "rect": [
+      66,
+      74,
+      179,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Refresh",
+     "id": "IDC_REFRESH",
+     "rect": [
+      16,
+      104,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&OK",
+     "id": "IDOK",
+     "rect": [
+      206,
+      134,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    263,
+    156
+   ],
+   "caption": "Power Meter",
+   "font": 8
+  }
+ }
+}

@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Regulacja głośności
+Name=Volume Control
+Name[pl]=Regulacja głośności
 Comment=Głośność głośników i programów, wybór urządzenia
 Exec=sndvol32
 Icon=/usr/share/rosway/icons/48/sndvol32.png

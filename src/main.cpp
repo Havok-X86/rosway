@@ -16,8 +16,7 @@ int main(int argc, char **argv) {
     QApplication app(argc, argv);
     if (!pt.isEmpty()) qputenv("QT_QPA_PLATFORMTHEME", pt);
     setlocale(LC_NUMERIC, "C");  // strtold/snprintf mają używać kropki; w oknach i tak pokazujemy przecinek
-    QLocale::setDefault(QLocale(QLocale::Polish, QLocale::Poland));
-    auto tr = new QTranslator(&app); if (tr->load("qtbase_pl", QLibraryInfo::path(QLibraryInfo::TranslationsPath))) app.installTranslator(tr);
+    setLanguage(english());
     QGuiApplication::setDesktopFileName(me); QCoreApplication::setApplicationName(me);
     applyTheme();
     if (me == "shell") return desktopMain();
@@ -25,8 +24,10 @@ int main(int argc, char **argv) {
     if (me == "lock") return lockMain(a);
     if (me == "powerbutton") return powerButtonMain(a);
     if (me == "screenshot") return screenshotMain(a);
-    QHash<QString, QString> ic = {{"explorer", "shell4"}, {"notepad", "notepad"}, {"calc", "calc"}, {"mspaint", "mspaint"}, {"shimgvw", "shimgvw"}, {"winmine", "winmine"}, {"taskmgr", "taskmgr"}, {"control", "shell137"}, {"charmap", "charmap"}, {"sndvol32", "sndvol32"}, {"winver", "explorer100"}};
+    QHash<QString, QString> ic = {{"explorer", "shell4"}, {"notepad", "notepad"}, {"calc", "calc"}, {"mspaint", "mspaint"}, {"shimgvw", "shimgvw"}, {"wupdmgr", "shell47"}, {"winmine", "winmine"}, {"taskmgr", "taskmgr"}, {"control", "shell137"}, {"charmap", "charmap"}, {"sndvol32", "sndvol32"}, {"winver", "explorer100"}};
     app.setWindowIcon(icon(ic.value(me, "shell3")));
+    if (me == "setup") return setupMain();
+    if (me == "themefade") return themeFadeMain(a);
     if (me == "run") { runDialog(); return 0; }
     if (me == "shutdown") { shutdownDialog(); return 0; }
     if (me == "winver") { about(nullptr, "RosWay", icon("explorer100")); return 0; }
@@ -35,6 +36,7 @@ int main(int argc, char **argv) {
     if (me == "calc") return calcMain();
     if (me == "mspaint") return paintMain(a);
     if (me == "shimgvw") return viewerMain(a);
+    if (me == "wupdmgr") return updateMain();
     if (me == "winmine") return mineMain();
     if (me == "taskmgr") return taskmgrMain();
     if (me == "control") return controlMain(a);

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(rosway VERSION 1.1 LANGUAGES C CXX)
+project(rosway VERSION 1.2 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_AUTOMOC ON)
 find_package(Qt6 REQUIRED COMPONENTS Widgets PrintSupport Network DBus WaylandClient)
@@ -16,11 +16,16 @@ set(LOCK_XML ${WL_PROTOCOLS}/staging/ext-session-lock/ext-session-lock-v1.xml)
 add_custom_command(OUTPUT ext-session-lock-v1-client-protocol.h ext-session-lock-v1-protocol.c
   COMMAND ${WAYLAND_SCANNER} client-header ${LOCK_XML} ext-session-lock-v1-client-protocol.h
   COMMAND ${WAYLAND_SCANNER} private-code ${LOCK_XML} ext-session-lock-v1-protocol.c DEPENDS ${LOCK_XML})
-add_executable(rosway src/main.cpp src/res.cpp src/theme.cpp src/classic.cpp src/toplevels.cpp src/toplevels.h src/shell.cpp src/explorer.cpp src/disks.cpp src/disks.h src/shimgvw.cpp src/notepad.cpp src/calc.cpp src/mspaint.cpp src/winmine.cpp src/sndvol.cpp src/taskmgr.cpp src/control.cpp src/charmap.cpp src/logon.cpp src/screenshot.cpp src/lock.cpp src/power.cpp src/sni.cpp src/webapps.cpp src/notify.cpp src/bluetooth.cpp ${CMAKE_BINARY_DIR}/ext-session-lock-v1-client-protocol.h ${CMAKE_BINARY_DIR}/ext-session-lock-v1-protocol.c)
+set(THUMB_XML ${CMAKE_SOURCE_DIR}/protocols/rosway-thumbnails-v1.xml)   # obrazy okien z labwc z łatką (Flip 3D)
+add_custom_command(OUTPUT rosway-thumbnails-v1-client-protocol.h rosway-thumbnails-v1-protocol.c
+  COMMAND ${WAYLAND_SCANNER} client-header ${THUMB_XML} rosway-thumbnails-v1-client-protocol.h
+  COMMAND ${WAYLAND_SCANNER} private-code ${THUMB_XML} rosway-thumbnails-v1-protocol.c DEPENDS ${THUMB_XML})
+add_executable(rosway src/main.cpp src/res.cpp src/theme.cpp src/classic.cpp src/toplevels.cpp src/toplevels.h src/shell.cpp src/explorer.cpp src/disks.cpp src/disks.h src/secrets.cpp src/secrets.h src/update.cpp src/syssetup.cpp src/themefade.cpp src/flip3d.cpp ${CMAKE_BINARY_DIR}/rosway-thumbnails-v1-client-protocol.h ${CMAKE_BINARY_DIR}/rosway-thumbnails-v1-protocol.c src/shimgvw.cpp src/notepad.cpp src/calc.cpp src/mspaint.cpp src/winmine.cpp src/sndvol.cpp src/taskmgr.cpp src/control.cpp src/charmap.cpp src/logon.cpp src/screenshot.cpp src/lock.cpp src/power.cpp src/sni.cpp src/webapps.cpp src/notify.cpp src/bluetooth.cpp ${CMAKE_BINARY_DIR}/ext-session-lock-v1-client-protocol.h ${CMAKE_BINARY_DIR}/ext-session-lock-v1-protocol.c)
+target_compile_definitions(rosway PRIVATE ROSWAY_VERSION="${PROJECT_VERSION}")
 target_include_directories(rosway PRIVATE ${CMAKE_BINARY_DIR})
 qt6_generate_wayland_protocol_client_sources(rosway FILES ${CMAKE_SOURCE_DIR}/protocols/wlr-foreign-toplevel-management-unstable-v1.xml)
 target_link_libraries(rosway PRIVATE Qt6::Widgets Qt6::PrintSupport Qt6::Network Qt6::DBus Qt6::WaylandClient Qt6::WaylandClientPrivate Qt6::GuiPrivate LayerShellQt::Interface PkgConfig::WL pam)
 install(TARGETS rosway DESTINATION bin)
-foreach(p explorer notepad calc mspaint shimgvw winmine taskmgr control charmap winver screenshot sndvol32)  # „rosway lock” i „rosway powerbutton” bez skrótów
+foreach(p explorer notepad calc mspaint shimgvw winmine taskmgr control charmap winver screenshot sndvol32 wupdmgr)  # „rosway lock” i „rosway powerbutton” bez skrótów
   install(CODE "file(CREATE_LINK rosway \"\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/${p}\" SYMBOLIC)")
 endforeach()

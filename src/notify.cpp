@@ -24,16 +24,17 @@ public:
     std::function<void(bool)> closed;   // true: kliknięto treść
     std::function<void(const QString &)> action;
     static constexpr int T = 16, R = 7;  // wysokość ogonka, promień zaokrąglenia
+    int side = 0;                        // pasek zadań: 0 na dole (ogonek w dół), 1 na górze (w górę), 2 i 3 z boku (bez ogonka)
     int tipX = 0;                        // x ogonka w oknie
     QLabel *title = new QLabel(this), *text = new QLabel(this), *ic = new QLabel(this); QToolButton *x = new QToolButton(this);
-    QHBoxLayout *acts = new QHBoxLayout;
+    QVBoxLayout *lay = nullptr; QHBoxLayout *acts = new QHBoxLayout;
     Balloon() {
-        setAttribute(Qt::WA_TranslucentBackground); setWindowTitle("Powiadomienie"); setCursor(Qt::PointingHandCursor);
-        auto v = new QVBoxLayout(this); v->setContentsMargins(10, 8, 8, 10 + T); v->setSpacing(4);
+        setAttribute(Qt::WA_TranslucentBackground); setWindowTitle(TR("Powiadomienie")); setCursor(Qt::PointingHandCursor);
+        auto v = new QVBoxLayout(this); lay = v; v->setContentsMargins(10, 8, 8, 10 + T); v->setSpacing(4);
         auto top = new QHBoxLayout; top->setSpacing(6); v->addLayout(top);
         ic->setFixedSize(16, 16); top->addWidget(ic, 0, Qt::AlignTop);
         QFont b = font(); b.setBold(true); title->setFont(b); title->setWordWrap(true); top->addWidget(title);
-        x->setFixedSize(16, 14); x->setIcon(style()->standardIcon(QStyle::SP_TitleBarCloseButton)); x->setIconSize({10, 10}); x->setToolTip("Zamknij"); x->setAutoRaise(true); x->setCursor(Qt::ArrowCursor);
+        x->setFixedSize(16, 14); x->setIcon(style()->standardIcon(QStyle::SP_TitleBarCloseButton)); x->setIconSize({10, 10}); x->setToolTip(TR("Zamknij")); x->setAutoRaise(true); x->setCursor(Qt::ArrowCursor);
         connect(x, &QToolButton::clicked, this, [this] { if (closed) closed(false); });
         top->addStretch(); top->addWidget(x, 0, Qt::AlignTop);
         text->setWordWrap(true); text->setTextFormat(Qt::PlainText); v->addWidget(text);
@@ -41,6 +42,7 @@ public:
         for (auto l : {title, text}) { QPalette p = l->palette(); p.setColor(QPalette::WindowText, palette().color(QPalette::ToolTipText)); l->setPalette(p); }
     }
     void set(const Note &n) {
+        side = taskbarPos(); lay->setContentsMargins(10, 8 + (side == 1 ? T : 0), 8, 10 + (side == 0 ? T : 0));
         QIcon i = n.icon.isEmpty() ? QIcon() : n.icon.startsWith("file://") ? QIcon(QUrl(n.icon).toLocalFile()) : entryIcon(n.icon);
         if (i.isNull() && !n.image.isNull()) i = QIcon(QPixmap::fromImage(n.image));
         if (i.isNull()) i = style()->standardIcon(n.critical ? QStyle::SP_MessageBoxWarning : QStyle::SP_MessageBoxInformation);
@@ -64,12 +66,13 @@ public:
     }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); p.setRenderHint(QPainter::Antialiasing);
-        QRectF r = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5 - T);
+        if (side == 1) { p.translate(0, height()); p.scale(1, -1); }
+        QRectF r = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5 - (side < 2 ? T : 0));
         // dymek z ogonkiem w dół (jak NIIF_* w XP: ogonek przy prawej stronie chmurki, do ikony)
         QPainterPath path; path.addRoundedRect(r, R, R);
         int tx = qBound(R + 18, tipX, width() - R - 4);
         QPainterPath tail; tail.moveTo(tx - 18, r.bottom() - 1); tail.lineTo(tx, r.bottom() + T); tail.lineTo(tx - 4, r.bottom() - 1); tail.closeSubpath();
-        path = path.united(tail);
+        if (side < 2) path = path.united(tail);
         p.setPen(palette().color(QPalette::ToolTipText)); p.setBrush(palette().color(QPalette::ToolTipBase)); p.drawPath(path);
     }
     void mouseReleaseEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton && closed) closed(true); }
@@ -111,7 +114,9 @@ public:
         int ax = anchorX ? anchorX(n.app) : sw - 60;   // środek ikony
         int w = b->width(); int right = qBound(0, sw - ax - 24, sw - w);   // ogonek ~24 px od prawej krawędzi chmurki
         b->tipX = w - (sw - right - ax);
-        auto l = LayerShellQt::Window::get(b->windowHandle()); l->setMargins({0, 0, right, (bottom ? bottom() : 30) - 4});
+        auto l = LayerShellQt::Window::get(b->windowHandle()); using L = LayerShellQt::Window; int th = bottom ? bottom() : 30, sd = b->side;
+        l->setAnchors(L::Anchors(sd == 1 ? L::AnchorTop | L::AnchorRight : sd == 2 ? L::AnchorBottom | L::AnchorLeft : L::AnchorBottom | L::AnchorRight));
+        l->setMargins(sd == 1 ? QMargins(0, th - 4, right, 0) : sd == 2 ? QMargins(th + 4, 0, 0, 8) : sd == 3 ? QMargins(0, 0, th + 4, 8) : QMargins(0, 0, right, th - 4));
         b->hide(); b->show(); b->update();
         int ms = n.critical || n.timeout == 0 ? 0 : n.timeout > 0 ? qBound(3000, n.timeout, 60000) : 10000;
         if (ms) timer.start(ms); else timer.stop();

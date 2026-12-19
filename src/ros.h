@@ -3,6 +3,9 @@
 #include <QtWidgets>
 #include <functional>
 
+// język okien: polski albo angielski (shell.conf [ui] language). Teksty w kodzie są po polsku i są kluczami assets/lang/en.json;
+// okna i menu z ReactOS mają oryginalne wersje językowe (assets/rc, assets/rc/en)
+bool english(); QString TR(const char *pl); void setLanguage(bool en);
 namespace ros {
 // ---- zasoby
 QString dataDir();
@@ -76,6 +79,7 @@ void applyTheme();       // wczytuje motyw z ustawień i śledzi jego zmiany
 }
 
 // programy
+struct ControlItem { QString name; QIcon icon; QString cmd; }; QList<ControlItem> controlItems();
 int desktopMain(); int explorerMain(const QStringList &); int notepadMain(const QStringList &);
-int calcMain(); int paintMain(const QStringList &); int viewerMain(const QStringList &); int mineMain(); int taskmgrMain(); int controlMain(const QStringList &); int charmapMain();
-void runDialog(); void taskbarProperties(); void shutdownDialog(bool atLogon = false); int logonMain(); void startTray(QWidget *tray, QHBoxLayout *layout, std::function<void(QMenu *, QWidget *)> popupAt, std::function<void()> changed); void lockPrefork(const QStringList &); int lockMain(const QStringList &); void applyPower(); int powerButtonMain(const QStringList &); void powerOptions(); void applyDisplayModes(); void applyAppScheme(); QColor logonBackground(); QWidget *logonStatus(QWidget *parent, const QString &text); int screenshotMain(const QStringList &); void webAppsDialog(); QIcon webAppIcon(const QString &appId, const QString &title); QIcon entryIcon(const QString &icon); void startNotifications(std::function<int(const QString &)> anchorX, std::function<int()> bottom); void notify(const QString &app, const QString &icon, const QString &summary, const QString &body); void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::function<void()> changed); void bluetoothManager(bool scan); int sndvolMain(const QStringList &); bool animationsOn(); void applyAnimations(); QList<std::tuple<int, QString, bool>> audioOutputs(); void setAudioOutput(int id);
+int calcMain(); int paintMain(const QStringList &); int viewerMain(const QStringList &); int updateMain(); int setupMain(); int themeFadeMain(const QStringList &); void freezeForTheme(); void startSetup(); void applyLocale(); void applyLabwcTheme(const QString &); void startUpdates(); int mineMain(); int taskmgrMain(); int controlMain(const QStringList &); int charmapMain();
+void runDialog(); int taskbarPos(); void taskbarProperties(); void shutdownDialog(bool atLogon = false); int logonMain(); void startTray(QWidget *tray, QHBoxLayout *layout, std::function<void(QMenu *, QWidget *)> popupAt, std::function<void()> changed); void lockPrefork(const QStringList &); int lockMain(const QStringList &); void applyPower(); int powerButtonMain(const QStringList &); void powerOptions(); void applyDisplayModes(); void applyAppScheme(); QColor logonBackground(); QWidget *logonStatus(QWidget *parent, const QString &text); int screenshotMain(const QStringList &); void webAppsDialog(); QIcon webAppIcon(const QString &appId, const QString &title); QIcon entryIcon(const QString &icon); void startNotifications(std::function<int(const QString &)> anchorX, std::function<int()> bottom); void notify(const QString &app, const QString &icon, const QString &summary, const QString &body); void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::function<void()> changed); void bluetoothManager(bool scan); int sndvolMain(const QStringList &); bool animationsOn(); bool flip3dSupported(); void applyAnimations(); QList<std::tuple<int, QString, bool>> audioOutputs(); void setAudioOutput(int id);

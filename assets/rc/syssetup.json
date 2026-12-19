@@ -1,0 +1,1102 @@
+{
+ "strings": {
+  "IDS_ACKTITLE": "Podziękowania",
+  "IDS_ACKSUBTITLE": "Wszyscy, bez których system ReactOS nie byłby możliwy, a także informacje o licencji projektu",
+  "IDS_OWNERTITLE": "Personalizacja systemu",
+  "IDS_OWNERSUBTITLE": "Instalator wykorzysta te informacje, aby spersonalizować system.",
+  "IDS_COMPUTERTITLE": "Nazwa komputera i hasło administratora",
+  "IDS_COMPUTERSUBTITLE": "Należy podać nazwę dla tego komputera oraz hasło administratora.",
+  "IDS_LOCALETITLE": "Opcje regionalne i językowe",
+  "IDS_LOCALESUBTITLE": "System ReactOS można dostosować pod kątem języka i sposobu wyświetlania danych.",
+  "IDS_LOCALETEXT": "Standardy i formaty są ustawione na %s, a lokalizacja jest ustawiona na %s.",
+  "IDS_LAYOUTTEXT": "Domyślnym językiem i metodą wprowadzania tekstu jest układ klawiatury: %s",
+  "IDS_DATETIMETITLE": "Data i godzina",
+  "IDS_DATETIMESUBTITLE": "Ustaw prawidłową datę i godzinę.",
+  "IDS_PROCESSTITLE": "Kończenie instalacji",
+  "IDS_PROCESSSUBTITLE": "Poczekaj, aż Instalator wykona ostatnie kroki.",
+  "IDS_THEMESELECTIONTITLE": "Wygląd",
+  "IDS_THEMESELECTIONSUBTITLE": "Wybierz motyw, który preferujesz.",
+  "IDS_REACTOS_SETUP": "Instalator ReactOS",
+  "IDS_UNKNOWN_ERROR": "Nieznany błąd",
+  "IDS_LOADLIBRARY_FAILED": "Funkcja LoadLibrary napotkała problem: ",
+  "IDS_GETPROCADDR_FAILED": "Funkcja GetProcAddr napotkała problem: ",
+  "IDS_REGSVR_FAILED": "Funkcja DllRegisterServer napotkała problem: ",
+  "IDS_DLLINSTALL_FAILED": "Funkcja DllInstall napotkała problem: ",
+  "IDS_TIMEOUT": "Upłynął limit czasu rejestracji",
+  "IDS_REASON_UNKNOWN": "",
+  "IDS_ADMINISTRATOR_NAME": "Administrator",
+  "IDS_MACHINE_OWNER_NAME": "Właściciel",
+  "IDS_WZD_NAME": "Instalator nie może kontynuować dopóki nie wpiszesz swojego imienia i nazwiska.",
+  "IDS_WZD_SETCOMPUTERNAME": "Instalator nie mógł zastosować nowej nazwy komputera.",
+  "IDS_WZD_COMPUTERNAME": "Instalator nie może kontynuować dopóki nie wpiszesz nazwy komputera.",
+  "IDS_WZD_PASSWORDEMPTY": "Musisz wprowadzić hasło!",
+  "IDS_WZD_PASSWORDMATCH": "Wpisane hasła różnią się. Wpisz jeszcze raz żądane hasło.",
+  "IDS_WZD_PASSWORDCHAR": "Wprowadzone hasło zawiera nieodpowiednie znaki. Wprowadź hasło niezawierające tych znaków.",
+  "IDS_WZD_LOCALTIME": "Instalator nie mógł ustawić czasu lokalnego.",
+  "IDS_STATUS_INSTALL_DEV": "Instalacja urządzeń...",
+  "IDS_PROGRAMFILES": "%SystemDrive%\\Program Files",
+  "IDS_COMMONFILES": "Common Files",
+  "IDS_DETECTIONDISABLED": "Wykrywanie wyłączone",
+  "IDS_LOOKFORWHEEL": "Szukaj kółka",
+  "IDS_ASSUMEPRESENT": "Przyjmij obecność kółka",
+  "IDS_CLASSIC": "Klasyczny",
+  "IDS_LAUTUS": "Lautus",
+  "IDS_LUNAR": "Lunar",
+  "IDS_MIZU": "Mizu",
+  "IDS_INSTALLATIONTITLE": "Opcje produktu",
+  "IDS_INSTALLATIONSUBTITLE": "Możesz wybrać opcję produktu, która wpłynie na sposób działania systemu.",
+  "IDS_INSTALLATIONSERVERNAME": "ReactOS Server",
+  "IDS_INSTALLATIONSERVERINFO": "System będzie rozpoznawany jako serwer. Foldery prywatne \"Moje obrazy\", \"Moje wideo\" i \"Moja muzyka\" są niezależne od folderu \"Moje dokumenty\".",
+  "IDS_INSTALLATIONWORKSTATIONNAME": "ReactOS Workstation",
+  "IDS_INSTALLATIONWORKSTATIONINFO": "System będzie rozpoznawany jako stacja robocza. Foldery prywatne \"Moje obrazy\", \"Moje wideo\" i \"Moja muzyka\" są w folderze \"Moje dokumenty\".",
+  "IDS_INSTALLATIONSERVERCORENAME": "ReactOS Server Core",
+  "IDS_INSTALLATIONSERVERCOREINFO": "The system will be recognized as a server. The graphical shell is not installed, and the system starts in a command-line environment to reduce resource usage and attack surface.",
+  "IDS_DEFAULT": "(Domyślnie)",
+  "IDS_INSTALLADDONSCAPTION": "Optional Components",
+  "IDS_INSTALLADDONSMESSAGE": "Optional components are available to improve application compatibility.\n\nWould you like to download and install them?",
+  "IDS_INSTALLADDONSFAILEDMESSAGE": "One or more optional components failed to install."
+ },
+ "menus": {},
+ "dialogs": {
+  "IDD_WELCOMEPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Witamy w Kreatorze instalacji systemu ReactOS",
+     "id": "IDC_WELCOMETITLE",
+     "rect": [
+      115,
+      8,
+      195,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten Kreator przeprowadzi instalację systemu ReactOS.\nW tym celu konieczne będzie zebranie informacji o twoim komputerze, by prawidłowo skonfigurować system operacyjny.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      40,
+      195,
+      50
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Kliknij Dalej, by kontynuować.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      169,
+      160,
+      17
+     ]
+    }
+   ],
+   "size": [
+    317,
+    193
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_ACKPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Twórcy ReactOS chcieliby podziękować następującym projektom Open Source, których to fragmenty zostały wykorzystane do stworzenia ReactOS:",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      7,
+      286,
+      19
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_PROJECTS",
+     "rect": [
+      15,
+      30,
+      286,
+      75
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "ReactOS oparty jest na licencji GPL, więc by w całości lub częściowo wykorzystać źródła ReactOS, musisz przestrzegać postanowień licencji.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      110,
+      230,
+      19
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Pokaż &GPL..",
+     "id": "IDC_VIEWGPL",
+     "rect": [
+      251,
+      110,
+      50,
+      19
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Kliknij Dalej, by kontynuować.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      136,
+      195,
+      17
+     ]
+    }
+   ],
+   "size": [
+    317,
+    145
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_INSTALLATION": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_INSTALLATION_ICON",
+     "rect": [
+      5,
+      5,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Please choose an installation type:",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      7,
+      230,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Installation &Types:",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      32,
+      85,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_INSTALLATION_TYPES",
+     "rect": [
+      95,
+      30,
+      205,
+      300
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "group",
+     "text": "Installation Summary",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      50,
+      305,
+      85
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Opis:",
+     "id": "IDC_STATIC",
+     "rect": [
+      20,
+      65,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_INSTALLATION_DESCRIPTION",
+     "rect": [
+      95,
+      65,
+      205,
+      60
+     ],
+     "multi": true
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_OWNERPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON2",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      7,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Podaj swoje imię i nazwisko, a także nazwę Twojej firmy lub organizacji.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      7,
+      242,
+      21
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Na&zwa:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      37,
+      44,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_OWNERNAME",
+     "rect": [
+      132,
+      35,
+      163,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Organizacja:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      57,
+      44,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_OWNERORGANIZATION",
+     "rect": [
+      132,
+      55,
+      163,
+      14
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_COMPUTERPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON1",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      7,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Podaj nazwę komputera, nie dłuższą niż 15 znaków. Jeśli chcesz pracować w sieci, nazwa musi pozostać unikalna.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      7,
+      241,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Nazwa komputera:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      38,
+      75,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMPUTERNAME",
+     "rect": [
+      132,
+      35,
+      163,
+      14
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_ICON5",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      57,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Instalator utworzy konto o nazwie Administrator. Używaj tego konta, jeżeli potrzebujesz pełnego dostępu do komputera.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      57,
+      241,
+      25
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Podaj hasło administratora, nie dłuższe niż 127 znaków.",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      87,
+      241,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Hasło administratora:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      104,
+      75,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ADMINPASSWORD1",
+     "rect": [
+      132,
+      101,
+      163,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Potwierdź hasło:",
+     "id": "IDC_STATIC",
+     "rect": [
+      54,
+      123,
+      75,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ADMINPASSWORD2",
+     "rect": [
+      132,
+      120,
+      163,
+      14
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_LOCALEPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON4",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      7,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Lokalizacja systemu powinna być zgodna (językowo) z aplikacjami, których planujesz używać. Lokalizacja odpowiada również za wyświetlanie danych, liczb i walut.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      7,
+      238,
+      25
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%s",
+     "id": "IDC_LOCALETEXT",
+     "rect": [
+      53,
+      36,
+      250,
+      16
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "By zmienić lokalizację systemu, kliknij przycisk Dostosuj.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      60,
+      184,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Dostosuj..",
+     "id": "IDC_CUSTOMLOCALE",
+     "rect": [
+      245,
+      57,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      79,
+      241,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Układ klawiatury decyduje o przyporządkowaniu znaków pod klawisze.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      86,
+      253,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%s",
+     "id": "IDC_LAYOUTTEXT",
+     "rect": [
+      53,
+      100,
+      250,
+      16
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Aby zmienić układ klawiatury, kliknij przycisk Dostosuj.",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      126,
+      184,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Do&stosuj...",
+     "id": "IDC_CUSTOMLAYOUT",
+     "rect": [
+      245,
+      122,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_DATETIMEPAGE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_ICON3",
+     "id": "IDC_STATIC",
+     "rect": [
+      21,
+      10,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Data i godzina",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      7,
+      253,
+      8
+     ]
+    },
+    {
+     "cls": "sysdatetimepick32",
+     "text": "",
+     "id": "IDC_DATEPICKER",
+     "rect": [
+      53,
+      17,
+      137,
+      14
+     ]
+    },
+    {
+     "cls": "sysdatetimepick32",
+     "text": "",
+     "id": "IDC_TIMEPICKER",
+     "rect": [
+      220,
+      17,
+      74,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Strefa czasowa",
+     "id": "IDC_STATIC",
+     "rect": [
+      53,
+      42,
+      253,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_TIMEZONELIST",
+     "rect": [
+      53,
+      52,
+      241,
+      93
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "Automatycznie ustaw zegar przy &zmianie czasu (DST)",
+     "id": "IDC_AUTODAYLIGHT",
+     "rect": [
+      53,
+      124,
+      230,
+      10
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_THEMEPAGE": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_THEMEPICKER",
+     "rect": [
+      18,
+      8,
+      288,
+      130
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_PROCESSPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Rejestrowanie składników",
+     "id": "IDC_TASKTEXT1",
+     "rect": [
+      65,
+      27,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Instalowanie elementów menu Start",
+     "id": "IDC_TASKTEXT2",
+     "rect": [
+      65,
+      39,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zapisywanie ustawień",
+     "id": "IDC_TASKTEXT3",
+     "rect": [
+      65,
+      51,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Installing optional components",
+     "id": "IDC_TASKTEXT4",
+     "rect": [
+      65,
+      63,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Usuwanie plików tymczasowych",
+     "id": "IDC_TASKTEXT5",
+     "rect": [
+      65,
+      75,
+      232,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ITEM",
+     "rect": [
+      21,
+      85,
+      275,
+      8
+     ]
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "IDC_PROCESSPROGRESS",
+     "rect": [
+      21,
+      97,
+      275,
+      11
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK1",
+     "rect": [
+      48,
+      26,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK2",
+     "rect": [
+      48,
+      38,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK3",
+     "rect": [
+      48,
+      50,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK4",
+     "rect": [
+      48,
+      62,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_CHECK5",
+     "rect": [
+      48,
+      74,
+      10,
+      10
+     ]
+    }
+   ],
+   "size": [
+    317,
+    143
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_FINISHPAGE": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Kończenie pracy Kreatora instalacji systemu ReactOS",
+     "id": "IDC_FINISHTITLE",
+     "rect": [
+      115,
+      8,
+      195,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Instalacja systemu ReactOS została pomyślnie zakończona.\n\nUpewnij się, że w napędach CD nie pozostał żaden dysk. Jeśli tak, to wyjmij go przed ponownym uruchomieniem komputera.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      40,
+      195,
+      48
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Your computer will automatically restart in 15 seconds.",
+     "id": "IDC_STATIC",
+     "rect": [
+      115,
+      110,
+      195,
+      24
+     ]
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "IDC_RESTART_PROGRESS",
+     "rect": [
+      115,
+      135,
+      188,
+      12
+     ]
+    }
+   ],
+   "size": [
+    317,
+    193
+   ],
+   "caption": "Instalator ReactOS",
+   "font": 8
+  },
+  "IDD_GPL": {
+   "ctl": [
+    {
+     "cls": "edit",
+     "id": "IDC_GPL_TEXT",
+     "rect": [
+      7,
+      7,
+      319,
+      190
+     ],
+     "multi": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      141,
+      209,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    333,
+    230
+   ],
+   "caption": "Powszechna Licencja Publiczna GNU",
+   "font": 8
+  },
+  "IDD_STATUSWINDOW_DLG": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDB_REACTOS",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BAR",
+     "rect": [
+      0,
+      44,
+      275,
+      4
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_STATUSLABEL",
+     "rect": [
+      7,
+      59,
+      235,
+      12
+     ]
+    }
+   ],
+   "size": [
+    275,
+    78
+   ],
+   "caption": "Proszę czekać...",
+   "font": 8
+  },
+  "IDD_PS2MOUSEPROPERTIES": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "",
+     "id": "IDC_PS2STATIC",
+     "rect": [
+      5,
+      20,
+      242,
+      110
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "C&zęstotliwość próbkowania:",
+     "id": "IDC_STATIC",
+     "rect": [
+      27,
+      35,
+      90,
+      8
+     ],
+     "align": "r"
+    },
+    {
+     "cls": "static",
+     "text": "raportów na sekundę",
+     "id": "IDC_STATIC",
+     "rect": [
+      169,
+      35,
+      76,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_PS2MOUSESAMPLERATE",
+     "rect": [
+      124,
+      33,
+      42,
+      41
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Wy&krywanie kółka:",
+     "id": "IDC_STATIC",
+     "rect": [
+      27,
+      55,
+      90,
+      8
+     ],
+     "align": "r"
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_PS2MOUSEWHEEL",
+     "rect": [
+      124,
+      53,
+      95,
+      46
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Dł&ugość buforu wejściowego:",
+     "id": "IDC_STATIC",
+     "rect": [
+      17,
+      75,
+      100,
+      8
+     ],
+     "align": "r"
+    },
+    {
+     "cls": "static",
+     "text": "pakietów",
+     "id": "IDC_STATIC",
+     "rect": [
+      169,
+      75,
+      30,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PS2MOUSEINPUTLEN",
+     "rect": [
+      124,
+      72,
+      40,
+      14
+     ]
+    },
+    {
+     "cls": "updown",
+     "text": "",
+     "id": "IDC_PS2MOUSEINPUTUPDN",
+     "rect": [
+      168,
+      70,
+      10,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Szybka i&nicjalizacja",
+     "id": "IDC_PS2MOUSEFASTINIT",
+     "rect": [
+      124,
+      97,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Domyślne",
+     "id": "IDC_PS2MOUSEDEFAULTS",
+     "rect": [
+      195,
+      188,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    252,
+    218
+   ],
+   "caption": "Ustawienia zaawansowane",
+   "font": 8
+  }
+ }
+}

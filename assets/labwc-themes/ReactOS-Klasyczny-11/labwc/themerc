@@ -19,8 +19,12 @@ osd.label.text.color: #000000
 snapping.overlay.region.bg.color: #00808040
 snapping.overlay.edge.bg.color: #00808040
 window.active.title.bg.color: #484060
+window.active.title.bg: Gradient Horizontal
+window.active.title.bg.colorTo: #a084b8
 window.active.border.color: #a89890
 window.active.label.text.color: #ffffff
 window.inactive.title.bg.color: #786058
+window.inactive.title.bg: Gradient Horizontal
+window.inactive.title.bg.colorTo: #a89878
 window.inactive.border.color: #a89890
 window.inactive.label.text.color: #a89890

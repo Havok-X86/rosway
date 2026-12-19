@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Notatnik
+Name=Notepad
+Name[pl]=Notatnik
 Exec=notepad %f
 Icon=/usr/share/rosway/icons/48/notepad.png
 Categories=Utility;

@@ -1,0 +1,1347 @@
+{
+ "strings": {
+  "IDS_SLIDEEFFECT": "Slide effect",
+  "IDS_FADEEFFECT": "Fade effect",
+  "IDS_STANDARDEFFECT": "Standard",
+  "IDS_CLEARTYPEEFFECT": "FreeType Antialiased",
+  "IDS_DESKTOP_ITEMS": "Desktop Items",
+  "IDS_MULTIPLEMONITORS": "(Multiple Monitors)",
+  "IDS_UNKNOWNMONITOR": "(Unknown Monitor)",
+  "IDS_ADVANCEDTITLEFMT": "%s and %s",
+  "IDS_CPLNAME": "Display",
+  "IDS_CPLDESCRIPTION": "Customizes the desktop display and screen saver.",
+  "IDS_NONE": "(None)",
+  "IDS_CENTER": "Center",
+  "IDS_STRETCH": "Stretch",
+  "IDS_TILE": "Tile",
+  "IDS_FIT": "Fit",
+  "IDS_FILL": "Fill",
+  "IDS_COLOR_4BIT": "16 Colors",
+  "IDS_COLOR_8BIT": "256 Colors",
+  "IDS_COLOR_16BIT": "High Color (16 Bit)",
+  "IDS_COLOR_24BIT": "True Color (24 Bit)",
+  "IDS_COLOR_32BIT": "True Color (32 Bit)",
+  "IDS_PIXEL": "%lux%lu pixels",
+  "IDS_BACKGROUND_COMDLG_FILTER": "Pictures",
+  "IDS_INACTWIN": "Inactive Window",
+  "IDS_ACTWIN": "Active Window",
+  "IDS_WINTEXT": "Window Text",
+  "IDS_MESSBOX": "Message Box",
+  "IDS_MESSTEXT": "Message Text",
+  "IDS_BUTTEXT": "OK",
+  "IDS_CLASSIC_THEME": "Classic Theme",
+  "IDS_ELEMENT_0": "Desktop",
+  "IDS_ELEMENT_1": "Caption of inactive windows",
+  "IDS_ELEMENT_2": "Border of inactive windows",
+  "IDS_ELEMENT_3": "Caption of active windows",
+  "IDS_ELEMENT_4": "Border of active windows",
+  "IDS_ELEMENT_5": "Menu",
+  "IDS_ELEMENT_6": "Selected Items",
+  "IDS_ELEMENT_7": "Windows",
+  "IDS_ELEMENT_8": "Scrollbars",
+  "IDS_ELEMENT_9": "3D objects",
+  "IDS_ELEMENT_10": "Palette title",
+  "IDS_ELEMENT_11": "Caption bar buttons",
+  "IDS_ELEMENT_12": "Dialog",
+  "IDS_ELEMENT_13": "Application background",
+  "IDS_ELEMENT_14": "Icon distance (horizontal)",
+  "IDS_ELEMENT_15": "Icon distance (vertical)",
+  "IDS_ELEMENT_16": "Quickinfo",
+  "IDS_ELEMENT_17": "Icon",
+  "IDS_DISPLAY_SETTINGS": "Display settings",
+  "IDS_APPLY_FAILED": "Failed to apply new settings...",
+  "IDS_APPLY_NEEDS_RESTART": "You need to restart your computer to apply changes.",
+  "IDS_TIMEOUTTEXT": "Revert to previous settings in %d seconds."
+ },
+ "menus": {
+  "IDR_PREVIEW_MENU": [
+   {
+    "text": "Normal",
+    "id": "ID_MENU_NORMAL"
+   },
+   {
+    "text": "Disabled",
+    "id": "ID_MENU_DISABLED"
+   },
+   {
+    "text": "Selected",
+    "id": "ID_MENU_SELECTED"
+   }
+  ],
+  "IDM_MONITOR_MENU": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Attached",
+      "id": "ID_MENU_ATTACHED"
+     },
+     {
+      "text": "&Primary",
+      "id": "ID_MENU_PRIMARY"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Identify",
+      "id": "ID_MENU_IDENTIFY"
+     },
+     {
+      "text": "P&roperties",
+      "id": "ID_MENU_PROPERTIES"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_THEMES": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "A theme is a background plus a set of sounds, icons, and other elements to help you personalize your computer with one click.",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      5,
+      235,
+      30
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Theme:",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      42,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_THEMES_COMBOBOX",
+     "rect": [
+      5,
+      52,
+      160,
+      300
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Save &As...",
+     "id": "IDC_THEMES_SAVE_AS",
+     "rect": [
+      170,
+      52,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Delete",
+     "id": "IDC_THEMES_DELETE",
+     "rect": [
+      170,
+      70,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_THEMES_PREVIEW",
+     "rect": [
+      5,
+      90,
+      235,
+      115
+     ],
+     "sunken": true
+    }
+   ],
+   "size": [
+    246,
+    210
+   ],
+   "caption": "Themes",
+   "font": 8
+  },
+  "IDD_BACKGROUND": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BACKGROUND_PREVIEW",
+     "rect": [
+      70,
+      10,
+      105,
+      74
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_BACKGROUND_LIST",
+     "rect": [
+      8,
+      104,
+      174,
+      86
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Select an image to use as your des&ktop wallpaper:",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      93,
+      230,
+      9
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Browse...",
+     "id": "IDC_BROWSE_BUTTON",
+     "rect": [
+      188,
+      104,
+      55,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Placement:",
+     "id": "IDC_STATIC",
+     "rect": [
+      188,
+      128,
+      55,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_PLACEMENT_COMBO",
+     "rect": [
+      188,
+      139,
+      55,
+      54
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Color:",
+     "id": "IDC_STATIC",
+     "rect": [
+      188,
+      156,
+      55,
+      9
+     ]
+    },
+    {
+     "cls": "button",
+     "text": " ",
+     "id": "IDC_COLOR_BUTTON",
+     "rect": [
+      188,
+      167,
+      55,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Customize &Desktop...",
+     "id": "IDC_DESKTOP_CUSTOM",
+     "rect": [
+      8,
+      194,
+      90,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    210
+   ],
+   "caption": "Background",
+   "font": 8
+  },
+  "IDD_SCREENSAVER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SCREENS_PREVIEW",
+     "rect": [
+      70,
+      10,
+      105,
+      74
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Screensaver",
+     "id": "IDC_SCREENS_DUMMY",
+     "rect": [
+      8,
+      92,
+      230,
+      52
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SCREENS_LIST",
+     "rect": [
+      14,
+      103,
+      100,
+      100
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "Se&ttings",
+     "id": "IDC_SCREENS_SETTINGS",
+     "rect": [
+      120,
+      102,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Pre&view",
+     "id": "IDC_SCREENS_TESTSC",
+     "rect": [
+      175,
+      102,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Wait",
+     "id": "IDC_WAITTEXT",
+     "rect": [
+      14,
+      125,
+      20,
+      9
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SCREENS_TIMEDELAY",
+     "rect": [
+      36,
+      123,
+      32,
+      13
+     ]
+    },
+    {
+     "cls": "updown_class",
+     "text": "",
+     "id": "IDC_SCREENS_TIME",
+     "rect": [
+      56,
+      123,
+      12,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "minutes",
+     "id": "IDC_MINTEXT",
+     "rect": [
+      70,
+      125,
+      26,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Ask for &password on resume",
+     "id": "IDC_SCREENS_USEPASSCHK",
+     "rect": [
+      108,
+      120,
+      117,
+      19
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Energy Saving features of monitor",
+     "id": "IDC_SCREENS_DUMMY2",
+     "rect": [
+      8,
+      150,
+      230,
+      41
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "To adjust the power settings for your monitor, click on Power Settings.",
+     "id": "IDC_STATIC",
+     "rect": [
+      16,
+      161,
+      146,
+      27
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "P&ower...",
+     "id": "IDC_SCREENS_POWER_BUTTON",
+     "rect": [
+      167,
+      165,
+      61,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    202
+   ],
+   "caption": "Screensaver",
+   "font": 8
+  },
+  "IDD_APPEARANCE": {
+   "ctl": [
+    {
+     "cls": "previewwndclass",
+     "text": "",
+     "id": "IDC_APPEARANCE_PREVIEW",
+     "rect": [
+      7,
+      7,
+      232,
+      120
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Visual Style:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      130,
+      104,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_APPEARANCE_VISUAL_STYLE",
+     "rect": [
+      7,
+      140,
+      134,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Color scheme:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      157,
+      104,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_APPEARANCE_COLORSCHEME",
+     "rect": [
+      7,
+      167,
+      134,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Font size:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      184,
+      104,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_APPEARANCE_SIZE",
+     "rect": [
+      7,
+      194,
+      134,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Effects...",
+     "id": "IDC_APPEARANCE_EFFECTS",
+     "rect": [
+      182,
+      150,
+      56,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "A&dvanced...",
+     "id": "IDC_APPEARANCE_ADVANCED",
+     "rect": [
+      182,
+      170,
+      56,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    212
+   ],
+   "caption": "Appearance",
+   "font": 8
+  },
+  "IDD_ADVAPPEARANCE": {
+   "ctl": [
+    {
+     "cls": "previewwndclass",
+     "text": "",
+     "id": "IDC_APPEARANCE_PREVIEW",
+     "rect": [
+      7,
+      7,
+      232,
+      120
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "If you select a theme other than ReactOS classic, it will override the following settings, except in some older programs.",
+     "id": "IDC_ADVAPPEARANCE_DISCLAIMER",
+     "rect": [
+      7,
+      133,
+      232,
+      30
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Element",
+     "id": "8",
+     "rect": [
+      5,
+      160,
+      50,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ADVAPPEARANCE_ELEMENT",
+     "rect": [
+      5,
+      170,
+      130,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Size",
+     "id": "IDC_ADVAPPEARANCE_SIZE_T",
+     "rect": [
+      142,
+      160,
+      39,
+      9
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ADVAPPEARANCE_SIZE_E",
+     "rect": [
+      142,
+      170,
+      38,
+      13
+     ]
+    },
+    {
+     "cls": "updown_class",
+     "text": "",
+     "id": "IDC_ADVAPPEARANCE_SIZE_UD",
+     "rect": [
+      172,
+      170,
+      10,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&1st Color",
+     "id": "IDC_ADVAPPEARANCE_COLOR1_T",
+     "rect": [
+      184,
+      160,
+      40,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "-",
+     "id": "IDC_ADVAPPEARANCE_COLOR1_B",
+     "rect": [
+      184,
+      170,
+      28,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&2nd Color",
+     "id": "IDC_ADVAPPEARANCE_COLOR2_T",
+     "rect": [
+      216,
+      160,
+      40,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "-",
+     "id": "IDC_ADVAPPEARANCE_COLOR2_B",
+     "rect": [
+      216,
+      170,
+      28,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Font",
+     "id": "IDC_ADVAPPEARANCE_FONT_T",
+     "rect": [
+      5,
+      190,
+      50,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ADVAPPEARANCE_FONT_C",
+     "rect": [
+      5,
+      200,
+      130,
+      90
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Font Si&ze",
+     "id": "IDC_ADVAPPEARANCE_FONTSIZE_T",
+     "rect": [
+      142,
+      190,
+      39,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ADVAPPEARANCE_FONTSIZE_E",
+     "rect": [
+      142,
+      200,
+      38,
+      200
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Colo&r",
+     "id": "IDC_ADVAPPEARANCE_FONTCOLOR_T",
+     "rect": [
+      184,
+      190,
+      28,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "",
+     "id": "IDC_ADVAPPEARANCE_FONTCOLOR_B",
+     "rect": [
+      184,
+      200,
+      28,
+      13
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "B",
+     "id": "IDC_ADVAPPEARANCE_FONTBOLD",
+     "rect": [
+      216,
+      200,
+      14,
+      13
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I ",
+     "id": "IDC_ADVAPPEARANCE_FONTITALIC",
+     "rect": [
+      230,
+      200,
+      14,
+      13
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      191,
+      220,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      137,
+      220,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    250,
+    239
+   ],
+   "caption": "Advanced Appearance",
+   "font": 8
+  },
+  "IDD_EFFAPPEARANCE": {
+   "ctl": [
+    {
+     "cls": "check",
+     "text": "&Use the following transition effect for menus and tooltips:",
+     "id": "IDC_EFFAPPEARANCE_ANIMATION",
+     "rect": [
+      10,
+      5,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_EFFAPPEARANCE_ANIMATIONTYPE",
+     "rect": [
+      20,
+      25,
+      95,
+      19
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "U&se the following method to smooth edges of screen fonts:",
+     "id": "IDC_EFFAPPEARANCE_SMOOTHING",
+     "rect": [
+      10,
+      42,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_EFFAPPEARANCE_SMOOTHINGTYPE",
+     "rect": [
+      20,
+      62,
+      95,
+      19
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "Us&e large icons",
+     "id": "IDC_EFFAPPEARANCE_LARGEICONS",
+     "rect": [
+      10,
+      80,
+      267,
+      19
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "Show sh&adows under menus",
+     "id": "IDC_EFFAPPEARANCE_SETDROPSHADOW",
+     "rect": [
+      10,
+      95,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Show &window contents while dragging",
+     "id": "IDC_EFFAPPEARANCE_DRAGFULLWINDOWS",
+     "rect": [
+      10,
+      110,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Hide underlined letters for keyboard navigation until I press the Alt key",
+     "id": "IDC_EFFAPPEARANCE_KEYBOARDCUES",
+     "rect": [
+      10,
+      125,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Use &flat menus",
+     "id": "IDC_EFFAPPEARANCE_FLATMENUS",
+     "rect": [
+      10,
+      140,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Cancel",
+     "id": "IDCANCEL",
+     "rect": [
+      226,
+      165,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      172,
+      165,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    285,
+    185
+   ],
+   "caption": "Effects",
+   "font": 8
+  },
+  "IDD_SETTINGS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_RESOLUTION_PREVIEW",
+     "rect": [
+      70,
+      10,
+      105,
+      74
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Drag the monitor icons to match the physical arrangement of your monitors.",
+     "id": "IDC_SETTINGS_MONTEXT",
+     "rect": [
+      3,
+      3,
+      240,
+      20
+     ]
+    },
+    {
+     "cls": "monitorselwndclass",
+     "text": "",
+     "id": "IDC_SETTINGS_MONSEL",
+     "rect": [
+      3,
+      23,
+      240,
+      82
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "static",
+     "text": "&Display:",
+     "id": "1820",
+     "rect": [
+      3,
+      107,
+      70,
+      9
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "<none>",
+     "id": "IDC_SETTINGS_DEVICE",
+     "rect": [
+      3,
+      116,
+      224,
+      9
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Screen area",
+     "id": "1818",
+     "rect": [
+      3,
+      127,
+      115,
+      43
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_SETTINGS_RESOLUTION",
+     "rect": [
+      30,
+      137,
+      58,
+      17
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Less",
+     "id": "1815",
+     "rect": [
+      9,
+      137,
+      25,
+      9
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "More",
+     "id": "1816",
+     "rect": [
+      93,
+      137,
+      20,
+      9
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SETTINGS_RESOLUTION_TEXT",
+     "rect": [
+      10,
+      157,
+      100,
+      10
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "group",
+     "text": "&Colors",
+     "id": "1817",
+     "rect": [
+      125,
+      127,
+      115,
+      43
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SETTINGS_BPP",
+     "rect": [
+      131,
+      137,
+      103,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SETTINGS_SPECTRUM",
+     "rect": [
+      131,
+      155,
+      103,
+      9
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "Ad&vanced...",
+     "id": "IDC_SETTINGS_ADVANCED",
+     "rect": [
+      170,
+      174,
+      70,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    202
+   ],
+   "caption": "Settings",
+   "font": 8
+  },
+  "IDD_DESKTOP_GENERAL": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Desktop icons",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      4,
+      212,
+      40
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "My &Documents",
+     "id": "IDC_ICONS_MYDOCS",
+     "rect": [
+      14,
+      14,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "My &Network Places",
+     "id": "IDC_ICONS_MYNET",
+     "rect": [
+      116,
+      14,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&My Computer",
+     "id": "IDC_ICONS_MYCOMP",
+     "rect": [
+      14,
+      28,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Internet Browser",
+     "id": "IDC_ICONS_INTERNET",
+     "rect": [
+      116,
+      28,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_ICONS_LISTVIEW",
+     "rect": [
+      6,
+      60,
+      212,
+      56
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "C&hange Icon...",
+     "id": "IDC_ICONS_CHANGEICON",
+     "rect": [
+      86,
+      120,
+      64,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Re&store Default",
+     "id": "IDC_ICONS_SETDEFAULT",
+     "rect": [
+      154,
+      120,
+      64,
+      15
+     ]
+    }
+   ],
+   "size": [
+    224,
+    202
+   ],
+   "caption": "General",
+   "font": 8
+  },
+  "IDD_ADVANCED_GENERAL": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Display",
+     "id": "-1",
+     "rect": [
+      7,
+      6,
+      237,
+      56
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&DPI setting:",
+     "id": "-1",
+     "rect": [
+      14,
+      20,
+      222,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_FONTSIZE_COMBO",
+     "rect": [
+      14,
+      30,
+      223,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FONTSIZE_CUSTOM",
+     "rect": [
+      14,
+      46,
+      223,
+      12
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Compatibility",
+     "id": "-1",
+     "rect": [
+      7,
+      67,
+      237,
+      97
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Some programs operate improperly if you do not restart your computer after you change color settings.\n\nAfter I change color settings",
+     "id": "-1",
+     "rect": [
+      12,
+      78,
+      228,
+      34
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Restart the computer before applying the new color settings",
+     "id": "IDC_RESTART_RB",
+     "rect": [
+      14,
+      116,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Apply the &new color settings without restarting",
+     "id": "IDC_WITHOUTREBOOT_RB",
+     "rect": [
+      14,
+      131,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "As&k me before applying the new color settings",
+     "id": "IDC_ASKME_RB",
+     "rect": [
+      14,
+      146,
+      228,
+      10
+     ]
+    }
+   ],
+   "size": [
+    253,
+    204
+   ],
+   "caption": "General",
+   "font": 8
+  },
+  "IDD_CONFIRMSETTINGS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Do you want to keep these display settings?",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      219,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TIMEOUTTEXT",
+     "rect": [
+      7,
+      20,
+      219,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Yes",
+     "id": "IDYES",
+     "rect": [
+      121,
+      36,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&No",
+     "id": "IDNO",
+     "rect": [
+      175,
+      36,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    233,
+    57
+   ],
+   "caption": "Display Settings",
+   "font": 8
+  }
+ }
+}

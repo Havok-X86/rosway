@@ -100,6 +100,12 @@ Ręczna kompilacja: `cmake -S . -B build -G Ninja && cmake --build build`.
 
 Programy uruchamiane po zalogowaniu ustawia się w **Panel sterowania → Autostart**, w menu **Start → Programy → Autostart** albo prawym przyciskiem na programie w menu Start (**Uruchamiaj po zalogowaniu**). Można dodać zainstalowany program lub własne polecenie. Wpisy RosWay są w `~/.config/rosway/autostart` i nie działają w innych pulpitach. Wpisy zakładane przez same programy (`~/.config/autostart`) też są na liście; te, które istniały wcześniej, są na początku wyłączone.
 
+## Styl LiberNT
+
+**Ekran → Wygląd** ma motywy **W stylu LiberNT (ciemny)** i **(jasny)**: zaokrąglone okna, płaskie kontrolki i pasek zadań z ikonami programów, dwuwierszowym zegarem, dzwonkiem powiadomień i linią „pokaż pulpit”. Sam pasek można też włączyć przy innym motywie okien: **Pasek zadań → Właściwości → Motyw paska**. Pasek pokazuje rozmytą tapetę; okien pod nim nie widać.
+
+Kolory i wymiary pochodzą z motywów [LiberNT](https://github.com/LiberNT/LiberNT) (GPL-2.0-or-later, projekt wyglądu: Earzu Chan), a symbole z [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT, `assets/liber/LICENSE-Fluent`). RosWay nie jest związany z projektem LiberNT i nie używa jego logo.
+
 ## Motyw Materia i ikony Papirus
 
 **Ekran → Wygląd** ma motywy **Materia** i **Materia Dark** wzorowane na [materia-theme](https://github.com/nana-4/materia-theme) oraz wybór ikon: ReactOS albo [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Ikony systemowe Papirus są w zestawie; ikony pozostałych programów pochodzą z pakietu `papirus-icon-theme`, który RosWay proponuje zainstalować. Jeśli jest pakiet `materia-gtk-theme`, obejmują one też programy GTK.

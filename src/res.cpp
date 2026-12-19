@@ -73,7 +73,7 @@ QSize dialogSize(const char *m, const QString &id) { auto s = dlg(m, id)["size"]
 
 void fill(QWidget *host, const char *module, const QString &id) {
     QLabel *pending = nullptr;
-    QFont f("Tahoma"); f.setPointSize(8); if (Theme::get().materia()) f = Theme::get().font("sysmetrics", "msgboxfont"); host->setFont(f);
+    QFont f("Tahoma"); f.setPointSize(8); if (Theme::get().flat()) f = Theme::get().font("sysmetrics", "msgboxfont"); host->setFont(f);
     QWidget *first = nullptr;
     for (const auto &v : dlg(module, id)["ctl"].toArray()) {
         QJsonObject c = v.toObject();

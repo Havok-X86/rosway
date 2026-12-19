@@ -78,6 +78,8 @@ public:
     void mouseReleaseEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton && closed) closed(true); }
 };
 
+QList<NoteInfo> history;   // ostatnie powiadomienia dla dzwonka na pasku (tylko w pamięci)
+class Server; Server *server = nullptr;
 class Server : public QObject {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.freedesktop.Notifications")
@@ -140,6 +142,8 @@ public slots:
         if (replaces && cur.id == replaces) { n.id = replaces; show(n); return n.id; }
         for (auto &q : queue) if (replaces && q.id == replaces) { n.id = replaces; q = n; return n.id; }
         n.id = next++; if (!next) next = 1;
+        { QIcon i = n.icon.isEmpty() ? QIcon() : n.icon.startsWith("file://") ? QIcon(QUrl(n.icon).toLocalFile()) : entryIcon(n.icon); if (i.isNull() && !n.image.isNull()) i = QIcon(QPixmap::fromImage(n.image)); history.prepend({n.id, i, n.summary.isEmpty() ? n.app : n.summary, n.body}); while (history.size() > 10) history.removeLast(); }
+        if (liber::bar() >= 0 && !n.critical && cfg().value("notify/dnd", false).toBool()) { uint id = n.id; QTimer::singleShot(0, this, [this, id] { emit NotificationClosed(id, 1); }); return id; }   // „Nie przeszkadzać”: bez chmurki, zostaje pod dzwonkiem
         if (!cur.id) show(n); else if (n.critical) { queue.prepend(cur); timer.stop(); show(n); } else queue << n;
         return n.id;
     }
@@ -155,12 +159,15 @@ signals:
 
 void startNotifications(std::function<int(const QString &)> anchorX, std::function<int()> bottom) {
     auto bus = QDBusConnection::sessionBus(); if (!bus.isConnected()) return;
-    auto s = new Server; s->setParent(qApp); s->anchorX = anchorX; s->bottom = bottom;
+    auto s = new Server; s->setParent(qApp); server = s; s->anchorX = anchorX; s->bottom = bottom;
     if (!bus.registerObject("/org/freedesktop/Notifications", s, QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals)) return;
     // inny serwer powiadomień (mako, dunst…) ma pierwszeństwo, gdy już działa
     if (!bus.registerService("org.freedesktop.Notifications")) qWarning("rosway: serwer powiadomień już działa, chmurki wyłączone");
 }
 
+void notifyHide() { if (server) server->finish(2); }   // otwarto listę pod dzwonkiem
+QList<NoteInfo> notifyHistory() { return history; }
+void notifyForget(uint id) { if (!id) history.clear(); else history.removeIf([id](auto &n) { return n.id == id; }); }
 // powiadomienie od samej powłoki (np. Bluetooth)
 void notify(const QString &app, const QString &icon, const QString &summary, const QString &body) {
     QDBusInterface n("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications");

@@ -170,12 +170,12 @@ void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::f
         auto &m = Model::get(); bool vis = m.present;
         if (vis) {
             QStringList on; for (auto &d : m.list(false)) if (d.connected()) on << (d.battery >= 0 ? QString("%1 (%2%)").arg(d.name()).arg(d.battery) : d.name());
-            btn->setIcon(entryIcon(!m.powered() ? "bluetooth-disabled" : "bluetooth-active"));
+            if (int lb = liber::bar(); lb >= 0) btn->setIcon(liber::glyph("bluetooth", lb)); else btn->setIcon(entryIcon(!m.powered() ? "bluetooth-disabled" : "bluetooth-active"));
             btn->setToolTip(!m.powered() ? TR("Bluetooth: wyłączony") : on.isEmpty() ? TR("Bluetooth: brak połączonych urządzeń") : "Bluetooth: " + on.join(", "));
         }
         if (vis != btn->isVisible()) { btn->setVisible(vis); changed(); }
     };
-    QObject::connect(&m, &Model::changed, btn, upd); upd();
+    QObject::connect(&m, &Model::changed, btn, upd); upd(); QObject::connect(btn, &QWidget::windowIconTextChanged, btn, upd);   // zmiana stylu paska
     QObject::connect(&m, &Model::connection, btn, [](const QString &path, bool on) {
         auto &m = Model::get(); if (!m.devs.contains(path)) return; const Dev &d = m.devs[path];
         notify("Bluetooth", d.icon().isEmpty() ? "bluetooth" : d.icon(), on ? TR("Połączono urządzenie Bluetooth") : TR("Rozłączono urządzenie Bluetooth"), d.name());

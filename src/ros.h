@@ -62,11 +62,17 @@ public:
     // Material Design według motywu GTK Materia (materia.cpp), jasny i ciemny jako dwa motywy
     static QString materiaName() { return "Materia"; }
     static QString materiaDarkName() { return "Materia Dark"; }
-    bool materia() const { return m_name == materiaName() || dark(); }
-    bool dark() const { return m_name == materiaDarkName(); }
+    bool materia() const { return m_name == materiaName() || m_name == materiaDarkName(); }
+    // wygląd według LiberNT (liber.cpp): palety „Earzu” (jasna) i „LiberNT” (ciemna)
+    static QString liberName() { return "Earzu"; }
+    static QString liberDarkName() { return "Earzu Dark"; }
+    bool liber() const { return m_name == liberName() || m_name == liberDarkName(); }
+    bool flat() const { return materia() || liber(); }   // rysowane w kodzie, płaskie
+    bool dark() const { return m_name == materiaDarkName() || m_name == liberDarkName(); }
+    static QString title(const QString &n) { return n == liberName() ? TR("W stylu LiberNT (jasny)") : n == liberDarkName() ? TR("W stylu LiberNT (ciemny)") : n; }
     QColor ink(double a) const { QColor c(dark() ? Qt::white : Qt::black); c.setAlphaF(a); return c; }   // nakładka na powierzchni
     static QStringList schemesOf(const QString &theme);   // puste: motyw nie ma schematów kolorów
-    static QString labwcName(const QString &theme, int scheme) { if (theme == materiaName()) return "Materia-0"; if (theme == materiaDarkName()) return "Materia-1"; return schemesOf(theme).isEmpty() ? theme : theme + "-" + QString::number(scheme); }
+    static QString labwcName(const QString &theme, int scheme) { if (theme == materiaName()) return "Materia-0"; if (theme == materiaDarkName()) return "Materia-1"; if (theme == liberName()) return "Earzu-0"; if (theme == liberDarkName()) return "Earzu-1"; return schemesOf(theme).isEmpty() ? theme : theme + "-" + QString::number(scheme); }
     int scheme() const { return m_scheme; }
     void edge(QPainter *p, QRect r, Edge e) const;
     QFont startFont() const;
@@ -79,7 +85,8 @@ public:
     QPalette palette() const;
 private:
     void loadClassic(int scheme);
-    void loadMateria(int scheme);
+    void loadMateria(int scheme); void loadLiber(int dark);
+    bool drawLiber(QPainter *p, const QRect &r, const QString &cls, int state) const;
     bool drawMateria(QPainter *p, const QRect &r, const QString &cls, int state) const;
     bool drawClassic(QPainter *p, const QRect &r, const QString &cls, int state) const;
     const QHash<QString, QString> *sec(QString cls) const;
@@ -92,8 +99,14 @@ QStyle *createStyle();
 void applyTheme();       // wczytuje motyw z ustawień i śledzi jego zmiany
 }
 
+// pasek zadań w stylu LiberNT (liber.cpp); bar(): 1 ciemny, 0 jasny, -1 wyłączony
+namespace liber {
+int bar(); QColor text(bool dark); QIcon glyph(const QString &name, bool dark); QPixmap glass(const QPixmap &wall, const QRect &strip, bool dark, Qt::Edge top);
+void panel(QPainter *p, const QRect &r, bool dark); void start(QPainter *p, const QRect &r, bool dark, int state); void cell(QPainter *p, const QRect &r, bool dark, bool on, bool hover, bool down, int windows);
+}
+
 // programy
 struct ControlItem { QString name; QIcon icon; QString cmd; }; QList<ControlItem> controlItems();
 int desktopMain(); int explorerMain(const QStringList &); int notepadMain(const QStringList &);
 int calcMain(); int paintMain(const QStringList &); int viewerMain(const QStringList &); int updateMain(); int setupMain(); int themeFadeMain(const QStringList &); void freezeForTheme(); void startSetup(); void applyLocale(); void applyLabwcTheme(const QString &); void startUpdates(); int mineMain(); int taskmgrMain(); int controlMain(const QStringList &); int charmapMain();
-void runDialog(); int taskbarPos(); void taskbarProperties(); void shutdownDialog(bool atLogon = false); int logonMain(); void startTray(QWidget *tray, QHBoxLayout *layout, std::function<void(QMenu *, QWidget *)> popupAt, std::function<void()> changed); void lockPrefork(const QStringList &); int lockMain(const QStringList &); void applyPower(); int powerButtonMain(const QStringList &); void powerOptions(); void applyDisplayModes(); void applyAppScheme(); QColor logonBackground(); QWidget *logonStatus(QWidget *parent, const QString &text); int screenshotMain(const QStringList &); void webAppsDialog(); QIcon webAppIcon(const QString &appId, const QString &title); QIcon entryIcon(const QString &icon); void startNotifications(std::function<int(const QString &)> anchorX, std::function<int()> bottom); void notify(const QString &app, const QString &icon, const QString &summary, const QString &body); void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::function<void()> changed); void bluetoothManager(bool scan); int sndvolMain(const QStringList &); bool animationsOn(); bool flip3dSupported(); int flip3dTestMain(); void applyAnimations(); QList<std::tuple<int, QString, bool>> audioOutputs(); void setAudioOutput(int id);
+void runDialog(); int taskbarPos(); void taskbarProperties(); void shutdownDialog(bool atLogon = false); int logonMain(); void startTray(QWidget *tray, QHBoxLayout *layout, std::function<void(QMenu *, QWidget *)> popupAt, std::function<void()> changed); void lockPrefork(const QStringList &); int lockMain(const QStringList &); void applyPower(); int powerButtonMain(const QStringList &); void powerOptions(); void applyDisplayModes(); void applyAppScheme(); QColor logonBackground(); QWidget *logonStatus(QWidget *parent, const QString &text); int screenshotMain(const QStringList &); void webAppsDialog(); QIcon webAppIcon(const QString &appId, const QString &title); QIcon entryIcon(const QString &icon); void startNotifications(std::function<int(const QString &)> anchorX, std::function<int()> bottom); struct NoteInfo { uint id; QIcon icon; QString title, body; }; QList<NoteInfo> notifyHistory(); void notifyForget(uint id); void notifyHide(); void notify(const QString &app, const QString &icon, const QString &summary, const QString &body); void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::function<void()> changed); void bluetoothManager(bool scan); int sndvolMain(const QStringList &); bool animationsOn(); bool flip3dSupported(); int flip3dTestMain(); void applyAnimations(); QList<std::tuple<int, QString, bool>> audioOutputs(); void setAudioOutput(int id);

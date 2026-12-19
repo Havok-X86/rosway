@@ -486,5 +486,11 @@
  "program": "program",
  "przerwana odpowiedź usługi logowania": "truncated response from the logon service",
  "wyłączone w Właściwościach ekranu\n": "turned off in Display Properties\n",
- "Łączenie": "Connecting"
+ "Łączenie": "Connecting",
+ "Motywy pochodzą z projektu RetroBar (github.com/dremin/RetroBar, licencja Apache 2.0). Styl LiberNT: github.com/LiberNT/LiberNT, GPL.": "The themes come from the RetroBar project (github.com/dremin/RetroBar, Apache 2.0 license). LiberNT style: github.com/LiberNT/LiberNT, GPL.",
+ "Brak nowych powiadomień": "No new notifications",
+ "&Wyczyść wszystkie": "&Clear all",
+ "&Nie przeszkadzać": "&Do not disturb",
+ "W stylu LiberNT (jasny)": "LiberNT style (light)",
+ "W stylu LiberNT (ciemny)": "LiberNT style (dark)"
 }

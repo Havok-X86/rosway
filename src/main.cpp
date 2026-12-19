@@ -22,6 +22,7 @@ int main(int argc, char **argv) {
     if (me == "shell") return desktopMain();
     if (me == "logon") return logonMain();
     if (me == "lock") return lockMain(a);
+    if (me == "flip3d-test") return flip3dTestMain();
     if (me == "powerbutton") return powerButtonMain(a);
     if (me == "screenshot") return screenshotMain(a);
     QHash<QString, QString> ic = {{"explorer", "shell4"}, {"notepad", "notepad"}, {"calc", "calc"}, {"mspaint", "mspaint"}, {"shimgvw", "shimgvw"}, {"wupdmgr", "shell47"}, {"winmine", "winmine"}, {"taskmgr", "taskmgr"}, {"control", "shell137"}, {"charmap", "charmap"}, {"sndvol32", "sndvol32"}, {"winver", "explorer100"}};

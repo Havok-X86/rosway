@@ -7,6 +7,7 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #include <cmath>
+#include <QElapsedTimer>
 #include <thread>
 using namespace ros;
 using LW = LayerShellQt::Window;
@@ -18,7 +19,8 @@ std::function<void(uint32_t, QImage)> g_got;
 void onThumb(void *, rosway_thumbnails_v1 *, uint32_t serial, int32_t fd, uint32_t w, uint32_t h, uint32_t stride) {
     QImage im; size_t n = size_t(stride) * h;
     if (void *d = mmap(nullptr, n, PROT_READ, MAP_SHARED, fd, 0); d != MAP_FAILED) { im = QImage(static_cast<uchar *>(d), w, h, stride, QImage::Format_ARGB32_Premultiplied).copy(); munmap(d, n); }
-    close(fd); if (g_got) g_got(serial, im);
+    close(fd); if (qEnvironmentVariableIsSet("ROSWAY_TEST_HOLD_ALT")) fprintf(stderr, "obraz %u: %dx%d, narozniki %08x srodek %08x, t=%lld\n", serial & 0xfff, w, h, im.isNull() ? 0 : im.pixel(2, 2), im.isNull() ? 0 : im.pixel(w / 2, h / 2), QDateTime::currentMSecsSinceEpoch() % 100000);
+    if (g_got) g_got(serial, im);
 }
 void onFailed(void *, rosway_thumbnails_v1 *, uint32_t serial) { if (g_got) g_got(serial, QImage()); }
 const rosway_thumbnails_v1_listener kThumbs = {onThumb, onFailed};
@@ -30,7 +32,7 @@ wl_display *display() { auto a = qApp->nativeInterface<QNativeInterface::QWaylan
 
 class Flip3D : public QWidget {
 public:
-    struct Win { QPointer<Toplevel> t; QImage img; bool asked = false, done = false; };
+    struct Win { QPointer<Toplevel> t; QImage img; QSize size; bool asked = false, done = false, desk = false; };   // size: prawdziwy rozmiar okna
     QList<Win> wins; QWidget *desk; QImage back; LW *ls; QTimer poll, live; QElapsedTimer clock, shown; qint64 last = 0;
     double pos = 0, target = 0, open = 0; bool closing = false, go = false, focused = false, ready = false; int round = 0, liveAt = 0;
     QList<std::pair<int, QPolygonF>> hits;   // od najbliższego okna
@@ -44,15 +46,15 @@ public:
     }
     int front() const { int n = wins.size(); return n ? ((int(std::lround(target)) % n) + n) % n : -1; }
     void ask(int i) {
-        auto &w = wins[i]; if (w.asked || !w.t) return; w.asked = true; QSize s = (desk->size() * desk->devicePixelRatioF() * 0.62).expandedTo(QSize(320, 200));
+        auto &w = wins[i]; if (w.desk) { w.done = true; return; } if (w.asked || !w.t) return; w.asked = true; QSize s = w.size.isEmpty() ? QSize(4096, 4096) : (QSizeF(w.size) * 0.6).toSize().expandedTo(QSize(200, 200));   // pierwszy obraz pełny, bo z niego wynika rozmiar okna
         rosway_thumbnails_v1_capture(g_thumbs, wl_proxy_get_id(reinterpret_cast<wl_proxy *>(w.t->object())), uint32_t(round << 12 | i), s.width(), s.height()); wl_display_flush(display());
     }
     void start(bool backward, const QList<Toplevel *> &l, QWidget *desktop) {
         desk = desktop; wins.clear(); for (auto t : l) wins << Win{t}; round = (round + 1) & 0xfffff;
         pos = open = 0; target = wins.size() > 1 ? (backward ? -1 : 1) : 0; closing = go = focused = ready = false; hits.clear();
-        g_got = [this](uint32_t s, QImage im) { int i = s & 0xfff; if (int(s >> 12) != round || i >= wins.size()) return; auto &w = wins[i]; w.asked = false; w.done = true; if (!im.isNull()) w.img = im; if (!ready && std::all_of(wins.begin(), wins.end(), [](const Win &x) { return x.done; })) begin(); update(); };
+        g_got = [this](uint32_t s, QImage im) { int i = s & 0xfff; if (int(s >> 12) != round || i >= wins.size()) return; auto &w = wins[i]; w.asked = false; w.done = true; if (!im.isNull()) { bool first = w.size.isEmpty(); if (first) w.size = im.size(); w.img = im; if (first) ask(i); } if (!ready && std::all_of(wins.begin(), wins.end(), [](const Win &x) { return x.done; })) begin(); update(); };
+        back = desk->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied); back.setDevicePixelRatio(1); if (!wins.isEmpty()) { Win w; w.desk = w.done = true; w.img = back; w.size = back.size(); wins << w; target = backward ? -1 : 1; }   // ostatni w stosie: pulpit
         for (int i = 0; i < wins.size(); i++) ask(i);
-        back = desk->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied); { QPainter p(&back); p.fillRect(back.rect(), QColor(0, 0, 0, 90)); p.end(); back.setDevicePixelRatio(1); }
         shown.start(); clock.start(); last = 0; show(); poll.start(); live.start();
         QTimer::singleShot(150, this, [this, r = round] { if (r == round && isVisible()) begin(); });   // okno bez obrazu nie wstrzymuje reszty
     }
@@ -69,15 +71,19 @@ public:
         pos = target; last = clock.elapsed(); update();
     }
     void end() {
-        int f = front(); QPointer<Toplevel> t = go && f >= 0 ? wins[f].t : nullptr; hide(); round = (round + 1) & 0xfffff; wins.clear(); back = QImage(); hits.clear();
-        if (t) t->raise();
+        int f = front(); QPointer<Toplevel> t = go && f >= 0 ? wins[f].t : nullptr; bool toDesk = go && f >= 0 && wins[f].desk && std::any_of(wins.begin(), wins.end(), [](const Win &w) { return w.t && !w.t->minimized; }); hide(); round = (round + 1) & 0xfffff; wins.clear(); back = QImage(); hits.clear();
+        if (t) t->raise(); else if (toDesk) QProcess::startDetached("rosway", {"desktop"});
     }
-    // czworokąt okna na głębokości d (0 = najbliżej); obrót wokół osi pionowej, prawa krawędź bliżej patrzącego
+    // Czworokąt okna na głębokości d (0 = najbliżej). Kamera dopasowana do zrzutu Windows 7 (1920×1080): lewe krawędzie okien w jednej linii
+    // i bliżej patrzącego, widok trochę z góry, stos odchodzi w lewo, w górę i w głąb. Jednostka: wysokość ekranu. o = 0: okno płasko na środku.
     QPolygonF quad(double d, QSizeF s, double o) const {
-        double W = width(), H = height(), f = 1.5 * W, a = 0.62 * o, n = qMax<int>(wins.size() - 1, 1), k = n > 7 ? 7 / n : 1;   // dużo okien: gęściej
-        double z = d * k, cx = o * (0.17 * W - z * 0.125 * W), cy = o * (0.10 * H - z * 0.085 * H), cz = o * z * 0.17 * W; QPolygonF q;
-        for (auto c : {QPointF(-.5, -.5), QPointF(.5, -.5), QPointF(.5, .5), QPointF(-.5, .5)}) {
-            double u = c.x() * s.width(), v = c.y() * s.height(), m = f / (f + cz - u * std::sin(a)); q << QPointF(W / 2 + (cx + u * std::cos(a)) * m, H / 2 + (cy + v) * m);
+        const double yaw = -0.258, pitch = 0.112, roll = -0.016; double W = width(), H = height(), n = wins.size() - 1, k = d > 0 && n > 7 ? 7 / n : 1, i = d * k;
+        const double ax = -0.0955 - 0.687 * i, ay = 0.0965 - 0.233 * i, az = 0.986 + 0.558 * i; QPolygonF q;
+        for (auto c : {QPointF(0, -.5), QPointF(1, -.5), QPointF(1, .5), QPointF(0, .5)}) {
+            double u = c.x() * s.width() / H, v = c.y() * s.height() / H, x = u * std::cos(yaw), z = -u * std::sin(yaw);
+            double y = v * std::cos(pitch) - z * std::sin(pitch); z = v * std::sin(pitch) + z * std::cos(pitch);
+            double xr = x * std::cos(roll) - y * std::sin(roll), yr = x * std::sin(roll) + y * std::cos(roll), m = 1 / qMax(0.2, 1 + az + z);
+            QPointF flat(W / 2 + (c.x() - .5) * s.width(), H / 2 + c.y() * s.height()), deep(W / 2 + (ax + xr) * m * H, H / 2 + (ay + yr) * m * H); q << flat + (deep - flat) * o;
         }
         return q;
     }
@@ -101,9 +107,9 @@ public:
         struct Draw { QPolygonF q; const QImage *im; double alpha; }; QList<Draw> draws; hits.clear(); static QImage none;
         if (none.isNull()) { none = QImage(480, 320, QImage::Format_ARGB32_Premultiplied); none.fill(palette().color(QPalette::Window)); }
         for (auto &it : items) {
-            auto &win = wins[it.i]; if (!win.t) continue; const QImage &im = win.img.isNull() ? none : win.img;
+            auto &win = wins[it.i]; if (!win.t && !win.desk) continue; const QImage &im = win.img.isNull() ? none : win.img;
             double al = it.alpha; if (closing) al *= it.i == front() ? 1 : o; else if (it.i != 0) al *= o;
-            QPolygonF q = quad(it.d, QSizeF(im.size()) / dpr, o); hits.prepend({it.i, q}); draws << Draw{q, &im, al};
+            QPolygonF q = quad(it.d, QSizeF(win.size.isEmpty() ? im.size() : win.size) / dpr, o); hits.prepend({it.i, q}); draws << Draw{q, &im, al};
         }
         QSize px = (QSizeF(size()) * dpr).toSize(); QImage fr(px, QImage::Format_ARGB32_Premultiplied); fr.fill(Qt::transparent); uchar *bits = fr.bits(); qsizetype bpl = fr.bytesPerLine();
         const QImage &bg = back;
@@ -120,11 +126,6 @@ public:
         });
         for (auto &t : th) t.join();
         fr.setDevicePixelRatio(dpr); w.drawImage(0, 0, fr); w.setCompositionMode(QPainter::CompositionMode_SourceOver);
-        if (int f = front(); f >= 0 && wins[f].t) {   // ikona i tytuł wybranego okna
-            QFont ft = font(); ft.setPixelSize(17); w.setFont(ft); w.setOpacity(o); QString s = w.fontMetrics().elidedText(wins[f].t->title, Qt::ElideRight, width() / 2); int tw = w.fontMetrics().horizontalAdvance(s) + 32, x = (width() - tw) / 2, y = height() - 44;
-            w.setRenderHint(QPainter::Antialiasing); w.setPen(Qt::NoPen); w.setBrush(QColor(0, 0, 0, 130)); w.drawRoundedRect(x - 12, y - 6, tw + 24, 36, 5, 5);
-            wins[f].t->icon().paint(&w, QRect(x, y, 24, 24)); w.setPen(Qt::white); w.drawText(QRect(x + 32, y, tw, 24), Qt::AlignVCenter | Qt::AlignLeft, s);
-        }
         static bool test = qEnvironmentVariableIsSet("ROSWAY_TEST_HOLD_ALT"); if (test) fprintf(stderr, "flip3d %.1f ms\n", cost.nsecsElapsed() / 1e6);
         if (pos != target || (closing ? open > 0 : open < 1)) update();
     }
@@ -152,4 +153,12 @@ bool flip3d(bool back, std::function<QList<Toplevel *>()> source, QWidget *deskt
     static Flip3D *f = nullptr; if (f && f->isVisible()) { f->step(back ? -1 : 1); return true; }
     if (!cfg().value("effects/flip3d", false).toBool() || !flip3dSupported()) return false;
     auto l = source(); if (l.isEmpty()) return true; if (!f) f = new Flip3D; f->start(back, l, desktop); return true;
+}
+
+// rosway flip3d-test: pokazuje Flip 3D na chwilę w działającej sesji (z ROSWAY_TEST_HOLD_ALT) i kończy się sam
+int flip3dTestMain() {
+    auto tops = new Toplevels; auto desk = new QWidget; desk->resize(qApp->primaryScreen()->size() - QSize(0, 30)); desk->setStyleSheet("background:#203040");
+    auto src = [tops] { QList<Toplevel *> l; for (auto t : tops->list) if (!t->child) l << t; std::stable_sort(l.begin(), l.end(), [](auto a, auto b) { return a->active > b->active; }); return l; };
+    QTimer::singleShot(400, [=] { if (!flip3dSupported()) { puts("brak obslugi"); qApp->exit(1); return; } for (auto t : src()) fprintf(stderr, "okno %s%s\n", qPrintable(t->appId), t->minimized ? " (min)" : ""); flip3d(false, src, desk); });
+    QTimer::singleShot(2000, [=] { flip3d(false, src, desk); }); QTimer::singleShot(3400, [] { QCoreApplication::exit(0); }); return qApp->exec();
 }

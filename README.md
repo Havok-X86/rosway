@@ -61,7 +61,7 @@ Kreator w stylu instalatora ReactOS pyta o język okien, język programów, ukł
 ## Pulpit
 
 - **Pasek zadań** może być na dole, na górze, z lewej albo z prawej: prawy przycisk na pasku → Położenie paska, albo przeciągnięcie odblokowanego paska.
-- **Alt+Tab** ma okno z ReactOS albo tryb **Flip 3D** jak w Windows 7, z żywymi podglądami okien ustawionymi w perspektywie. Włącza się go w Ekran → Wygląd → Efekty. Wymaga labwc z łatką RosWay (paczka dla Ubuntu 26.04 albo `tools/build-labwc.sh`); bez niej zostaje zwykłe okno.
+- **Alt+Tab** ma okno z ReactOS albo tryb **Flip 3D** jak w Windows 7, z żywymi podglądami okien ustawionymi w perspektywie (ostatni w stosie jest pulpit). Włącza się go w Ekran → Wygląd → Efekty. Wymaga labwc z łatką RosWay (paczka dla Ubuntu 26.04 albo `tools/build-labwc.sh`); bez niej zostaje zwykłe okno.
 - **Panel sterowania** otwiera się w Eksploratorze.
 
 ## Aktualizacje

@@ -1,0 +1,4 @@
+# RosWay: odblokowanie ekranu (rosway lock)
+auth include common-auth
+# odblokowuje też bazę haseł gnome-keyring, jeśli była zablokowana ("-": brak modułu nie jest błędem)
+-auth optional pam_gnome_keyring.so

@@ -1,0 +1,1686 @@
+{
+ "name": "Windows XP Silver",
+ "resources": {
+  "AllowsTransparency": {
+   "type": "bool",
+   "value": false
+  },
+  "BalloonCloseButtonActiveBorder": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonActiveForeground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonActiveShadowDark": {
+   "color": "#ffb8b8a2",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonActiveShadowLight": {
+   "color": "#fff3f3d6",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonHoverBackground": {
+   "opacity": 1.0,
+   "stops": [
+    [
+     0.0,
+     "#ffffde17"
+    ],
+    [
+     0.5,
+     "#ffffad31"
+    ],
+    [
+     0.6,
+     "#ffffad31"
+    ],
+    [
+     1.0,
+     "#ffffd9a1"
+    ]
+   ],
+   "type": "radial"
+  },
+  "BalloonCloseButtonHoverInnerDark": {
+   "color": "#33000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonHoverInnerLight": {
+   "color": "#11000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonInactiveBackground": {
+   "color": "#fffffff5",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonInactiveBorder": {
+   "color": "#ffc7bea6",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonInactiveForeground": {
+   "color": "#ffaa9c87",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonInactiveShadow": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonPressedBackground": {
+   "opacity": 1.0,
+   "stops": [
+    [
+     0.0,
+     "#ffd89500"
+    ],
+    [
+     0.5,
+     "#ffcc7900"
+    ],
+    [
+     0.6,
+     "#ffcc7900"
+    ],
+    [
+     1.0,
+     "#ffa96000"
+    ]
+   ],
+   "type": "radial"
+  },
+  "BalloonCloseButtonPressedInnerDark": {
+   "color": "#33000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "BalloonCloseButtonPressedInnerLight": {
+   "color": "#08000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonActiveForeground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonDarkShadow": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonFace": {
+   "color": "#ffc0c0c0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonFlashingFace": {
+   "color": "#ff000080",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonFlashingForeground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonForeground": {
+   "color": "#ff404040",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonHighlight": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonInnerHighlight": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonLight": {
+   "color": "#ffdfdfdf",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonPressedForeground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ButtonShadow": {
+   "color": "#ff808080",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "Clock.Foreground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ClockForeground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "FloatingStartButtonWindow.Background": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "GlobalFontFamily": {
+   "type": "font",
+   "value": "Tahoma"
+  },
+  "GlobalFontSize": {
+   "type": "number",
+   "value": 11.0
+  },
+  "HelpIconImage": {
+   "file": "help.png",
+   "type": "bitmap"
+  },
+  "InputLanguage.Background": {
+   "color": "#ff000080",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "InputLanguage.Foreground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "InputLanguage.Height": {
+   "type": "thickness",
+   "value": [
+    16.0
+   ]
+  },
+  "InputLanguage.Padding": {
+   "type": "thickness",
+   "value": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "InputLanguageBackground": {
+   "color": "#ffb2b4bf",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "InputLanguageForeground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "InputLanguageMenuBadge.Background": {
+   "color": "#ff000080",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "InputLanguageMenuBadge.Foreground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "InputLanguageMenuBadge.Height": {
+   "type": "thickness",
+   "value": [
+    16.0
+   ]
+  },
+  "InputLanguageMenuBadge.Padding": {
+   "type": "thickness",
+   "value": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "InputLanguageSelectorForeground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "InvertSystemNotifyIcons": {
+   "type": "bool",
+   "value": true
+  },
+  "ItemButtonForeground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "JapaneseIme.Foreground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "JapaneseIme.Height": {
+   "type": "thickness",
+   "value": [
+    16.0
+   ]
+  },
+  "NotifyBalloon.Foreground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "NotifyBalloonCloseButton.Background": {
+   "color": "#ffc0c0c0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "NotifyBalloonCloseButton.BorderBrush": {
+   "color": "#ff808080",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "NotifyBalloonCloseButton.Foreground": {
+   "color": "#ffaa9c87",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "NotifyBalloonCloseButton.Height": {
+   "type": "thickness",
+   "value": [
+    18.0
+   ]
+  },
+  "PropertiesWindow.Background": {
+   "color": "#ffc0c0c0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ShowDesktopButton.Background": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ShowDesktopIconImageLarge": {
+   "file": "desktopxp-lg.png",
+   "type": "bitmap"
+  },
+  "ShowDesktopIconImageSmall": {
+   "file": "desktopxp-sm.png",
+   "type": "bitmap"
+  },
+  "StartButton.Background": {
+   "color": "#ffc0c0c0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "StartButton.BorderThickness": {
+   "type": "thickness",
+   "value": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  "StartButton.Foreground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "StartButton.Height": {
+   "type": "thickness",
+   "value": [
+    32.0
+   ]
+  },
+  "StartButton.Padding": {
+   "type": "thickness",
+   "value": [
+    2.0,
+    2.0,
+    0.0,
+    2.0
+   ]
+  },
+  "StartButtonImage": {
+   "file": "startxpsilverbutton.png",
+   "type": "bitmap"
+  },
+  "StartIcon.Height": {
+   "type": "thickness",
+   "value": [
+    20.0
+   ]
+  },
+  "StartIconImage": {
+   "file": "startxpblue.png",
+   "type": "bitmap"
+  },
+  "TaskButton.Background": {
+   "color": "#ffc0c0c0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButton.Foreground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonActive.Foreground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonBackground": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     0.2,
+     "#fff8f9fa"
+    ],
+    [
+     0.5,
+     "#ffcfd0df"
+    ],
+    [
+     1.0,
+     "#ffcbccda"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundFlashing": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#fffdc966"
+    ],
+    [
+     0.1,
+     "#fffdc864"
+    ],
+    [
+     0.9,
+     "#ffffa043"
+    ],
+    [
+     1.0,
+     "#fffdab5a"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundHighlight": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#00000000"
+    ],
+    [
+     0.5,
+     "#00000000"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundHighlightFlashing": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#00000000"
+    ],
+    [
+     0.5,
+     "#00000000"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundHighlightHover": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#00000000"
+    ],
+    [
+     0.5,
+     "#00000000"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundHighlightPressed": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#00000000"
+    ],
+    [
+     0.5,
+     "#00000000"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundHighlightPressedHover": {
+   "end": [
+    0.03,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#00000000"
+    ],
+    [
+     0.3,
+     "#00000000"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundHover": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffd9dae8"
+    ],
+    [
+     0.4,
+     "#ffdddeed"
+    ],
+    [
+     0.5,
+     "#ffefeff8"
+    ],
+    [
+     0.65,
+     "#fffcfcff"
+    ],
+    [
+     0.85,
+     "#ffffffff"
+    ],
+    [
+     1.0,
+     "#ffffffff"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundPressed": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ff43515b"
+    ],
+    [
+     0.05,
+     "#ff616b78"
+    ],
+    [
+     0.15,
+     "#ff65707c"
+    ],
+    [
+     0.45,
+     "#ff77818c"
+    ],
+    [
+     0.5,
+     "#ff7d8890"
+    ],
+    [
+     0.8,
+     "#ff828c95"
+    ],
+    [
+     1.0,
+     "#ff89919a"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBackgroundPressedHover": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ff616f79"
+    ],
+    [
+     0.05,
+     "#ff818c97"
+    ],
+    [
+     0.2,
+     "#ff828d99"
+    ],
+    [
+     0.32,
+     "#ff89949f"
+    ],
+    [
+     0.45,
+     "#ff949ea9"
+    ],
+    [
+     0.48,
+     "#ff97a2aa"
+    ],
+    [
+     0.5,
+     "#ff9aa5ad"
+    ],
+    [
+     1.0,
+     "#ffa6aeb7"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskButtonBottomBorder": {
+   "color": "#ff8a8b98",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonBottomBorderFlashing": {
+   "color": "#ffc36700",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonBottomBorderHover": {
+   "color": "#ff7d7e8a",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonBottomBorderPressed": {
+   "color": "#ff6c7782",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonBottomRightBorderFlashing": {
+   "color": "#ffffbc50",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonFlashing.Background": {
+   "color": "#ff000080",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonFlashing.Foreground": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerBottomBorder": {
+   "color": "#ff8a8b98",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerBottomBorderHover": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerBottomBorderPressed": {
+   "color": "#ff6c7782",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerBottomBorderPressedHover": {
+   "color": "#ff89949f",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerLeftBorder": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerLeftBorderFlashing": {
+   "color": "#ffffbc50",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerLeftBorderHover": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerLeftBorderPressed": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerLeftBorderPressedHover": {
+   "color": "#ff7e8a95",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerRightBorder": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerRightBorderHover": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerRightBorderPressed": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonInnerRightBorderPressedHover": {
+   "color": "#ff7e8a95",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonLeftBorder": {
+   "color": "#ff9495a2",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonLeftBorderFlashing": {
+   "color": "#ffc36700",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonLeftBorderHover": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonLeftBorderPressed": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonMargin": {
+   "type": "thickness",
+   "value": [
+    0.0
+   ]
+  },
+  "TaskButtonMinWidth": {
+   "type": "number",
+   "value": 45.0
+  },
+  "TaskButtonRightBorder": {
+   "color": "#ff9495a2",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonRightBorderFlashing": {
+   "color": "#ffc36700",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonRightBorderHover": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonRightBorderPressed": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonTopBorder": {
+   "color": "#ffa6a7b0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonTopBorderFlashing": {
+   "color": "#ffc36700",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonTopBorderHover": {
+   "color": "#ff68787a",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonTopBorderPressed": {
+   "color": "#ff616d78",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonTopBorderPressedHover": {
+   "color": "#ff7e8a95",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskButtonVerticalMargin": {
+   "type": "thickness",
+   "value": [
+    0.0
+   ]
+  },
+  "TaskButtonWidth": {
+   "type": "number",
+   "value": 160.0
+  },
+  "TaskIcon.Height": {
+   "type": "thickness",
+   "value": [
+    16.0
+   ]
+  },
+  "TaskListScrollArrow": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButton.Background": {
+   "color": "#ffc0c0c0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButton.Foreground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonBackground": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     0.1,
+     "#ffecebf3"
+    ],
+    [
+     0.8,
+     "#ffabacc5"
+    ],
+    [
+     1.0,
+     "#ffa1a3c0"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskListScrollButtonBackgroundHover": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     1.0,
+     "#ff8082a8"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskListScrollButtonBackgroundPressed": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ff9a9ab2"
+    ],
+    [
+     1.0,
+     "#ffffffff"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskListScrollButtonBottomBorder": {
+   "color": "#ffa1a1be",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonInnerBottomBorder": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonInnerLeftBorder": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonInnerRightBorder": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonInnerTopBorder": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonLeftBorder": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffedeaf3"
+    ],
+    [
+     1.0,
+     "#ffb5b6ce"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskListScrollButtonOuterBottomBorder": {
+   "color": "#ff848aa1",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonOuterLeftBorder": {
+   "color": "#ff586180",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonOuterRightBorder": {
+   "color": "#ff586180",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollButtonRightBorder": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffedeaf3"
+    ],
+    [
+     1.0,
+     "#ffb5b6ce"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskListScrollButtonTopBorder": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollDownButtonBottomBorder": {
+   "color": "#ff565f7d",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollDownButtonInnerBottomBorder": {
+   "color": "#ff848aa1",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollDownButtonInnerTopBorder": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollDownButtonOuterTopBorder": {
+   "color": "#ff848aa1",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollDownButtonTopBorder": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskListScrollDownCornerRadius": {
+   "type": "cornerradius",
+   "value": [
+    0.0
+   ]
+  },
+  "TaskListScrollLeftCornerRadius": {
+   "type": "cornerradius",
+   "value": [
+    0.0
+   ]
+  },
+  "TaskListScrollRightCornerRadius": {
+   "type": "cornerradius",
+   "value": [
+    0.0
+   ]
+  },
+  "TaskListScrollUpCornerRadius": {
+   "type": "cornerradius",
+   "value": [
+    0.0
+   ]
+  },
+  "TaskOverlayIcon.Height": {
+   "type": "thickness",
+   "value": [
+    11.0
+   ]
+  },
+  "TaskbarBackground": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffdadce8"
+    ],
+    [
+     0.05,
+     "#ffffffff"
+    ],
+    [
+     0.1,
+     "#ffdadce8"
+    ],
+    [
+     0.12,
+     "#ffb3b6c5"
+    ],
+    [
+     0.13,
+     "#ff9a99b1"
+    ],
+    [
+     0.35,
+     "#ffa8a9bf"
+    ],
+    [
+     0.4,
+     "#ffb1b7bb"
+    ],
+    [
+     0.5,
+     "#ffbbbdcd"
+    ],
+    [
+     0.62,
+     "#ffd7d7d7"
+    ],
+    [
+     0.9,
+     "#ffecebec"
+    ],
+    [
+     1.0,
+     "#ff83829d"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskbarBackgroundTall": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ff3888e9"
+    ],
+    [
+     0.05,
+     "#ff4993e6"
+    ],
+    [
+     0.18,
+     "#ff2257d5"
+    ],
+    [
+     0.9,
+     "#ff2663e0"
+    ],
+    [
+     1.0,
+     "#ff1941a5"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskbarBorder": {
+   "color": "#ff3168d5",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskbarBottomBorder": {
+   "color": "#ff83829d",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskbarHeight": {
+   "type": "number",
+   "value": 30.0
+  },
+  "TaskbarRowHeight": {
+   "type": "number",
+   "value": 30.0
+  },
+  "TaskbarTopBorder": {
+   "color": "#ff7d7e99",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskbarUnlockedBorderTop": {
+   "color": "#ffb6b9cb",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TaskbarUnlockedBottomBorder": {
+   "end": [
+    0.0,
+    3.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     1.0,
+     "#ffa6a7c1"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskbarUnlockedLeftBorder": {
+   "end": [
+    0.97,
+    0.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    1.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     1.0,
+     "#ffa6a7c1"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskbarUnlockedRightBorder": {
+   "end": [
+    3.0,
+    0.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     1.0,
+     "#ffa6a7c1"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskbarUnlockedSize": {
+   "type": "number",
+   "value": 4.0
+  },
+  "TaskbarUnlockedTopBorder": {
+   "end": [
+    0.0,
+    0.97
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    1.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     1.0,
+     "#ffa6a7c1"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskbarVerticalBackground": {
+   "end": [
+    1.0,
+    0.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffdadce8"
+    ],
+    [
+     0.02,
+     "#ffffffff"
+    ],
+    [
+     0.03,
+     "#ffdadce8"
+    ],
+    [
+     0.04,
+     "#ffb3b6c5"
+    ],
+    [
+     0.05,
+     "#ff9a99b1"
+    ],
+    [
+     0.1,
+     "#ffa8a9bf"
+    ],
+    [
+     0.16,
+     "#ffc4cbd1"
+    ],
+    [
+     0.87,
+     "#ffc4cbd1"
+    ],
+    [
+     0.89,
+     "#ffd7d7d7"
+    ],
+    [
+     0.98,
+     "#ffecebec"
+    ],
+    [
+     1.0,
+     "#ff83829d"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TaskbarWidth": {
+   "type": "number",
+   "value": 98.0
+  },
+  "TaskbarWindow.Background": {
+   "color": "#ffc0c0c0",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ToolTipBackground": {
+   "color": "#ffffffe1",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ToolTipForeground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ToolbarButton.Background": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ToolbarThumbBackground": {
+   "color": "#fff0f1f1",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "ToolbarThumbForeground": {
+   "color": "#ff7d8995",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayBackground": {
+   "end": [
+    0.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     0.12,
+     "#fffefefe"
+    ],
+    [
+     0.25,
+     "#ffe8e8ee"
+    ],
+    [
+     0.4,
+     "#ffcfd0df"
+    ],
+    [
+     0.5,
+     "#ffcbccda"
+    ],
+    [
+     0.78,
+     "#ffc8cad8"
+    ],
+    [
+     0.97,
+     "#ffaaadc2"
+    ],
+    [
+     0.98,
+     "#ff888ba3"
+    ],
+    [
+     1.0,
+     "#ff61637c"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TrayBottomBorder": {
+   "color": "#ff61637c",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayLeftBorder1": {
+   "color": "#ff58596d",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayLeftBorder2": {
+   "color": "#ffd7d8da",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayLeftBorder3": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayLeftBorder4": {
+   "color": "#00000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayToggleArrowPadding": {
+   "type": "thickness",
+   "value": [
+    0.0
+   ]
+  },
+  "TrayToggleArrowPressed": {
+   "color": "#ffffffff",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayToggleBackground": {
+   "opacity": 1.0,
+   "stops": [
+    [
+     0.0,
+     "#fff8f8f8"
+    ],
+    [
+     0.3,
+     "#fff8f8f8"
+    ],
+    [
+     0.75,
+     "#ff8789ab"
+    ],
+    [
+     0.9,
+     "#ff58596d"
+    ]
+   ],
+   "type": "radial"
+  },
+  "TrayToggleBorder": {
+   "end": [
+    1.0,
+    1.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.2,
+     "#ff242424"
+    ],
+    [
+     0.8,
+     "#fffcfcfc"
+    ]
+   ],
+   "type": "linear"
+  },
+  "TrayToggleButton.Background": {
+   "opacity": 1.0,
+   "stops": [
+    [
+     0.0,
+     "#ff8ed6f9"
+    ],
+    [
+     0.9,
+     "#ff0671eb"
+    ]
+   ],
+   "type": "radial"
+  },
+  "TrayToggleHoverBackground": {
+   "opacity": 1.0,
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     0.4,
+     "#ffffffff"
+    ],
+    [
+     0.75,
+     "#ff9d9fc7"
+    ],
+    [
+     0.9,
+     "#ff58596d"
+    ]
+   ],
+   "type": "radial"
+  },
+  "TrayTogglePressedBackground": {
+   "opacity": 1.0,
+   "stops": [
+    [
+     0.0,
+     "#ffe0e0e0"
+    ],
+    [
+     0.3,
+     "#ffe0e0e0"
+    ],
+    [
+     0.75,
+     "#ff7b7d99"
+    ],
+    [
+     0.9,
+     "#ff58596d"
+    ]
+   ],
+   "type": "radial"
+  },
+  "TrayTopBottomBorder": {
+   "color": "#ff095bc9",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "TrayVerticalBackground": {
+   "end": [
+    1.0,
+    0.0
+   ],
+   "opacity": 1.0,
+   "start": [
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     0.0,
+     "#ffffffff"
+    ],
+    [
+     0.04,
+     "#fffefefe"
+    ],
+    [
+     0.08,
+     "#ffe8e8ee"
+    ],
+    [
+     0.12,
+     "#ffcfd0df"
+    ],
+    [
+     0.5,
+     "#ffcacbd9"
+    ],
+    [
+     0.8,
+     "#ffcbccda"
+    ],
+    [
+     0.97,
+     "#ffc5c6d6"
+    ],
+    [
+     0.99,
+     "#ffb4b6cb"
+    ],
+    [
+     1.0,
+     "#ff61637c"
+    ]
+   ],
+   "type": "linear"
+  },
+  "UseFloatingStartButton": {
+   "type": "bool",
+   "value": false
+  },
+  "UseLargeIcons": {
+   "type": "bool",
+   "value": false
+  },
+  "{x:Type ToolTip}.Background": {
+   "color": "#ffffffe1",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "{x:Type ToolTip}.BorderBrush": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "{x:Type ToolTip}.Foreground": {
+   "color": "#ff000000",
+   "opacity": 1.0,
+   "type": "solid"
+  },
+  "{x:Type ToolTip}.Padding": {
+   "type": "thickness",
+   "value": [
+    2.0,
+    1.0,
+    2.0,
+    1.0
+   ]
+  }
+ }
+}

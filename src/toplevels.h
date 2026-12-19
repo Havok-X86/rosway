@@ -1,0 +1,48 @@
+// Lista otwartych okien – protokół wlr-foreign-toplevel-management (odpowiednik EnumWindows).
+#pragma once
+#include "ros.h"
+#include <QtWaylandClient/QWaylandClientExtension>
+#include <QtGui/qguiapplication_platform.h>
+#include "qwayland-wlr-foreign-toplevel-management-unstable-v1.h"
+
+class Toplevel : public QObject, public QtWayland::zwlr_foreign_toplevel_handle_v1 {
+    Q_OBJECT
+public:
+    explicit Toplevel(struct ::zwlr_foreign_toplevel_handle_v1 *h) : QtWayland::zwlr_foreign_toplevel_handle_v1(h) {}
+    ~Toplevel() override { destroy(); }
+    QString title, appId; bool active = false, minimized = false, maximized = false, child = false, ready = false;
+    QIcon icon() const;
+    void raise() {
+        if (minimized) unset_minimized();
+        if (auto a = qApp->nativeInterface<QNativeInterface::QWaylandApplication>()) activate(a->lastInputSeat() ? a->lastInputSeat() : a->seat());
+    }
+Q_SIGNALS: void changed(); void gone(Toplevel *);
+protected:
+    void zwlr_foreign_toplevel_handle_v1_title(const QString &t) override { title = t; }
+    void zwlr_foreign_toplevel_handle_v1_app_id(const QString &t) override { appId = t; }
+    void zwlr_foreign_toplevel_handle_v1_parent(struct ::zwlr_foreign_toplevel_handle_v1 *p) override { child = p; }
+    void zwlr_foreign_toplevel_handle_v1_state(wl_array *s) override {
+        active = minimized = maximized = false;
+        auto d = static_cast<uint32_t *>(s->data);
+        for (size_t i = 0; i < s->size / 4; i++) { if (d[i] == state_activated) active = true; if (d[i] == state_minimized) minimized = true; if (d[i] == state_maximized) maximized = true; }
+    }
+    void zwlr_foreign_toplevel_handle_v1_done() override { ready = true; Q_EMIT changed(); }
+    void zwlr_foreign_toplevel_handle_v1_closed() override { Q_EMIT gone(this); }
+};
+class Toplevels : public QWaylandClientExtensionTemplate<Toplevels>, public QtWayland::zwlr_foreign_toplevel_manager_v1 {
+    Q_OBJECT
+public:
+    Toplevels() : QWaylandClientExtensionTemplate(3) { initialize(); }
+    QList<Toplevel *> list;
+Q_SIGNALS: void changed();
+protected:
+    void zwlr_foreign_toplevel_manager_v1_toplevel(struct ::zwlr_foreign_toplevel_handle_v1 *h) override {
+        auto t = new Toplevel(h); list << t;
+        connect(t, &Toplevel::changed, this, &Toplevels::changed);
+        connect(t, &Toplevel::gone, this, [this](Toplevel *x) { list.removeAll(x); Q_EMIT changed(); x->deleteLater(); });
+    }
+};
+struct AppEntry { QString name, exec, icon, category, file; bool terminal = false; };
+QList<AppEntry> &appEntries(bool reload = false);
+QIcon entryIcon(const QString &icon);
+void runEntry(const AppEntry &e);

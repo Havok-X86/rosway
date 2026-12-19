@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kalkulator
+Exec=calc
+Icon=/usr/share/rosway/icons/48/calc.png
+Categories=Utility;
+MimeType=

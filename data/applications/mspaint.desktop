@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Paint
+Exec=mspaint %f
+Icon=/usr/share/rosway/icons/48/mspaint.png
+Categories=Utility;
+MimeType=image/png;image/bmp;image/jpeg;image/gif;image/webp;

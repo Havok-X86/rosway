@@ -1,0 +1,1347 @@
+{
+ "strings": {
+  "IDS_SLIDEEFFECT": "Efekt przewijania",
+  "IDS_FADEEFFECT": "Efekt przejścia",
+  "IDS_STANDARDEFFECT": "Standardowe",
+  "IDS_CLEARTYPEEFFECT": "FreeType Antialiased",
+  "IDS_DESKTOP_ITEMS": "Elementy pulpitu",
+  "IDS_MULTIPLEMONITORS": "(Kilka Monitorów)",
+  "IDS_UNKNOWNMONITOR": "(Monitor Nieznany)",
+  "IDS_ADVANCEDTITLEFMT": "%s i %s",
+  "IDS_CPLNAME": "Ekran",
+  "IDS_CPLDESCRIPTION": "Dostosowuje wygląd pulpitu oraz wygaszacze.",
+  "IDS_NONE": "(brak)",
+  "IDS_CENTER": "Wyśrodkuj",
+  "IDS_STRETCH": "Rozciągnij",
+  "IDS_TILE": "Sąsiadująco",
+  "IDS_FIT": "Dopasuj",
+  "IDS_FILL": "Wypełnij",
+  "IDS_COLOR_4BIT": "16 kolorów",
+  "IDS_COLOR_8BIT": "256 kolorów",
+  "IDS_COLOR_16BIT": "Średnia (16 Bitów)",
+  "IDS_COLOR_24BIT": "Wysoka (24 Bity)",
+  "IDS_COLOR_32BIT": "Najwyższa (32 Bity)",
+  "IDS_PIXEL": "%lux%lu pikseli",
+  "IDS_BACKGROUND_COMDLG_FILTER": "Pliki tła",
+  "IDS_INACTWIN": "Nieaktywne okno",
+  "IDS_ACTWIN": "Aktywne okno",
+  "IDS_WINTEXT": "Tekst okna",
+  "IDS_MESSBOX": "Okno komunikatu",
+  "IDS_MESSTEXT": "Treść wiadomości",
+  "IDS_BUTTEXT": "OK",
+  "IDS_CLASSIC_THEME": "Motyw klasyczny",
+  "IDS_ELEMENT_0": "Pulpit",
+  "IDS_ELEMENT_1": "Nieaktywny pasek tytułu",
+  "IDS_ELEMENT_2": "Obramowanie nieaktywnego okna",
+  "IDS_ELEMENT_3": "Aktywny pasek tytułu",
+  "IDS_ELEMENT_4": "Obramowanie aktywnego okna",
+  "IDS_ELEMENT_5": "Menu",
+  "IDS_ELEMENT_6": "Wybrane elementy",
+  "IDS_ELEMENT_7": "Okno",
+  "IDS_ELEMENT_8": "Pasek przewijania",
+  "IDS_ELEMENT_9": "Obiekty 3D",
+  "IDS_ELEMENT_10": "Nazwa palety ",
+  "IDS_ELEMENT_11": "Belka tytułowa",
+  "IDS_ELEMENT_12": "Okno komunikatu",
+  "IDS_ELEMENT_13": "Tło aplikacji",
+  "IDS_ELEMENT_14": "Rozmieszczenie ikon (poziome)",
+  "IDS_ELEMENT_15": "Rozmieszczenie ikon (pionowe)",
+  "IDS_ELEMENT_16": "Etykieta narzędzia",
+  "IDS_ELEMENT_17": "Ikona",
+  "IDS_DISPLAY_SETTINGS": "Ustawienia ekranu",
+  "IDS_APPLY_FAILED": "Nie udało się zastosować nowych ustawień...",
+  "IDS_APPLY_NEEDS_RESTART": "Musisz ponownie uruchomić komputer aby zastosować zmiany.",
+  "IDS_TIMEOUTTEXT": "Powrót do poprzednich ustawień w ciągu %d sekund."
+ },
+ "menus": {
+  "IDR_PREVIEW_MENU": [
+   {
+    "text": "Normalny",
+    "id": "ID_MENU_NORMAL"
+   },
+   {
+    "text": "Wyłączony",
+    "id": "ID_MENU_DISABLED"
+   },
+   {
+    "text": "Wybrany",
+    "id": "ID_MENU_SELECTED"
+   }
+  ],
+  "IDM_MONITOR_MENU": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Przyłączony",
+      "id": "ID_MENU_ATTACHED"
+     },
+     {
+      "text": "&Główny",
+      "id": "ID_MENU_PRIMARY"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Identyfikuj",
+      "id": "ID_MENU_IDENTIFY"
+     },
+     {
+      "text": "W&łaściwości",
+      "id": "ID_MENU_PROPERTIES"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_THEMES": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Kompozycja to tapeta, zestaw dźwięków, ikon i innych elementów, które pomagają spersonalizować komputer za pomocą jednego kliknięcia.",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      5,
+      235,
+      30
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Kompozycja:",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      42,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_THEMES_COMBOBOX",
+     "rect": [
+      5,
+      52,
+      160,
+      300
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Z&apisz jako...",
+     "id": "IDC_THEMES_SAVE_AS",
+     "rect": [
+      170,
+      52,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Usuń",
+     "id": "IDC_THEMES_DELETE",
+     "rect": [
+      170,
+      70,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_THEMES_PREVIEW",
+     "rect": [
+      5,
+      90,
+      235,
+      115
+     ],
+     "sunken": true
+    }
+   ],
+   "size": [
+    246,
+    210
+   ],
+   "caption": "Kompozycje",
+   "font": 8
+  },
+  "IDD_BACKGROUND": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BACKGROUND_PREVIEW",
+     "rect": [
+      70,
+      10,
+      105,
+      74
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_BACKGROUND_LIST",
+     "rect": [
+      8,
+      104,
+      174,
+      86
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wybierz obraz do użycia jako tapeta pulpitu:",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      93,
+      230,
+      9
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Przeglądaj...",
+     "id": "IDC_BROWSE_BUTTON",
+     "rect": [
+      188,
+      104,
+      55,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Położenie:",
+     "id": "IDC_STATIC",
+     "rect": [
+      188,
+      128,
+      55,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_PLACEMENT_COMBO",
+     "rect": [
+      188,
+      139,
+      55,
+      54
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Kolor:",
+     "id": "IDC_STATIC",
+     "rect": [
+      188,
+      156,
+      55,
+      9
+     ]
+    },
+    {
+     "cls": "button",
+     "text": " ",
+     "id": "IDC_COLOR_BUTTON",
+     "rect": [
+      188,
+      167,
+      55,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Dostosuj pulpit...",
+     "id": "IDC_DESKTOP_CUSTOM",
+     "rect": [
+      8,
+      194,
+      90,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    210
+   ],
+   "caption": "Pulpit",
+   "font": 8
+  },
+  "IDD_SCREENSAVER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SCREENS_PREVIEW",
+     "rect": [
+      70,
+      10,
+      105,
+      74
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Wygaszacz ekranu",
+     "id": "IDC_SCREENS_DUMMY",
+     "rect": [
+      8,
+      92,
+      230,
+      52
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SCREENS_LIST",
+     "rect": [
+      14,
+      103,
+      100,
+      100
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Ustawienia",
+     "id": "IDC_SCREENS_SETTINGS",
+     "rect": [
+      120,
+      102,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Podgląd",
+     "id": "IDC_SCREENS_TESTSC",
+     "rect": [
+      175,
+      102,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Czekaj",
+     "id": "IDC_WAITTEXT",
+     "rect": [
+      14,
+      125,
+      24,
+      9
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SCREENS_TIMEDELAY",
+     "rect": [
+      38,
+      123,
+      32,
+      13
+     ]
+    },
+    {
+     "cls": "updown_class",
+     "text": "",
+     "id": "IDC_SCREENS_TIME",
+     "rect": [
+      58,
+      123,
+      12,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "minut",
+     "id": "IDC_MINTEXT",
+     "rect": [
+      72,
+      125,
+      26,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Po wznowieniu chroń &hasłem",
+     "id": "IDC_SCREENS_USEPASSCHK",
+     "rect": [
+      108,
+      120,
+      117,
+      19
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Zasilanie monitora",
+     "id": "IDC_SCREENS_DUMMY2",
+     "rect": [
+      8,
+      150,
+      230,
+      41
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Kliknij przycisk Zasilanie, aby dopasować ustawienia zasilania dla monitora i oszczędzanie energii.",
+     "id": "IDC_STATIC",
+     "rect": [
+      16,
+      161,
+      146,
+      27
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Z&asilanie...",
+     "id": "IDC_SCREENS_POWER_BUTTON",
+     "rect": [
+      167,
+      165,
+      61,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    202
+   ],
+   "caption": "Wygaszacz ekranu",
+   "font": 8
+  },
+  "IDD_APPEARANCE": {
+   "ctl": [
+    {
+     "cls": "previewwndclass",
+     "text": "",
+     "id": "IDC_APPEARANCE_PREVIEW",
+     "rect": [
+      7,
+      7,
+      232,
+      120
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Motyw graficzny:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      130,
+      104,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_APPEARANCE_VISUAL_STYLE",
+     "rect": [
+      7,
+      140,
+      134,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Schemat kolorów:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      157,
+      104,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_APPEARANCE_COLORSCHEME",
+     "rect": [
+      7,
+      167,
+      134,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Rozmiar czcionki:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      184,
+      104,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_APPEARANCE_SIZE",
+     "rect": [
+      7,
+      194,
+      134,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Efekty...",
+     "id": "IDC_APPEARANCE_EFFECTS",
+     "rect": [
+      178,
+      150,
+      63,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zaawa&nsowane...",
+     "id": "IDC_APPEARANCE_ADVANCED",
+     "rect": [
+      178,
+      170,
+      63,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    212
+   ],
+   "caption": "Wygląd",
+   "font": 8
+  },
+  "IDD_ADVAPPEARANCE": {
+   "ctl": [
+    {
+     "cls": "previewwndclass",
+     "text": "",
+     "id": "IDC_APPEARANCE_PREVIEW",
+     "rect": [
+      7,
+      7,
+      232,
+      120
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Jeśli wybierzesz motyw inny niż Klasyczny ReactOS, poniższe ustawienia zostaną zastąpione, ale nie we wszystkich starszych programach.",
+     "id": "IDC_ADVAPPEARANCE_DISCLAIMER",
+     "rect": [
+      7,
+      132,
+      238,
+      25
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Element",
+     "id": "8",
+     "rect": [
+      5,
+      160,
+      50,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ADVAPPEARANCE_ELEMENT",
+     "rect": [
+      5,
+      170,
+      130,
+      90
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Rozmiar:",
+     "id": "IDC_ADVAPPEARANCE_SIZE_T",
+     "rect": [
+      142,
+      160,
+      39,
+      9
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ADVAPPEARANCE_SIZE_E",
+     "rect": [
+      142,
+      170,
+      38,
+      13
+     ]
+    },
+    {
+     "cls": "updown_class",
+     "text": "",
+     "id": "IDC_ADVAPPEARANCE_SIZE_UD",
+     "rect": [
+      172,
+      170,
+      10,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ko&lor 1:",
+     "id": "IDC_ADVAPPEARANCE_COLOR1_T",
+     "rect": [
+      184,
+      160,
+      40,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "-",
+     "id": "IDC_ADVAPPEARANCE_COLOR1_B",
+     "rect": [
+      184,
+      170,
+      28,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Kolor &2:",
+     "id": "IDC_ADVAPPEARANCE_COLOR2_T",
+     "rect": [
+      216,
+      160,
+      40,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "-",
+     "id": "IDC_ADVAPPEARANCE_COLOR2_B",
+     "rect": [
+      216,
+      170,
+      28,
+      13
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Czcionka",
+     "id": "IDC_ADVAPPEARANCE_FONT_T",
+     "rect": [
+      5,
+      190,
+      50,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ADVAPPEARANCE_FONT_C",
+     "rect": [
+      5,
+      200,
+      130,
+      90
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Roz&miar:",
+     "id": "IDC_ADVAPPEARANCE_FONTSIZE_T",
+     "rect": [
+      142,
+      190,
+      39,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ADVAPPEARANCE_FONTSIZE_E",
+     "rect": [
+      142,
+      200,
+      38,
+      200
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "K&olor:",
+     "id": "IDC_ADVAPPEARANCE_FONTCOLOR_T",
+     "rect": [
+      184,
+      190,
+      28,
+      9
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "",
+     "id": "IDC_ADVAPPEARANCE_FONTCOLOR_B",
+     "rect": [
+      184,
+      200,
+      28,
+      13
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "B",
+     "id": "IDC_ADVAPPEARANCE_FONTBOLD",
+     "rect": [
+      216,
+      200,
+      14,
+      13
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "I ",
+     "id": "IDC_ADVAPPEARANCE_FONTITALIC",
+     "rect": [
+      230,
+      200,
+      14,
+      13
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      191,
+      220,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      137,
+      220,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    250,
+    239
+   ],
+   "caption": "Wygląd zaawansowany",
+   "font": 8
+  },
+  "IDD_EFFAPPEARANCE": {
+   "ctl": [
+    {
+     "cls": "check",
+     "text": "&Użyj następującego efektu przejścia dla menu i etykiet narzędzi:",
+     "id": "IDC_EFFAPPEARANCE_ANIMATION",
+     "rect": [
+      10,
+      5,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_EFFAPPEARANCE_ANIMATIONTYPE",
+     "rect": [
+      20,
+      25,
+      95,
+      19
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "Użyj n&astępującej metody wygładzania krawędzi czcionek ekranowych:",
+     "id": "IDC_EFFAPPEARANCE_SMOOTHING",
+     "rect": [
+      10,
+      42,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_EFFAPPEARANCE_SMOOTHINGTYPE",
+     "rect": [
+      20,
+      62,
+      95,
+      19
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "Użyj &dużych ikon",
+     "id": "IDC_EFFAPPEARANCE_LARGEICONS",
+     "rect": [
+      10,
+      80,
+      267,
+      19
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "&Pokaż cienie pod menu",
+     "id": "IDC_EFFAPPEARANCE_SETDROPSHADOW",
+     "rect": [
+      10,
+      95,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Pokaż &zawartość okna podczas przeciągania",
+     "id": "IDC_EFFAPPEARANCE_DRAGFULLWINDOWS",
+     "rect": [
+      10,
+      110,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Ukryj podkreślenie liter do nawigacji &klawiaturą, dopóki nie nacisnę klawisza Alt",
+     "id": "IDC_EFFAPPEARANCE_KEYBOARDCUES",
+     "rect": [
+      10,
+      125,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Użyj płaskich &menu",
+     "id": "IDC_EFFAPPEARANCE_FLATMENUS",
+     "rect": [
+      10,
+      140,
+      267,
+      19
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      226,
+      165,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      172,
+      165,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    285,
+    185
+   ],
+   "caption": "Efekty",
+   "font": 8
+  },
+  "IDD_SETTINGS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_RESOLUTION_PREVIEW",
+     "rect": [
+      70,
+      10,
+      105,
+      74
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Przeciągnij ikony monitorów tak, by przedstawiały fizyczne rozmieszczenie twoich monitorów.",
+     "id": "IDC_SETTINGS_MONTEXT",
+     "rect": [
+      3,
+      3,
+      240,
+      20
+     ]
+    },
+    {
+     "cls": "monitorselwndclass",
+     "text": "",
+     "id": "IDC_SETTINGS_MONSEL",
+     "rect": [
+      3,
+      23,
+      240,
+      82
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "static",
+     "text": "&Ekran:",
+     "id": "1820",
+     "rect": [
+      3,
+      107,
+      70,
+      9
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "<brak>",
+     "id": "IDC_SETTINGS_DEVICE",
+     "rect": [
+      3,
+      116,
+      224,
+      9
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Rozdzielczość ekranu",
+     "id": "1818",
+     "rect": [
+      3,
+      127,
+      115,
+      43
+     ]
+    },
+    {
+     "cls": "slider",
+     "text": "",
+     "id": "IDC_SETTINGS_RESOLUTION",
+     "rect": [
+      30,
+      137,
+      58,
+      17
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Mniej",
+     "id": "1815",
+     "rect": [
+      12,
+      137,
+      18,
+      9
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Więcej",
+     "id": "1816",
+     "rect": [
+      88,
+      137,
+      26,
+      9
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SETTINGS_RESOLUTION_TEXT",
+     "rect": [
+      10,
+      157,
+      100,
+      10
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "group",
+     "text": "&Ilość kolorów",
+     "id": "1817",
+     "rect": [
+      125,
+      127,
+      115,
+      43
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SETTINGS_BPP",
+     "rect": [
+      131,
+      137,
+      103,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SETTINGS_SPECTRUM",
+     "rect": [
+      131,
+      155,
+      103,
+      9
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "Zaawa&nsowane...",
+     "id": "IDC_SETTINGS_ADVANCED",
+     "rect": [
+      171,
+      174,
+      70,
+      15
+     ]
+    }
+   ],
+   "size": [
+    246,
+    202
+   ],
+   "caption": "Ustawienia",
+   "font": 8
+  },
+  "IDD_DESKTOP_GENERAL": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Ikony pulpitu",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      4,
+      212,
+      40
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Moje &dokumenty",
+     "id": "IDC_ICONS_MYDOCS",
+     "rect": [
+      14,
+      14,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Moje &miejsca sieciowe",
+     "id": "IDC_ICONS_MYNET",
+     "rect": [
+      116,
+      14,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Mój &komputer",
+     "id": "IDC_ICONS_MYCOMP",
+     "rect": [
+      14,
+      28,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Przeglądarka internetowa",
+     "id": "IDC_ICONS_INTERNET",
+     "rect": [
+      116,
+      28,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_ICONS_LISTVIEW",
+     "rect": [
+      6,
+      60,
+      212,
+      56
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Z&mień ikonę...",
+     "id": "IDC_ICONS_CHANGEICON",
+     "rect": [
+      80,
+      120,
+      60,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Pr&zywróć domyślną",
+     "id": "IDC_ICONS_SETDEFAULT",
+     "rect": [
+      144,
+      120,
+      75,
+      15
+     ]
+    }
+   ],
+   "size": [
+    224,
+    202
+   ],
+   "caption": "Ogólne",
+   "font": 8
+  },
+  "IDD_ADVANCED_GENERAL": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Ekran",
+     "id": "-1",
+     "rect": [
+      7,
+      6,
+      237,
+      56
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Rozmiar czcionek:",
+     "id": "-1",
+     "rect": [
+      14,
+      20,
+      222,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_FONTSIZE_COMBO",
+     "rect": [
+      14,
+      30,
+      223,
+      80
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FONTSIZE_CUSTOM",
+     "rect": [
+      14,
+      46,
+      223,
+      12
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Tryb zgodności",
+     "id": "-1",
+     "rect": [
+      7,
+      67,
+      237,
+      97
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Niektóre programy mogą działać niewłaściwie, jeśli komputer nie zostanie uruchomiony ponwnie po zmianie ustawień ekranuu.\n\nPo zmianie ustawień ekranu",
+     "id": "-1",
+     "rect": [
+      12,
+      78,
+      228,
+      34
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Uruchom ponownie komputer przed wprowadzeniem zmian",
+     "id": "IDC_RESTART_RB",
+     "rect": [
+      14,
+      116,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Zastosuj nowe ustawienia ekranu bez ponownego uruchamiania",
+     "id": "IDC_WITHOUTREBOOT_RB",
+     "rect": [
+      14,
+      131,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Pytaj przed zastosowaniem nowych ustawień ekranu",
+     "id": "IDC_ASKME_RB",
+     "rect": [
+      14,
+      146,
+      228,
+      10
+     ]
+    }
+   ],
+   "size": [
+    253,
+    204
+   ],
+   "caption": "Ogólne",
+   "font": 8
+  },
+  "IDD_CONFIRMSETTINGS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Czy chcesz zachować te ustawienia?",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      219,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TIMEOUTTEXT",
+     "rect": [
+      7,
+      20,
+      219,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Tak",
+     "id": "IDYES",
+     "rect": [
+      121,
+      36,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Nie",
+     "id": "IDNO",
+     "rect": [
+      175,
+      36,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    233,
+    57
+   ],
+   "caption": "Ustawienia monitora",
+   "font": 8
+  }
+ }
+}

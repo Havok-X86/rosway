@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Zrzut ekranu
+Comment=Zrzut całego ekranu lub zaznaczonego obszaru
+Exec=screenshot
+Icon=/usr/share/rosway/icons/48/mspaint.png
+Categories=Utility;

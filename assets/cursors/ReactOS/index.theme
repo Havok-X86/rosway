@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=ReactOS
+Comment=Kursory z ReactOS (win32ss/user/user32)
+Inherits=Adwaita

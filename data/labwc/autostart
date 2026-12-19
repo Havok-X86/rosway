@@ -1,0 +1,5 @@
+# najpierw zmienne sesji dla usług D-Bus/systemd (portale itp.); trwa to kilka ms. Gdy powłoka startowała pierwsza,
+# portal uruchamiał się ze starymi zmiennymi (np. z GNOME) i programy czekały na niego po 25 s.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP XCURSOR_THEME >/dev/null 2>&1
+# powłoka jest wznawiana, gdyby przestała działać
+(while :; do hash -r; rosway shell >>"$XDG_RUNTIME_DIR/rosway.log" 2>&1; [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] || break; sleep 0.3; done) &

@@ -1,0 +1,589 @@
+{
+ "strings": {
+  "IDS_CANCELLING": "Anulowanie...",
+  "IDS_REMAINING": "Pozostało",
+  "800": "Zawiera polecenia do manipulowania wybranymi elementami.",
+  "864": "Zawiera polecenia do edycji.",
+  "928": "Zawiera polecenia do zmiany widoku.",
+  "992": "Zawiera polecenia dla narzędzi.",
+  "1056": "Zawiera polecenia do wyświetlania pomocy.",
+  "9025": "Zamyka okno.",
+  "9026": "Przechodzi o poziom wyżej.",
+  "9121": "Podłącza dysk sieciowy.",
+  "9122": "Odłącza wybrany dysk sieciowy.",
+  "9250": "Wyświetla informacje o programie, jego wersję i licencję.",
+  "9252": "Wyświetla informacje do debugowania.",
+  "9281": "Przechodzi na poprzednią stronę.",
+  "9282": "Przechodzi na następną stronę.",
+  "9283": "Umożliwia zmianę ustawień.",
+  "9285": "Przechodzi na stronę domową.",
+  "9362": "Otwiera katalog Ulubione.",
+  "9363": "Dodaje bieżącą stronę do listy ulubione.",
+  "9505": "Pokazuje lub ukrywa paski narzędzi.",
+  "9506": "Pokazuje lub ukrywa pasek stanu.",
+  "9508": "Pokazuje pasek z Przyciskami Standardowymi.",
+  "9509": "Pokazuje Pasek Adresu.",
+  "9510": "Pokazuje pasek z Podręcznymi Odnośnikami.",
+  "9516": "Blokuje położenie i rozmiar pasków.",
+  "9533": "Dostosowuje wybrane paski.",
+  "9552": "Pokazuje lub ukrywa Pasek Eksploratora.",
+  "9553": "Pokazuje pasek Wyszukiwania.",
+  "9554": "Pokazuje pasek Ulubionych.",
+  "9555": "Pokazuje pasek Historii.",
+  "9557": "Pokazuje pasek folderów.",
+  "9559": "Pokazuje pasek Multimediów.",
+  "IDS_SMALLICONS": "Małe ikony",
+  "IDS_LARGEICONS": "Duże ikony",
+  "IDS_SHOWTEXTLABELS": "Pokaż etykiety",
+  "IDS_NOTEXTLABELS": "Brak etykiet",
+  "IDS_SELECTIVETEXTONRIGHT": "Tekst do zaznaczenia po prawej",
+  "IDS_GOBUTTONLABEL": "|Przejdź||",
+  "IDS_GOBUTTONTIPTEMPLATE": "Przejdź do \"%s\"",
+  "IDS_SEARCHLABEL": "Wyszukaj",
+  "IDS_ADDRESSBANDLABEL": "A&dres",
+  "IDS_ADDRESSMENUTEXT": "&Adres",
+  "IDS_HISTORYTEXT": "&Historia\tCtrl+H",
+  "IDS_UP": "W górę",
+  "IDS_BACK": "Powrót do %s",
+  "IDS_FORWARD": "Naprzód do %s",
+  "IDS_FOLDER_OPTIONS": "Opcje folderów",
+  "IDS_STANDARD_TOOLBAR": "|Wstecz|Dalej|W górę|Wyszukaj|Foldery|Przenieś do|Kopiuj do|Usuń|Cofnij|Widoki|Stop|Odśwież|Strona główna|Mapa dysków|Rozłącz|Ulubione|Historia|Pełny ekran|Właściwości|Wytnij|Kopiuj|Wklej|Opcje folderów||",
+  "IDS_BROWSEFORNEWTOOLAR": "Wybierz folder",
+  "IDS_TOOLBAR_ERR_TITLE": "Pasek narzędzi",
+  "IDS_TOOLBAR_ERR_TEXT": "Nie można utworzyć paska narzędzi.",
+  "IDS_SEARCH_RESULTS": "Wyniki wyszukiwania",
+  "IDS_SEARCHINVALID": "Folder '%1' jest nieprawidłowy.",
+  "IDS_SEARCH_FOLDER": "Trwa wyszukiwanie... %s",
+  "IDS_SEARCH_FILES_FOUND": "Znaleziono: %u plików",
+  "IDS_SEARCH_OPEN_FOLDER": "O&twórz folder zawierający",
+  "IDS_COL_NAME": "Nazwa",
+  "IDS_COL_LOCATION": "W folderze",
+  "IDS_COL_RELEVANCE": "Istotność",
+  "IDS_PARSE_ADDR_ERR_TITLE": "Eksplorator ReactOS",
+  "IDS_PARSE_ADDR_ERR_TEXT": "Eksplorator systemu ReactOS nie może znaleźć elementu '%1'. Sprawdź pisownię i ponów próbę."
+ },
+ "menus": {
+  "IDM_CABINET_CONTEXTMENU": [
+   {
+    "text": "",
+    "id": "264",
+    "items": [
+     {
+      "text": "Przyciski &standardowe",
+      "id": "IDM_TOOLBARS_STANDARDBUTTONS"
+     },
+     {
+      "text": "Pasek &adresu",
+      "id": "IDM_TOOLBARS_ADDRESSBAR"
+     },
+     {
+      "text": "Łą&cza",
+      "id": "IDM_TOOLBARS_LINKSBAR"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Zablokuj paski narzędzi",
+      "id": "IDM_TOOLBARS_LOCKTOOLBARS"
+     },
+     {
+      "text": "&Dostosuj...",
+      "id": "IDM_TOOLBARS_CUSTOMIZE"
+     },
+     {
+      "text": "&Etykiety",
+      "id": "IDM_TOOLBARS_TEXTLABELS"
+     },
+     {
+      "text": "&Idź do",
+      "id": "IDM_TOOLBARS_GOBUTTON"
+     }
+    ]
+   }
+  ],
+  "IDM_CABINET_MAINMENU": [
+   {
+    "text": "&Plik",
+    "id": "FCIDM_MENU_FILE",
+    "items": [
+     {
+      "sep": true
+     },
+     {
+      "text": "&Zamknij",
+      "id": "IDM_FILE_CLOSE"
+     }
+    ]
+   },
+   {
+    "text": "&Edycja",
+    "id": "FCIDM_MENU_EDIT",
+    "items": [
+     {
+      "sep": true
+     }
+    ]
+   },
+   {
+    "text": "&Widok",
+    "id": "FCIDM_MENU_VIEW",
+    "items": [
+     {
+      "text": "&Paski narzędzi",
+      "id": "IDM_VIEW_TOOLBARS",
+      "items": [
+       {
+        "sep": true
+       }
+      ]
+     },
+     {
+      "text": "Pasek sta&nu",
+      "id": "IDM_VIEW_STATUSBAR"
+     },
+     {
+      "text": "Pasek &eksploratora",
+      "id": "IDM_VIEW_EXPLORERBAR",
+      "items": [
+       {
+        "text": "W&yszukaj\tCtrl+E",
+        "id": "IDM_EXPLORERBAR_SEARCH"
+       },
+       {
+        "text": "&Ulubione\tCtrl+I",
+        "id": "IDM_EXPLORERBAR_FAVORITES"
+       },
+       {
+        "text": "&Multimedia",
+        "id": "IDM_EXPLORERBAR_MEDIA"
+       },
+       {
+        "text": "&Historia\tCtrl+H",
+        "id": "IDM_EXPLORERBAR_HISTORY"
+       },
+       {
+        "text": "&Foldery",
+        "id": "IDM_EXPLORERBAR_FOLDERS"
+       },
+       {
+        "text": "",
+        "id": "IDM_EXPLORERBAR_SEPARATOR"
+       }
+      ]
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Prz&ejdź do",
+      "id": "FCIDM_MENU_EXPLORE",
+      "items": [
+       {
+        "text": "&Wstecz\tAlt+Strzałka w lewo",
+        "id": "IDM_GOTO_BACK"
+       },
+       {
+        "text": "&Dalej\tAlt+Strzałka w prawo",
+        "id": "IDM_GOTO_FORWARD"
+       },
+       {
+        "text": "W &górę",
+        "id": "IDM_GOTO_UPONELEVEL"
+       },
+       {
+        "sep": true
+       },
+       {
+        "text": "&Strona główna\tAlt+Home",
+        "id": "IDM_GOTO_HOMEPAGE"
+       }
+      ]
+     },
+     {
+      "text": "&Odśwież",
+      "id": "IDM_VIEW_REFRESH"
+     }
+    ]
+   },
+   {
+    "text": "&Ulubione",
+    "id": "FCIDM_MENU_FAVORITES",
+    "items": [
+     {
+      "text": "&Dodaj do ulubionych...",
+      "id": "IDM_FAVORITES_ADDTOFAVORITES"
+     },
+     {
+      "text": "&Organizuj ulubione...",
+      "id": "IDM_FAVORITES_ORGANIZEFAVORITES"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "(Pusty)",
+      "id": "IDM_FAVORITES_EMPTY"
+     }
+    ]
+   },
+   {
+    "text": "&Narzędzia",
+    "id": "FCIDM_MENU_TOOLS",
+    "items": [
+     {
+      "text": "&Mapuj dysk sieciowy...",
+      "id": "IDM_TOOLS_MAPNETWORKDRIVE"
+     },
+     {
+      "text": "&Odłącz dysk sieciowy...",
+      "id": "IDM_TOOLS_DISCONNECTNETWORKDRIVE"
+     },
+     {
+      "text": "&Synchronizuj...",
+      "id": "IDM_TOOLS_SYNCHRONIZE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Opcje &folderów...",
+      "id": "IDM_TOOLS_FOLDEROPTIONS"
+     }
+    ]
+   },
+   {
+    "text": "Pomo&c",
+    "id": "FCIDM_MENU_HELP",
+    "items": [
+     {
+      "text": "&ReactOS - informacje",
+      "id": "IDM_HELP_ABOUT"
+     }
+    ]
+   }
+  ],
+  "IDM_TASKBAR_TOOLBARS": [
+   {
+    "text": "P&aski narzędzi",
+    "id": "-1",
+    "items": [
+     {
+      "text": "&Pulpit",
+      "id": "IDM_TASKBAR_TOOLBARS_DESKTOP"
+     },
+     {
+      "text": "&Szybkie uruchamianie",
+      "id": "IDM_TASKBAR_TOOLBARS_QUICKLAUNCH"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Nowy pasek narzędzi...",
+      "id": "IDM_TASKBAR_TOOLBARS_NEW"
+     }
+    ]
+   }
+  ],
+  "IDM_BAND_MENU": [
+   {
+    "text": "Pok&aż tytuł",
+    "id": "IDM_BAND_TITLE"
+   },
+   {
+    "text": "&Zamknij pasek narzędzi",
+    "id": "IDM_BAND_CLOSE"
+   }
+  ],
+  "IDM_POPUPMENU": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Widok",
+      "id": "IDM_VIEW_MENU",
+      "items": [
+       {
+        "text": "&Duże ikony",
+        "id": "IDM_LARGE_ICONS"
+       },
+       {
+        "text": "&Małe ikony",
+        "id": "IDM_SMALL_ICONS"
+       }
+      ]
+     },
+     {
+      "text": "&Otwórz folder",
+      "id": "IDM_OPEN_FOLDER"
+     },
+     {
+      "text": "Pokaż &tekst",
+      "id": "IDM_SHOW_TEXT"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_PROGRESS_DLG": {
+   "ctl": [
+    {
+     "cls": "animate_classa",
+     "text": "",
+     "id": "IDC_ANIMATION",
+     "rect": [
+      12,
+      10,
+      236,
+      30
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_LINE",
+     "rect": [
+      7,
+      45,
+      250,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_LINE",
+     "rect": [
+      7,
+      55,
+      250,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_TEXT_LINE",
+     "rect": [
+      7,
+      75,
+      190,
+      10
+     ]
+    },
+    {
+     "cls": "progress_classa",
+     "text": "",
+     "id": "IDC_PROGRESS_BAR",
+     "rect": [
+      7,
+      65,
+      190,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      205,
+      65,
+      50,
+      15
+     ]
+    }
+   ],
+   "size": [
+    260,
+    85
+   ],
+   "caption": "",
+   "font": 8
+  },
+  "IDD_CUSTOMIZETOOLBAREX": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Opcje Te&kstu:",
+     "id": "-1",
+     "rect": [
+      4,
+      2,
+      48,
+      15
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_TEXTOPTIONS",
+     "rect": [
+      52,
+      0,
+      123,
+      57
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Opcje Iko&n:",
+     "id": "-1",
+     "rect": [
+      4,
+      20,
+      48,
+      15
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_ICONOPTIONS",
+     "rect": [
+      52,
+      18,
+      123,
+      57
+     ],
+     "fixed": true
+    }
+   ],
+   "size": [
+    357,
+    33
+   ],
+   "font": 8
+  },
+  "IDD_SEARCH_DLG": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Wyszukiwanie według dowolnego lub wszystkich kryteriów wymienionych poniżej.",
+     "id": "IDC_SEARCH_LABEL",
+     "rect": [
+      4,
+      2,
+      120,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Cała nazwa pliku lu&b jej część:",
+     "id": "-1",
+     "rect": [
+      10,
+      25,
+      500,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SEARCH_FILENAME",
+     "rect": [
+      10,
+      35,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wyraz lub &fraza w pliku:",
+     "id": "-1",
+     "rect": [
+      10,
+      50,
+      500,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SEARCH_QUERY",
+     "rect": [
+      10,
+      60,
+      100,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Szu&kaj w:",
+     "id": "-1",
+     "rect": [
+      10,
+      75,
+      500,
+      10
+     ]
+    },
+    {
+     "cls": "wc_comboboxexw",
+     "text": "",
+     "id": "IDC_SEARCH_COMBOBOX",
+     "rect": [
+      10,
+      85,
+      200,
+      200
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Wy&szukaj",
+     "id": "IDC_SEARCH_BUTTON",
+     "rect": [
+      80,
+      110,
+      40,
+      15
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Zatrzymaj",
+     "id": "IDC_SEARCH_STOP_BUTTON",
+     "rect": [
+      80,
+      110,
+      40,
+      15
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Przeszukaj ukryte pliki i foldery",
+     "id": "IDC_SEARCH_HIDDEN",
+     "rect": [
+      4,
+      130,
+      130,
+      8
+     ]
+    },
+    {
+     "cls": "progress_classa",
+     "text": "",
+     "id": "IDC_PROGRESS_BAR",
+     "rect": [
+      10,
+      155,
+      200,
+      8
+     ]
+    }
+   ],
+   "size": [
+    260,
+    85
+   ],
+   "font": 8
+  }
+ }
+}

@@ -1,0 +1,5075 @@
+{
+ "strings": {
+  "IDS_SHV_COLUMN_NAME": "Nazwa",
+  "IDS_SHV_COLUMN_SIZE": "Rozmiar",
+  "IDS_SHV_COLUMN_TYPE": "Typ",
+  "IDS_SHV_COLUMN_MODIFIED": "Data modyfikacji",
+  "IDS_SHV_COLUMN_ATTRIBUTES": "Atrybuty",
+  "IDS_SHV_COLUMN_DISK_CAPACITY": "Całkowity rozmiar",
+  "IDS_SHV_COLUMN_DISK_AVAILABLE": "Wolne miejsce",
+  "IDS_SHV_COLUMN_OWNER": "Właściciel",
+  "IDS_SHV_COLUMN_GROUP": "Grupa",
+  "IDS_SHV_COLUMN_FILENAME": "Nazwa pliku",
+  "IDS_SHV_COLUMN_CATEGORY": "Kategoria",
+  "IDS_SHV_COLUMN_DELFROM": "Lokalizacja oryginalna",
+  "IDS_SHV_COLUMN_DELDATE": "Data usunięcia",
+  "IDS_SHV_COLUMN_FONTTYPE": "Czcionka",
+  "IDS_SHV_COLUMN_WORKGROUP": "Grupa robocza",
+  "IDS_SHV_COLUMN_NETLOCATION": "Lokalizacja sieciowa",
+  "IDS_SHV_COLUMN_DOCUMENTS": "Dokumenty",
+  "IDS_SHV_COLUMN_STATUS": "Stan",
+  "IDS_SHV_COLUMN_COMMENTS": "Komentarze",
+  "IDS_SHV_COLUMN_LOCATION": "Lokalizacja",
+  "IDS_SHV_COLUMN_MODEL": "Model",
+  "IDS_DESKTOP": "Pulpit",
+  "IDS_MYCOMPUTER": "Mój komputer",
+  "IDS_RECYCLEBIN_FOLDER_NAME": "Kosz",
+  "IDS_CONTROLPANEL": "Panel sterowania",
+  "IDS_ADMINISTRATIVETOOLS": "Narzędzia administracyjne",
+  "IDS_ADMINISTRATIVETOOLS_DESCRIPTION": "Konfiguruje ustawienia administracyjne dla tego komputeratera.",
+  "IDS_FOLDER_OPTIONS_DESCRIPTION": "Dostosowuje wygląd plików i folderów, zmienia skojarzenia plików.",
+  "IDS_FONTS_DESCRIPTION": "Dodaj lub zmień czcionki zainstalowane na tym komputerze oraz zarządzaj nimi.",
+  "IDS_PRINTERS_DESCRIPTION": "Dodawaj lub usuwaj drukarki, wyświetlaj kolejki wydruku lub zarządzaj nimi, zmieniaj ustawienia drukarek i preferencje drukowania.",
+  "IDS_ABOUT_VERSION_STRING": "Wersja %S (%S)",
+  "IDS_VIEW_LARGE": "&Duże ikony",
+  "IDS_VIEW_SMALL": "&Małe ikony",
+  "IDS_VIEW_LIST": "&Lista",
+  "IDS_VIEW_DETAILS": "&Szczegóły",
+  "IDS_SELECT": "Zaznacz",
+  "IDS_OPEN": "Otwórz",
+  "IDS_CREATELINK": "Utwórz &Skrót",
+  "IDS_COPY": "Kopiuj",
+  "IDS_DELETE": "Usuń",
+  "IDS_PROPERTIES": "Właściwości",
+  "IDS_CUT": "Wytnij",
+  "IDS_RESTORE": "Przywróć",
+  "IDS_FORMATDRIVE": "Formatuj...",
+  "IDS_RENAME": "Zmień nazwę",
+  "IDS_PASTE": "Włóż",
+  "IDS_EJECT": "Wysuń",
+  "IDS_DISCONNECT": "Odłącz",
+  "IDS_OPENFILELOCATION": "O&twórz lokalizację pliku",
+  "IDS_SENDTO_MENU": "Wyślij d&o",
+  "IDS_COPYASPATHMENU": "Kopiuj jako ścieżkę",
+  "IDS_MOVEERRORTITLE": "Błąd przenoszenia pliku lub folderu",
+  "IDS_COPYERRORTITLE": "Błąd kopiowania pliku lub folderu",
+  "IDS_MOVEERRORSAMEFOLDER": "Nie można przenieść  '%s': Folder docelowy jest taki sam jak folder źródłowy.",
+  "IDS_MOVEERRORSAME": "Nie można przenieść  '%s': Nazwy plików źródłowego i docelowego są takie same.",
+  "IDS_COPYERRORSAME": "Nie można skopiować  '%s': Nazwy plików źródłowego i docelowego są takie same.",
+  "IDS_MOVEERRORSUBFOLDER": "Nie można przenieść  '%s': Folder docelowy jest podfolderem folderu źródłowego.",
+  "IDS_COPYERRORSUBFOLDER": "Nie można skopiować  '%s': Folder docelowy jest podfolderem folderu źródłowego.",
+  "IDS_MOVEERROR": "Nie można przenieść '%s': %s",
+  "IDS_COPYERROR": "Nie można skopiować '%s': %s",
+  "IDS_CREATEFILE_DENIED": "Nie można utworzyć pliku %1",
+  "IDS_CREATEFILE_CAPTION": "Błąd podczas tworzenia pliku",
+  "IDS_CREATEFOLDER_DENIED": "Nie można utworzyć folderu '%1'",
+  "IDS_CREATEFOLDER_CAPTION": "Nie można utworzyć folderu",
+  "IDS_DELETEITEM_CAPTION": "Potwierdź usunięcie pliku",
+  "IDS_DELETEFOLDER_CAPTION": "Potwierdź usunięcie katalogu",
+  "IDS_DELETEITEM_TEXT": "Czy na pewno chcesz usunąć '%1'?",
+  "IDS_DELETEMULTIPLE_TEXT": "Czy na pewno chcesz usunąć te %1 pliki?",
+  "IDS_DELETESELECTED_TEXT": "Czy na pewno chcesz usunąć wybrane elementy?",
+  "IDS_TRASHITEM_TEXT": "Czy na pewno chcesz umieścić plik '%1' w Koszu?",
+  "IDS_TRASHFOLDER_TEXT": "Czy na pewno chcesz umieścić folder '%1' i całą jego zawartość w koszu",
+  "IDS_TRASHMULTIPLE_TEXT": "Elementów: %1 - czy na pewno chcesz je umieścić w Koszu?",
+  "IDS_CANTTRASH_TEXT": "Nie można przenieść elementu '%1' do Kosza. Czy chcesz go zamiast tego usunąć?",
+  "IDS_OVERWRITEFILE_TEXT": "Ten folder zawiera już plik o nazwie '%1'.\n\nCzy chcesz go zastąpić?",
+  "IDS_OVERWRITEFILE_CAPTION": "Potwierdź zastąpienie pliku",
+  "IDS_OVERWRITEFOLDER_TEXT": "Ten folder zawiera już katalog o nazwie '%1'.\n\nJeżeli w docelowym folderze wystąpią pliki o takich samych nazwach jak\nw wybranym folderze, to zostaną one zastąpione. Czy chcesz mimo to przenieść\nlub skopiować folder?",
+  "IDS_FILEOOP_COPYING": "Trwa kopiowanie...",
+  "IDS_FILEOOP_MOVING": "Trwa przenoszenie...",
+  "IDS_FILEOOP_DELETING": "Trwa usuwanie...",
+  "IDS_FILEOOP_FROM_TO": "Z %1 do %2",
+  "IDS_FILEOOP_FROM": "Z %1",
+  "IDS_FILEOOP_PREFLIGHT": "Przygotowywanie operacji",
+  "IDS_RESTART_TITLE": "Uruchom ponownie",
+  "IDS_RESTART_PROMPT": "Czy chcesz ponownie uruchomić system?",
+  "IDS_SHUTDOWN_TITLE": "Zamknij system",
+  "IDS_SHUTDOWN_PROMPT": "Czy chcesz zamknąć system?",
+  "IDS_FORMAT_TITLE": "Formatuj dysk lokalny",
+  "IDS_FORMAT_WARNING": "OSTRZEŻENIE: Formatowanie wymaże WSZYSTKIE dane na tym dysku.\nWybierz przycisk OK, aby sformatować dysk lub przycisk ANULUJ, aby zamknąć.",
+  "IDS_FORMAT_COMPLETE": "Formatowanie zakończone.",
+  "IDS_NO_FORMAT_TITLE": "Nie można sformatować tego dysku",
+  "IDS_NO_FORMAT": "Nie można sformatować tego dysku! Zawiera ważne pliki systemowe wymagane do uruchamiania i pracy systemu ReactOS.",
+  "IDS_RUNDLG_ERROR": "Nie można wyświetlić okna Uruchom (błąd wewnętrzny)",
+  "IDS_RUNDLG_BROWSE_ERROR": "Nie można wyświetlić okna Przeglądaj (błąd wewnętrzny)",
+  "IDS_RUNDLG_BROWSE_CAPTION": "Przeglądanie",
+  "IDS_RUNDLG_BROWSE_FILTER": "Programy (*.exe)*.exeWszystkie pliki (*.*)*.*",
+  "IDS_SHORTCUT_RUN_NORMAL": "Normalne okno",
+  "IDS_SHORTCUT_RUN_MIN": "Zminimalizowane",
+  "IDS_SHORTCUT_RUN_MAX": "Zmaksymalizowane",
+  "IDS_PROGRAMS": "Menu Start\\Programy",
+  "IDS_PERSONAL": "Moje dokumenty",
+  "IDS_FAVORITES": "Ulubione",
+  "IDS_STARTUP": "Menu Start\\Programy\\Autostart",
+  "IDS_RECENT": "Ostatnie",
+  "IDS_SENDTO": "Wyślij do",
+  "IDS_STARTMENU": "Menu Start",
+  "IDS_MYMUSIC": "Moja muzyka",
+  "IDS_MYVIDEO": "Moje wideo",
+  "IDS_DESKTOPDIRECTORY": "Pulpit",
+  "IDS_NETHOOD": "Sieci",
+  "IDS_TEMPLATES": "Szablony",
+  "IDS_APPDATA": "Dane aplikacji",
+  "IDS_PRINTHOOD": "Drukarki",
+  "IDS_LOCAL_APPDATA": "Ustawienia lokalne\\Dane aplikacji",
+  "IDS_INTERNET_CACHE": "Ustawienia lokalne\\Temporary Internet Files",
+  "IDS_COOKIES": "Ciasteczka",
+  "IDS_HISTORY": "Ustawienia Lokalne\\Historia",
+  "IDS_PROGRAM_FILES": "Program Files",
+  "IDS_MYPICTURES": "Moje obrazy",
+  "IDS_PROGRAM_FILES_COMMON": "Program Files\\Common Files",
+  "IDS_COMMON_DOCUMENTS": "Dokumenty",
+  "IDS_ADMINTOOLS": "Menu Start\\Programy\\Narzędzia administracyjne",
+  "IDS_COMMON_MUSIC": "Dokumenty\\Moja muzyka",
+  "IDS_COMMON_PICTURES": "Dokumenty\\Moje obrazy",
+  "IDS_COMMON_VIDEO": "Dokumenty\\Moje wideo",
+  "IDS_CDBURN_AREA": "Ustawienia lokalne\\Dane aplikacji\\Microsoft\\Nagrywanie dysków CD",
+  "IDS_NETWORKPLACE": "Moje miejsca sieciowe",
+  "IDS_NEWFOLDER": "Nowy folder",
+  "IDS_NEWITEMFORMAT": "Nowy %s",
+  "IDS_DRIVE_FIXED": "Dysk lokalny",
+  "IDS_DRIVE_CDROM": "Stacja dysków CD",
+  "IDS_DRIVE_NETWORK": "Dysk sieciowy",
+  "IDS_DRIVE_FLOPPY": "Stacja dyskietek 3.5",
+  "IDS_DRIVE_REMOVABLE": "Dysk wymienny",
+  "IDS_FS_UNKNOWN": "Nieznany",
+  "IDS_OPEN_WITH": "Otwórz za pomocą",
+  "IDS_OPEN_WITH_CHOOSE": "Wybierz program...",
+  "IDS_OPEN_WITH_RECOMMENDED": "Zalecane programy:",
+  "IDS_OPEN_WITH_OTHER": "Inne programy:",
+  "IDS_SHELL_ABOUT_AUTHORS": "&Autorzy",
+  "IDS_SHELL_ABOUT_BACK": "< &Wstecz",
+  "FCIDM_SHVIEW_NEW": "&Nowy",
+  "FCIDM_SHVIEW_NEWFOLDER": "&Folder",
+  "FCIDM_SHVIEW_NEWLINK": "&Skrót",
+  "IDS_FOLDER_OPTIONS": "Opcje folderów",
+  "IDS_TASKBAR_OPTIONS": "Pasek zadań i menu Start",
+  "IDS_TASKBAR_OPTIONS_INFOTIP": "Dostosuj menu Start i pasek zadań, na przykład typy wyświetlanych elementów i sposób ich wyświetlania.",
+  "IDS_RECYCLEBIN_LOCATION": "Lokalizacja kosza",
+  "IDS_RECYCLEBIN_DISKSPACE": "Pozostało wolnego miejsca",
+  "IDS_EMPTY_BITBUCKET": "Opróżnij Kosz",
+  "IDS_PICK_ICON_TITLE": "Wybierz ikonę",
+  "IDS_PICK_ICON_FILTER": "Pliki ikon (*.ico, *.icl, *.exe, *.dll)*.ico;*.icl;*.exe;*.dllWszystkie pliki (*.*)*.*",
+  "IDS_OPEN_WITH_FILTER": "Programy (*.exe)*.exeWszystkie pliki (*.*)*.*",
+  "IDS_CANTLOCKVOLUME": "Nie można zablokować woluminu (kod błędu: %lu).",
+  "IDS_CANTDISMOUNTVOLUME": "Nie można odmontować woluminu (kod błędu: %lu).",
+  "IDS_CANTEJECTMEDIA": "Nie można wysunąć nośnika (kod błędu: %lu).",
+  "IDS_CANTSHOWPROPERTIES": "Nie można pokazać właściwości (kod błędu: %lu).",
+  "IDS_CANTDISCONNECT": "Nie można odłączyć (kod błędu: %lu).",
+  "IDS_NONE": "(brak)",
+  "IDS_EXPAND": "Ro&zwiń",
+  "IDS_COLLAPSE": "Z&wiń",
+  "IDS_DIRECTORY": "Folder",
+  "IDS_BAT_FILE": "Plik wsadowy ReactOS",
+  "IDS_CMD_FILE": "Skrypt konsoli ReactOS",
+  "IDS_COM_FILE": "Aplikacja DOS",
+  "IDS_CPL_FILE": "Element Panelu sterowania",
+  "IDS_CUR_FILE": "Kursor",
+  "IDS_DB__FILE": "Plik bazy danych",
+  "IDS_DLL_FILE": "Rozszerzenie aplikacji",
+  "IDS_DRV_FILE": "Sterownik urządzenia",
+  "IDS_EFI_FILE": "Aplikacja EFI (Extensible Firmware Interface)",
+  "IDS_EXE_FILE": "Aplikacja",
+  "IDS_NLS_FILE": "Plik obsługi języków narodowych",
+  "IDS_OCX_FILE": "Kontrolka ActiveX",
+  "IDS_TLB_FILE": "Biblioteka typów",
+  "IDS_FON_FILE": "Plik czcionki",
+  "IDS_TTF_FILE": "Plik czcionki TrueType",
+  "IDS_OTF_FILE": "Plik czcionki OpenType",
+  "IDS_HLP_FILE": "Plik pomocy",
+  "IDS_ICO_FILE": "Ikona",
+  "IDS_INI_FILE": "Ustawienia konfiguracyjne",
+  "IDS_LNK_FILE": "Skrót",
+  "IDS_NT__FILE": "Plik konfiguracji NT DOS32",
+  "IDS_PIF_FILE": "Plik informacyjny o programie NT VDM",
+  "IDS_SCR_FILE": "Wygaszacz ekranu",
+  "IDS_SYS_FILE": "Plik systemowy",
+  "IDS_VXD_FILE": "Sterownik urządzenia wirtualnego",
+  "IDS_ANY_FILE": "%s-plik",
+  "IDS_OPEN_VERB": "&Otwórz",
+  "IDS_EXPLORE_VERB": "&Eksploruj",
+  "IDS_RUNAS_VERB": "Uruchom jako...",
+  "IDS_EDIT_VERB": "Edytuj",
+  "IDS_FIND_VERB": "Wyszukaj",
+  "IDS_PRINT_VERB": "Drukuj",
+  "IDS_CMD_VERB": "&Otwórz wiersz polecenia tutaj",
+  "IDS_MULTIPLETYPES": "Wiele typów",
+  "IDS_VARIOUSFOLDERS": "Różne foldery",
+  "IDS_FILE_FOLDER": "%u Plików, %u Katalogów",
+  "IDS_PRINTERS": "Drukarki",
+  "IDS_FONTS": "Czcionki",
+  "IDS_INSTALLNEWFONT": "Zainstaluj nową czcionkę...",
+  "IDS_DEFAULT_CLUSTER_SIZE": "Domyślny rozmiar jednostki alokacji",
+  "IDS_COPY_OF": "Kopia",
+  "IDS_SHLEXEC_NOASSOC": "Żaden program nie jest skonfigurowany, by otwierać pliki tego typu.",
+  "IDS_FILE_DETAILS": "Szczegóły dla rozszerzenia '%s'",
+  "IDS_FILE_DETAILSADV": "Pliki z rozszerzeniem '%s' są typu '%s'. Aby zmienić ustawienia odnoszące się do wszystkich plików '%s', kliknij przycisk Zaawansowane.",
+  "IDS_FILE_TYPES": "Typy plików",
+  "IDS_COLUMN_EXTENSION": "Rozszerzenia",
+  "IDS_BYTES_FORMAT": "bajtów",
+  "IDS_UNKNOWN_APP": "Nieznana aplikacja",
+  "IDS_EXE_DESCRIPTION": "Opis:",
+  "IDS_MENU_EMPTY": "(Puste)",
+  "IDS_OBJECTS": "Elementów: %d",
+  "IDS_OBJECTS_SELECTED": "Zaznaczonych elementów: %d",
+  "IDS_SEARCH_BROWSEITEM": "Przeglądaj...",
+  "IDS_RECYCLE_CLEANER_DISPLAYNAME": "Kosz",
+  "IDS_RECYCLE_CLEANER_DESCRIPTION": "Kosz zawiera pliki, które zostały usunięte z komputera. Pliki te nie są trwale usunięte, dopóki nie opróżnisz Kosza.",
+  "IDS_RECYCLE_CLEANER_BUTTON_TEXT": "&Wyświetl pliki",
+  "IDS_TITLE_MYCOMP": "Mój komputer",
+  "IDS_TITLE_MYNET": "Moje miejsca sieciowe",
+  "IDS_TITLE_BIN_1": "Kosz (pełny)",
+  "IDS_TITLE_BIN_0": "Kosz (pusty)",
+  "IDS_ADVANCED_FOLDER": "Pliki i Foldery",
+  "IDS_ADVANCED_NET_CRAWLER": "Automatycznie wyszukuj foldery sieciowe i drukarki",
+  "IDS_ADVANCED_FOLDER_SIZE_TIP": "Wyświetl informacje o rozmiarze plików w etykietach folderów",
+  "IDS_ADVANCED_FRIENDLY_TREE": "Wyświetl listę folderów Eksploratora w prostym widoku folderów",
+  "IDS_ADVANCED_WEB_VIEW_BARRICADE": "Wyświetl zawartość folderów systemowych",
+  "IDS_ADVANCED_SHOW_FULL_PATH_ADDRESS": "Wyświetl pełną ścieżkę na pasku adresu",
+  "IDS_ADVANCED_SHOW_FULL_PATH": "Wyświetl pełną ścieżkę na pasku tytułu",
+  "IDS_ADVANCED_DISABLE_THUMB_CACHE": "Nie buforuj miniatur",
+  "IDS_ADVANCED_HIDDEN": "Ukryte pliki i foldery",
+  "IDS_ADVANCED_DONT_SHOW_HIDDEN": "Nie pokazuj ukrytych plików i folderów",
+  "IDS_ADVANCED_SHOW_HIDDEN": "Pokaż ukryte pliki i foldery",
+  "IDS_ADVANCED_HIDE_FILE_EXT": "Ukryj rozszerzenia znanych typów plików",
+  "IDS_ADVANCED_SUPER_HIDDEN": "Ukryj chronione pliki systemu operacyjnego (zalecane)",
+  "IDS_ADVANCED_DESKTOP_PROCESS": "Uruchom okna folderów w osobnych procesach",
+  "IDS_ADVANCED_CLASSIC_VIEW_STATE": "Zapamiętaj ustawienia wyświetlania każdego folderu",
+  "IDS_ADVANCED_PERSIST_BROWSERS": "Przywróć poprzednie okna folderów po zalogowaniu",
+  "IDS_ADVANCED_CONTROL_PANEL_IN_MY_COMPUTER": "Pokaż Panel sterowania w oknie Mój komputer",
+  "IDS_ADVANCED_SHOW_COMP_COLOR": "Pokaż zaszyfrowane lub skompresowane pliki NTFS w kolorze",
+  "IDS_ADVANCED_SHOW_INFO_TIP": "Pokaż podręczny opis elementów folderów i pulpitu",
+  "IDS_ADVANCED_DISPLAY_FAVORITES": "Wyświetl polecenie Ulubione",
+  "IDS_ADVANCED_DISPLAY_LOG_OFF": "Wyświetl polecenie Wyloguj",
+  "IDS_ADVANCED_EXPAND_CONTROL_PANEL": "Rozwiń polecenie Panel sterowania",
+  "IDS_ADVANCED_EXPAND_MY_DOCUMENTS": "Rozwiń polecenie Moje dokumenty",
+  "IDS_ADVANCED_EXPAND_PRINTERS": "Rozwiń polecenie Drukarki",
+  "IDS_ADVANCED_EXPAND_MY_PICTURES": "Rozwiń polecenie Moje obrazy",
+  "IDS_ADVANCED_EXPAND_NET_CONNECTIONS": "Rozwiń polecenie Połączenia sieciowe",
+  "IDS_ADVANCED_DISPLAY_RUN": "Wyświetl polecenie Uruchom",
+  "IDS_ADVANCED_DISPLAY_ADMINTOOLS": "Wyświetl polecenie Narzędzia administracyjne",
+  "IDS_ADVANCED_SMALL_START_MENU": "Pokaż małe ikony w menu Start",
+  "IDS_VISEFFECT_DRAGFULL": "Pokaż zawartość okna podczas przeciągania",
+  "IDS_VISEFFECT_FONTSMOOTHING": "Wygładź krawędzie czcionek ekranowych",
+  "IDS_VISEFFECT_LISTVIEWSHADOW": "Użyj cieni dla etykiet ikon pulpitu",
+  "IDS_NEWEXT_ADVANCED_LEFT": "<< &Zaawansowane",
+  "IDS_NEWEXT_ADVANCED_RIGHT": "&Zaawansowane >>",
+  "IDS_NEWEXT_NEW": "<Nowy>",
+  "IDS_NEWEXT_SPECIFY_EXT": "Musisz podać rozszerzenie.",
+  "IDS_NEWEXT_ALREADY_ASSOC": "Rozszerzenie %s jest już związane z typem plików %s. Czy chcesz usunąć powiązanie %s z %s i utworzyć dla niego nowy typ plików?",
+  "IDS_NEWEXT_EXT_IN_USE": "Rozszerzenie jest w użyciu",
+  "IDS_REMOVE_EXT": "Jeśli usuniesz zarejestrowane rozszerzenie nazwy pliku, nie będzie można otwierać plików o tym rozszerzeniu przez dwukrotne kliknięcie ich ikon.\n\nCzy na pewno chcesz usunąć to rozszerzenie?",
+  "IDS_SPECIFY_ACTION": "Musisz określić akcję.",
+  "IDS_INVALID_PROGRAM": "Nie można odnaleźć podanego programu. Upewnij się, że nazwa pliku i ścieżka są poprawne.",
+  "IDS_REMOVE_ACTION": "Czy na pewno chcesz usunąć tę akcję?",
+  "IDS_ACTION_EXISTS": "Akcja '%s' jest już zarejestrowana dla tego typu plików. Wpisz inną nazwę i spróbuj ponownie.",
+  "IDS_EXE_FILTER": "Programy*.exeWszystkie pliki*.*",
+  "IDS_EDITING_ACTION": "Edytowanie akcji dla typu: ",
+  "IDS_NO_ICONS": "Plik '%s' nie zawiera ikon.\n\nWybierz ikonę z listy lub określ inny plik.",
+  "IDS_FILE_NOT_FOUND": "Nie odnaleziono pliku '%s'.",
+  "IDS_LINK_INVALID": "Element '%s', do którego odwołuje się ten skrót, został zmieniony lub przeniesiony i dlatego skrót ten nie będzie działał poprawnie.",
+  "IDS_COPYTOMENU": "Kopiuj &do folderu...",
+  "IDS_COPYTOTITLE": "Zaznacz miejsce, w które chcesz skopiować '%s', a następnie kliknij przycisk Kopiuj.",
+  "IDS_COPYITEMS": "Kopiowanie elementów",
+  "IDS_COPYBUTTON": "Kopiuj",
+  "IDS_MOVETOMENU": "P&rzenieś do folderu...",
+  "IDS_MOVETOTITLE": "Zaznacz miejsce, w które chcesz przenieść '%s', a następnie kliknij przycisk Przenieś.",
+  "IDS_MOVEITEMS": "Przenoszenie elementów",
+  "IDS_MOVEBUTTON": "Przenieś",
+  "IDS_SYSTEMFOLDER": "Folder systemowy",
+  "IDS_LOG_OFF_DESC": "Zamyka programy i kończy sesję systemu ReactOS.",
+  "IDS_SWITCH_USER_DESC": "Umożliwia innemu użytkownikowi zalogowanie się, podczas gdy Twoje programy i pliki są otwarte.\n\n(Możesz także przełączać użytkowników naciskając klawisze logo + L.)",
+  "IDS_LOG_OFF_TITLE": "Wyloguj",
+  "IDS_SWITCH_USER_TITLE": "Przełącz użytkownika"
+ },
+ "menus": {
+  "MENU_001": [
+   {
+    "text": "&Duże ikony",
+    "id": "FCIDM_SHVIEW_BIGICON"
+   },
+   {
+    "text": "&Małe ikony",
+    "id": "FCIDM_SHVIEW_SMALLICON"
+   },
+   {
+    "text": "&Lista",
+    "id": "FCIDM_SHVIEW_LISTVIEW"
+   },
+   {
+    "text": "&Szczegóły",
+    "id": "FCIDM_SHVIEW_REPORTVIEW"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Rozmieść &ikony według",
+    "id": "FCIDM_SHVIEW_ARRANGE",
+    "items": [
+     {
+      "sep": true
+     },
+     {
+      "text": "&Autorozmieszczanie",
+      "id": "FCIDM_SHVIEW_AUTOARRANGE"
+     },
+     {
+      "text": "&Wyrównaj do siatki",
+      "id": "FCIDM_SHVIEW_ALIGNTOGRID"
+     }
+    ]
+   }
+  ],
+  "MENU_002": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Widok",
+      "id": "FCIDM_SHVIEW_VIEW",
+      "items": [
+       {
+        "text": "&Duże ikony",
+        "id": "FCIDM_SHVIEW_BIGICON"
+       },
+       {
+        "text": "&Małe ikony",
+        "id": "FCIDM_SHVIEW_SMALLICON"
+       },
+       {
+        "text": "&Lista",
+        "id": "FCIDM_SHVIEW_LISTVIEW"
+       },
+       {
+        "text": "&Szczegóły",
+        "id": "FCIDM_SHVIEW_REPORTVIEW"
+       }
+      ]
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Rozmieść &ikony według",
+      "id": "FCIDM_SHVIEW_ARRANGE",
+      "items": [
+       {
+        "sep": true
+       },
+       {
+        "text": "&Autorozmieszczanie",
+        "id": "FCIDM_SHVIEW_AUTOARRANGE"
+       },
+       {
+        "text": "&Wyrównaj do siatki",
+        "id": "FCIDM_SHVIEW_ALIGNTOGRID"
+       }
+      ]
+     },
+     {
+      "text": "&Odśwież",
+      "id": "FCIDM_SHVIEW_REFRESH"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Wkl&ej",
+      "id": "FCIDM_SHVIEW_INSERT"
+     },
+     {
+      "text": "Wklej s&krót",
+      "id": "FCIDM_SHVIEW_INSERTLINK"
+     }
+    ]
+   }
+  ],
+  "MENU_003": [
+   {
+    "text": "&Cofnij\tCtrl+Z",
+    "id": "FCIDM_SHVIEW_UNDO"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Wy&tnij\tCtrl+X",
+    "id": "FCIDM_SHVIEW_CUT"
+   },
+   {
+    "text": "&Kopiuj\tCtrl+C",
+    "id": "FCIDM_SHVIEW_COPY"
+   },
+   {
+    "text": "Wkl&ej\tCtrl+V",
+    "id": "FCIDM_SHVIEW_INSERT"
+   },
+   {
+    "text": "Wklej &skrót",
+    "id": "FCIDM_SHVIEW_INSERTLINK"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Kopiuj &do folderu...",
+    "id": "FCIDM_SHVIEW_COPYTO"
+   },
+   {
+    "text": "P&rzenieś do folderu...",
+    "id": "FCIDM_SHVIEW_MOVETO"
+   },
+   {
+    "sep": true
+   },
+   {
+    "text": "Z&aznacz wszystko\tCtrl+A",
+    "id": "FCIDM_SHVIEW_SELECTALL"
+   },
+   {
+    "text": "&Odwróć zaznaczenie",
+    "id": "FCIDM_SHVIEW_INVERTSELECTION"
+   }
+  ],
+  "MENU_SHV_FILE": [
+   {
+    "text": "",
+    "items": [
+     {
+      "sep": true
+     },
+     {
+      "text": "&Wytnij",
+      "id": "IDM_CUT"
+     },
+     {
+      "text": "&Kopiuj",
+      "id": "IDM_COPY"
+     },
+     {
+      "text": "Wklej",
+      "id": "IDM_INSERT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Utwórz &Skrót",
+      "id": "IDM_CREATELINK"
+     },
+     {
+      "text": "&Usuń",
+      "id": "IDM_DELETE"
+     },
+     {
+      "text": "&Zmień nazwę",
+      "id": "IDM_RENAME"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Wł&aściwości",
+      "id": "IDM_PROPERTIES"
+     }
+    ]
+   }
+  ],
+  "IDM_DRAGFILE": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Kopiuj tutaj",
+      "id": "IDM_COPYHERE"
+     },
+     {
+      "text": "&Przenieś tutaj",
+      "id": "IDM_MOVEHERE"
+     },
+     {
+      "text": "Utwórz &skróty tutaj",
+      "id": "IDM_LINKHERE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Anuluj",
+      "id": "0"
+     }
+    ]
+   }
+  ],
+  "IDM_DVSELECT": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Zaznacz",
+      "id": "0"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_BROWSE_FOR_FOLDER": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TITLE",
+     "rect": [
+      4,
+      4,
+      180,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_STATUS",
+     "rect": [
+      4,
+      25,
+      180,
+      12
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TREEVIEW",
+     "rect": [
+      4,
+      40,
+      180,
+      120
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      80,
+      170,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      134,
+      170,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    188,
+    192
+   ],
+   "caption": "Wybierz folder",
+   "font": 8
+  },
+  "IDD_BROWSE_FOR_FOLDER_NEW": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TITLE",
+     "rect": [
+      10,
+      8,
+      198,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_STATUS",
+     "rect": [
+      10,
+      25,
+      198,
+      12
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_BROWSE_FOR_FOLDER_FOLDER_TEXT",
+     "rect": [
+      12,
+      38,
+      194,
+      14
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "",
+     "id": "IDC_BROWSE_FOR_FOLDER_TREEVIEW",
+     "rect": [
+      12,
+      58,
+      194,
+      105
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Utwórz katalog",
+     "id": "IDC_BROWSE_FOR_FOLDER_NEW_FOLDER",
+     "rect": [
+      12,
+      174,
+      77,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      102,
+      174,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      156,
+      174,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    218,
+    196
+   ],
+   "caption": "Wybierz katalog",
+   "font": 8
+  },
+  "IDD_YESTOALL_MSGBOX": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Tak",
+     "id": "IDYES",
+     "rect": [
+      34,
+      69,
+      53,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Tak na &wszystkie",
+     "id": "IDC_YESTOALL",
+     "rect": [
+      92,
+      69,
+      65,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Nie",
+     "id": "IDNO",
+     "rect": [
+      162,
+      69,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      220,
+      69,
+      53,
+      14
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_YESTOALL_ICON",
+     "rect": [
+      10,
+      10,
+      16,
+      16
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_YESTOALL_MESSAGE",
+     "rect": [
+      40,
+      10,
+      238,
+      52
+     ]
+    }
+   ],
+   "size": [
+    280,
+    90
+   ],
+   "caption": "Komunikat",
+   "font": 8
+  },
+  "IDD_ABOUT": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_ABOUT_ICON",
+     "rect": [
+      7,
+      55,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_APPNAME",
+     "rect": [
+      35,
+      55,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_VERSION",
+     "rect": [
+      35,
+      65,
+      250,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Copyright 1996-",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      75,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "COPYRIGHT_YEAR",
+     "id": "IDC_STATIC",
+     "rect": [
+      88,
+      75,
+      17,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": " ReactOS Team",
+     "id": "IDC_STATIC",
+     "rect": [
+      105,
+      75,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_OTHERSTUFF",
+     "rect": [
+      35,
+      90,
+      180,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ta kopia systemu ReactOS jest zarejestrowana na:",
+     "id": "IDC_ABOUT_REG_TO",
+     "rect": [
+      35,
+      115,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_REG_USERNAME",
+     "rect": [
+      45,
+      125,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_REG_ORGNAME",
+     "rect": [
+      45,
+      135,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      147,
+      235,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zainstalowana pamięć fizyczna:",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      152,
+      130,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_ABOUT_PHYSMEM",
+     "rect": [
+      167,
+      152,
+      88,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      220,
+      178,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "",
+     "id": "IDC_ABOUT_AUTHORS",
+     "rect": [
+      5,
+      178,
+      70,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    198
+   ],
+   "caption": "%s - informacje",
+   "font": 8
+  },
+  "IDD_ABOUT_AUTHORS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "System ReactOS powstał dzięki:",
+     "id": "IDC_STATIC",
+     "rect": [
+      0,
+      0,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_ABOUT_AUTHORS_LISTBOX",
+     "rect": [
+      0,
+      10,
+      165,
+      75
+     ]
+    }
+   ],
+   "size": [
+    235,
+    85
+   ],
+   "font": 8
+  },
+  "IDD_RUN": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_RUNDLG_ICON",
+     "rect": [
+      7,
+      11,
+      18,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wpisz nazwę programu, folderu, dokumentu lub zasobu internetowego, a zostanie on otwarty przez system ReactOS.",
+     "id": "12289",
+     "rect": [
+      36,
+      11,
+      185,
+      24
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Otwórz:",
+     "id": "12305",
+     "rect": [
+      7,
+      44,
+      25,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "text": "",
+     "id": "IDC_RUNDLG_EDITPATH",
+     "rect": [
+      36,
+      43,
+      184,
+      100
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      62,
+      70,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      116,
+      70,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Przeglądaj...",
+     "id": "12288",
+     "rect": [
+      170,
+      70,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    95
+   ],
+   "caption": "Uruchamianie",
+   "font": 8
+  },
+  "IDD_SHORTCUT_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_SHORTCUT_ICON",
+     "rect": [
+      8,
+      8,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_TEXT",
+     "rect": [
+      49,
+      10,
+      180,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      31,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Typ docelowy:",
+     "id": "IDC_SHORTCUT_TYPE",
+     "rect": [
+      7,
+      38,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_TYPE_EDIT",
+     "rect": [
+      79,
+      38,
+      150,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Lokalizacja docelowa:",
+     "id": "IDC_SHORTCUT_LOCATION",
+     "rect": [
+      7,
+      55,
+      71,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_LOCATION_EDIT",
+     "rect": [
+      79,
+      55,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Element docelowy:",
+     "id": "IDC_SHORTCUT_TARGET",
+     "rect": [
+      7,
+      71,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_TARGET_TEXT",
+     "rect": [
+      79,
+      69,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      88,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Rozpocznij w:",
+     "id": "IDC_SHORTCUT_START_IN",
+     "rect": [
+      7,
+      98,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_START_IN_EDIT",
+     "rect": [
+      79,
+      96,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Klawisz &skrótu:",
+     "id": "IDC_SHORTCUT_KEY",
+     "rect": [
+      7,
+      117,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "msctls_hotkey32",
+     "text": "",
+     "id": "IDC_SHORTCUT_KEY_HOTKEY",
+     "rect": [
+      79,
+      115,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "U&ruchom:",
+     "id": "IDC_SHORTCUT_RUN",
+     "rect": [
+      7,
+      136,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SHORTCUT_RUN_COMBO",
+     "rect": [
+      79,
+      134,
+      150,
+      54
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "K&omentarz:",
+     "id": "IDC_SHORTCUT_COMMENT",
+     "rect": [
+      7,
+      154,
+      68,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_SHORTCUT_COMMENT_EDIT",
+     "rect": [
+      79,
+      152,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Znajdź element docelowy...",
+     "id": "IDC_SHORTCUT_FIND",
+     "rect": [
+      7,
+      172,
+      96,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zmień &ikonę...",
+     "id": "IDC_SHORTCUT_CHANGE_ICON",
+     "rect": [
+      107,
+      172,
+      55,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Z&aawansowane...",
+     "id": "IDC_SHORTCUT_ADVANCED",
+     "rect": [
+      166,
+      172,
+      63,
+      14
+     ]
+    }
+   ],
+   "size": [
+    235,
+    215
+   ],
+   "caption": "Skrót",
+   "font": 8
+  },
+  "IDD_SHORTCUT_EXTENDED_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_EXTENDED_PROPERTIES",
+     "id": "IDI_SHELL_EXTENDED_PROPERTIES",
+     "rect": [
+      5,
+      5,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wybierz właściwości zaawansowane dla tego skrótu.",
+     "id": "-1",
+     "rect": [
+      5,
+      30,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Uruchom z innymi poświadczeniami",
+     "id": "IDC_SHORTEX_RUN_DIFFERENT",
+     "rect": [
+      25,
+      50,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ta opcja umożliwia Ci uruchamianie tego skrótu pod inną nazwą użytkownika lub nadal samodzielnie przy jednoczesnej ochronie komputera i danych przed działaniem nieautoryzowanych programów.",
+     "id": "-1",
+     "rect": [
+      50,
+      60,
+      175,
+      40
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Uruchom w oddzielnym obszarze pamięci",
+     "id": "IDC_SHORTEX_RUN_SEPARATE",
+     "rect": [
+      25,
+      100,
+      150,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      63,
+      124,
+      50,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      120,
+      124,
+      50,
+      15
+     ]
+    }
+   ],
+   "size": [
+    230,
+    150
+   ],
+   "caption": "Właściwości zaawansowane",
+   "font": 8
+  },
+  "IDD_FOLDER_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14000",
+     "rect": [
+      16,
+      7,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      58,
+      9,
+      170,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Typ:",
+     "id": "14004",
+     "rect": [
+      8,
+      40,
+      42,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "text": "Katalog",
+     "id": "14005",
+     "rect": [
+      58,
+      40,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      31,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Lokalizacja:",
+     "id": "14008",
+     "rect": [
+      8,
+      56,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14009",
+     "rect": [
+      58,
+      56,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Rozmiar:",
+     "id": "14010",
+     "rect": [
+      8,
+      72,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14011",
+     "rect": [
+      58,
+      72,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Na dysku:",
+     "id": "140101",
+     "rect": [
+      8,
+      88,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14012",
+     "rect": [
+      58,
+      88,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zawiera:",
+     "id": "14026",
+     "rect": [
+      8,
+      104,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14027",
+     "rect": [
+      58,
+      104,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      120,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Utworzony:",
+     "id": "14014",
+     "rect": [
+      8,
+      128,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14015",
+     "rect": [
+      58,
+      128,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      144,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Atrybuty:",
+     "id": "14020",
+     "rect": [
+      8,
+      152,
+      46,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Tylko do odczytu",
+     "id": "14021",
+     "rect": [
+      58,
+      151,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Ukryty",
+     "id": "14022",
+     "rect": [
+      130,
+      151,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Archiwalny",
+     "id": "14023",
+     "rect": [
+      181,
+      151,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zaawa&nsowane...",
+     "id": "14028",
+     "rect": [
+      158,
+      170,
+      70,
+      14
+     ]
+    }
+   ],
+   "size": [
+    240,
+    205
+   ],
+   "caption": "Ogólne",
+   "font": 8
+  },
+  "IDD_FILE_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14000",
+     "rect": [
+      16,
+      7,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      58,
+      9,
+      170,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      29,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Typ:",
+     "id": "14004",
+     "rect": [
+      8,
+      35,
+      42,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "text": "Plik",
+     "id": "14005",
+     "rect": [
+      58,
+      35,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Program:",
+     "id": "14006",
+     "rect": [
+      8,
+      53,
+      50,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14025",
+     "rect": [
+      58,
+      52,
+      11,
+      10
+     ],
+     "hidden": true
+    },
+    {
+     "cls": "button",
+     "text": "&Zmień...",
+     "id": "14024",
+     "rect": [
+      168,
+      50,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14007",
+     "rect": [
+      58,
+      53,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      68,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Lokalizacja:",
+     "id": "14008",
+     "rect": [
+      8,
+      75,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14009",
+     "rect": [
+      58,
+      75,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Rozmiar:",
+     "id": "14010",
+     "rect": [
+      8,
+      91,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14011",
+     "rect": [
+      58,
+      91,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Na dysku:",
+     "id": "140112",
+     "rect": [
+      8,
+      107,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14012",
+     "rect": [
+      58,
+      107,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      123,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Utworzony:",
+     "id": "14014",
+     "rect": [
+      8,
+      131,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14015",
+     "rect": [
+      58,
+      131,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zmieniony:",
+     "id": "14016",
+     "rect": [
+      8,
+      147,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14017",
+     "rect": [
+      58,
+      147,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ostatnio użyty:",
+     "id": "14018",
+     "rect": [
+      8,
+      163,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14019",
+     "rect": [
+      58,
+      163,
+      170,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      179,
+      221,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Atrybuty:",
+     "id": "14020",
+     "rect": [
+      8,
+      189,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Tylko do odczytu",
+     "id": "14021",
+     "rect": [
+      58,
+      188,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Ukryty",
+     "id": "14022",
+     "rect": [
+      130,
+      188,
+      36,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Archiwalny",
+     "id": "14023",
+     "rect": [
+      181,
+      188,
+      49,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zaawa&nsowane...",
+     "id": "14028",
+     "rect": [
+      168,
+      205,
+      67,
+      14
+     ]
+    }
+   ],
+   "size": [
+    240,
+    205
+   ],
+   "caption": "Ogólne",
+   "font": 8
+  },
+  "IDD_FILE_VERSION": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Wersja pliku:",
+     "id": "14000",
+     "rect": [
+      10,
+      10,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      77,
+      10,
+      152,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Opis:",
+     "id": "14002",
+     "rect": [
+      10,
+      27,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14003",
+     "rect": [
+      77,
+      27,
+      152,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Prawa autorskie:",
+     "id": "14004",
+     "rect": [
+      10,
+      46,
+      66,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14005",
+     "rect": [
+      77,
+      46,
+      152,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Pozostałe informacje o wersji",
+     "id": "14006",
+     "rect": [
+      6,
+      70,
+      222,
+      115
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nazwa elementu:",
+     "id": "14007",
+     "rect": [
+      13,
+      82,
+      58,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wartość:",
+     "id": "14008",
+     "rect": [
+      112,
+      82,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "14009",
+     "rect": [
+      12,
+      94,
+      94,
+      83
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14010",
+     "rect": [
+      112,
+      93,
+      109,
+      83
+     ],
+     "multi": true
+    }
+   ],
+   "size": [
+    235,
+    215
+   ],
+   "caption": "Wersja",
+   "font": 8
+  },
+  "IDD_DRIVE_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "14016",
+     "rect": [
+      10,
+      9,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14000",
+     "rect": [
+      40,
+      11,
+      190,
+      14
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      32,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Typ:",
+     "id": "-1",
+     "rect": [
+      8,
+      38,
+      95,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14001",
+     "rect": [
+      110,
+      38,
+      120,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "System plików:",
+     "id": "-1",
+     "rect": [
+      8,
+      51,
+      95,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14002",
+     "rect": [
+      110,
+      51,
+      120,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      64,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14013",
+     "rect": [
+      8,
+      69,
+      10,
+      10
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "static",
+     "text": "Zajęte miejsce:",
+     "id": "-1",
+     "rect": [
+      25,
+      69,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14003",
+     "rect": [
+      110,
+      69,
+      86,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14004",
+     "rect": [
+      197,
+      69,
+      33,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14014",
+     "rect": [
+      8,
+      82,
+      10,
+      10
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "static",
+     "text": "Wolne miejsce:",
+     "id": "-1",
+     "rect": [
+      25,
+      82,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14005",
+     "rect": [
+      110,
+      82,
+      86,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14006",
+     "rect": [
+      197,
+      82,
+      33,
+      10
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      97,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Pojemność:",
+     "id": "-1",
+     "rect": [
+      25,
+      103,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14007",
+     "rect": [
+      110,
+      103,
+      86,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14008",
+     "rect": [
+      197,
+      103,
+      33,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14015",
+     "rect": [
+      70,
+      116,
+      100,
+      40
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Napęd %c",
+     "id": "14009",
+     "rect": [
+      95,
+      162,
+      50,
+      10
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "button",
+     "text": "Oczyszczanie &dysku",
+     "id": "14010",
+     "rect": [
+      160,
+      159,
+      70,
+      15
+     ]
+    },
+    {
+     "cls": "line",
+     "text": "",
+     "id": "-1",
+     "rect": [
+      8,
+      176,
+      223,
+      1
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Kompresuj dysk, aby zaoszczędzić miejsce na dysku",
+     "id": "14011",
+     "rect": [
+      8,
+      190,
+      222,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "Zezwalaj na indeksowanie tego dysku, aby przyspieszyć\nwyszukiwanie plików",
+     "id": "14012",
+     "rect": [
+      8,
+      204,
+      230,
+      17
+     ],
+     "disabled": true
+    }
+   ],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "Ogólne",
+   "font": 8
+  },
+  "IDD_DRIVE_TOOLS": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Sprawdzanie błędów",
+     "id": "-1",
+     "rect": [
+      5,
+      5,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_TOOLS_CHKDSK",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      22,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ta opcja sprawdzi wolumin w poszukiwaniu błędów.",
+     "id": "-1",
+     "rect": [
+      40,
+      22,
+      190,
+      17
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Sprawdź...",
+     "id": "14000",
+     "rect": [
+      130,
+      43,
+      100,
+      14
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Defragmentacja",
+     "id": "-1",
+     "rect": [
+      5,
+      69,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_TOOLS_DEFRAG",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      86,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ta opcja dokona defragmentacji plików woluminu.",
+     "id": "-1",
+     "rect": [
+      40,
+      86,
+      190,
+      17
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Defragmentuj...",
+     "id": "14001",
+     "rect": [
+      130,
+      107,
+      100,
+      14
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Kopia zapasowa",
+     "id": "-1",
+     "rect": [
+      5,
+      133,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_TOOLS_BACKUP",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      150,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ta opcja wykona kopię zapasową plików tego woluminu.",
+     "id": "-1",
+     "rect": [
+      40,
+      150,
+      190,
+      17
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Wykonaj kopię zapasową...",
+     "id": "14002",
+     "rect": [
+      130,
+      171,
+      100,
+      14
+     ]
+    }
+   ],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "Narzędzia",
+   "font": 8
+  },
+  "IDD_DRIVE_HARDWARE": {
+   "ctl": [],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "Sprzęt",
+   "font": 8
+  },
+  "IDD_RUN_AS": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_SECURITY",
+     "id": "-1",
+     "rect": [
+      7,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Które konto użytkownika chcesz użyć do uruchomienia tego programu?",
+     "id": "-1",
+     "rect": [
+      32,
+      12,
+      200,
+      16
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Bieżący użytkownik %s",
+     "id": "IDC_RUNAS_CURRENT",
+     "rect": [
+      7,
+      35,
+      226,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Protect my computer and data from unauthorized program activity\n\nThis option can prevent computer viruses from harming your computer or personal data, but selecting it might cause the program to function improperly.",
+     "id": "IDC_RUNAS_SAFER",
+     "rect": [
+      18,
+      50,
+      210,
+      62
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "radio",
+     "text": "Następujący użytkownik:",
+     "id": "IDC_RUNAS_OTHER",
+     "rect": [
+      7,
+      110,
+      226,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nazwa użytkownika:",
+     "id": "-1",
+     "rect": [
+      18,
+      124,
+      54,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_RUNAS_NAME",
+     "rect": [
+      75,
+      122,
+      134,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "...",
+     "id": "IDC_RUNAS_BROWSE",
+     "rect": [
+      213,
+      122,
+      20,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Hasło:",
+     "id": "-1",
+     "rect": [
+      18,
+      142,
+      53,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_RUNAS_PWD",
+     "rect": [
+      75,
+      140,
+      134,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      129,
+      161,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      183,
+      161,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    240,
+    182
+   ],
+   "caption": "Uruchom jako",
+   "font": 8
+  },
+  "IDD_RECYCLE_BIN_PROPERTIES": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "14000",
+     "rect": [
+      10,
+      10,
+      220,
+      50
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Ustawienia dla wybranej lokalizacji",
+     "id": "-1",
+     "rect": [
+      10,
+      72,
+      220,
+      70
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Rozmiar niestandardowy",
+     "id": "14001",
+     "rect": [
+      20,
+      90,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "14002",
+     "rect": [
+      116,
+      103,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "R&ozmiar maksymalny (MB):",
+     "id": "-1",
+     "rect": [
+      20,
+      105,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Nie przenoś plików do &Kosza. Usuń pliki natychmiast",
+     "id": "14003",
+     "rect": [
+      20,
+      117,
+      170,
+      20
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Wyświetl okno dialogowe potwierdzające usuwanie",
+     "id": "14004",
+     "rect": [
+      20,
+      155,
+      180,
+      10
+     ]
+    }
+   ],
+   "size": [
+    240,
+    190
+   ],
+   "caption": "Właściwości Kosza",
+   "font": 8
+  },
+  "IDD_OPEN_WITH": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_OPEN_WITH",
+     "id": "-1",
+     "rect": [
+      7,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wybierz program, którego chcesz użyć do otwarcia tego pliku:",
+     "id": "-1",
+     "rect": [
+      36,
+      7,
+      215,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Plik:    ",
+     "id": "14001",
+     "rect": [
+      36,
+      23,
+      212,
+      14
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Programy",
+     "id": "-1",
+     "rect": [
+      7,
+      36,
+      249,
+      192
+     ]
+    },
+    {
+     "cls": "wc_treeview",
+     "text": "Programy",
+     "id": "14002",
+     "rect": [
+      16,
+      49,
+      230,
+      130
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Zawsze używaj wybranego programu do otwierania tego typu plików",
+     "id": "14003",
+     "rect": [
+      16,
+      186,
+      234,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Przeglądaj...",
+     "id": "14004",
+     "rect": [
+      188,
+      206,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      150,
+      236,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      206,
+      236,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    256
+   ],
+   "caption": "Otwieranie za pomocą",
+   "font": 8
+  },
+  "IDD_FOLDER_OPTIONS_GENERAL": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Zadania",
+     "id": "-1",
+     "rect": [
+      7,
+      10,
+      249,
+      40
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDER_OPTIONS_TASKICON",
+     "rect": [
+      14,
+      20,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Pokaż popularne zadania w &katalogach",
+     "id": "IDC_FOLDER_OPTIONS_COMMONTASKS",
+     "rect": [
+      40,
+      20,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Użyj klasycznych katalogów systemu &ReactOS",
+     "id": "IDC_FOLDER_OPTIONS_CLASSICFOLDERS",
+     "rect": [
+      40,
+      32,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Przeglądanie katalogów",
+     "id": "-1",
+     "rect": [
+      7,
+      60,
+      249,
+      40
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDER_OPTIONS_FOLDERICON",
+     "rect": [
+      14,
+      70,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Otwórz każdy katalog w tym &samym oknie",
+     "id": "IDC_FOLDER_OPTIONS_SAMEWINDOW",
+     "rect": [
+      40,
+      70,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Otwórz każdy katalog w &osobnym oknie",
+     "id": "IDC_FOLDER_OPTIONS_OWNWINDOW",
+     "rect": [
+      40,
+      82,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Działanie przycisków myszki",
+     "id": "-1",
+     "rect": [
+      7,
+      110,
+      249,
+      64
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDER_OPTIONS_CLICKICON",
+     "rect": [
+      14,
+      120,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Pojedyncze kliknięcie by otworzyć cel (najechanie by wskazać)",
+     "id": "IDC_FOLDER_OPTIONS_SINGLECLICK",
+     "rect": [
+      40,
+      120,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Dwukrotne kliknięcie by otworzyć (pojedyncze by wskazać)",
+     "id": "IDC_FOLDER_OPTIONS_DOUBLECLICK",
+     "rect": [
+      40,
+      156,
+      210,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Podkreśl tytuły ikon zgodnych z używ&aną przeglądarką",
+     "id": "IDC_FOLDER_OPTIONS_ULBROWSER",
+     "rect": [
+      50,
+      132,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Podkreślaj &tytuły ikon tylko po ich wskazaniu",
+     "id": "IDC_FOLDER_OPTIONS_ULPOINT",
+     "rect": [
+      50,
+      144,
+      200,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Przywróć &domyślne",
+     "id": "IDC_FOLDER_OPTIONS_RESTORE",
+     "rect": [
+      167,
+      178,
+      90,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    220
+   ],
+   "caption": "Ogólne",
+   "font": 8
+  },
+  "IDD_FOLDER_OPTIONS_VIEW": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Widoki folderu",
+     "id": "-1",
+     "rect": [
+      7,
+      10,
+      249,
+      60
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_PROGRAMS_FOLDER2",
+     "id": "IDC_STATIC",
+     "rect": [
+      14,
+      20,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Widok, którego używasz dla tego folderu (taki jak Szczegóły lub Kafelki), możesz zastosować do wszystkich folderów.",
+     "id": "-1",
+     "rect": [
+      40,
+      20,
+      213,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zastosuj do w&szystkich folderów",
+     "id": "IDC_VIEW_APPLY_TO_ALL",
+     "rect": [
+      15,
+      50,
+      115,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Resetuj wszystkie foldery",
+     "id": "IDC_VIEW_RESET_ALL",
+     "rect": [
+      135,
+      50,
+      115,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ustawienia zaawansowane:",
+     "id": "-1",
+     "rect": [
+      7,
+      80,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "tree",
+     "text": "",
+     "id": "IDC_VIEW_TREEVIEW",
+     "rect": [
+      7,
+      90,
+      249,
+      111
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Przywróć &domyślne",
+     "id": "IDC_VIEW_RESTORE_DEFAULTS",
+     "rect": [
+      167,
+      204,
+      90,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    220
+   ],
+   "caption": "Widok",
+   "font": 8
+  },
+  "IDD_FOLDER_OPTIONS_FILETYPES": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Zarejestrowane &typy plików:",
+     "id": "-1",
+     "rect": [
+      7,
+      10,
+      180,
+      10
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_FILETYPES_LISTVIEW",
+     "rect": [
+      7,
+      20,
+      249,
+      99
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Nowy",
+     "id": "IDC_FILETYPES_NEW",
+     "rect": [
+      140,
+      123,
+      55,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Usuń",
+     "id": "IDC_FILETYPES_DELETE",
+     "rect": [
+      200,
+      123,
+      55,
+      14
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Szczegóły dla rozszerzenia '%s'",
+     "id": "IDC_FILETYPES_DETAILS_GROUPBOX",
+     "rect": [
+      7,
+      143,
+      249,
+      70
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Otwierane za pomocą:",
+     "id": "-1",
+     "rect": [
+      12,
+      153,
+      73,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FILETYPES_ICON",
+     "rect": [
+      85,
+      153,
+      10,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FILETYPES_APPNAME",
+     "rect": [
+      100,
+      153,
+      80,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Z&mień",
+     "id": "IDC_FILETYPES_CHANGE",
+     "rect": [
+      191,
+      153,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FILETYPES_DESCRIPTION",
+     "rect": [
+      12,
+      168,
+      160,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zaawa&nsowane",
+     "id": "IDC_FILETYPES_ADVANCED",
+     "rect": [
+      191,
+      188,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    264,
+    220
+   ],
+   "caption": "Typy plików",
+   "font": 8
+  },
+  "IDD_CONFIRM_FILE_REPLACE": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Tak",
+     "id": "IDYES",
+     "rect": [
+      16,
+      122,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Tak na &wszystkie",
+     "id": "12807",
+     "rect": [
+      81,
+      122,
+      64,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Nie",
+     "id": "IDNO",
+     "rect": [
+      150,
+      122,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      215,
+      122,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "146",
+     "id": "-1",
+     "rect": [
+      11,
+      10,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten katalog zawiera już plik o nazwie '%2'.",
+     "id": "12291",
+     "rect": [
+      44,
+      10,
+      231,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten katalog zawiera już plik tylko do odczytu, o nazwie '%2'.",
+     "id": "12292",
+     "rect": [
+      41,
+      10,
+      222,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten katalog zawiera już plik systemowy o nazwie '%2'.",
+     "id": "12293",
+     "rect": [
+      41,
+      10,
+      222,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Czy chcesz zastąpić istniejący plik?",
+     "id": "-1",
+     "rect": [
+      44,
+      35,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "(nieznana data i rozmiar)",
+     "id": "12302",
+     "rect": [
+      79,
+      51,
+      198,
+      20
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "12300",
+     "rect": [
+      50,
+      49,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "nowym plikiem?",
+     "id": "-1",
+     "rect": [
+      44,
+      75,
+      228,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "(nieznana data i rozmiar)",
+     "id": "12303",
+     "rect": [
+      79,
+      91,
+      198,
+      20
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "12301",
+     "rect": [
+      50,
+      89,
+      21,
+      20
+     ]
+    }
+   ],
+   "size": [
+    282,
+    143
+   ],
+   "caption": "Potwierdź zastąpienie pliku",
+   "font": 8
+  },
+  "IDD_LOG_OFF": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_LOGOFF",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      6,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Czy na pewno chcesz się wylogować?",
+     "id": "-1",
+     "rect": [
+      49,
+      15,
+      132,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Wyloguj",
+     "id": "IDOK",
+     "rect": [
+      49,
+      38,
+      43,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      99,
+      38,
+      43,
+      14
+     ]
+    }
+   ],
+   "size": [
+    188,
+    60
+   ],
+   "caption": "Wylogowywanie z systemu ReactOS",
+   "font": 8
+  },
+  "IDD_LOG_OFF_FANCY": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDB_DLG_BG",
+     "id": "IDC_STATIC",
+     "rect": [
+      0,
+      0,
+      278,
+      122
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "IDB_REACTOS_FLAG",
+     "id": "IDC_STATIC",
+     "rect": [
+      245,
+      1,
+      32,
+      26
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Przełącz użytkownika",
+     "id": "IDC_SWITCH_USER_BUTTON",
+     "rect": [
+      86,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Wyloguj",
+     "id": "IDC_LOG_OFF_BUTTON",
+     "rect": [
+      169,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      232,
+      103,
+      40,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wylogowywanie z systemu ReactOS",
+     "id": "IDC_LOG_OFF_TEXT_STATIC",
+     "rect": [
+      4,
+      7,
+      232,
+      19
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Przełącz użytkownika",
+     "id": "IDC_SWITCH_USER_STATIC",
+     "rect": [
+      52,
+      70,
+      90,
+      11
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Wyloguj",
+     "id": "IDC_LOG_OFF_STATIC",
+     "rect": [
+      155,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    }
+   ],
+   "size": [
+    278,
+    122
+   ],
+   "font": 8
+  },
+  "IDD_DISCONNECT": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_DISCONN",
+     "id": "IDC_STATIC",
+     "rect": [
+      8,
+      6,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Czy na pewno chcesz odłączyć?",
+     "id": "-1",
+     "rect": [
+      49,
+      15,
+      131,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Odłącz",
+     "id": "IDOK",
+     "rect": [
+      47,
+      38,
+      47,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      99,
+      38,
+      47,
+      14
+     ]
+    }
+   ],
+   "size": [
+    188,
+    60
+   ],
+   "caption": "Odłączanie systemu ReactOS",
+   "font": 8
+  },
+  "IDD_AUTOPLAY1": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Zaznacz &typ zawartości i wybierz akcję, którą system ReactOS wykona automatycznie, gdy ten typ zostanie użyty w tym urządzeniu:",
+     "id": "1000",
+     "rect": [
+      7,
+      7,
+      215,
+      24
+     ]
+    },
+    {
+     "cls": "comboboxex32",
+     "text": "",
+     "id": "1001",
+     "rect": [
+      7,
+      31,
+      212,
+      20
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Akcje",
+     "id": "-1",
+     "rect": [
+      7,
+      45,
+      212,
+      146
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Wybierz akcję do &wykonania:",
+     "id": "1005",
+     "rect": [
+      14,
+      54,
+      202,
+      10
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1002",
+     "rect": [
+      22,
+      66,
+      192,
+      107
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Monituj za każdym razem, aby wybrać akcję",
+     "id": "1006",
+     "rect": [
+      14,
+      177,
+      202,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Przywróć domyślne",
+     "id": "1008",
+     "rect": [
+      108,
+      197,
+      110,
+      14
+     ],
+     "disabled": true
+    }
+   ],
+   "size": [
+    227,
+    218
+   ],
+   "caption": "Autoodtwarzanie",
+   "font": 8
+  },
+  "IDD_MIXED_CONTENT1": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1000",
+     "rect": [
+      5,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten dysk lub urządzenie zawiera więcej niż jeden typ zawartości.",
+     "id": "1001",
+     "rect": [
+      32,
+      7,
+      191,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Co ma zrobić system ReactOS?",
+     "id": "1002",
+     "rect": [
+      32,
+      31,
+      188,
+      8
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1003",
+     "rect": [
+      32,
+      43,
+      188,
+      139
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      96,
+      187,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      187,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    207
+   ],
+   "caption": "Zawartość mieszana",
+   "font": 8
+  },
+  "IDD_MIXED_CONTENT2": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1000",
+     "rect": [
+      5,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "System ReactOS może wykonać tę samą akcję po każdym włożeniu dysku lub podłączeniu urządzenia z takim plikiem:",
+     "id": "1001",
+     "rect": [
+      30,
+      7,
+      193,
+      20
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1005",
+     "rect": [
+      32,
+      27,
+      11,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "1006",
+     "rect": [
+      49,
+      28,
+      177,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Co ma zrobić system ReactOS?",
+     "id": "1002",
+     "rect": [
+      32,
+      41,
+      190,
+      8
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1003",
+     "rect": [
+      32,
+      55,
+      188,
+      112
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Zawsze wykonuj wybraną akcję.",
+     "id": "1004",
+     "rect": [
+      32,
+      171,
+      190,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      96,
+      185,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      185,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    206
+   ],
+   "caption": "Zawartość mieszana",
+   "font": 8
+  },
+  "IDD_AUTOPLAY2": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "1000",
+     "rect": [
+      5,
+      7,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "System ReactOS może przeprowadzać tę samą akcję za każdym razem po podłączeniu tego urządzenia.",
+     "id": "1001",
+     "rect": [
+      32,
+      7,
+      190,
+      22
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Co ma zrobić system ReactOS?",
+     "id": "1002",
+     "rect": [
+      32,
+      31,
+      190,
+      8
+     ]
+    },
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "1003",
+     "rect": [
+      32,
+      43,
+      187,
+      96
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Zawsze przeprowadzaj wybraną akcję",
+     "id": "1004",
+     "rect": [
+      32,
+      143,
+      190,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      94,
+      160,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      159,
+      160,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    227,
+    181
+   ],
+   "caption": "Autoodtwarzanie",
+   "font": 8
+  },
+  "IDD_SHUTDOWN": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "8240",
+     "id": "-1",
+     "rect": [
+      6,
+      6,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Jaką czynność komputer ma wykonać?",
+     "id": "-1",
+     "rect": [
+      39,
+      7,
+      153,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "8224",
+     "rect": [
+      39,
+      20,
+      165,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Podtrzymuje sesję, utrzymując komputer uruchomiony przy niskim stanie zasilania i z danymi nadal znajdującymi się w pamięci. Praca komputera zostanie wznowiona po naciśnięciu klawisza lub poruszeniu myszą.",
+     "id": "8225",
+     "rect": [
+      39,
+      37,
+      167,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "1",
+     "rect": [
+      39,
+      85,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      94,
+      85,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Pomoc",
+     "id": "IDHELP",
+     "rect": [
+      149,
+      85,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    211,
+    103
+   ],
+   "caption": "Zamykanie systemu ReactOS",
+   "font": 8
+  },
+  "IDD_FORMAT_DRIVE": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Rozpocznij",
+     "id": "IDOK",
+     "rect": [
+      53,
+      198,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Zamknij",
+     "id": "IDCANCEL",
+     "rect": [
+      118,
+      198,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Pojemność:",
+     "id": "-1",
+     "rect": [
+      7,
+      6,
+      169,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "28673",
+     "rect": [
+      7,
+      17,
+      170,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&System plików",
+     "id": "-1",
+     "rect": [
+      7,
+      35,
+      170,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "28677",
+     "rect": [
+      7,
+      46,
+      170,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "28678",
+     "rect": [
+      7,
+      181,
+      170,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "R&ozmiar jednostki alokacji",
+     "id": "-1",
+     "rect": [
+      7,
+      64,
+      170,
+      9
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "28680",
+     "rect": [
+      7,
+      75,
+      170,
+      200
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "&Etykieta woluminu",
+     "id": "-1",
+     "rect": [
+      7,
+      93,
+      170,
+      9
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "28679",
+     "rect": [
+      7,
+      103,
+      170,
+      13
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "&Opcje",
+     "id": "4610",
+     "rect": [
+      7,
+      121,
+      170,
+      49
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Szy&bkie formatowanie",
+     "id": "28674",
+     "rect": [
+      16,
+      135,
+      155,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Włącz kompresję",
+     "id": "28675",
+     "rect": [
+      16,
+      152,
+      155,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "30000",
+     "rect": [
+      7,
+      198,
+      15,
+      14
+     ]
+    }
+   ],
+   "size": [
+    184,
+    218
+   ],
+   "caption": "Formatowanie",
+   "font": 8
+  },
+  "IDD_CHECK_DISK": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "&Rozpocznij",
+     "id": "IDOK",
+     "rect": [
+      66,
+      95,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "group",
+     "text": "Opcje sprawdzania dysku",
+     "id": "-1",
+     "rect": [
+      7,
+      7,
+      183,
+      40
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      131,
+      95,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Automatycznie napraw błędy systemu plików",
+     "id": "14000",
+     "rect": [
+      12,
+      20,
+      157,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Skanuj dysk i próbuj odzyskać uszkodzone sektory",
+     "id": "14001",
+     "rect": [
+      12,
+      31,
+      176,
+      10
+     ]
+    },
+    {
+     "cls": "progress",
+     "text": "",
+     "id": "14002",
+     "rect": [
+      7,
+      57,
+      183,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "14003",
+     "rect": [
+      60,
+      79,
+      170,
+      12
+     ]
+    }
+   ],
+   "size": [
+    197,
+    115
+   ],
+   "caption": "Sprawdzanie dysku",
+   "font": 8
+  },
+  "IDD_PICK_ICON": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Szukaj ikon w pliku:",
+     "id": "-1",
+     "rect": [
+      7,
+      7,
+      179,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDIT_PATH",
+     "rect": [
+      7,
+      17,
+      123,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Przeglądaj...",
+     "id": "IDC_BUTTON_PATH",
+     "rect": [
+      135,
+      17,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wybierz ikonę z poniższej listy:",
+     "id": "-1",
+     "rect": [
+      7,
+      36,
+      179,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_PICKICON_LIST",
+     "rect": [
+      7,
+      47,
+      181,
+      122
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      81,
+      179,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      135,
+      179,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    193,
+    200
+   ],
+   "caption": "Zmienianie Ikony",
+   "font": 8
+  },
+  "IDD_NOOPEN": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_SHELL_SYSTEM_FILE",
+     "id": "IDI_SHELL_SYSTEM_FILE",
+     "rect": [
+      5,
+      5,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten plik może być używany przez system operacyjny lub przez\n\\\ninną aplikację. Modyfikacja tego pliku może spowodować\n\\\nuszkodzenie twojego systemu lub uczynić go mniej funkcjonalnym.\n\n\\\nCzy na pewno chcesz otworzyć ten plik?",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      5,
+      230,
+      60
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Tak",
+     "id": "IDYES",
+     "rect": [
+      125,
+      55,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Nie",
+     "id": "IDNO",
+     "rect": [
+      180,
+      55,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    250,
+    75
+   ],
+   "caption": "Uwaga",
+   "font": 8
+  },
+  "IDD_NEWEXTENSION": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Rozszerzenie pliku:",
+     "id": "-1",
+     "rect": [
+      10,
+      10,
+      85,
+      14
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_NEWEXT_EDIT",
+     "rect": [
+      105,
+      8,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "<< &Zaawansowane",
+     "id": "IDC_NEWEXT_ADVANCED",
+     "rect": [
+      180,
+      8,
+      70,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Skojarzony typ pliku:",
+     "id": "IDC_NEWEXT_ASSOC",
+     "rect": [
+      10,
+      34,
+      85,
+      14
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_NEWEXT_COMBOBOX",
+     "rect": [
+      105,
+      32,
+      145,
+      120
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      125,
+      55,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      190,
+      55,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    260,
+    75
+   ],
+   "caption": "Tworzenie nowego rozszerzenia",
+   "font": 8
+  },
+  "IDD_EDITTYPE": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "",
+     "id": "IDC_EDITTYPE_ICON",
+     "rect": [
+      5,
+      8,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDITTYPE_TEXT",
+     "rect": [
+      30,
+      10,
+      115,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Z&mień ikonę...",
+     "id": "IDC_EDITTYPE_CHANGE_ICON",
+     "rect": [
+      150,
+      10,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Akcje:",
+     "id": "-1",
+     "rect": [
+      5,
+      37,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "list",
+     "id": "IDC_EDITTYPE_LISTBOX",
+     "rect": [
+      5,
+      50,
+      140,
+      60
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Nowa...",
+     "id": "IDC_EDITTYPE_NEW",
+     "rect": [
+      150,
+      50,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Edytuj...",
+     "id": "IDC_EDITTYPE_EDIT_BUTTON",
+     "rect": [
+      150,
+      65,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Usuń",
+     "id": "IDC_EDITTYPE_REMOVE",
+     "rect": [
+      150,
+      80,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Ustaw &domyślną",
+     "id": "IDC_EDITTYPE_SET_DEFAULT",
+     "rect": [
+      150,
+      95,
+      70,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Potwierdź otwarcie po pobraniu",
+     "id": "IDC_EDITTYPE_CONFIRM_OPEN",
+     "rect": [
+      5,
+      115,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Zawsze pokazuj rozszerzenia",
+     "id": "IDC_EDITTYPE_SHOW_EXT",
+     "rect": [
+      5,
+      130,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Przeglądaj w tym &samym oknie",
+     "id": "IDC_EDITTYPE_SAME_WINDOW",
+     "rect": [
+      5,
+      145,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      95,
+      170,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      170,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    190
+   ],
+   "caption": "Edytowanie typu pliku",
+   "font": 8
+  },
+  "IDD_ACTION": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Akcja:",
+     "id": "-1",
+     "rect": [
+      5,
+      7,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ACTION_ACTION",
+     "rect": [
+      5,
+      20,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Aplikacja używana do &wykonania akcji:",
+     "id": "-1",
+     "rect": [
+      5,
+      42,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_ACTION_APP",
+     "rect": [
+      5,
+      55,
+      150,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Przeglądaj...",
+     "id": "IDC_ACTION_BROWSE",
+     "rect": [
+      160,
+      60,
+      60,
+      14
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Użyj DDE",
+     "id": "IDC_ACTION_USE_DDE",
+     "rect": [
+      10,
+      75,
+      103,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      160,
+      20,
+      60,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      160,
+      40,
+      60,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    95
+   ],
+   "caption": "Nowa akcja",
+   "font": 8
+  },
+  "IDD_FOLDER_CUSTOMIZE": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Jakiego rodzaju folderu potrzebujesz?",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      5,
+      230,
+      65
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Użyj tego typu folderu jako szablonu:",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      20,
+      210,
+      12
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_FOLDERCUST_COMBOBOX",
+     "rect": [
+      15,
+      35,
+      210,
+      300
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "check",
+     "text": "Z&astosuj ten szablon także do wszystkich podfolderów",
+     "id": "IDC_FOLDERCUST_CHECKBOX",
+     "rect": [
+      15,
+      50,
+      210,
+      15
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Obrazy folderów",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      75,
+      230,
+      85
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Dla widoku miniatur możesz umieścić na tym folderze obraz, który będzie przypominał o zawartości folderu.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      87,
+      115,
+      33
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Wybierz obraz...",
+     "id": "IDC_FOLDERCUST_CHOOSE_PIC",
+     "rect": [
+      15,
+      120,
+      115,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Przywróć domyślny",
+     "id": "IDC_FOLDERCUST_RESTORE_DEFAULTS",
+     "rect": [
+      15,
+      139,
+      115,
+      15
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Podgląd:",
+     "id": "IDC_STATIC",
+     "rect": [
+      139,
+      85,
+      81,
+      11
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_FOLDERCUST_PREVIEW_BITMAP",
+     "rect": [
+      150,
+      100,
+      60,
+      60
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Ikony folderów",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      165,
+      230,
+      50
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Dla wszystkich widoków z wyjątkiem widoku miniatur możesz zmienić standardową ikonę \"folderu\" na inną.",
+     "id": "IDC_STATIC",
+     "rect": [
+      15,
+      175,
+      210,
+      25
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "0",
+     "id": "IDC_FOLDERCUST_ICON",
+     "rect": [
+      175,
+      194,
+      32,
+      30
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Z&mień ikonę...",
+     "id": "IDC_FOLDERCUST_CHANGE_ICON",
+     "rect": [
+      15,
+      195,
+      75,
+      15
+     ]
+    }
+   ],
+   "size": [
+    240,
+    220
+   ],
+   "caption": "Dostosowywanie",
+   "font": 8
+  },
+  "IDD_LINK_PROBLEM": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "0",
+     "id": "IDC_LINK_PROBLEM_ICON",
+     "rect": [
+      5,
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Element '%s', do którego odwołuje się ten skrót, został zmieniony lub przeniesiony i dlatego skrót ten nie będzie działał poprawnie.",
+     "id": "IDC_LINK_PROBLEM_LABEL1",
+     "rect": [
+      35,
+      5,
+      210,
+      35
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Najbliższy odpowiednik pod względem nazwy, typu, rozmiaru i daty:",
+     "id": "IDC_LINK_PROBLEM_LABEL2",
+     "rect": [
+      35,
+      45,
+      210,
+      35
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Chcesz naprawić ten skrót, tak aby wskazywał ten element docelowy, czy chcesz go usunąć?",
+     "id": "-1",
+     "rect": [
+      35,
+      85,
+      210,
+      30
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Napraw",
+     "id": "IDOK",
+     "rect": [
+      55,
+      120,
+      60,
+      15
+     ],
+     "disabled": true,
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Usuń",
+     "id": "IDYES",
+     "rect": [
+      120,
+      120,
+      60,
+      15
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      185,
+      120,
+      60,
+      15
+     ]
+    }
+   ],
+   "size": [
+    250,
+    140
+   ],
+   "caption": "Problem ze skrótem",
+   "font": 8
+  }
+ }
+}

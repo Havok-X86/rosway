@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- labwc dla ekranu logowania: ramki okien ReactOS, bez skrótów otwierających programy -->
+<labwc_config>
+  <core><decoration>server</decoration><gap>0</gap></core>
+  <theme>
+    <name>ReactOS-Mizu</name><cornerRadius>0</cornerRadius><dropShadows>yes</dropShadows>
+    <titlebar><layout>icon:close</layout><showTitle>yes</showTitle></titlebar>
+  </theme>
+  <placement><policy>center</policy></placement>
+  <desktops number="1"/>
+  <keyboard>
+    <repeatRate>30</repeatRate><repeatDelay>400</repeatDelay>
+    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl -q set +5%"/></keybind>
+    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl -q set 5%-"/></keybind>
+  </keyboard>
+  <mouse>
+    <context name="Frame"><mousebind button="A-Left" action="Drag"><action name="Move"/></mousebind></context>
+    <context name="Title"><mousebind button="Left" action="Drag"><action name="Move"/></mousebind><mousebind button="Left" action="Press"><action name="Focus"/><action name="Raise"/></mousebind></context>
+    <context name="Client"><mousebind button="Left" action="Press"><action name="Focus"/><action name="Raise"/></mousebind></context>
+    <context name="Close"><mousebind button="Left" action="Click"><action name="Close"/></mousebind></context>
+  </mouse>
+</labwc_config>

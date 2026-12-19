@@ -1,0 +1,9 @@
+#!/bin/sh
+# Sesja RosWay uruchamiana z ekranu logowania (greetd)
+[ -f "$HOME/.profile" ] && . "$HOME/.profile"
+# wersja rozwojowa (serwer MCP, narzędzie zbuduj): jeśli jest, wygrywa z zainstalowaną; usunięcie katalogu przywraca instalację
+export PATH="$HOME/.local/share/rosway/dev/bin:$PATH"
+# gnome-keyring: agent SSH i Secret Service (bazę „login” odblokowuje PAM przy logowaniu)
+[ -z "$SSH_AUTH_SOCK" ] && for s in "$XDG_RUNTIME_DIR/gcr/ssh" "$XDG_RUNTIME_DIR/keyring/ssh"; do [ -S "$s" ] && export SSH_AUTH_SOCK="$s" && break; done
+export XDG_CURRENT_DESKTOP=labwc:wlroots XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=labwc
+exec labwc > "${XDG_RUNTIME_DIR:-/tmp}/labwc.log" 2>&1

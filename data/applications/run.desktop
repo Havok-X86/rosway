@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=run
+Exec=rosway run
+Icon=/usr/share/rosway/icons/48/shell25.png
+Categories=
+MimeType=
+NoDisplay=true

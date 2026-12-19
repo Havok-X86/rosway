@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Claude Code
+Comment=Asystent programisty w terminalu
+TryExec=claude
+Exec=cmd claude
+Icon=/usr/share/rosway/icons/48/shell3.png
+Categories=Development;

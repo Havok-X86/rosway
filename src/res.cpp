@@ -1,0 +1,188 @@
+#include "ros.h"
+namespace ros {
+QString dataDir() {
+    // ROSWAY_DATA, potem zasoby wersji rozwojowej (serwer MCP, narzędzie zbuduj), na końcu instalacja
+    static QString d = qEnvironmentVariableIsSet("ROSWAY_DATA") ? qEnvironmentVariable("ROSWAY_DATA")
+                     : QFile::exists(QDir::homePath() + "/.local/share/rosway/dev/assets/rc") ? QDir::homePath() + "/.local/share/rosway/dev/assets" : QString("/usr/share/rosway");
+    return d;
+}
+QIcon icon(const QString &name) {
+    static QHash<QString, QIcon> c;
+    auto it = c.find(name);
+    if (it != c.end()) return *it;
+    QIcon i;
+    for (int s : {16, 24, 32, 48}) i.addFile(QString("%1/icons/%2/%3.png").arg(dataDir()).arg(s).arg(name), {s, s});
+    return c[name] = i;
+}
+QPixmap bmp(const QString &n) { return QPixmap(dataDir() + "/bmp/" + n + ".png"); }
+static const QJsonObject &mod(const char *m) {
+    static QHash<QByteArray, QJsonObject> c;
+    auto it = c.find(m);
+    if (it != c.end()) return *it;
+    QFile f(dataDir() + "/rc/" + m + ".json");
+    if (!f.open(QIODevice::ReadOnly)) qWarning() << "brak zasobów" << f.fileName();
+    return c[m] = QJsonDocument::fromJson(f.readAll()).object();
+}
+QString str(const char *m, const QString &id) { return mod(m)["strings"][id].toString(id); }
+QString strip(QString s) { return s.remove('&'); }
+QSettings &cfg() { static QSettings s(QDir::homePath() + "/.config/rosway/shell.conf", QSettings::IniFormat); return s; }
+bool launch(const QString &cmd, const QString &dir) {
+    QStringList a = QProcess::splitCommand(cmd);
+    if (a.isEmpty()) return false;
+    QString prog = a.takeFirst();
+    if (QStandardPaths::findExecutable(prog).isEmpty()) return false;
+    return QProcess::startDetached(prog, a, dir.isEmpty() ? QDir::homePath() : dir);
+}
+void openPath(const QString &path) {
+    QFileInfo fi(path);
+    if (path.contains("://")) { QProcess::startDetached("xdg-open", {path}); return; }
+    if (fi.isDir()) { QProcess::startDetached("explorer", {fi.absoluteFilePath()}); return; }
+    if (fi.suffix() == "desktop") {
+        QSettings d(path, QSettings::IniFormat);
+        QString e = d.value("Desktop Entry/Exec").toString().remove(QRegularExpression("%[a-zA-Z]")).trimmed();
+        if (launch(e)) return;
+    }
+    QString mime = QMimeDatabase().mimeTypeForFile(fi).name();
+    if (fi.isExecutable() && (mime.contains("executable") || mime.contains("sharedlib") || mime.contains("shellscript"))) {
+        QProcess::startDetached(path, {}, fi.absolutePath()); return;
+    }
+    if (mime.startsWith("image/")) QProcess::startDetached("mspaint", {path});
+    else if (mime.startsWith("text/") || fi.size() == 0 || mime.contains("json") || mime.contains("xml")) QProcess::startDetached("notepad", {path});
+    else QProcess::startDetached("xdg-open", {path});
+}
+void playSound(const QString &f) { QProcess::startDetached("pw-play", {dataDir() + "/sounds/" + f}); }
+QString humanSize(qint64 b) { return QLocale().formattedDataSize(b, 2, QLocale::DataSizeTraditionalFormat); }
+
+// ------------------------------------------------------------ okna .rc
+static int X(double v) { return qRound(v * 1.5); }        // jednostki okien Windows -> piksele
+static int Y(double v) { return qRound(v * 13 / 8.0); }
+static QJsonObject dlg(const char *m, const QString &id) { return mod(m)["dialogs"][id].toObject(); }
+QSize dialogSize(const char *m, const QString &id) { auto s = dlg(m, id)["size"].toArray(); return {X(s[0].toDouble()), Y(s[1].toDouble())}; }
+
+void fill(QWidget *host, const char *module, const QString &id) {
+    QLabel *pending = nullptr;
+    QFont f("Tahoma"); f.setPointSize(8); host->setFont(f);
+    QWidget *first = nullptr;
+    for (const auto &v : dlg(module, id)["ctl"].toArray()) {
+        QJsonObject c = v.toObject();
+        QString cls = c["cls"].toString(), text = c["text"].toString(), cid = c["id"].toString();
+        QJsonArray ra = c["rect"].toArray();
+        QRect r(X(ra[0].toDouble()), Y(ra[1].toDouble()), X(ra[2].toDouble()), Y(ra[3].toDouble()));
+        QWidget *w = nullptr; bool focusable = true;
+        if (cls == "button") {
+            auto b = new QPushButton(text, host); b->setAutoDefault(false);
+            if (c["def"].toBool()) b->setDefault(true);
+            w = b;
+        } else if (cls == "check") w = new QCheckBox(text, host);
+        else if (cls == "radio") w = new QRadioButton(text, host);
+        else if (cls == "group") { w = new QGroupBox(text, host); w->lower(); focusable = false; }
+        else if (cls == "edit") { if (c["multi"].toBool()) w = new QPlainTextEdit(host); else w = new QLineEdit(host); r.setHeight(qMax(r.height(), 16)); }
+        else if (cls == "combo") { auto b = new QComboBox(host); b->setEditable(!c["fixed"].toBool()); r.setHeight(21); w = b; }
+        else if (cls == "list" || cls == "listview") { auto t = new QTreeWidget(host); t->setRootIsDecorated(false); w = t; }
+        else if (cls == "tree") { auto t = new QTreeWidget(host); t->setHeaderHidden(true); w = t; }
+        else if (cls == "slider") w = new QSlider(r.width() > r.height() ? Qt::Horizontal : Qt::Vertical, host);
+        else if (cls == "progress") w = new QProgressBar(host);
+        else if (cls == "tab") w = new QTabWidget(host);
+        else if (cls == "line") { auto l = new QFrame(host); l->setFrameStyle(QFrame::HLine | QFrame::Sunken); r.setHeight(2); w = l; focusable = false; }
+        else if (cls == "icon") {
+            auto l = new QLabel(host); l->setPixmap(icon("shell" + text).pixmap(32)); r.setSize({32, 32}); w = l; focusable = false;
+        } else if (cls == "static") {
+            auto l = new QLabel(text, host); l->setWordWrap(r.height() > 20); focusable = false;
+            QString al = c["align"].toString();
+            l->setAlignment((al == "r" ? Qt::AlignRight : al == "c" ? Qt::AlignHCenter : Qt::AlignLeft) | (c["sunken"].toBool() ? Qt::AlignVCenter : Qt::AlignTop));
+            if (c["sunken"].toBool()) l->setFrameStyle(QFrame::StyledPanel | QFrame::Sunken);
+            if (!l->wordWrap()) r.setHeight(qMax(r.height(), 15));
+            if (pending) pending->setText(strip(pending->text()));
+            pending = text.contains('&') ? l : nullptr;
+            w = l;
+        } else { w = new QFrame(host); focusable = false; }
+        w->setObjectName(cid); w->setGeometry(r);
+        if (focusable && pending) { pending->setBuddy(w); pending = nullptr; }
+        if (focusable && !first) first = w;
+        w->setEnabled(!c["disabled"].toBool());
+        if (c["hidden"].toBool()) w->hide();
+    }
+    if (pending) pending->setText(strip(pending->text()));
+    if (first) first->setFocus();
+}
+Dialog::Dialog(const char *module, const QString &id, QWidget *parent) : QDialog(parent) {
+    fill(this, module, id);
+    setWindowTitle(dlg(module, id)["caption"].toString());
+    setFixedSize(dialogSize(module, id));
+    for (auto n : {"IDOK", "1"}) if (auto b = get<QPushButton>(n)) connect(b, &QPushButton::clicked, this, &QDialog::accept);
+    for (auto n : {"IDCANCEL", "2"}) if (auto b = get<QPushButton>(n)) connect(b, &QPushButton::clicked, this, &QDialog::reject);
+}
+void Dialog::press(const QString &id, std::function<void()> f) {
+    if (auto b = get<QAbstractButton>(id)) { b->disconnect(); connect(b, &QAbstractButton::clicked, this, [f] { f(); }); }
+}
+
+// ------------------------------------------------------------ menu .rc
+static QKeySequence keys(QString k) {
+    k.replace("Shft", "Shift").replace("Ctrl-", "Ctrl+").replace("Strzałka w lewo", "Left").replace("Strzałka w prawo", "Right");
+    return QKeySequence(k);
+}
+void Menus::add(QMenu *menu, const QJsonArray &items) {
+    for (const auto &v : items) {
+        QJsonObject o = v.toObject();
+        if (o["sep"].toBool()) { menu->addSeparator(); continue; }
+        QStringList t = o["text"].toString().split('\t');
+        QString id = o["id"].toString();
+        if (t[0].isEmpty() && !o.contains("items")) continue;
+        if (o.contains("items")) { QMenu *s = menu->addMenu(t[0]); m[id] = s; add(s, o["items"].toArray()); continue; }
+        QAction *x = menu->addAction(t[0]);
+        if (t.size() > 1) x->setShortcut(keys(t[1]));
+        x->setEnabled(false); a[id] = x;
+    }
+}
+void Menus::build(QMenuBar *bar, const char *module, const QString &id) {
+    int n = 0;
+    for (const auto &v : mod(module)["menus"][id].toArray()) {
+        QJsonObject o = v.toObject();
+        QMenu *s = bar->addMenu(o["text"].toString());
+        m[QString::number(n++)] = s; m[o["id"].toString()] = s; add(s, o["items"].toArray());
+    }
+}
+void Menus::build(QMenu *menu, const char *module, const QString &id, bool unwrap) {
+    QJsonArray i = mod(module)["menus"][id].toArray();
+    if (unwrap && i.size() == 1) i = i[0].toObject()["items"].toArray();
+    add(menu, i);
+}
+QAction *Menus::on(const QString &id, std::function<void()> f) {
+    QAction *x = a.value(id);
+    if (!x) { qWarning() << "brak pozycji menu" << id; return new QAction(qApp); }
+    x->setEnabled(true);
+    QObject::connect(x, &QAction::triggered, x, [f] { f(); });
+    return x;
+}
+QAction *Menus::toggle(const QString &id, bool init, std::function<void(bool)> f) {
+    QAction *x = a.value(id);
+    if (!x) return new QAction(qApp);
+    x->setEnabled(true); x->setCheckable(true); x->setChecked(init);
+    QObject::connect(x, &QAction::toggled, x, [f](bool b) { f(b); });
+    return x;
+}
+
+void about(QWidget *parent, const QString &app, const QIcon &ic, const QString &other) {
+    Dialog d("shell32", "IDD_ABOUT", parent);
+    d.setWindowTitle(d.windowTitle().replace("%s", app));
+    auto set = [&](const char *id, const QString &s) { if (auto l = d.get<QLabel>(id)) l->setText(s); };
+    auto banner = new QLabel(&d); banner->setPixmap(bmp("shellreactos").scaledToWidth(d.width(), Qt::SmoothTransformation)); banner->move(0, 0); banner->adjustSize(); banner->lower();
+    d.get<QLabel>("IDC_ABOUT_ICON")->setPixmap(ic.pixmap(32));
+    set("IDC_ABOUT_APPNAME", app);
+    QString pretty = "Debian"; QFile f("/etc/os-release");
+    if (f.open(QIODevice::ReadOnly)) for (auto &l : QString(f.readAll()).split('\n')) if (l.startsWith("PRETTY_NAME=")) pretty = l.mid(12).remove('"');
+    set("IDC_ABOUT_VERSION", QString("RosWay 1.0, %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
+    set("IDC_ABOUT_OTHERSTUFF", other.isEmpty() ? "Interfejs na podstawie źródeł ReactOS 0.4.16 (GPL/LGPL)." : other);
+    // nie jest to kopia ReactOS, więc podpis o rejestracji zastępujemy neutralnym
+    set("IDC_ABOUT_REG_TO", "Użytkownik i komputer:");
+    set("IDC_ABOUT_REG_USERNAME", qEnvironmentVariable("USER")); set("IDC_ABOUT_REG_ORGNAME", QSysInfo::machineHostName());
+    for (auto l : d.findChildren<QLabel *>()) if (l->text() == "COPYRIGHT_YEAR") l->setText("2025"); else if (l->text().contains("ReactOS Team")) l->setText("ReactOS Team");
+    QFile mi("/proc/meminfo"); mi.open(QIODevice::ReadOnly);
+    set("IDC_ABOUT_PHYSMEM", QLocale().toString(mi.readLine().simplified().split(' ').value(1).toLongLong()) + " KB");
+    if (auto b = d.get<QPushButton>("IDC_ABOUT_AUTHORS")) {
+        b->setText("&Licencja");
+        d.press("IDC_ABOUT_AUTHORS", [] { launch("notepad " + dataDir() + "/licenses/COPYING"); });
+    }
+    d.exec();
+}
+}

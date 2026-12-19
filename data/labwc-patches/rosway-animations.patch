@@ -1,0 +1,822 @@
+diff --git a/include/animation.h b/include/animation.h
+new file mode 100644
+index 0000000..3df940f
+--- /dev/null
++++ b/include/animation.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* RosWay: animacje okien w stylu Windows 7 (otwieranie, zamykanie, minimalizowanie) */
++#ifndef LABWC_ANIMATION_H
++#define LABWC_ANIMATION_H
++#include <stdbool.h>
++struct view;
++/* wywoływane z view_update_visibility(), zanim węzeł okna zostanie włączony/wyłączony */
++void animation_cancel_view(struct view *view);
++void animation_before_visibility(struct view *view, bool visible);
++void animation_view_destroy(struct view *view);
++#endif
+diff --git a/include/foreign-toplevel/wlr-foreign.h b/include/foreign-toplevel/wlr-foreign.h
+index 2da4475..009cee0 100644
+--- a/include/foreign-toplevel/wlr-foreign.h
++++ b/include/foreign-toplevel/wlr-foreign.h
+@@ -15,6 +15,7 @@ struct wlr_foreign_toplevel {
+ 		struct wl_listener request_fullscreen;
+ 		struct wl_listener request_activate;
+ 		struct wl_listener request_close;
++		struct wl_listener set_rectangle;
+ 		struct wl_listener handle_destroy;
+ 	} on;
+ 
+diff --git a/include/view.h b/include/view.h
+index fae462d..cae4d01 100644
+--- a/include/view.h
++++ b/include/view.h
+@@ -179,6 +179,9 @@ struct view {
+ 	enum ssd_preference ssd_preference;
+ 	bool shaded;
+ 	bool minimized;
++	/* RosWay animacje: okno schowane przez minimalizację, przycisk na pasku (layout) */
++	bool anim_hidden_by_minimize;
++	struct wlr_box anim_icon_box;
+ 	enum view_axis maximized;
+ 	bool fullscreen;
+ 	bool tearing_hint;
+diff --git a/src/animation.c b/src/animation.c
+new file mode 100644
+index 0000000..a664168
+--- /dev/null
++++ b/src/animation.c
+@@ -0,0 +1,614 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * RosWay: animacje okien w stylu Windows 7 (otwieranie, zamykanie,
++ * minimalizowanie, przywracanie).
++ *
++ * Scena wlroots nie zna przekształceń drzew, więc animujemy kopię okna:
++ * każdy bufor (treść, dekoracje) i prostokąt z drzewa okna dostaje
++ * odpowiednik w osobnym drzewie nad oknem, a co klatkę zmieniamy ich
++ * położenie, rozmiar docelowy (dest_size) i krycie.
++ *
++ * Zamykanie: gdy labwc dostaje unmap, program zwykle zdążył już schować
++ * treść, dlatego po każdym commicie okna zapamiętujemy referencje do jego
++ * buforów (bez kopiowania pikseli) i zamykanie animuje ten ostatni widok.
++ *
++ * Wyłączenie: plik ~/.config/rosway/no-animations (tworzy go powłoka, działa od
++ * razu) albo LABWC_ANIMATIONS=0. LABWC_ANIMATIONS_SLOW=n spowalnia animacje
++ * n razy (do testów).
++ */
++#include "animation.h"
++#include <stdlib.h>
++#include <stdio.h>
++#include <string.h>
++#include <time.h>
++#include <unistd.h>
++#include <wlr/interfaces/wlr_buffer.h>
++#include <wlr/types/wlr_buffer.h>
++#include <wlr/types/wlr_compositor.h>
++#include <wlr/types/wlr_output_layout.h>
++#include <wlr/types/wlr_scene.h>
++#include <wlr/util/box.h>
++#include <wlr/util/log.h>
++#include "common/mem.h"
++#include "labwc.h"
++#include "output.h"
++#include "view.h"
++
++enum anim_kind { ANIM_OPEN, ANIM_CLOSE, ANIM_MINIMIZE, ANIM_RESTORE };
++
++/* opis jednego elementu okna (w układzie/layout) */
++struct shot_elem {
++	struct wlr_box box;
++	bool is_rect;
++	float color[4];			/* prostokąt */
++	struct wlr_buffer *buffer;	/* bufor (zablokowany, gdy w zapamiętanym widoku) */
++	struct wlr_fbox src_box;
++	enum wl_output_transform transform;
++	enum wlr_scale_filter_mode filter;
++	float opacity;
++};
++
++struct shot {
++	struct wl_array elems;		/* struct shot_elem */
++	struct wlr_box bbox;
++	bool locked;
++};
++
++struct anim_elem {
++	struct wlr_scene_node *node;
++	struct shot_elem d;
++};
++
++struct anim {
++	struct wl_list link;
++	struct view *view;		/* otwieranie/przywracanie: okno do włączenia na końcu */
++	enum anim_kind kind;
++	struct wlr_scene_tree *tree;
++	struct anim_elem *elems;
++	int n;
++	struct wlr_box ref, from, to;	/* ref: bbox elementów; from/to: bbox na początku/końcu */
++	float a_from, a_to;
++	double start, duration;
++	struct wl_event_source *timer, *idle;
++};
++
++/* zapamiętany ostatni widok okna (do zamykania) */
++struct watch {
++	struct wl_list link;
++	struct view *view;
++	struct wlr_surface *surface;
++	struct wl_listener commit, destroy;
++	struct shot shot;
++};
++
++static struct wl_list anims = { &anims, &anims };
++static struct wl_list watches = { &watches, &watches };
++
++static double
++now_ms(void)
++{
++	struct timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
++}
++
++/* sprawdzane najwyżej dwa razy na sekundę, bo pyta też każdy commit okna */
++static bool
++anims_enabled(void)
++{
++	static bool enabled;
++	static double checked = -1e9;
++	double now = now_ms();
++	if (now - checked < 500) {
++		return enabled;
++	}
++	checked = now;
++	const char *e = getenv("LABWC_ANIMATIONS");
++	enabled = !(e && !strcmp(e, "0"));
++	const char *xdg = getenv("XDG_CONFIG_HOME"), *home = getenv("HOME");
++	char path[4096];
++	if (xdg && *xdg) {
++		snprintf(path, sizeof(path), "%s/rosway/no-animations", xdg);
++	} else {
++		snprintf(path, sizeof(path), "%s/.config/rosway/no-animations", home ? home : "");
++	}
++	if (!access(path, F_OK)) {
++		enabled = false;
++	}
++	return enabled;
++}
++
++/* ---- zbieranie elementów okna */
++static void
++gather(struct wlr_scene_node *node, int ox, int oy, struct shot *s)
++{
++	if (!node->enabled) {
++		return;
++	}
++	int x = ox + node->x, y = oy + node->y;
++	if (node->type == WLR_SCENE_NODE_TREE) {
++		struct wlr_scene_tree *t = wlr_scene_tree_from_node(node);
++		struct wlr_scene_node *c;
++		wl_list_for_each(c, &t->children, link) {
++			gather(c, x, y, s);
++		}
++		return;
++	}
++	struct shot_elem e = {0};
++	if (node->type == WLR_SCENE_NODE_RECT) {
++		struct wlr_scene_rect *r = wlr_scene_rect_from_node(node);
++		if (r->width <= 0 || r->height <= 0 || r->color[3] <= 0) {
++			return;
++		}
++		e.box = (struct wlr_box){ x, y, r->width, r->height };
++		memcpy(e.color, r->color, sizeof(e.color));
++		e.is_rect = true;
++	} else if (node->type == WLR_SCENE_NODE_BUFFER) {
++		struct wlr_scene_buffer *b = wlr_scene_buffer_from_node(node);
++		if (!b->buffer) {
++			return;
++		}
++		int w = b->dst_width > 0 ? b->dst_width : b->buffer->width;
++		int h = b->dst_height > 0 ? b->dst_height : b->buffer->height;
++		if (b->dst_width <= 0 && (b->transform & WL_OUTPUT_TRANSFORM_90)) {
++			int t = w; w = h; h = t;
++		}
++		if (w <= 0 || h <= 0) {
++			return;
++		}
++		e.box = (struct wlr_box){ x, y, w, h };
++		e.buffer = b->buffer;
++		e.src_box = b->src_box;
++		e.transform = b->transform;
++		e.opacity = b->opacity;
++		e.filter = b->filter_mode;
++	} else {
++		return;
++	}
++	if (wlr_box_empty(&s->bbox)) {
++		s->bbox = e.box;
++	} else {
++		int x2 = s->bbox.x + s->bbox.width, y2 = s->bbox.y + s->bbox.height;
++		int ex2 = e.box.x + e.box.width, ey2 = e.box.y + e.box.height;
++		s->bbox.x = s->bbox.x < e.box.x ? s->bbox.x : e.box.x;
++		s->bbox.y = s->bbox.y < e.box.y ? s->bbox.y : e.box.y;
++		s->bbox.width = (x2 > ex2 ? x2 : ex2) - s->bbox.x;
++		s->bbox.height = (y2 > ey2 ? y2 : ey2) - s->bbox.y;
++	}
++	struct shot_elem *slot = wl_array_add(&s->elems, sizeof(e));
++	if (slot) {
++		*slot = e;
++	}
++}
++
++static void
++shot_take(struct shot *s, struct view *view, bool lock)
++{
++	wl_array_init(&s->elems);
++	s->bbox = (struct wlr_box){0};
++	s->locked = lock;
++	struct wlr_scene_tree *parent = view->scene_tree->node.parent;
++	int px = 0, py = 0;
++	wlr_scene_node_coords(&parent->node, &px, &py);
++	gather(&view->scene_tree->node, px, py, s);
++	if (lock) {
++		struct shot_elem *e;
++		wl_array_for_each(e, &s->elems) {
++			if (e->buffer) {
++				wlr_buffer_lock(e->buffer);
++			}
++		}
++	}
++}
++
++static void
++shot_release(struct shot *s)
++{
++	if (s->locked) {
++		struct shot_elem *e;
++		wl_array_for_each(e, &s->elems) {
++			if (e->buffer) {
++				wlr_buffer_unlock(e->buffer);
++			}
++		}
++	}
++	wl_array_release(&s->elems);
++	wl_array_init(&s->elems);
++	s->bbox = (struct wlr_box){0};
++	s->locked = false;
++}
++
++/* ---- animacja */
++static struct watch *find_watch(struct view *view);
++static void watch_refresh(struct watch *w);
++
++static void
++send_frame_done(struct wlr_surface *surface, int sx, int sy, void *data)
++{
++	wlr_surface_send_frame_done(surface, data);
++}
++
++/*
++ * Okno wróciło na ekran. Przez czas animacji było wyłączone ze sceny, a program
++ * (np. Chromium) rysuje następną klatkę dopiero po sygnale „frame”. Wysyłamy go
++ * wprost, żeby okno nigdy nie czekało na klatkę, której nikt nie narysuje.
++ */
++static void
++wake_view(struct view *view)
++{
++	if (!view->mapped || view->minimized || !view->surface) {
++		return;
++	}
++	struct timespec now;
++	clock_gettime(CLOCK_MONOTONIC, &now);
++	wlr_surface_for_each_surface(view->surface, send_frame_done, &now);
++	if (view->output) {
++		wlr_output_schedule_frame(view->output->wlr_output);
++	}
++	struct watch *w = find_watch(view);
++	if (w) {
++		watch_refresh(w);
++	}
++}
++
++static void
++anim_destroy(struct anim *a, bool show_view)
++{
++	if (a->view && show_view) {
++		wlr_scene_node_set_enabled(&a->view->scene_tree->node,
++			a->view->mapped && !a->view->minimized);
++		wake_view(a->view);
++	}
++	if (a->timer) {
++		wl_event_source_remove(a->timer);
++	}
++	if (a->idle) {
++		wl_event_source_remove(a->idle);
++	}
++	if (a->tree) {
++		wlr_scene_node_destroy(&a->tree->node);	/* odblokowuje bufory kopii */
++	}
++	wl_list_remove(&a->link);
++	free(a->elems);
++	free(a);
++}
++
++static void
++apply(struct anim *a, double t)
++{
++	double e = 1 - (1 - t) * (1 - t) * (1 - t);	/* ease-out cubic */
++	struct wlr_box c = {
++		.x = a->from.x + (a->to.x - a->from.x) * e,
++		.y = a->from.y + (a->to.y - a->from.y) * e,
++		.width = a->from.width + (a->to.width - a->from.width) * e,
++		.height = a->from.height + (a->to.height - a->from.height) * e,
++	};
++	double sx = a->ref.width ? (double)c.width / a->ref.width : 1;
++	double sy = a->ref.height ? (double)c.height / a->ref.height : 1;
++	float alpha = a->a_from + (a->a_to - a->a_from) * e;
++	for (int i = 0; i < a->n; i++) {
++		struct anim_elem *el = &a->elems[i];
++		int x = c.x + (el->d.box.x - a->ref.x) * sx;
++		int y = c.y + (el->d.box.y - a->ref.y) * sy;
++		int w = el->d.box.width * sx, h = el->d.box.height * sy;
++		if (w < 1) w = 1;
++		if (h < 1) h = 1;
++		wlr_scene_node_set_position(el->node, x, y);
++		if (el->d.is_rect) {
++			struct wlr_scene_rect *r = wlr_scene_rect_from_node(el->node);
++			float col[4];
++			for (int k = 0; k < 4; k++) {
++				col[k] = el->d.color[k] * alpha;	/* kolory sceny: premultiplied */
++			}
++			wlr_scene_rect_set_size(r, w, h);
++			wlr_scene_rect_set_color(r, col);
++		} else {
++			struct wlr_scene_buffer *b = wlr_scene_buffer_from_node(el->node);
++			wlr_scene_buffer_set_dest_size(b, w, h);
++			wlr_scene_buffer_set_opacity(b, el->d.opacity * alpha);
++		}
++	}
++}
++
++static int
++handle_tick(void *data)
++{
++	struct anim *a = data;
++	double t = (now_ms() - a->start) / a->duration;
++	if (t >= 1) {
++		anim_destroy(a, true);
++		return 0;
++	}
++	apply(a, t < 0 ? 0 : t);
++	wl_event_source_timer_update(a->timer, 6);
++	return 0;
++}
++
++static struct wlr_box
++scaled(struct wlr_box b, double f)
++{
++	struct wlr_box r = { .width = b.width * f, .height = b.height * f };
++	r.x = b.x + (b.width - r.width) / 2;
++	r.y = b.y + (b.height - r.height) / 2;
++	return r;
++}
++
++/* przycisk okna na pasku zadań (set_rectangle) albo dół ekranu pod oknem */
++static struct wlr_box
++icon_box(struct view *view, struct wlr_box *bbox)
++{
++	if (!wlr_box_empty(&view->anim_icon_box)) {
++		return view->anim_icon_box;
++	}
++	struct wlr_box ob = {0};
++	wlr_output_layout_get_box(view->server->output_layout,
++		view->output ? view->output->wlr_output : NULL, &ob);
++	return (struct wlr_box){ bbox->x + bbox->width / 2 - 80, ob.y + ob.height - 30, 160, 30 };
++}
++
++/* uruchom animację z opisu okna (kopie węzłów nad oknem) */
++static void
++anim_run(struct anim *a, struct view *view, struct shot *s)
++{
++	int n = s->elems.size / sizeof(struct shot_elem);
++	struct wlr_scene_tree *parent = view->scene_tree->node.parent;
++	if (!n || wlr_box_empty(&s->bbox) || !parent) {
++		anim_destroy(a, true);
++		return;
++	}
++	int px = 0, py = 0;
++	wlr_scene_node_coords(&parent->node, &px, &py);
++	a->tree = wlr_scene_tree_create(parent);
++	a->elems = calloc(n, sizeof(*a->elems));
++	if (!a->tree || !a->elems) {
++		anim_destroy(a, true);
++		return;
++	}
++	wlr_scene_node_place_above(&a->tree->node, &view->scene_tree->node);
++	wlr_scene_node_set_position(&a->tree->node, -px, -py);	/* dzieci w układzie (layout) */
++	struct shot_elem *e;
++	wl_array_for_each(e, &s->elems) {
++		struct wlr_scene_node *node = NULL;
++		if (e->is_rect) {
++			struct wlr_scene_rect *r = wlr_scene_rect_create(a->tree, e->box.width, e->box.height, e->color);
++			node = r ? &r->node : NULL;
++		} else {
++			struct wlr_scene_buffer *b = wlr_scene_buffer_create(a->tree, e->buffer);
++			if (b) {
++				wlr_scene_buffer_set_source_box(b, &e->src_box);
++				wlr_scene_buffer_set_transform(b, e->transform);
++				/* filtr oryginału: paski tytułu to bufory 1 px rozciągnięte (labwc wybiera filtr) */
++				wlr_scene_buffer_set_filter_mode(b, e->filter);
++				node = &b->node;
++			}
++		}
++		if (node) {
++			a->elems[a->n++] = (struct anim_elem){ node, *e };
++		}
++	}
++	struct wlr_box bbox = s->bbox;
++	a->ref = bbox;
++	switch (a->kind) {
++	case ANIM_OPEN:
++		a->to = bbox; a->from = scaled(bbox, 0.86);
++		a->a_from = 0; a->a_to = 1; a->duration = 200;
++		break;
++	case ANIM_RESTORE:
++		a->to = bbox; a->from = icon_box(view, &bbox);
++		a->a_from = 0.2; a->a_to = 1; a->duration = 260;
++		break;
++	case ANIM_CLOSE:
++		a->from = bbox; a->to = scaled(bbox, 0.86);
++		a->a_from = 1; a->a_to = 0; a->duration = 180;
++		break;
++	case ANIM_MINIMIZE:
++		a->from = bbox; a->to = icon_box(view, &bbox);
++		a->a_from = 1; a->a_to = 0.1; a->duration = 260;
++		break;
++	}
++	const char *slow = getenv("LABWC_ANIMATIONS_SLOW");
++	if (slow && atof(slow) > 0) {
++		a->duration *= atof(slow);
++	}
++	if (a->view) {
++		wlr_scene_node_set_enabled(&view->scene_tree->node, false);	/* prawdziwe okno po animacji */
++	}
++	a->start = now_ms();
++	apply(a, 0);
++	a->timer = wl_event_loop_add_timer(view->server->wl_event_loop, handle_tick, a);
++	if (!a->timer) {
++		anim_destroy(a, true);
++		return;
++	}
++	wl_event_source_timer_update(a->timer, 6);
++}
++
++static void
++anim_run_live(struct anim *a, struct view *view)
++{
++	struct shot s;
++	shot_take(&s, view, false);
++	anim_run(a, view, &s);
++	shot_release(&s);
++}
++
++/* ---- zapamiętywanie ostatniego widoku okna */
++static struct watch *
++find_watch(struct view *view)
++{
++	struct watch *w;
++	wl_list_for_each(w, &watches, link) {
++		if (w->view == view) {
++			return w;
++		}
++	}
++	return NULL;
++}
++
++static void
++watch_destroy(struct watch *w)
++{
++	shot_release(&w->shot);
++	wl_list_remove(&w->commit.link);
++	wl_list_remove(&w->destroy.link);
++	wl_list_remove(&w->link);
++	free(w);
++}
++
++static void
++watch_refresh(struct watch *w)
++{
++	struct view *view = w->view;
++	if (!anims_enabled()) {
++		shot_release(&w->shot);
++		return;
++	}
++	if (!view->mapped || view->minimized || !view->scene_tree->node.enabled) {
++		return;
++	}
++	shot_release(&w->shot);
++	shot_take(&w->shot, view, true);
++}
++
++static void
++handle_commit(struct wl_listener *listener, void *data)
++{
++	struct watch *w = wl_container_of(listener, w, commit);
++	watch_refresh(w);
++}
++
++static void
++handle_surface_destroy(struct wl_listener *listener, void *data)
++{
++	struct watch *w = wl_container_of(listener, w, destroy);
++	watch_destroy(w);
++}
++
++static void
++watch_view(struct view *view)
++{
++	struct watch *w = find_watch(view);
++	if (w && w->surface == view->surface) {
++		return;
++	}
++	if (w) {
++		watch_destroy(w);
++	}
++	if (!view->surface) {
++		return;
++	}
++	w = znew(*w);
++	w->view = view;
++	w->surface = view->surface;
++	wl_array_init(&w->shot.elems);
++	w->commit.notify = handle_commit;
++	wl_signal_add(&view->surface->events.commit, &w->commit);
++	w->destroy.notify = handle_surface_destroy;
++	wl_signal_add(&view->surface->events.destroy, &w->destroy);
++	wl_list_insert(&watches, &w->link);
++}
++
++/* ---- API dla view.c */
++static void
++handle_idle(void *data)
++{
++	struct anim *a = data;
++	a->idle = NULL;
++	struct view *view = a->view;
++	if (!view || !view->mapped || view->minimized || !view->scene_tree->node.enabled) {
++		anim_destroy(a, false);
++		return;
++	}
++	{
++		watch_view(view);	/* także po przywróceniu: animacje mogły być wyłączone przy otwarciu */
++		struct watch *w = find_watch(view);
++		if (w) {
++			watch_refresh(w);
++		}
++	}
++	anim_run_live(a, view);
++}
++
++void
++animation_cancel_view(struct view *view)
++{
++	struct anim *a, *tmp;
++	wl_list_for_each_safe(a, tmp, &anims, link) {
++		if (a->view == view) {
++			/* okno było widoczne przed animacją otwierania/przywracania */
++			if (a->tree) {
++				wlr_scene_node_set_enabled(&view->scene_tree->node, true);
++			}
++			anim_destroy(a, false);
++		}
++	}
++}
++
++void
++animation_view_destroy(struct view *view)
++{
++	struct anim *a, *tmp;
++	wl_list_for_each_safe(a, tmp, &anims, link) {
++		if (a->view == view) {
++			anim_destroy(a, false);
++		}
++	}
++	struct watch *w = find_watch(view);
++	if (w) {
++		watch_destroy(w);
++	}
++}
++
++void
++animation_before_visibility(struct view *view, bool visible)
++{
++	if (!view->scene_tree || !view->scene_tree->node.parent) {
++		return;
++	}
++	if (!anims_enabled()) {
++		struct watch *w = find_watch(view);
++		if (w) {
++			watch_destroy(w);
++		}
++		view->anim_hidden_by_minimize = !visible && view->mapped;
++		return;
++	}
++	struct anim *a = znew(*a);
++	wl_list_insert(&anims, &a->link);
++	if (!visible) {
++		if (view->mapped) {
++			/* minimalizowanie: okno jest jeszcze w pełni widoczne */
++			view->anim_hidden_by_minimize = true;
++			a->kind = ANIM_MINIMIZE;
++			anim_run_live(a, view);
++			/*
++			 * Schowane okno nie może trzymać buforów programu: program
++			 * nie dostałby ich z powrotem przez całą minimalizację.
++			 */
++			struct watch *w = find_watch(view);
++			if (w) {
++				shot_release(&w->shot);
++			}
++			return;
++		}
++		/* zamykanie: ostatni zapamiętany widok */
++		view->anim_hidden_by_minimize = false;
++		a->kind = ANIM_CLOSE;
++		struct watch *w = find_watch(view);
++		if (w && w->shot.elems.size) {
++			anim_run(a, view, &w->shot);
++			watch_destroy(w);
++		} else {
++			anim_run_live(a, view);
++		}
++		return;
++	}
++	a->kind = view->anim_hidden_by_minimize ? ANIM_RESTORE : ANIM_OPEN;
++	view->anim_hidden_by_minimize = false;
++	a->view = view;
++	/* bufory nowego okna trafiają do sceny dopiero po tym zdarzeniu */
++	a->idle = wl_event_loop_add_idle(view->server->wl_event_loop, handle_idle, a);
++	if (!a->idle) {
++		anim_destroy(a, false);
++	}
++}
+diff --git a/src/foreign-toplevel/wlr-foreign.c b/src/foreign-toplevel/wlr-foreign.c
+index f5b5811..4c1b4a7 100644
+--- a/src/foreign-toplevel/wlr-foreign.c
++++ b/src/foreign-toplevel/wlr-foreign.c
+@@ -2,6 +2,8 @@
+ #include "foreign-toplevel/wlr-foreign.h"
+ #include <assert.h>
+ #include <wlr/types/wlr_foreign_toplevel_management_v1.h>
++#include <wlr/types/wlr_layer_shell_v1.h>
++#include <wlr/types/wlr_scene.h>
+ #include "common/macros.h"
+ #include "labwc.h"
+ #include "output.h"
+@@ -60,6 +62,26 @@ handle_request_close(struct wl_listener *listener, void *data)
+ 	view_close(wlr_toplevel->view);
+ }
+ 
++/* RosWay: położenie przycisku okna na pasku zadań (cel animacji minimalizowania) */
++static void
++handle_set_rectangle(struct wl_listener *listener, void *data)
++{
++	struct wlr_foreign_toplevel *wlr_toplevel =
++		wl_container_of(listener, wlr_toplevel, on.set_rectangle);
++	struct wlr_foreign_toplevel_handle_v1_set_rectangle_event *event = data;
++	struct view *view = wlr_toplevel->view;
++	view->anim_icon_box = (struct wlr_box){0};
++	if (!event->surface || event->width <= 0 || event->height <= 0
++			|| !wlr_layer_surface_v1_try_from_wlr_surface(event->surface)
++			|| !event->surface->data) {
++		return;
++	}
++	struct wlr_scene_tree *tree = event->surface->data;	/* layers.c: surface->data = drzewo sceny */
++	int x = 0, y = 0;
++	wlr_scene_node_coords(&tree->node, &x, &y);
++	view->anim_icon_box = (struct wlr_box){ x + event->x, y + event->y, event->width, event->height };
++}
++
+ static void
+ handle_handle_destroy(struct wl_listener *listener, void *data)
+ {
+@@ -68,6 +90,7 @@ handle_handle_destroy(struct wl_listener *listener, void *data)
+ 
+ 	/* Client side requests */
+ 	wl_list_remove(&wlr_toplevel->on.request_maximize.link);
++	wl_list_remove(&wlr_toplevel->on.set_rectangle.link);
+ 	wl_list_remove(&wlr_toplevel->on.request_minimize.link);
+ 	wl_list_remove(&wlr_toplevel->on.request_fullscreen.link);
+ 	wl_list_remove(&wlr_toplevel->on.request_activate.link);
+@@ -212,6 +235,7 @@ wlr_foreign_toplevel_init(struct wlr_foreign_toplevel *wlr_toplevel,
+ 	CONNECT_SIGNAL(wlr_toplevel->handle, &wlr_toplevel->on, request_fullscreen);
+ 	CONNECT_SIGNAL(wlr_toplevel->handle, &wlr_toplevel->on, request_activate);
+ 	CONNECT_SIGNAL(wlr_toplevel->handle, &wlr_toplevel->on, request_close);
++	CONNECT_SIGNAL(wlr_toplevel->handle, &wlr_toplevel->on, set_rectangle);
+ 	wlr_toplevel->on.handle_destroy.notify = handle_handle_destroy;
+ 	wl_signal_add(&wlr_toplevel->handle->events.destroy, &wlr_toplevel->on.handle_destroy);
+ 
+diff --git a/src/meson.build b/src/meson.build
+index a9afdc4..428f056 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -26,6 +26,7 @@ labwc_sources = files(
+   'snap.c',
+   'tearing.c',
+   'theme.c',
++  'animation.c',
+   'view.c',
+   'view-impl-common.c',
+   'window-rules.c',
+diff --git a/src/theme.c b/src/theme.c
+index f6684ee..0f1eb41 100644
+--- a/src/theme.c
++++ b/src/theme.c
+@@ -1407,6 +1407,34 @@ create_backgrounds(struct theme *theme)
+ 	}
+ }
+ 
++/*
++ * RosWay animacje: scena wlroots zwalnia wskaźnik do bufora, gdy nikt poza nią
++ * go nie blokuje (rysuje wtedy z samej tekstury), a kopia okna do animacji
++ * potrzebuje bufora. Motyw trzyma więc blokadę na swoich buforach dekoracji.
++ */
++static void
++theme_lock_buffers(struct theme *theme, enum ssd_active_state active, bool lock)
++{
++	struct lab_data_buffer *bufs[] = {
++		theme->window[active].titlebar_fill,
++		theme->window[active].corner_top_left_normal,
++		theme->window[active].corner_top_right_normal,
++		theme->window[active].shadow_corner_top,
++		theme->window[active].shadow_corner_bottom,
++		theme->window[active].shadow_edge,
++	};
++	for (size_t i = 0; i < sizeof(bufs) / sizeof(bufs[0]); i++) {
++		if (!bufs[i]) {
++			continue;
++		}
++		if (lock) {
++			wlr_buffer_lock(&bufs[i]->base);
++		} else {
++			wlr_buffer_unlock(&bufs[i]->base);
++		}
++	}
++}
++
+ static void
+ create_corners(struct theme *theme)
+ {
+@@ -1841,6 +1869,10 @@ theme_init(struct theme *theme, struct server *server, const char *theme_name)
+ 	create_corners(theme);
+ 	load_buttons(theme);
+ 	create_shadows(theme);
++	enum ssd_active_state active;
++	FOR_EACH_ACTIVE_STATE(active) {
++		theme_lock_buffers(theme, active, true);
++	}
+ }
+ 
+ static void destroy_img(struct lab_img **img)
+@@ -1865,6 +1897,7 @@ theme_finish(struct theme *theme)
+ 
+ 	enum ssd_active_state active;
+ 	FOR_EACH_ACTIVE_STATE(active) {
++		theme_lock_buffers(theme, active, false);
+ 		zfree_pattern(theme->window[active].titlebar_pattern);
+ 		zdrop(&theme->window[active].titlebar_fill);
+ 		zdrop(&theme->window[active].corner_top_left_normal);
+diff --git a/src/view.c b/src/view.c
+index c439b44..f4ba10c 100644
+--- a/src/view.c
++++ b/src/view.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ #include "view.h"
++#include "animation.h"
+ #include <assert.h>
+ #include <strings.h>
+ #include <wlr/types/wlr_cursor.h>
+@@ -2403,11 +2404,13 @@ mappable_disconnect(struct mappable *mappable)
+ void
+ view_update_visibility(struct view *view)
+ {
++	animation_cancel_view(view);
+ 	bool visible = view->mapped && !view->minimized;
+ 	if (visible == view->scene_tree->node.enabled) {
+ 		return;
+ 	}
+ 
++	animation_before_visibility(view, visible);
+ 	wlr_scene_node_set_enabled(&view->scene_tree->node, visible);
+ 	struct server *server = view->server;
+ 
+@@ -2532,6 +2535,7 @@ view_destroy(struct view *view)
+ 	struct server *server = view->server;
+ 
+ 	wl_signal_emit_mutable(&view->events.destroy, NULL);
++	animation_view_destroy(view);
+ 	snap_constraints_invalidate(view);
+ 
+ 	if (view->mappable.connected) {

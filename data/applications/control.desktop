@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Panel sterowania
+Exec=control
+Icon=/usr/share/rosway/icons/48/shell137.png
+Categories=System;
+MimeType=

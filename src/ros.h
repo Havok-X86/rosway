@@ -1,0 +1,81 @@
+// RosWay – interfejs ReactOS przeniesiony na Wayland. Wspólne narzędzia.
+#pragma once
+#include <QtWidgets>
+#include <functional>
+
+namespace ros {
+// ---- zasoby
+QString dataDir();
+QIcon icon(const QString &name);
+QPixmap bmp(const QString &name);
+QString str(const char *module, const QString &id);          // tekst z STRINGTABLE
+QString strip(QString s);                                     // usuwa znaki & (skróty)
+QSettings &cfg();                                             // ~/.config/rosway/shell.conf
+bool launch(const QString &cmd, const QString &dir = {});
+void openPath(const QString &path);                           // otwiera plik lub folder
+void playSound(const QString &file);
+QString humanSize(qint64 b);
+
+// ---- okna z plików .rc
+void fill(QWidget *host, const char *module, const QString &id);
+QSize dialogSize(const char *module, const QString &id);
+class Dialog : public QDialog {
+public:
+    Dialog(const char *module, const QString &id, QWidget *parent = nullptr);
+    template <class T = QWidget> T *get(const QString &n) const { return findChild<T *>(n); }
+    void press(const QString &id, std::function<void()> f);
+};
+
+// ---- menu z plików .rc; pozycje bez przypisanej akcji pozostają wyszarzone
+class Menus {
+public:
+    QHash<QString, QAction *> a;
+    QHash<QString, QMenu *> m;
+    void build(QMenuBar *bar, const char *module, const QString &id);
+    void build(QMenu *menu, const char *module, const QString &id, bool unwrap = true);
+    QAction *on(const QString &id, std::function<void()> f);
+    QAction *toggle(const QString &id, bool init, std::function<void(bool)> f);
+private:
+    void add(QMenu *menu, const QJsonArray &items);
+};
+void about(QWidget *parent, const QString &app, const QIcon &icon, const QString &other = {});
+
+// ---- motyw .msstyles
+class Theme {
+public:
+    static Theme &get();
+    void load(const QString &name, int scheme = 0);
+    QString name() const { return m_name; }
+    static QStringList available();
+    // styl klasyczny (classic.cpp) – bez pliku .msstyles, ze schematami kolorów ReactOS
+    enum Edge { Raised, Button, Sunken, Pressed, ThinRaised, ThinSunken, Etched };
+    static QString classicName() { return "Klasyczny"; }
+    static QStringList schemeNames();
+    bool classic() const { return m_name == classicName(); }
+    int scheme() const { return m_scheme; }
+    void edge(QPainter *p, QRect r, Edge e) const;
+    QFont startFont() const;
+    bool draw(QPainter *p, const QRect &r, const QString &cls, int state = 1) const;
+    QSize partSize(const QString &cls) const;
+    QString value(const QString &cls, const QString &key) const;
+    QColor color(const QString &cls, const QString &key, const QColor &def = {}) const;
+    QColor sys(const QString &key, const QColor &def = {}) const { return color("sysmetrics", key, def); }
+    QFont font(const QString &cls, const QString &key = "font") const;
+    QPalette palette() const;
+private:
+    void loadClassic(int scheme);
+    bool drawClassic(QPainter *p, const QRect &r, const QString &cls, int state) const;
+    const QHash<QString, QString> *sec(QString cls) const;
+    QPixmap image(QString file) const;
+    QString m_name; int m_scheme = 0;
+    QHash<QString, QHash<QString, QString>> m_sec;
+    mutable QHash<QString, QPixmap> m_img;
+};
+QStyle *createStyle();
+void applyTheme();       // wczytuje motyw z ustawień i śledzi jego zmiany
+}
+
+// programy
+int desktopMain(); int explorerMain(const QStringList &); int notepadMain(const QStringList &);
+int calcMain(); int paintMain(const QStringList &); int mineMain(); int taskmgrMain(); int controlMain(const QStringList &); int charmapMain();
+void runDialog(); void taskbarProperties(); void shutdownDialog(bool atLogon = false); int logonMain(); void startTray(QWidget *tray, QHBoxLayout *layout, std::function<void(QMenu *, QWidget *)> popupAt, std::function<void()> changed); void lockPrefork(const QStringList &); int lockMain(const QStringList &); void applyPower(); int powerButtonMain(const QStringList &); void powerOptions(); void applyDisplayModes(); void applyAppScheme(); QColor logonBackground(); QWidget *logonStatus(QWidget *parent, const QString &text); int screenshotMain(const QStringList &); void webAppsDialog(); QIcon webAppIcon(const QString &appId, const QString &title); QIcon entryIcon(const QString &icon); void startNotifications(std::function<int(const QString &)> anchorX, std::function<int()> bottom); void notify(const QString &app, const QString &icon, const QString &summary, const QString &body); void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::function<void()> changed); void bluetoothManager(bool scan); int sndvolMain(const QStringList &); bool animationsOn(); void applyAnimations(); QList<std::tuple<int, QString, bool>> audioOutputs(); void setAudioOutput(int id);

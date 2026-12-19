@@ -1,0 +1,72 @@
+# RosWay
+
+Pulpit w stylu ReactOS na Waylandzie: pasek zadań, menu Start, Eksplorator, Panel sterowania, Notatnik, Paint, Saper i inne. Działa na kompozytorze [labwc](https://github.com/labwc/labwc), napisany w C++ i Qt 6. Instaluje się jako dodatkowa sesja obok GNOME, KDE czy innego pulpitu. Interfejs jest po polsku.
+
+To nie jest ReactOS ani Wine: programy Windows (.exe) nie działają. Projekt nie jest związany z zespołem ReactOS.
+
+![Pulpit RosWay z otwartym Panelem sterowania](docs/ekran.png)
+
+## Instalacja
+
+### Paczka .deb (Debian 13 i Ubuntu 26.04, 64-bit)
+
+Pobierz z [Releases](../../releases) plik dla swojego systemu i w katalogu, w którym leży, wpisz:
+
+```bash
+sudo apt install ./rosway_1.0_debian13_amd64.deb
+```
+
+```bash
+sudo apt install ./rosway_1.0_ubuntu26.04_amd64.deb
+```
+
+Wyloguj się i na ekranie logowania wybierz sesję „RosWay”. Każda paczka pasuje tylko do swojego wydania, bo korzysta z prywatnego API tej wersji Qt. Jeśli po aktualizacji Qt apt chce usunąć RosWay, użyj kompilacji ze źródeł.
+
+### Ze źródeł
+
+Uruchom jako zwykły użytkownik (instalator sam zapyta o hasło sudo):
+
+```bash
+./instaluj.sh
+```
+
+Potem wyloguj się i na ekranie logowania wybierz sesję „RosWay”. Instalator pobiera pakiety z repozytoriów systemu i kompiluje program na miejscu, więc potrzebny jest internet i kilka minut.
+
+| Dystrybucja | Wersja | Animacje okien | Stan |
+|---|---|---|---|
+| Ubuntu | 26.04 | tak | obsługiwane |
+| Debian | 13 | nie | obsługiwane |
+| Fedora | 43 lub nowsza | nie | eksperymentalne, niesprawdzone |
+| Arch Linux | bieżący | nie | eksperymentalne, niesprawdzone |
+| openSUSE | Tumbleweed | nie | eksperymentalne, niesprawdzone |
+
+Wymagane jest Qt 6.8 lub nowsze, dlatego Ubuntu 24.04 i Linux Mint 22 nie są obsługiwane. Instalator sprawdza to, zanim cokolwiek zmieni. Systemy z obrazem tylko do odczytu (Fedora Silverblue, Kinoite) też nie są obsługiwane.
+
+Opcje: `--sprawdz` (pokaż pakiety, niczego nie instaluj), `--tak` (bez pytań), `--bez-animacji`.
+
+## Usuwanie
+
+Paczka .deb: `sudo apt remove rosway`. Instalacja ze źródeł:
+
+```bash
+./odinstaluj.sh
+```
+
+## Gdy coś nie działa
+
+- Dzienniki sesji: `$XDG_RUNTIME_DIR/rosway.log` i `$XDG_RUNTIME_DIR/rosway-labwc.log`.
+- Zablokowany ekran można odblokować z konsoli (Ctrl+Alt+F3): `pkill -USR1 -f '^rosway lock'`.
+
+## Kod źródłowy
+
+- `src/` – powłoka i programy (jeden plik wykonywalny `rosway`)
+- `assets/` – motywy, ikony, kursory, dźwięki, czcionki i teksty okien z ReactOS oraz motywy paska zadań z RetroBar
+- `data/` – konfiguracja labwc, sesja, PAM, skróty, łatka animacji okien
+- `mcp/` – serwer MCP do zmian na żywo z Claude Code
+- `tools/` – wyciąganie zasobów z ReactOS i RetroBar, budowanie labwc, pakowanie
+
+Ręczna kompilacja: `cmake -S . -B build -G Ninja && cmake --build build`.
+
+## Licencje
+
+RosWay zawiera zasoby [ReactOS](https://github.com/reactos/reactos) na licencji GPL (`LICENSE`, `assets/licenses/`) i motywy [RetroBar](https://github.com/dremin/RetroBar) na licencji Apache 2.0 (`assets/retrobar/LICENSE-RetroBar`). Czcionki mają własne licencje w `assets/licenses/fonts/`.

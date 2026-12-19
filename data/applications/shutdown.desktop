@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=shutdown
+Exec=rosway shutdown
+Icon=/usr/share/rosway/icons/48/shell25.png
+Categories=
+MimeType=
+NoDisplay=true

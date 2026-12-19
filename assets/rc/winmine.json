@@ -1,0 +1,343 @@
+{
+ "strings": {
+  "IDS_APPNAME": "WineMine",
+  "IDS_NOBODY": "Anonim",
+  "IDS_ABOUT": "Copyright 2000 Joshua Thielen"
+ },
+ "menus": {
+  "IDM_WINEMINE": [
+   {
+    "text": "&Opcje",
+    "items": [
+     {
+      "text": "&Nowa\tF2",
+      "id": "IDM_NEW"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Znaczniki",
+      "id": "IDM_MARKQ"
+     },
+     {
+      "text": "Sound",
+      "id": "IDM_SOUND"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Początkujący",
+      "id": "IDM_BEGINNER"
+     },
+     {
+      "text": "Z&aawansowany",
+      "id": "IDM_ADVANCED"
+     },
+     {
+      "text": "&Ekspert",
+      "id": "IDM_EXPERT"
+     },
+     {
+      "text": "&Użytkownika",
+      "id": "IDM_CUSTOM"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "W&yjście\tAlt+X",
+      "id": "IDM_EXIT"
+     }
+    ]
+   },
+   {
+    "text": "&Info",
+    "items": [
+     {
+      "text": "&Najlepsze Wyniki",
+      "id": "IDM_TIMES"
+     },
+     {
+      "text": "&O Programie",
+      "id": "IDM_ABOUT"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "DLG_TIMES": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Najlepsze Wyniki",
+     "id": "-1",
+     "rect": [
+      10,
+      10,
+      150,
+      45
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Początkujący",
+     "id": "-1",
+     "rect": [
+      20,
+      20,
+      50,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zaawansowany",
+     "id": "-1",
+     "rect": [
+      20,
+      30,
+      50,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ekspert",
+     "id": "-1",
+     "rect": [
+      20,
+      40,
+      50,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "999",
+     "id": "IDC_TIME1",
+     "rect": [
+      70,
+      20,
+      15,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "999",
+     "id": "IDC_TIME2",
+     "rect": [
+      70,
+      30,
+      15,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "999",
+     "id": "IDC_TIME3",
+     "rect": [
+      70,
+      40,
+      15,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_NAME1",
+     "rect": [
+      90,
+      20,
+      55,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_NAME2",
+     "rect": [
+      90,
+      30,
+      55,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_NAME3",
+     "rect": [
+      90,
+      40,
+      55,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      55,
+      60,
+      50,
+      15
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    170,
+    80
+   ],
+   "caption": "Najlepsze Wyniki",
+   "font": 8
+  },
+  "DLG_CONGRATS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Podaj swoje imię",
+     "id": "-1",
+     "rect": [
+      10,
+      10,
+      150,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDITNAME",
+     "rect": [
+      25,
+      20,
+      110,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      60,
+      40,
+      40,
+      15
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    160,
+    60
+   ],
+   "caption": "Gratulacje!",
+   "font": 8
+  },
+  "DLG_CUSTOM": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Wiersze",
+     "id": "-1",
+     "rect": [
+      5,
+      5,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Kolumny",
+     "id": "-1",
+     "rect": [
+      5,
+      35,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Miny",
+     "id": "-1",
+     "rect": [
+      5,
+      65,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDITROWS",
+     "rect": [
+      5,
+      15,
+      20,
+      12
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDITCOLS",
+     "rect": [
+      5,
+      45,
+      20,
+      12
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDITMINES",
+     "rect": [
+      5,
+      75,
+      20,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      40,
+      30,
+      50,
+      15
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      40,
+      50,
+      50,
+      15
+     ]
+    }
+   ],
+   "size": [
+    100,
+    100
+   ],
+   "caption": "Ustawienia Użytkownika",
+   "font": 8
+  }
+ }
+}

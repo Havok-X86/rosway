@@ -1,0 +1,282 @@
+{
+ "strings": {
+  "IDS_LICENSE": "Niniejszy program jest wolnym oprogramowaniem; możesz go rozprowadzać dalej i/lub modyfikować na warunkach Powszechnej Licencji Publicznej GNU, wydanej przez Fundację Wolnego Oprogramowania - według wersji 2 tej Licencji lub (według twojego wyboru) którejś z późniejszych wersji.\n\nNiniejszy program rozpowszechniany jest z nadzieją, iż będzie on użyteczny - jednak BEZ JAKIEJKOLWIEK GWARANCJI, nawet domyślnej gwarancji PRZYDATNOŚCI HANDLOWEJ albo PRZYDATNOŚCI DO OKRESLONYCH ZASTOSOWAŃ. W celu uzyskania bliższych informacji sięgnij do Powszechnej Licencji Publicznej GNU.\n\nZ pewnością wraz z niniejszym programem otrzymałeś też egzemplarz Powszechnej Licencji Publicznej GNU (GNU General Public License); jeśli nie - napisz do Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.",
+  "IDS_ABOUT": "&O programie...",
+  "IDS_TITLE": "Tablica znaków",
+  "IDS_UNICODE": "Unicode",
+  "IDS_ALL": "Wszystko"
+ },
+ "menus": {},
+ "dialogs": {
+  "IDD_CHARMAP": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Czci&onka:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      9,
+      32,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_FONTCOMBO",
+     "rect": [
+      49,
+      7,
+      183,
+      60
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "Pomo&c",
+     "id": "IDC_CMHELP",
+     "rect": [
+      237,
+      7,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "fontmapwnd",
+     "text": "",
+     "id": "IDC_FONTMAP",
+     "rect": [
+      20,
+      22,
+      266,
+      156
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Znaki do skopiowania:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      190,
+      62,
+      17
+     ]
+    },
+    {
+     "cls": "richedit_class",
+     "text": "",
+     "id": "IDC_TEXTBOX",
+     "rect": [
+      76,
+      190,
+      103,
+      16
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Wy&bierz",
+     "id": "IDC_SELECT",
+     "rect": [
+      183,
+      190,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Kopiuj",
+     "id": "IDC_COPY",
+     "rect": [
+      237,
+      190,
+      50,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "Widok zaawansowany",
+     "id": "IDC_CHECK_ADVANCED",
+     "rect": [
+      8,
+      210,
+      87,
+      10
+     ]
+    }
+   ],
+   "size": [
+    294,
+    224
+   ],
+   "font": 8
+  },
+  "IDD_ADVANCED": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Zestaw znaków:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      8,
+      53,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_COMBO_CHARSET",
+     "rect": [
+      76,
+      4,
+      103,
+      60
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Grupowanie według:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      28,
+      67,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_COMBO_GROUPBY",
+     "rect": [
+      76,
+      24,
+      103,
+      60
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "&Wyszukaj",
+     "id": "IDC_BUTTON_SEARCH",
+     "rect": [
+      183,
+      44,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDIT_SEARCH",
+     "rect": [
+      76,
+      44,
+      103,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wyszukaj:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      48,
+      42,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Symbol Unicode:",
+     "id": "IDC_STATIC",
+     "rect": [
+      200,
+      8,
+      30,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_EDIT_UNICODE",
+     "rect": [
+      236,
+      4,
+      28,
+      12
+     ]
+    }
+   ],
+   "size": [
+    292,
+    64
+   ],
+   "font": 8
+  },
+  "IDD_ABOUTBOX": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "Tablica znaków v0.1\nCopyright (C) 2007 Ged Murphy (gedmurphy@reactos.org)",
+     "id": "IDC_STATIC",
+     "rect": [
+      48,
+      7,
+      150,
+      36
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zamknij",
+     "id": "IDOK",
+     "rect": [
+      75,
+      162,
+      44,
+      15
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_ICON",
+     "id": "IDC_STATIC",
+     "rect": [
+      10,
+      10,
+      7,
+      30
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_LICENSE_EDIT",
+     "rect": [
+      8,
+      44,
+      194,
+      107
+     ],
+     "multi": true
+    }
+   ],
+   "size": [
+    210,
+    182
+   ],
+   "caption": "Informacje o tablicy znaków",
+   "font": 8
+  }
+ }
+}

@@ -1,0 +1,146 @@
+// Panel sterowania oraz Właściwości ekranu (układ z dll/cpl/desk).
+#include "ros.h"
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLibraryInfo>
+#include <QMouseEvent>
+#include <memory>
+using namespace ros;
+static void applyLabwcTheme(const QString &t) { // ta sama nazwa motywu w dekoracjach okien
+    QFile f(qEnvironmentVariable("ROSWAY_LABWC_DIR", QDir::homePath() + "/.config/labwc") + "/rc.xml"); if (!f.open(QIODevice::ReadOnly)) return; QString s = f.readAll(); f.close(); s.replace(QRegularExpression("<name>ReactOS-[\\w-]+</name>"), "<name>ReactOS-" + t + "</name>"); bool cl = t.startsWith(Theme::classicName()); s.replace(QRegularExpression("(<font place=\"\\w+\">)<name>[^<]*</name><size>\\d+</size>(<weight>\\w+</weight>)?"), cl ? "\\1<name>Tahoma</name><size>8</size><weight>bold</weight>" : "\\1<name>Source Sans Pro</name><size>10</size>"); QSaveFile o(f.fileName()); if (o.open(QIODevice::WriteOnly)) { o.write(s.toUtf8()); if (o.commit()) QProcess::startDetached("labwc", {"--reconfigure"}); }
+}
+// ---------------------------------------------------------------- ekrany (wlr-randr)
+struct Mode { int w = 0, h = 0; double hz = 0; bool cur = false, pref = false; QString arg() const { return QString("%1x%2@%3Hz").arg(w).arg(h).arg(hz, 0, 'f', 3); } };
+struct Output { QString name, desc; bool on = false; QList<Mode> modes; Mode cur() const { for (auto &m : modes) if (m.cur) return m; return {}; } };
+static QList<Output> outputs() {
+    QProcess p; p.start("wlr-randr", {"--json"}); p.waitForFinished(3000); QList<Output> r;
+    for (auto v : QJsonDocument::fromJson(p.readAllStandardOutput()).array()) {
+        auto o = v.toObject(); Output x; x.name = o["name"].toString(); x.on = o["enabled"].toBool();
+        x.desc = QStringList{o["make"].toString(), o["model"].toString()}.join(' ').trimmed(); if (x.desc.isEmpty() || x.desc == "Unknown Unknown") x.desc = o["description"].toString();
+        for (auto mv : o["modes"].toArray()) { auto m = mv.toObject(); x.modes << Mode{m["width"].toInt(), m["height"].toInt(), m["refresh"].toDouble(), m["current"].toBool(), m["preferred"].toBool()}; }
+        r << x;
+    }
+    return r;
+}
+static bool setMode(const QString &out, const Mode &m) { return QProcess::execute("wlr-randr", {"--output", out, "--mode", m.arg()}) == 0; }
+// zapisane tryby (rozdzielczość i odświeżanie) przywracane przez powłokę przy starcie sesji
+void applyDisplayModes() {
+    for (auto &o : outputs()) {
+        QString s = cfg().value("display/" + o.name).toString(); if (s.isEmpty() || !o.on || o.cur().arg() == s) continue;
+        for (auto &m : o.modes) if (m.arg() == s) { setMode(o.name, m); break; }
+    }
+}
+// jasne/ciemne programy GTK i Qt (nie dotyczy okien RosWay, które mają własny motyw): zmienne dla programów uruchamianych odtąd
+void applyAppScheme() {
+    bool dark = cfg().value("apps/dark", false).toBool();
+    QString gt = QFile::exists("/usr/share/themes/Yaru/gtk-3.0/gtk.css") ? "Yaru" : "Adwaita";   // Ubuntu: Yaru jak w GNOME
+    qputenv("GTK_THEME", (gt + (dark ? ":dark" : "")).toUtf8());                   // GTK 3 i 4 (też LibreOffice, Firefox)
+    qputenv("ADW_DEBUG_COLOR_SCHEME", dark ? "prefer-dark" : "prefer-light");      // programy libadwaita
+    QStringList vars{"GTK_THEME", "ADW_DEBUG_COLOR_SCHEME"};
+    if (QFile::exists(QLibraryInfo::path(QLibraryInfo::PluginsPath) + "/platformthemes/libqgtk3.so")) { qputenv("QT_QPA_PLATFORMTHEME", "gtk3"); vars << "QT_QPA_PLATFORMTHEME"; }   // Qt za motywem GTK
+    QProcess::startDetached("dbus-update-activation-environment", QStringList{"--systemd"} + vars);
+    // gdy RosWay jest jedynym pulpitem (Debian) także ustawienia GNOME/portalu; w sesji obok GNOME (Ubuntu) ich nie ruszamy
+    if (qEnvironmentVariableIsEmpty("ROSWAY_LABWC_DIR")) {
+        QProcess::startDetached("gsettings", {"set", "org.gnome.desktop.interface", "color-scheme", dark ? "prefer-dark" : "default"});
+        QProcess::startDetached("gsettings", {"set", "org.gnome.desktop.interface", "gtk-theme", dark ? gt + "-dark" : gt});
+    }
+}
+static QString hzText(double hz) { return QString("%1 Hz").arg(qRound(hz)); }
+
+// Efekty (Właściwości ekranu → Wygląd → Efekty…, IDD_EFFAPPEARANCE): animacje. Pozostałe efekty ReactOS nie mają tu odpowiednika.
+// labwc (łatka rosway-animations) i powłoka czytają jeden znacznik, więc zmiana działa od razu.
+static QString noAnimFile() { return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/rosway/no-animations"; }
+bool animationsOn() { return cfg().value("effects/animations", true).toBool(); }
+void applyAnimations() {
+    if (animationsOn()) QFile::remove(noAnimFile()); else if (!QFile::exists(noAnimFile())) { QFile f(noAnimFile()); if (f.open(QIODevice::WriteOnly)) f.write("wyłączone w Właściwościach ekranu\n"); }
+}
+static void effectsDialog(QWidget *p) {
+    Dialog d("desk", "IDD_EFFAPPEARANCE", p);
+    for (auto c : d.findChildren<QCheckBox *>()) c->setEnabled(false);
+    for (auto c : d.findChildren<QComboBox *>()) { c->setEditable(false); c->setEnabled(false); }
+    auto an = d.get<QCheckBox>("IDC_EFFAPPEARANCE_ANIMATION"); auto ty = d.get<QComboBox>("IDC_EFFAPPEARANCE_ANIMATIONTYPE");
+    an->setText("&Animuj okna, ikony pulpitu i przejście po zalogowaniu"); an->setEnabled(true); an->setChecked(animationsOn()); ty->addItem("Jak w Windows 7");
+    // tak działa pulpit RosWay na stałe
+    for (const char *id : {"IDC_EFFAPPEARANCE_SMOOTHING", "IDC_EFFAPPEARANCE_DRAGFULLWINDOWS"}) if (auto c = d.get<QCheckBox>(id)) c->setChecked(true);
+    d.get<QComboBox>("IDC_EFFAPPEARANCE_SMOOTHINGTYPE")->addItem("Standardowa");
+    d.press("IDOK", [&] { cfg().setValue("effects/animations", an->isChecked()); cfg().sync(); applyAnimations(); d.accept(); });
+    d.press("IDCANCEL", [&] { d.reject(); });
+    d.exec();
+}
+
+static void settingsTab(QWidget *s, QDialog &d, std::function<void()> &saveHook) {
+    auto outs = std::make_shared<QList<Output>>(outputs()); auto sel = std::make_shared<int>(0);
+    for (int i = 0; i < outs->size(); i++) if ((*outs)[i].on) { *sel = i; break; }
+    auto mon = s->findChild<QWidget *>("IDC_SETTINGS_MONSEL"); auto pv = new QLabel(s); pv->setGeometry(mon->geometry()); pv->setAlignment(Qt::AlignCenter); mon->hide();
+    if (auto x = s->findChild<QWidget *>("IDC_RESOLUTION_PREVIEW")) x->hide();
+    auto dev = s->findChild<QLabel *>("IDC_SETTINGS_DEVICE"); auto res = s->findChild<QSlider *>("IDC_SETTINGS_RESOLUTION"); auto rt = s->findChild<QLabel *>("IDC_SETTINGS_RESOLUTION_TEXT");
+    auto bpp = s->findChild<QComboBox *>("IDC_SETTINGS_BPP"); auto spec = s->findChild<QLabel *>("IDC_SETTINGS_SPECTRUM");
+    bpp->setEditable(false); bpp->addItem(str("desk", "IDS_COLOR_32BIT")); { QPixmap g(spec->size()); QPainter p(&g); QLinearGradient lg(0, 0, g.width(), 0); for (int i = 0; i <= 6; i++) lg.setColorAt(i / 6.0, QColor::fromHsv(i * 60 % 360, 255, 255)); p.fillRect(g.rect(), lg); spec->setPixmap(g); spec->setFrameStyle(QFrame::Panel | QFrame::Sunken); }
+    if (auto a = s->findChild<QPushButton *>("IDC_SETTINGS_ADVANCED")) a->hide();
+    // częstotliwość odświeżania (w ReactOS pod „Zaawansowane… → Monitor”; tu od razu na karcie)
+    auto hl = new QLabel("Częstotli&wość odświeżania ekranu:", s); auto hz = new QComboBox(s); hl->setBuddy(hz);
+    QRect g = s->findChild<QWidget *>("1818")->geometry(); hl->setGeometry(g.x(), g.bottom() + 10, 170, 16); hz->setGeometry(g.x() + 172, g.bottom() + 7, s->width() - g.x() - 178, 22);
+    auto sizes = [=] { QList<QSize> l; for (auto &m : (*outs)[*sel].modes) if (!l.contains(QSize(m.w, m.h))) l << QSize(m.w, m.h); std::sort(l.begin(), l.end(), [](QSize a, QSize b) { return a.width() * a.height() < b.width() * b.height(); }); return l; };
+    auto draw = [=] {
+        QPixmap px(pv->size()); px.fill(Qt::transparent); QPainter p(&px); int n = outs->size(); QPixmap m = bmp("monitor"); if (!n) { pv->setText("Nie znaleziono ekranu (wlr-randr)."); return; }
+        int w = qMin(px.width() / n - 6, int(px.height() * 1.4)); QPixmap sm = m.scaledToWidth(w, Qt::SmoothTransformation);
+        for (int i = 0; i < n; i++) {
+            QRect r(px.width() / 2 - n * (w + 6) / 2 + i * (w + 6), (px.height() - sm.height()) / 2, sm.width(), sm.height()); p.drawPixmap(r.topLeft(), sm);
+            QFont f = p.font(); f.setPointSize(18); f.setBold(true); p.setFont(f); p.setPen(i == *sel ? QColor("#0a246a") : Qt::gray); p.drawText(r.adjusted(0, 0, 0, -sm.height() / 4), Qt::AlignCenter, QString::number(i + 1));
+            if (i == *sel && n > 1) { p.setPen(QPen(QColor("#0a246a"), 2, Qt::DotLine)); p.drawRect(r.adjusted(1, 1, -1, -1)); }
+        }
+        pv->setPixmap(px);
+    };
+    auto fillHz = [=] {
+        QSize z = sizes().value(res->value()); QSignalBlocker b(hz); hz->clear(); Mode c = (*outs)[*sel].cur(); QList<Mode> l;
+        for (auto &m : (*outs)[*sel].modes) if (QSize(m.w, m.h) == z) l << m; std::sort(l.begin(), l.end(), [](auto &a, auto &b) { return a.hz > b.hz; });
+        for (auto &m : l) { hz->addItem(hzText(m.hz) + (m.pref ? " (zalecana)" : ""), m.arg()); if (QSize(c.w, c.h) == z && qAbs(m.hz - c.hz) < 0.01) hz->setCurrentIndex(hz->count() - 1); }
+        rt->setText(QString(str("desk", "IDS_PIXEL")).replace("%lux%lu", QString("%1 na %2").arg(z.width()).arg(z.height())));
+    };
+    auto pick = [=] {
+        auto &o = (*outs)[*sel]; dev->setText(QString("%1. %2 (%3)").arg(*sel + 1).arg(o.desc.isEmpty() ? o.name : o.desc, o.name));
+        auto l = sizes(); Mode c = o.cur(); QSignalBlocker b(res); res->setRange(0, qMax(0, int(l.size()) - 1)); res->setPageStep(1); res->setValue(qMax(0, int(l.indexOf(QSize(c.w, c.h))))); fillHz(); draw();
+    };
+    QObject::connect(res, &QSlider::valueChanged, s, [=] { fillHz(); });
+    // klik w numer monitora wybiera ekran
+    struct Click : QObject { std::function<void(QPoint)> f; bool eventFilter(QObject *, QEvent *e) override { if (e->type() == QEvent::MouseButtonPress) f(static_cast<QMouseEvent *>(e)->position().toPoint()); return false; } };
+    auto c = new Click; c->setParent(pv); c->f = [=](QPoint pt) { int n = outs->size(); if (n < 2) return; int w = pv->width() / n; *sel = qBound(0, pt.x() / qMax(1, w), n - 1); pick(); }; pv->installEventFilter(c);
+    if (outs->isEmpty()) { res->setEnabled(false); hz->setEnabled(false); dev->setText("Brak informacji o ekranie (wlr-randr)."); draw(); return; }
+    pick();
+    saveHook = [=, &d] {
+        auto &o = (*outs)[*sel]; QString want = hz->currentData().toString(); Mode old = o.cur(); if (want.isEmpty() || want == old.arg()) return;
+        Mode nm; for (auto &m : o.modes) if (m.arg() == want) nm = m;
+        if (!setMode(o.name, nm)) { QMessageBox::warning(&d, "Ustawienia monitora", "Ekran nie przyjął trybu " + want + "."); return; }
+        // jak w ReactOS: potwierdzenie z odliczaniem, inaczej powrót do poprzedniego trybu
+        Dialog q("desk", "IDD_CONFIRMSETTINGS", &d); auto tl = q.get<QLabel>("IDC_TIMEOUTTEXT"); int left = 15; QTimer t;
+        auto tick = [&] { tl->setText(QString(str("desk", "IDS_TIMEOUTTEXT")).replace("%d", QString::number(left))); if (left-- <= 0) q.reject(); };
+        QObject::connect(&t, &QTimer::timeout, &q, tick); tick(); t.start(1000); q.press("IDYES", [&] { q.accept(); }); q.press("IDNO", [&] { q.reject(); });
+        if (q.exec() == QDialog::Accepted) { cfg().setValue("display/" + o.name, want); cfg().sync(); *outs = outputs(); pick(); }
+        else { setMode(o.name, old); *outs = outputs(); pick(); }
+    };
+}
+
+static void display() {
+    QDialog d; d.setWindowTitle("Właściwości: Ekran"); d.setWindowIcon(icon("shell35")); auto v = new QVBoxLayout(&d); v->setContentsMargins(7, 7, 7, 7); auto tabs = new QTabWidget; v->addWidget(tabs); auto pg = [&](const char *i) { auto w = new QWidget; fill(w, "desk", i); w->setFixedSize(dialogSize("desk", i)); return w; }; auto b = pg("IDD_BACKGROUND"), a = pg("IDD_APPEARANCE"), st = pg("IDD_SETTINGS"); tabs->addTab(b, "Pulpit"); tabs->addTab(a, "Wygląd"); tabs->addTab(st, "Ustawienia");
+    std::function<void()> saveDisplay; settingsTab(st, d, saveDisplay);
+    auto list = b->findChild<QTreeWidget *>("IDC_BACKGROUND_LIST"); list->setHeaderHidden(true); auto prev = b->findChild<QLabel *>("IDC_BACKGROUND_PREVIEW"); auto mode = b->findChild<QComboBox *>("IDC_PLACEMENT_COMBO"); auto colb = b->findChild<QPushButton *>("IDC_COLOR_BUTTON"); QStringList mk = {"fill", "fit", "stretch", "center", "tile"}; mode->setEditable(false); mode->addItems({"Wypełnij", "Dopasuj", "Rozciągnij", "Wyśrodkuj", "Sąsiadująco"}); mode->setCurrentIndex(qMax(0, int(mk.indexOf(cfg().value("wallpaperMode", "fill").toString())))); QColor col(cfg().value("background", "#21578d").toString()); QString cur = cfg().value("wallpaper", dataDir() + "/wallpaper/Mizu.png").toString(); b->findChild<QPushButton *>("IDC_DESKTOP_CUSTOM")->hide();
+    auto add = [&](const QString &n, const QString &p) { auto i = new QTreeWidgetItem(list, {n}); i->setData(0, Qt::UserRole, p); i->setIcon(0, icon(p.isEmpty() ? "shell200" : "shell226")); if (p == cur) list->setCurrentItem(i); return i; }; add("(Brak)", ""); for (auto &f : QDir(dataDir() + "/wallpaper").entryInfoList({"*.png", "*.jpg"})) add(f.completeBaseName(), f.filePath()); if (!cur.isEmpty() && !cur.startsWith(dataDir())) add(QFileInfo(cur).completeBaseName(), cur);
+    auto show = [&] { QPixmap m = bmp("monitor"); QRect scr(13, 10, 152, 112); QPalette p = colb->palette(); QPixmap sw(40, 10); sw.fill(col); colb->setIcon(sw); colb->setIconSize({40, 10}); QPainter q(&m); double k = m.width() / 178.0; QImage im(m.size(), QImage::Format_RGB32); im = m.toImage(); int W = m.width(), H = m.height(); QRgb c0 = im.pixel(W / 2, H / 3); int l = W / 2, r = W / 2, t = H / 3, o = H / 3; while (l > 0 && im.pixel(l - 1, H / 3) == c0) l--; while (r < W - 1 && im.pixel(r + 1, H / 3) == c0) r++; while (t > 0 && im.pixel(W / 2, t - 1) == c0) t--; while (o < H - 1 && im.pixel(W / 2, o + 1) == c0) o++; scr = QRect(QPoint(l, t), QPoint(r, o)); Q_UNUSED(k) q.fillRect(scr, col); QPixmap w(cur); if (!w.isNull()) { q.setClipRect(scr); int i = mode->currentIndex(); if (i == 4) { w = w.scaledToWidth(qMax(8, w.width() * scr.width() / 1280)); q.drawTiledPixmap(scr, w); } else { QSize s = i == 3 ? w.size() * scr.width() / 1280 : w.size().scaled(scr.size(), i == 2 ? Qt::IgnoreAspectRatio : i == 1 ? Qt::KeepAspectRatio : Qt::KeepAspectRatioByExpanding); q.drawPixmap(QRect(scr.center() - QPoint(s.width() / 2, s.height() / 2), s), w); } } q.end(); prev->setPixmap(m.scaled(prev->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation)); prev->setAlignment(Qt::AlignCenter); };
+    QObject::connect(list, &QTreeWidget::currentItemChanged, &d, [&](QTreeWidgetItem *i) { if (i) { cur = i->data(0, Qt::UserRole).toString(); show(); } }); QObject::connect(mode, &QComboBox::currentIndexChanged, &d, show); QObject::connect(colb, &QPushButton::clicked, &d, [&] { QColor c = QColorDialog::getColor(col, &d); if (c.isValid()) { col = c; show(); } }); QObject::connect(b->findChild<QPushButton *>("IDC_BROWSE_BUTTON"), &QPushButton::clicked, &d, [&] { QString f = QFileDialog::getOpenFileName(&d, {}, QDir::homePath(), "Obrazy (*.png *.jpg *.jpeg *.bmp *.webp)"); if (!f.isEmpty()) list->setCurrentItem(add(QFileInfo(f).completeBaseName(), f)); }); show();
+    auto vs = a->findChild<QComboBox *>("IDC_APPEARANCE_VISUAL_STYLE"), cs = a->findChild<QComboBox *>("IDC_APPEARANCE_COLORSCHEME"), sz = a->findChild<QComboBox *>("IDC_APPEARANCE_SIZE");
+    if (auto ef = a->findChild<QPushButton *>("IDC_APPEARANCE_EFFECTS")) QObject::connect(ef, &QPushButton::clicked, &d, [&d] { effectsDialog(&d); });
+    // motyw innych programów (GTK, Qt): prawa kolumna pod przyciskami Efekty/Zaawansowane
+    auto apl = new QLabel("&Programy GTK i Qt:", a); auto apc = new QComboBox(a); apl->setBuddy(apc); apc->addItems({"Jasne", "Ciemne"}); apc->setCurrentIndex(cfg().value("apps/dark", false).toBool());
+    { int x0 = vs->geometry().right() + 14, w = a->width() - x0 - 7; QWidget *szl = nullptr; for (auto l : a->findChildren<QLabel *>()) if (l->text().startsWith("Rozmiar czcionki")) szl = l;
+      apl->setGeometry(x0, szl ? szl->y() : sz->y() - 16, w, 15); apc->setGeometry(x0, sz->y(), w, sz->height()); apc->setToolTip("Zmiana obejmie programy uruchomione od teraz (np. Firefox, LibreOffice, GIMP, Telegram)."); } vs->setEditable(false); for (auto &n : Theme::available()) vs->addItem(n == Theme::classicName() ? str("desk", "IDS_CLASSIC_THEME") : n, n); vs->setCurrentIndex(vs->findData(Theme::get().name())); cs->setEditable(false);
+    auto th = [vs] { return vs->currentData().toString(); }; int sch = cfg().value("scheme", 0).toInt(); auto fillCs = [&] { QSignalBlocker q(cs); cs->clear(); bool c = th() == Theme::classicName(); cs->addItems(c ? Theme::schemeNames() : QStringList{"Domyślny"}); if (c) cs->setCurrentIndex(sch); cs->setEnabled(c); }; fillCs(); sz->addItem("Normalny"); for (auto w : {(QWidget *)sz, a->findChild<QWidget *>("IDC_APPEARANCE_ADVANCED")}) if (w) w->setEnabled(false); auto pv = a->findChild<QWidget *>("IDC_APPEARANCE_PREVIEW"); auto pl = new QLabel(a); pl->setGeometry(pv->geometry()); pv->hide();
+    auto tprev = [&] { Theme t; t.load(th(), sch); QPixmap m(pl->size()); m.fill(t.sys("background", {33, 87, 141})); QPainter p(&m); auto win = [&](QRect r, int st, const QString &s) { t.draw(&p, {r.x(), r.y(), r.width(), 24}, "Window.Caption", st); p.fillRect(r.adjusted(0, 24, 0, 0), t.sys("btnface", {240, 240, 240})); t.draw(&p, {r.x(), r.y() + 24, 5, r.height() - 24}, "Window.FrameLeft", st); t.draw(&p, {r.right() - 4, r.y() + 24, 5, r.height() - 24}, "Window.FrameRight", st); t.draw(&p, {r.x(), r.bottom() - 4, r.width(), 5}, "Window.FrameBottom", st); p.setPen(t.sys(st == 1 ? "captiontext" : "inactivecaptiontext", Qt::black)); p.setFont(t.font("sysmetrics", "captionfont")); p.drawText(QRect(r.x() + 10, r.y(), r.width(), 24), Qt::AlignVCenter, s); }; win({20, 14, 250, 110}, 2, "Nieaktywne okno"); win({45, 48, 280, 118}, 1, "Aktywne okno"); t.draw(&p, {230, 128, 80, 24}, "Button.Pushbutton", 5); p.setPen(t.sys("btntext", Qt::black)); p.setFont(QFont("Tahoma", 8)); p.drawText(QRect(230, 128, 80, 24), Qt::AlignCenter, "OK"); t.draw(&p, {62, 84, 13, 13}, "Button.Checkbox", 5); p.drawText(82, 95, "Opcja"); t.draw(&p, {302, 74, 16, 40}, "ScrollBar.ThumbBtnVert", 1); t.draw(&p, {0, m.height() - 22, m.width(), 22}, "TaskBar.BackgroundBottom"); pl->setPixmap(m); }; QObject::connect(vs, &QComboBox::currentIndexChanged, &d, [&] { fillCs(); tprev(); }); QObject::connect(cs, &QComboBox::currentIndexChanged, &d, [&](int i) { if (th() == Theme::classicName() && i >= 0) { sch = i; tprev(); } }); tprev();
+    auto bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply); v->addWidget(bb); auto save = [&] { cfg().setValue("wallpaper", cur); cfg().setValue("wallpaperMode", mk[mode->currentIndex()]); cfg().setValue("background", col.name()); bool cl = th() == Theme::classicName(), ch = th() != cfg().value("theme", "Mizu").toString() || (cl && sch != cfg().value("scheme", 0).toInt()); cfg().setValue("theme", th()); cfg().setValue("scheme", sch); cfg().sync(); if (ch) applyLabwcTheme(cl ? th() + "-" + QString::number(sch) : th()); if (apc->currentIndex() != cfg().value("apps/dark", false).toBool()) { cfg().setValue("apps/dark", apc->currentIndex() == 1); cfg().sync(); applyAppScheme(); } if (saveDisplay) saveDisplay(); }; QObject::connect(bb, &QDialogButtonBox::accepted, &d, [&] { save(); d.accept(); }); QObject::connect(bb, &QDialogButtonBox::rejected, &d, &QDialog::reject); QObject::connect(bb->button(QDialogButtonBox::Apply), &QPushButton::clicked, &d, save); v->setSizeConstraint(QLayout::SetFixedSize); d.exec();
+}
+static void date() { QDialog d; d.setWindowTitle("Właściwości: Data i godzina"); auto v = new QVBoxLayout(&d); auto c = new QCalendarWidget; v->addWidget(c); auto l = new QLabel; QFont f = l->font(); f.setPointSize(16); l->setFont(f); l->setAlignment(Qt::AlignCenter); v->addWidget(l); auto h = new QHBoxLayout; h->addWidget(new QLabel("Strefa czasowa:")); auto z = new QComboBox; for (auto &i : QTimeZone::availableTimeZoneIds()) z->addItem(i); QString now = QTimeZone::systemTimeZoneId(); z->setCurrentText(now); h->addWidget(z, 1); v->addLayout(h); QTimer t; auto u = [l] { l->setText(QTime::currentTime().toString("HH:mm:ss")); }; QObject::connect(&t, &QTimer::timeout, l, u); t.start(500); u(); v->addWidget(new QLabel("Zegar jest synchronizowany automatycznie przez Internet.")); auto bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel); v->addWidget(bb); QObject::connect(bb, &QDialogButtonBox::accepted, &d, &QDialog::accept); QObject::connect(bb, &QDialogButtonBox::rejected, &d, &QDialog::reject); if (d.exec() && z->currentText() != now) { if (QProcess::execute("sudo", {"-n", "timedatectl", "set-timezone", z->currentText()})) QMessageBox::warning(nullptr, "Data i godzina", "Nie udało się zmienić strefy czasowej."); } }
+int controlMain(const QStringList &a) {
+    QString w = a.value(0); if (w == "desk") { display(); return 0; } if (w == "taskbar") { taskbarProperties(); return 0; } if (w == "date") { date(); return 0; } if (w == "powercfg") { powerOptions(); return 0; } if (w == "m365") { webAppsDialog(); return 0; } if (w == "bluetooth") { bluetoothManager(a.value(1) == "scan"); return 0; }
+    QMainWindow m; m.setWindowTitle(str("shell32", "IDS_CONTROLPANEL")); m.resize(520, 320); auto l = new QListWidget; l->setViewMode(QListView::IconMode); l->setIconSize({32, 32}); l->setGridSize({110, 78}); l->setMovement(QListView::Static); l->setResizeMode(QListView::Adjust); l->setWordWrap(true); l->setFrameShape(QFrame::NoFrame); m.setCentralWidget(l);
+    for (auto [n, i, c] : {std::tuple("Ekran", "shell35", "control desk"), std::tuple("Pasek zadań i menu Start", "shell40", "control taskbar"), std::tuple("Data i godzina", "shell276", "control date"), std::tuple("Opcje zasilania", "powercfg_acdc", "control powercfg"), std::tuple("Microsoft 365", "applications-office", "control m365"), std::tuple("Urządzenia Bluetooth", "bluetooth", "control bluetooth"), std::tuple("Połączenia sieciowe", "shell18", "nm-connection-editor"), std::tuple("Menedżer zadań", "taskmgr", "taskmgr"), std::tuple("System", "shell16", "winver"), std::tuple("Wiersz poleceń", "shell3", "cmd")}) { QIcon ic = QFile::exists(dataDir() + "/icons/16/" + i + ".png") ? icon(i) : entryIcon(i); auto it = new QListWidgetItem(ic, n, l); it->setData(Qt::UserRole, QString(c)); } QObject::connect(l, &QListWidget::itemActivated, &m, [](QListWidgetItem *i) { launch(i->data(Qt::UserRole).toString()); }); m.statusBar()->showMessage(QString("Obiektów: %1").arg(l->count())); m.show(); return qApp->exec();
+}

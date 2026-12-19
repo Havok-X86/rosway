@@ -1,0 +1,1778 @@
+{
+ "strings": {
+  "IDS_APP_TITLE": "Menedżer zadań",
+  "IDC_TASKMGR": "Menedżer zadań",
+  "IDS_IDLE_PROCESS": "Proces bezczynności systemu",
+  "ID_FILE_NEW": "Uruchamia nowy program",
+  "ID_OPTIONS_ALWAYSONTOP": "Menedżer zadań wyświetlany jest na wierzchu wszystkich okien",
+  "ID_OPTIONS_MINIMIZEONUSE": "Menedżer zadań jest minimalizowany podczas operacji przełączania zadań",
+  "ID_OPTIONS_HIDEWHENMINIMIZED": "Ukrywaj Menedżera zadań, kiedy jest on zminimalizowany",
+  "ID_VIEW_REFRESH": "Zmusza Menedżera zadań do odświeżenia w tym momencie, niezależnie od ustawień częstotliwości odświeżania",
+  "ID_VIEW_LARGE": "Wyświetla zadania używając dużych ikon",
+  "ID_VIEW_SMALL": "Wyświetla zadania używając małych ikon",
+  "ID_VIEW_DETAILS": "Wyświetla informacje o każdym zadaniu",
+  "ID_VIEW_UPDATESPEED_HIGH": "Aktualizuje okno dwa razy na sekundę",
+  "ID_VIEW_UPDATESPEED_NORMAL": "Aktualizuje okno co dwie sekundy",
+  "ID_VIEW_UPDATESPEED_LOW": "Aktualizuje okno co cztery sekundy",
+  "ID_VIEW_UPDATESPEED_PAUSED": "Nie aktualizuje automatycznie",
+  "ID_WINDOWS_TILEHORIZONTALLY": "Rozmieszcza okna sąsiadująco w poziomie",
+  "ID_WINDOWS_TILEVERTICALLY": "Rozmieszcza okna sąsiadująco w pionie",
+  "ID_WINDOWS_MINIMIZE": "Minimalizuje okno",
+  "ID_WINDOWS_MAXIMIZE": "Maksymalizuje okno",
+  "ID_WINDOWS_CASCADE": "Ustawia okna w kaskadę",
+  "ID_WINDOWS_BRINGTOFRONT": "Wyświetla okna na wierzchu, lecz nie przełącza na nie",
+  "ID_HELP_TOPICS": "Wyświetla tematy pomocy Menedżera zadań",
+  "ID_HELP_ABOUT": "Wyświetla informacje o programie, numerze wersji oraz prawach autorskich",
+  "ID_FILE_EXIT": "Zamyka Menedżera zadań",
+  "ID_OPTIONS_SHOW16BITTASKS": "Pokazuje 16-bitowe aplikacje skojarzone z plikiem ntvdm.exe",
+  "ID_VIEW_SELECTCOLUMNS": "Zaznacza, które kolumny będą widoczne na stronie Procesy",
+  "ID_VIEW_SHOWKERNELTIMES": "Wyświetla czas jądra na wykresie użycia procesora",
+  "ID_VIEW_CPUHISTORY_ONEGRAPHALL": "Jeden wykres pokazuje całkowite użycie procesorów",
+  "ID_VIEW_CPUHISTORY_ONEGRAPHPERCPU": "Każdy procesor ma osobny wykres",
+  "ID_APPLICATION_PAGE_SWITCHTO": "Przenosi zadanie na pierwszy plan i uaktywnia je",
+  "ID_ENDTASK": "Zamyka zadanie",
+  "ID_GOTOPROCESS": "Ustawia aktywnym proces zaznaczonego zadania",
+  "ID_RESTORE": "Przywraca Menedżer zadań ze stanu ukrycia",
+  "ID_PROCESS_PAGE_ENDPROCESS": "Usuwa proces z systemu",
+  "ID_PROCESS_PAGE_ENDPROCESSTREE": "Usuwa dany proces oraz wszystkie procesy potomne z systemu",
+  "ID_PROCESS_PAGE_DEBUG": "Podpina pod ten proces debugger",
+  "ID_PROCESS_PAGE_SETAFFINITY": "Kontroluje, pod którymi procesorami będzie mógł działać proces",
+  "ID_PROCESS_PAGE_SETPRIORITY_REALTIME": "Ustawia procesowi priorytet czasu rzeczywistego",
+  "ID_PROCESS_PAGE_SETPRIORITY_HIGH": "Ustawia procesowi priorytet wysoki",
+  "ID_PROCESS_PAGE_SETPRIORITY_ABOVENORMAL": "Ustawia procesowi priorytet powyżej normalnego",
+  "ID_PROCESS_PAGE_SETPRIORITY_NORMAL": "Ustawia procesowi priorytet normalny",
+  "ID_PROCESS_PAGE_SETPRIORITY_BELOWNORMAL": "Ustawia procesowi priorytet poniżej normalnego",
+  "ID_PROCESS_PAGE_SETPRIORITY_LOW": "Ustawia procesowi priorytet niski",
+  "ID_PROCESS_PAGE_PROPERTIES": "Wyświetla właściwości pliku procesu",
+  "ID_PROCESS_PAGE_OPENFILELOCATION": "Otwiera lokalizację pliku procesu",
+  "IDS_TAB_APPS": "Aplikacje",
+  "IDS_TAB_PROCESSES": "Procesy",
+  "IDS_TAB_PERFORMANCE": "Wydajność",
+  "IDS_TAB_TASK": "Zadanie",
+  "IDS_TAB_STATUS": "Stan",
+  "IDS_TAB_IMAGENAME": "Nazwa obrazu",
+  "IDS_TAB_PID": "PID",
+  "IDS_TAB_USERNAME": "Nazwa użytkownika",
+  "IDS_TAB_SESSIONID": "ID sesji",
+  "IDS_TAB_CPU": "CPU",
+  "IDS_TAB_CPUTIME": "Czas procesora CPU",
+  "IDS_TAB_MEMUSAGE": "Zużycie pamięci",
+  "IDS_TAB_PEAKMEMUSAGE": "Szczytowe zużycie pamięci",
+  "IDS_TAB_MEMDELTA": "Zmiana zużycia pamięci",
+  "IDS_TAB_PAGEFAULT": "Błędy stronic",
+  "IDS_TAB_PFDELTA": "Zmiana błędów stronic",
+  "IDS_TAB_VMSIZE": "Rozmiar pamięci wirtualnej",
+  "IDS_TAB_PAGEDPOOL": "Pula stronicowana",
+  "IDS_TAB_NPPOOL": "Pula niestronicowana",
+  "IDS_TAB_BASEPRI": "Priorytet podstawowy",
+  "IDS_TAB_HANDLES": "Uchwyty",
+  "IDS_TAB_THREADS": "Wątki",
+  "IDS_TAB_USERPBJECTS": "Obiekty USER",
+  "IDS_TAB_GDIOBJECTS": "Obiekty GDI",
+  "IDS_TAB_IOREADS": "Odczyty We/Wy",
+  "IDS_TAB_IOWRITES": "Zapisy We/Wy",
+  "IDS_TAB_IOOTHER": "Inne We/Wy",
+  "IDS_TAB_IOREADBYTES": "Odczyty We/Wy w bajtach",
+  "IDS_TAB_IOWRITESBYTES": "Zapisy We/Wy w bajtach",
+  "IDS_TAB_IOOTHERBYTES": "Inne We/Wy w bajtach",
+  "IDS_TAB_COMMANDLINE": "Linia poleceń",
+  "IDS_MENU_SELECTCOLUMNS": "Wybierz &kolumny...",
+  "IDS_MENU_16BITTASK": "Pokaż 16-&bitowe zadania",
+  "IDS_MENU_WINDOWS": "O&kna",
+  "IDS_MENU_LARGEICONS": "Duże ikony",
+  "IDS_MENU_SMALLICONS": "Małe ikony",
+  "IDS_MENU_DETAILS": "Szczegóły",
+  "IDS_MENU_ONEGRAPHALLCPUS": "Jeden wykres, wszystkie procesory CPU",
+  "IDS_MENU_ONEGRAPHPERCPU": "Dla każdego procesora CPU oddzielny wykres",
+  "IDS_MENU_CPUHISTORY": "&Historia CPU",
+  "IDS_MENU_SHOWKERNELTIMES": "&Pokazuj czas jądra",
+  "IDS_CREATENEWTASK": "Stwórz nowy proces",
+  "IDS_CREATENEWTASK_DESC": "Wpisz nazwę programu, folderu, dokumentu lub zasobu internetowego, a zostanie on otwarty przez Menedżer zadań.",
+  "IDS_MSG_ACCESSPROCESSAFF": "Nie można uzyskać dostępu lub ustawić koligacji procesu",
+  "IDS_MSG_PROCESSONEPRO": "Proces musi posiadać koligację z przynajmniej jednym procesorem.",
+  "IDS_MSG_INVALIDOPTION": "Nieprawidłowa opcja",
+  "IDS_MSG_UNABLEDEBUGPROCESS": "Nie można debugować procesu",
+  "IDS_MSG_WARNINGDEBUG": "UWAGA: Debugowanie procesu może spowodować utratę danych.\nCzy jesteś pewien, że chcesz podpiąć debugger pod ten proces?",
+  "IDS_MSG_TASKMGRWARNING": "Ostrzeżenie Menedżera zadań",
+  "IDS_MSG_WARNINGTERMINATING": "UWAGA: Zakończenie procesu może przynieść niepożądane skutki, w tym również doprowadzić do utraty danych i niestabilności systemu.\nProces nie będzie miał szansy na zapisane danych.\nCzy na pewno chcesz zakończyć?",
+  "IDS_MSG_UNABLETERMINATEPRO": "Nie można zakończyć tego procesu",
+  "IDS_MSG_CLOSESYSTEMPROCESS": "Jest to krytyczny proces systemowy. Menedżer zadań nie zakończy tego procesu.",
+  "IDS_MSG_UNABLECHANGEPRIORITY": "Nie można zmienić priorytetu",
+  "IDS_MSG_WARNINGCHANGEPRIORITY": "UWAGA: Zmiana priorytetu tego procesu może przynieść\nniepożądane skutki, w tym również niestabilność systemu.\nCzy na pewno chcesz zmieni priorytet?",
+  "IDS_MSG_TRAYICONCPUUSAGE": "Użycie procesora: %d%%",
+  "IDS_STATUS_MEMUSAGE": "Pam. zadeklar.: %s / %s (%d%%)",
+  "IDS_STATUS_CPUUSAGE": "CPU: %3d%%",
+  "IDS_STATUS_PROCESSES": "Procesy: %d",
+  "IDS_NOT_RESPONDING": "Nie odpowiada",
+  "IDS_RUNNING": "Uruchomiony"
+ },
+ "menus": {
+  "IDR_TASKMANAGER": [
+   {
+    "text": "&Plik",
+    "items": [
+     {
+      "text": "&Nowe zadanie (Uruchom...)",
+      "id": "ID_FILE_NEW"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Zakończ pracę Menedżera zadań",
+      "id": "ID_FILE_EXIT"
+     }
+    ]
+   },
+   {
+    "text": "&Opcje",
+    "items": [
+     {
+      "text": "Za&wsze na wierzchu",
+      "id": "ID_OPTIONS_ALWAYSONTOP",
+      "checked": true
+     },
+     {
+      "text": "&Minimalizuj podczas użytkowania",
+      "id": "ID_OPTIONS_MINIMIZEONUSE",
+      "checked": true
+     },
+     {
+      "text": "&Ukryj, gdy zminimalizowane",
+      "id": "ID_OPTIONS_HIDEWHENMINIMIZED",
+      "checked": true
+     },
+     {
+      "text": "",
+      "id": "ID_OPTIONS_SHOW16BITTASKS",
+      "checked": true
+     }
+    ]
+   },
+   {
+    "text": "&Widok",
+    "items": [
+     {
+      "text": "&Odśwież teraz",
+      "id": "ID_VIEW_REFRESH"
+     },
+     {
+      "text": "Szy&bkość aktualizacji",
+      "items": [
+       {
+        "text": "&Duża",
+        "id": "ID_VIEW_UPDATESPEED_HIGH"
+       },
+       {
+        "text": "&Normalna",
+        "id": "ID_VIEW_UPDATESPEED_NORMAL",
+        "checked": true
+       },
+       {
+        "text": "&Mała",
+        "id": "ID_VIEW_UPDATESPEED_LOW"
+       },
+       {
+        "text": "&Wstrzymana",
+        "id": "ID_VIEW_UPDATESPEED_PAUSED"
+       }
+      ]
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_LARGE"
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_SMALL"
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_DETAILS",
+      "checked": true
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_SELECTCOLUMNS"
+     },
+     {
+      "text": "",
+      "items": [
+       {
+        "text": "",
+        "id": "ID_VIEW_CPUHISTORY_ONEGRAPHALL"
+       },
+       {
+        "text": "",
+        "id": "ID_VIEW_CPUHISTORY_ONEGRAPHPERCPU",
+        "checked": true
+       }
+      ]
+     },
+     {
+      "text": "",
+      "id": "ID_VIEW_SHOWKERNELTIMES"
+     }
+    ]
+   },
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Sąsiadująco w poziomie",
+      "id": "ID_WINDOWS_TILEHORIZONTALLY"
+     },
+     {
+      "text": "Sąsi&adująco w pionie",
+      "id": "ID_WINDOWS_TILEVERTICALLY"
+     },
+     {
+      "text": "Mi&nimalizuj",
+      "id": "ID_WINDOWS_MINIMIZE"
+     },
+     {
+      "text": "&Maksymalizuj",
+      "id": "ID_WINDOWS_MAXIMIZE"
+     },
+     {
+      "text": "&Kaskadowo",
+      "id": "ID_WINDOWS_CASCADE"
+     },
+     {
+      "text": "&Przesuń na wierzch",
+      "id": "ID_WINDOWS_BRINGTOFRONT"
+     }
+    ]
+   },
+   {
+    "text": "&Zamknij",
+    "items": [
+     {
+      "text": "Przejdź w &stan gotowości",
+      "id": "ID_SHUTDOWN_STANDBY"
+     },
+     {
+      "text": "&Hibernuj",
+      "id": "ID_SHUTDOWN_HIBERNATE"
+     },
+     {
+      "text": "Wyłą&cz",
+      "id": "ID_SHUTDOWN_POWEROFF"
+     },
+     {
+      "text": "&Uruchom ponownie",
+      "id": "ID_SHUTDOWN_REBOOT"
+     },
+     {
+      "text": "&Wyloguj: %s",
+      "id": "ID_SHUTDOWN_LOGOFF"
+     },
+     {
+      "text": "&Przełącz użytkownika\tLogo Win+L",
+      "id": "ID_SHUTDOWN_SWITCHUSER",
+      "grayed": true
+     },
+     {
+      "text": "&Zablokuj komputer\tLogo Win+L",
+      "id": "ID_SHUTDOWN_LOCKCOMPUTER"
+     },
+     {
+      "text": "&Rozłącz",
+      "id": "ID_SHUTDOWN_DISCONNECT",
+      "grayed": true
+     },
+     {
+      "text": "&Wysuń komputer",
+      "id": "ID_SHUTDOWN_EJECT_COMPUTER",
+      "grayed": true
+     }
+    ]
+   },
+   {
+    "text": "Pomo&c",
+    "items": [
+     {
+      "text": "Menedżer zadań - tematy &pomocy",
+      "id": "ID_HELP_TOPICS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Menedżer zadań - &informacje",
+      "id": "ID_HELP_ABOUT"
+     }
+    ]
+   }
+  ],
+  "IDR_WINDOWSMENU": [
+   {
+    "text": "&Sąsiadująco w poziomie",
+    "id": "ID_WINDOWS_TILEHORIZONTALLY"
+   },
+   {
+    "text": "Sąsi&adująco w pionie",
+    "id": "ID_WINDOWS_TILEVERTICALLY"
+   },
+   {
+    "text": "Mi&nimalizuj",
+    "id": "ID_WINDOWS_MINIMIZE"
+   },
+   {
+    "text": "&Maksymalizuj",
+    "id": "ID_WINDOWS_MAXIMIZE"
+   },
+   {
+    "text": "&Kaskadowo",
+    "id": "ID_WINDOWS_CASCADE"
+   },
+   {
+    "text": "&Przesuń na wierzch",
+    "id": "ID_WINDOWS_BRINGTOFRONT"
+   }
+  ],
+  "IDR_APPLICATION_PAGE_CONTEXT1": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Nowe zadanie (Uruchom...)",
+      "id": "ID_FILE_NEW"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "D&uże ikony",
+      "id": "ID_VIEW_LARGE"
+     },
+     {
+      "text": "&Małe ikony",
+      "id": "ID_VIEW_SMALL"
+     },
+     {
+      "text": "&Szczegóły",
+      "id": "ID_VIEW_DETAILS",
+      "checked": true
+     }
+    ]
+   }
+  ],
+  "IDR_APPLICATION_PAGE_CONTEXT2": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "P&rzełącz na",
+      "id": "ID_APPLICATION_PAGE_SWITCHTO"
+     },
+     {
+      "text": "&Przesuń na wierzch",
+      "id": "ID_WINDOWS_BRINGTOFRONT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Sąsiadująco w poziomie",
+      "id": "ID_WINDOWS_TILEHORIZONTALLY"
+     },
+     {
+      "text": "Sąsi&adująco w pionie",
+      "id": "ID_WINDOWS_TILEVERTICALLY"
+     },
+     {
+      "text": "Mi&nimalizuj",
+      "id": "ID_WINDOWS_MINIMIZE"
+     },
+     {
+      "text": "&Maksymalizuj",
+      "id": "ID_WINDOWS_MAXIMIZE"
+     },
+     {
+      "text": "&Kaskadowo",
+      "id": "ID_WINDOWS_CASCADE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Zakończ zadanie",
+      "id": "ID_APPLICATION_PAGE_ENDTASK"
+     },
+     {
+      "text": "Prz&ejdź do procesu",
+      "id": "ID_APPLICATION_PAGE_GOTOPROCESS"
+     }
+    ]
+   }
+  ],
+  "IDR_TRAY_POPUP": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Przywróć",
+      "id": "ID_RESTORE"
+     },
+     {
+      "text": "&Zamknij",
+      "id": "ID_FILE_EXIT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Za&wsze na wierzchu",
+      "id": "ID_OPTIONS_ALWAYSONTOP"
+     }
+    ]
+   }
+  ],
+  "IDR_PROCESS_PAGE_CONTEXT": [
+   {
+    "text": "",
+    "items": [
+     {
+      "text": "&Zakończ proces",
+      "id": "ID_PROCESS_PAGE_ENDPROCESS"
+     },
+     {
+      "text": "Zamknij &drzewo procesów",
+      "id": "ID_PROCESS_PAGE_ENDPROCESSTREE"
+     },
+     {
+      "text": "D&ebuguj",
+      "id": "ID_PROCESS_PAGE_DEBUG"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Ustaw priorytet",
+      "items": [
+       {
+        "text": "&Czasu rzeczywistego",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_REALTIME"
+       },
+       {
+        "text": "&Wysoki",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_HIGH"
+       },
+       {
+        "text": "&Powyżej normalnego",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_ABOVENORMAL"
+       },
+       {
+        "text": "&Normalny",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_NORMAL"
+       },
+       {
+        "text": "P&oniżej normalnego",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_BELOWNORMAL"
+       },
+       {
+        "text": "N&iski",
+        "id": "ID_PROCESS_PAGE_SETPRIORITY_LOW"
+       }
+      ]
+     },
+     {
+      "text": "Ustaw &koligację...",
+      "id": "ID_PROCESS_PAGE_SETAFFINITY"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Wł&aściwości",
+      "id": "ID_PROCESS_PAGE_PROPERTIES"
+     },
+     {
+      "text": "O&twórz lokalizację pliku",
+      "id": "ID_PROCESS_PAGE_OPENFILELOCATION"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_TASKMGR_DIALOG": {
+   "ctl": [
+    {
+     "cls": "tab",
+     "text": "",
+     "id": "IDC_TAB",
+     "rect": [
+      3,
+      3,
+      257,
+      228
+     ]
+    }
+   ],
+   "size": [
+    264,
+    246
+   ],
+   "caption": "Menedżer zadań",
+   "menu": "IDR_TASKMANAGER",
+   "font": 8
+  },
+  "IDD_APPLICATION_PAGE": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_APPLIST",
+     "rect": [
+      5,
+      7,
+      235,
+      177
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Zakończ zadanie",
+     "id": "IDC_ENDTASK",
+     "rect": [
+      39,
+      189,
+      65,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "P&rzełącz na",
+     "id": "IDC_SWITCHTO",
+     "rect": [
+      107,
+      189,
+      65,
+      14
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "&Nowe zadanie...",
+     "id": "IDC_NEWTASK",
+     "rect": [
+      175,
+      189,
+      65,
+      14
+     ]
+    }
+   ],
+   "size": [
+    247,
+    210
+   ],
+   "font": 8
+  },
+  "IDD_PROCESS_PAGE": {
+   "ctl": [
+    {
+     "cls": "listview",
+     "text": "",
+     "id": "IDC_PROCESSLIST",
+     "rect": [
+      5,
+      7,
+      235,
+      177
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Po&każ procesy wszystkich użytkowników",
+     "id": "IDC_SHOWALLPROCESSES",
+     "rect": [
+      5,
+      191,
+      153,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Zakończ proces",
+     "id": "IDC_ENDPROCESS",
+     "rect": [
+      171,
+      189,
+      69,
+      14
+     ]
+    }
+   ],
+   "size": [
+    247,
+    210
+   ],
+   "font": 8
+  },
+  "IDD_PERFORMANCE_PAGE": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Użycie CPU",
+     "id": "IDC_CPU_USAGE_FRAME",
+     "rect": [
+      5,
+      5,
+      60,
+      54
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Użycie MEM",
+     "id": "IDC_MEM_USAGE_FRAME",
+     "rect": [
+      5,
+      63,
+      60,
+      54
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Sumy",
+     "id": "IDC_TOTALS_FRAME",
+     "rect": [
+      5,
+      122,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Pamięć zadeklarowana (KB)",
+     "id": "IDC_COMMIT_CHARGE_FRAME",
+     "rect": [
+      5,
+      166,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Pamięć fizyczna (KB)",
+     "id": "IDC_PHYSICAL_MEMORY_FRAME",
+     "rect": [
+      128,
+      122,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Pamięć jądra (KB)",
+     "id": "IDC_KERNEL_MEMORY_FRAME",
+     "rect": [
+      128,
+      166,
+      114,
+      39
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Dojścia",
+     "id": "IDS_TOTALS_HANDLE_COUNT",
+     "rect": [
+      12,
+      131,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wątki",
+     "id": "IDS_TOTALS_THREAD_COUNT",
+     "rect": [
+      12,
+      140,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Procesy",
+     "id": "IDS_TOTALS_PROCESS_COUNT",
+     "rect": [
+      12,
+      149,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_TOTALS_HANDLE_COUNT",
+     "rect": [
+      69,
+      131,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_TOTALS_THREAD_COUNT",
+     "rect": [
+      69,
+      140,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_TOTALS_PROCESS_COUNT",
+     "rect": [
+      69,
+      149,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Razem",
+     "id": "IDS_COMMIT_CHARGE_TOTAL",
+     "rect": [
+      12,
+      175,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Limit",
+     "id": "IDS_COMMIT_CHARGE_LIMIT",
+     "rect": [
+      12,
+      184,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Szczyt",
+     "id": "IDS_COMMIT_CHARGE_PEAK",
+     "rect": [
+      12,
+      193,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMMIT_CHARGE_TOTAL",
+     "rect": [
+      69,
+      174,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMMIT_CHARGE_LIMIT",
+     "rect": [
+      69,
+      184,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_COMMIT_CHARGE_PEAK",
+     "rect": [
+      69,
+      193,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Razem",
+     "id": "IDS_PHYSICAL_MEMORY_TOTAL",
+     "rect": [
+      134,
+      131,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Dostępne",
+     "id": "IDS_PHYSICAL_MEMORY_AVAILABLE",
+     "rect": [
+      134,
+      140,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Bufor systemu",
+     "id": "IDS_PHYSICAL_MEMORY_SYSTEM_CACHE",
+     "rect": [
+      134,
+      149,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PHYSICAL_MEMORY_TOTAL",
+     "rect": [
+      192,
+      131,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PHYSICAL_MEMORY_AVAILABLE",
+     "rect": [
+      192,
+      140,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_PHYSICAL_MEMORY_SYSTEM_CACHE",
+     "rect": [
+      192,
+      149,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Razem",
+     "id": "IDS_KERNEL_MEMORY_TOTAL",
+     "rect": [
+      134,
+      174,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Stronicowana",
+     "id": "IDS_KERNEL_MEMORY_PAGED",
+     "rect": [
+      134,
+      184,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Niestronicowana",
+     "id": "IDS_KERNEL_MEMORY_NONPAGED",
+     "rect": [
+      134,
+      193,
+      57,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_KERNEL_MEMORY_TOTAL",
+     "rect": [
+      192,
+      174,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_KERNEL_MEMORY_PAGED",
+     "rect": [
+      192,
+      184,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_KERNEL_MEMORY_NONPAGED",
+     "rect": [
+      192,
+      193,
+      45,
+      8
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Historia użycia procesora CPU",
+     "id": "IDC_CPU_USAGE_HISTORY_FRAME",
+     "rect": [
+      74,
+      5,
+      168,
+      54
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Historia uzycia pliku stronicowania MEM",
+     "id": "IDC_MEMORY_USAGE_HISTORY_FRAME",
+     "rect": [
+      74,
+      63,
+      168,
+      54
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Wyświetl użycie procesora",
+     "id": "IDC_CPU_USAGE_GRAPH",
+     "rect": [
+      12,
+      17,
+      47,
+      37
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "Wyświetl zużycie pamięci",
+     "id": "IDC_MEM_USAGE_GRAPH",
+     "rect": [
+      12,
+      75,
+      47,
+      37
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "Historia użycia procesora",
+     "id": "IDC_CPU_USAGE_HISTORY_GRAPH",
+     "rect": [
+      81,
+      17,
+      153,
+      37
+     ],
+     "sunken": true
+    },
+    {
+     "cls": "button",
+     "text": "Historia zużycia pamięci",
+     "id": "IDC_MEM_USAGE_HISTORY_GRAPH",
+     "rect": [
+      81,
+      75,
+      153,
+      37
+     ],
+     "sunken": true
+    }
+   ],
+   "size": [
+    247,
+    210
+   ],
+   "font": 8
+  },
+  "IDD_AFFINITY_DIALOG": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      120,
+      133,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      174,
+      133,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ustawienie koligacji procesora kontroluje, na którym CPU proces będzie mógł działać",
+     "id": "IDC_STATIC",
+     "rect": [
+      5,
+      5,
+      220,
+      16
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "CPU 0",
+     "id": "IDC_CPU0",
+     "rect": [
+      11,
+      28,
+      37,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "CPU 1",
+     "id": "IDC_CPU1",
+     "rect": [
+      11,
+      41,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 2",
+     "id": "IDC_CPU2",
+     "rect": [
+      11,
+      54,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 3",
+     "id": "IDC_CPU3",
+     "rect": [
+      11,
+      67,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 4",
+     "id": "IDC_CPU4",
+     "rect": [
+      11,
+      80,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 5",
+     "id": "IDC_CPU5",
+     "rect": [
+      11,
+      93,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 6",
+     "id": "IDC_CPU6",
+     "rect": [
+      11,
+      106,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 7",
+     "id": "IDC_CPU7",
+     "rect": [
+      11,
+      119,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 8",
+     "id": "IDC_CPU8",
+     "rect": [
+      61,
+      28,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 9",
+     "id": "IDC_CPU9",
+     "rect": [
+      61,
+      41,
+      37,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 10",
+     "id": "IDC_CPU10",
+     "rect": [
+      61,
+      54,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 11",
+     "id": "IDC_CPU11",
+     "rect": [
+      61,
+      67,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 12",
+     "id": "IDC_CPU12",
+     "rect": [
+      61,
+      80,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 13",
+     "id": "IDC_CPU13",
+     "rect": [
+      61,
+      93,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 14",
+     "id": "IDC_CPU14",
+     "rect": [
+      61,
+      106,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 15",
+     "id": "IDC_CPU15",
+     "rect": [
+      61,
+      119,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 16",
+     "id": "IDC_CPU16",
+     "rect": [
+      116,
+      28,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 17",
+     "id": "IDC_CPU17",
+     "rect": [
+      116,
+      41,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 18",
+     "id": "IDC_CPU18",
+     "rect": [
+      116,
+      54,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 19",
+     "id": "IDC_CPU19",
+     "rect": [
+      116,
+      67,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 20",
+     "id": "IDC_CPU20",
+     "rect": [
+      116,
+      80,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 21",
+     "id": "IDC_CPU21",
+     "rect": [
+      116,
+      93,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 22",
+     "id": "IDC_CPU22",
+     "rect": [
+      116,
+      106,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 23",
+     "id": "IDC_CPU23",
+     "rect": [
+      116,
+      119,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 24",
+     "id": "IDC_CPU24",
+     "rect": [
+      175,
+      28,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 25",
+     "id": "IDC_CPU25",
+     "rect": [
+      175,
+      41,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 26",
+     "id": "IDC_CPU26",
+     "rect": [
+      175,
+      54,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 27",
+     "id": "IDC_CPU27",
+     "rect": [
+      175,
+      67,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 28",
+     "id": "IDC_CPU28",
+     "rect": [
+      175,
+      80,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 29",
+     "id": "IDC_CPU29",
+     "rect": [
+      175,
+      93,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 30",
+     "id": "IDC_CPU30",
+     "rect": [
+      175,
+      106,
+      41,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "CPU 31",
+     "id": "IDC_CPU31",
+     "rect": [
+      175,
+      119,
+      41,
+      10
+     ],
+     "disabled": true
+    }
+   ],
+   "size": [
+    231,
+    154
+   ],
+   "caption": "Koligacje procesora",
+   "font": 8
+  },
+  "IDD_COLUMNS_DIALOG": {
+   "ctl": [
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      94,
+      178,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      148,
+      178,
+      50,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wybierz kolumny do wyświetlania na stronie Proces Menedżera zadań",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      181,
+      17
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Nazwa obrazu",
+     "id": "IDC_IMAGENAME",
+     "rect": [
+      7,
+      28,
+      99,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "check",
+     "text": "PI&D (identyfikator procesu)",
+     "id": "IDC_PID",
+     "rect": [
+      7,
+      39,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Użycie procesora CPU",
+     "id": "IDC_CPUUSAGE",
+     "rect": [
+      7,
+      50,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Czas procesora CPU",
+     "id": "IDC_CPUTIME",
+     "rect": [
+      7,
+      61,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Zużycie pa&mięci",
+     "id": "IDC_MEMORYUSAGE",
+     "rect": [
+      7,
+      72,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Zmiana zużycia pamięci",
+     "id": "IDC_MEMORYUSAGEDELTA",
+     "rect": [
+      7,
+      83,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Szczytowe zużycie pamięci",
+     "id": "IDC_PEAKMEMORYUSAGE",
+     "rect": [
+      7,
+      94,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Błędy stronic",
+     "id": "IDC_PAGEFAULTS",
+     "rect": [
+      7,
+      105,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Obie&kty USER",
+     "id": "IDC_USEROBJECTS",
+     "rect": [
+      7,
+      116,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Odczyty We/Wy",
+     "id": "IDC_IOREADS",
+     "rect": [
+      7,
+      127,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Odczyty We/Wy w bajtach",
+     "id": "IDC_IOREADBYTES",
+     "rect": [
+      7,
+      138,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Identyfikator sesji",
+     "id": "IDC_SESSIONID",
+     "rect": [
+      7,
+      149,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Naz&wa użytkownika",
+     "id": "IDC_USERNAME",
+     "rect": [
+      7,
+      160,
+      99,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Zmi&ana błędów stronic",
+     "id": "IDC_PAGEFAULTSDELTA",
+     "rect": [
+      109,
+      28,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Rozmiar pamięci wirtualnej",
+     "id": "IDC_VIRTUALMEMORYSIZE",
+     "rect": [
+      109,
+      39,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Pula stronicowania",
+     "id": "IDC_PAGEDPOOL",
+     "rect": [
+      109,
+      50,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Pula niestr&onicowana",
+     "id": "IDC_NONPAGEDPOOL",
+     "rect": [
+      109,
+      61,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Prior&ytet podstawowy",
+     "id": "IDC_BASEPRIORITY",
+     "rect": [
+      109,
+      72,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Liczba uchwytów",
+     "id": "IDC_HANDLECOUNT",
+     "rect": [
+      109,
+      83,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Liczba w&ątków",
+     "id": "IDC_THREADCOUNT",
+     "rect": [
+      109,
+      94,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Obiekty &GDI",
+     "id": "IDC_GDIOBJECTS",
+     "rect": [
+      109,
+      105,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Zapisy We/Wy",
+     "id": "IDC_IOWRITES",
+     "rect": [
+      109,
+      116,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Zapisy We/Wy w bajtach",
+     "id": "IDC_IOWRITEBYTES",
+     "rect": [
+      109,
+      127,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Inne We/Wy",
+     "id": "IDC_IOOTHER",
+     "rect": [
+      109,
+      138,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Inne We/Wy w bajtach",
+     "id": "IDC_IOOTHERBYTES",
+     "rect": [
+      109,
+      149,
+      98,
+      10
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "Linia poleceń",
+     "id": "IDC_COMMANDLINE",
+     "rect": [
+      109,
+      160,
+      98,
+      10
+     ]
+    }
+   ],
+   "size": [
+    210,
+    199
+   ],
+   "caption": "Wybierz kolumny",
+   "font": 8
+  }
+ }
+}

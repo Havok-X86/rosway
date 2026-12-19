@@ -1,0 +1,4 @@
+Motywy paska zadań z RetroBar (https://github.com/dremin/RetroBar), commit c6e84b0.
+Autorzy: dremin i współtwórcy RetroBar. Licencja: Apache License 2.0 (plik LICENSE-RetroBar).
+Zmiany: słowniki XAML zamienione na theme.json narzędziem tools/retrobar-import.py
+(pędzle, gradienty, obrazki, czcionki); obrazki skopiowane bez zmian.

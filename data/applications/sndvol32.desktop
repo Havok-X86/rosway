@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Regulacja głośności
+Comment=Głośność głośników i programów, wybór urządzenia
+Exec=sndvol32
+Icon=/usr/share/rosway/icons/48/sndvol32.png
+Categories=AudioVideo;Audio;Mixer;
+MimeType=

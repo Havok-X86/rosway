@@ -1,0 +1,66 @@
+[
+ {
+  "name": "Watercolor",
+  "dir": "watercolor"
+ },
+ {
+  "name": "Windows 2000",
+  "dir": "windows-2000"
+ },
+ {
+  "name": "Windows 95-98",
+  "dir": "windows-95-98"
+ },
+ {
+  "name": "Windows Longhorn Aero",
+  "dir": "windows-longhorn-aero"
+ },
+ {
+  "name": "Windows Me",
+  "dir": "windows-me"
+ },
+ {
+  "name": "Windows Vista Aero",
+  "dir": "windows-vista-aero"
+ },
+ {
+  "name": "Windows Vista Basic",
+  "dir": "windows-vista-basic"
+ },
+ {
+  "name": "Windows Vista Classic",
+  "dir": "windows-vista-classic"
+ },
+ {
+  "name": "Windows XP Blue",
+  "dir": "windows-xp-blue"
+ },
+ {
+  "name": "Windows XP Classic",
+  "dir": "windows-xp-classic"
+ },
+ {
+  "name": "Windows XP Embedded Style",
+  "dir": "windows-xp-embedded-style"
+ },
+ {
+  "name": "Windows XP Olive Green",
+  "dir": "windows-xp-olive-green"
+ },
+ {
+  "name": "Windows XP Royale Noir",
+  "dir": "windows-xp-royale-noir"
+ },
+ {
+  "name": "Windows XP Royale",
+  "dir": "windows-xp-royale"
+ },
+ {
+  "name": "Windows XP Silver",
+  "dir": "windows-xp-silver"
+ },
+ {
+  "name": "Windows XP Zune Style",
+  "dir": "windows-xp-zune-style"
+ }
+]

@@ -1,0 +1,1382 @@
+{
+ "strings": {
+  "IDS_LOGGEDOUTSAS": "Witaj!",
+  "IDS_LOCKEDSAS": "Aktualnie komputer jest zablokowany.",
+  "IDS_PRESSCTRLALTDELETE": "Wciśnij Control-Alt-Delete aby się zalogować.",
+  "IDS_ASKFORUSER": "Nazwa użytkownika: ",
+  "IDS_ASKFORPASSWORD": "Hasło: ",
+  "IDS_FORCELOGOFF": "To wyloguje aktualnego użytkownika i straci on wszystkie niezapisane dane. Kontynuować?",
+  "IDS_LOCKMSG": "Tylko %s lub Administrator może odblokować ten komputer.",
+  "IDS_LOGONMSG": "Jesteś zalogowany jako %s.",
+  "IDS_LOGONDATE": "Data zalogowania: %s %s",
+  "IDS_COMPUTERLOCKED": "Komputer zablokowany",
+  "IDS_LOCKEDWRONGPASSWORD": "Hasło jest niewłaściwe. Wpisz hasło ponownie. Wielkość liter w haśle ma znaczenie.",
+  "IDS_LOCKEDWRONGUSER": "Ten komputer jest zablokowany. Tylko %s\\%s lub Administrator może odblokować ten komputer.",
+  "IDS_CHANGEPWDTITLE": "Zmień hasło",
+  "IDS_NONMATCHINGPASSWORDS": "Wpisane hasła nie są zgodne. Wpisz takie same hasła w obu polach.",
+  "IDS_PASSWORDCHANGED": "Twoje hasło zostało zmienione.",
+  "IDS_LOGONTITLE": "Logowanie - wiadomość",
+  "IDS_LOGONWRONGUSERORPWD": "Logowanie w systemie nie jest możliwe. Upewnij się, że nazwa użytkownika i domena jest poprawna, a następnie wpisz ponownie hasło. Wielkość liter w haśle ma znaczenie.",
+  "IDS_LOGONUSERDISABLED": "Twoje konto zostało wyłączone. Skontaktuj się z administratorem systemu.",
+  "IDS_PASSWORDMUSTCHANGE": "Jesteś zobowiązany do zmiany hasła przy pierwszym logowaniu.",
+  "IDS_PASSWORDEXPIRED": "Twoje hasło wygasło i musi zostać zmienione.",
+  "IDS_ACCOUNTEXPIRED": "Twoje konto wygasło. Skontaktuj się z administratorem systemu.",
+  "IDS_ACCOUNTLOCKED": "Nie możesz się zalogować, ponieważ Twoje konto zostało zablokowane. Skontaktuj się z administratorem.",
+  "IDS_INVALIDLOGONHOURS": "Twoje konto ma ograniczenia czasowe, które uniemożliwiają zalogowanie się w tej chwili. Spróbuj ponownie później.",
+  "IDS_INVALIDWORKSTATION": "Twoje konto zostało skonfigurowane w sposób nie zezwalający na używanie tego komputera. Spróbuj na innym komputerze.",
+  "IDS_ACCOUNTRESTRICTION": "Nie możesz się zalogować z powodu ograniczeń konta.",
+  "IDS_EMERGENCYLOGOFFTITLE": "Log Off ReactOS",
+  "IDS_EMERGENCYLOGOFF": "Click OK to immediately log off. Any unsaved data will be lost. Use this only as a last resort.",
+  "IDS_EMERGENCYRESTARTTITLE": "Emergency restart",
+  "IDS_EMERGENCYRESTART": "Click OK to immediately restart. Any unsaved data will be lost. Use this only as a last resort.",
+  "IDS_SHUTDOWN_LOGOFF": "Wyloguj \"%s\"",
+  "IDS_SHUTDOWN_SHUTDOWN": "Wyłącz",
+  "IDS_SHUTDOWN_RESTART": "Uruchom ponownie",
+  "IDS_SHUTDOWN_SLEEP": "Uśpij",
+  "IDS_SHUTDOWN_HIBERNATE": "Hibernacja",
+  "IDS_SHUTDOWN_LOGOFF_DESC": "Kończy obecną sesję i pozwala na zalogowanie się innym użytkownikom do systemu.",
+  "IDS_SHUTDOWN_SHUTDOWN_DESC": "Kończy obecną sesję i wyłącza sytem, pozwalając na bezpieczne wyłączenie zasilania.",
+  "IDS_SHUTDOWN_RESTART_DESC": "Kończy obecną sesję i resetuje komputer.",
+  "IDS_SHUTDOWN_SLEEP_DESC": "Przełącza system w tryb uśpienia.",
+  "IDS_SHUTDOWN_HIBERNATE_DESC": "Zapisuje obecną sesję i wyłącza komputer."
+ },
+ "menus": {},
+ "dialogs": {
+  "IDD_STATUS": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_BAR",
+     "rect": [
+      0,
+      44,
+      275,
+      4
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_STATUS_MESSAGE",
+     "rect": [
+      7,
+      59,
+      261,
+      12
+     ]
+    }
+   ],
+   "size": [
+    275,
+    78
+   ],
+   "caption": "Czekaj...",
+   "font": 8
+  },
+  "IDD_WELCOME": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "IDI_BAR",
+     "id": "IDC_BAR",
+     "rect": [
+      0,
+      44,
+      275,
+      4
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_KEYBOARD",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      53,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wciśnij kombinację klawiszy Ctrl-Alt-Del, aby rozpocząć.",
+     "id": "IDC_STATIC",
+     "rect": [
+      38,
+      59,
+      230,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    78
+   ],
+   "caption": "System ReactOS - Zapraszamy!",
+   "font": 8
+  },
+  "IDD_LOGON": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "IDI_BAR",
+     "id": "IDC_BAR",
+     "rect": [
+      0,
+      44,
+      275,
+      4
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nazwa użytkownika:",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      60,
+      66,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_LOGON_USERNAME",
+     "rect": [
+      80,
+      57,
+      162,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Hasło:",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      78,
+      43,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_LOGON_PASSWORD",
+     "rect": [
+      80,
+      76,
+      162,
+      14
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zaloguj do:",
+     "id": "IDC_STATIC",
+     "rect": [
+      6,
+      96,
+      43,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_LOGON_DOMAIN",
+     "rect": [
+      80,
+      95,
+      162,
+      14
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      80,
+      122,
+      38,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      121,
+      122,
+      38,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zam&knij system...",
+     "id": "IDC_LOGON_SHUTDOWN",
+     "rect": [
+      162,
+      122,
+      65,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    147
+   ],
+   "caption": "Logowanie do systemu ReactOS",
+   "font": 8
+  },
+  "IDD_SECURITY": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Informacje o logowaniu",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      50,
+      261,
+      52
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "<Message>",
+     "id": "IDC_SECURITY_MESSAGE",
+     "rect": [
+      15,
+      62,
+      245,
+      18
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "<Logon date>",
+     "id": "IDC_SECURITY_LOGONDATE",
+     "rect": [
+      15,
+      83,
+      245,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Co chcesz teraz zrobić?",
+     "id": "IDC_STATIC",
+     "rect": [
+      10,
+      108,
+      255,
+      8
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "button",
+     "text": "&Zablokuj komputer",
+     "id": "IDC_SECURITY_LOCK",
+     "rect": [
+      7,
+      124,
+      84,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Wyloguj...",
+     "id": "IDC_SECURITY_LOGOFF",
+     "rect": [
+      95,
+      124,
+      84,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zam&knij system...",
+     "id": "IDC_SECURITY_SHUTDOWN",
+     "rect": [
+      183,
+      124,
+      84,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Zmień &hasło...",
+     "id": "IDC_SECURITY_CHANGEPWD",
+     "rect": [
+      7,
+      143,
+      84,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Menedżer zadań",
+     "id": "IDC_SECURITY_TASKMGR",
+     "rect": [
+      95,
+      143,
+      84,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      183,
+      143,
+      84,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    164
+   ],
+   "caption": "Bezpieczeństwo systemu ReactOS",
+   "font": 8
+  },
+  "IDD_LOCKED": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_LOCKICON",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      59,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten komputer jest używany i został zablokowany.",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      61,
+      230,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "<Message>",
+     "id": "IDC_LOCKED_MESSAGE",
+     "rect": [
+      37,
+      75,
+      230,
+      26
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Naciśnij klawisze Ctrl-Alt-Del aby odblokować ten komputer.",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      106,
+      230,
+      8
+     ]
+    }
+   ],
+   "size": [
+    275,
+    121
+   ],
+   "caption": "Komputer zablokowany",
+   "font": 8
+  },
+  "IDD_UNLOCK": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_LOCKICON",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      59,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Ten komputer jest używany i został zablokowany.",
+     "id": "IDC_STATIC",
+     "rect": [
+      48,
+      61,
+      219,
+      8
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "<Message>",
+     "id": "IDC_UNLOCK_MESSAGE",
+     "rect": [
+      48,
+      75,
+      219,
+      26
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nazwa użytkownika:",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      104,
+      51,
+      16
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_UNLOCK_USERNAME",
+     "rect": [
+      100,
+      107,
+      126,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Hasło:",
+     "id": "IDC_STATIC",
+     "rect": [
+      37,
+      125,
+      41,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_UNLOCK_PASSWORD",
+     "rect": [
+      100,
+      123,
+      126,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      109,
+      154,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      163,
+      154,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    179
+   ],
+   "caption": "Odblokowywanie komputera",
+   "font": 8
+  },
+  "IDD_CHANGEPWD": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nazwa użytkownika:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      61,
+      78,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_CHANGEPWD_USERNAME",
+     "rect": [
+      90,
+      59,
+      127,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zaloguj się do:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      78,
+      78,
+      8
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_CHANGEPWD_DOMAIN",
+     "rect": [
+      90,
+      75,
+      127,
+      144
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "Stare hasło:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      95,
+      78,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_CHANGEPWD_OLDPWD",
+     "rect": [
+      90,
+      92,
+      127,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Nowe hasło:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      111,
+      78,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_CHANGEPWD_NEWPWD1",
+     "rect": [
+      90,
+      109,
+      127,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Potwierdź hasło:",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      127,
+      78,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_CHANGEPWD_NEWPWD2",
+     "rect": [
+      90,
+      125,
+      127,
+      12
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      164,
+      145,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      218,
+      145,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    166
+   ],
+   "caption": "Zmienianie hasła",
+   "font": 8
+  },
+  "IDD_LOGOFF": {
+   "ctl": [
+    {
+     "cls": "icon",
+     "text": "IDI_LOGOFF",
+     "id": "IDC_STATIC",
+     "rect": [
+      7,
+      7,
+      20,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Czy na pewno chcesz się wylogować?",
+     "id": "IDC_STATIC",
+     "rect": [
+      35,
+      16,
+      146,
+      8
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Tak",
+     "id": "IDOK",
+     "rect": [
+      41,
+      39,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "&Nie",
+     "id": "IDCANCEL",
+     "rect": [
+      95,
+      39,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    188,
+    60
+   ],
+   "caption": "Wylogowywanie z systemu ReactOS",
+   "font": 8
+  },
+  "IDD_SHUTDOWN": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "IDI_BAR",
+     "id": "IDC_BAR",
+     "rect": [
+      0,
+      44,
+      275,
+      4
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHUTDOWN",
+     "id": "IDC_STATIC",
+     "rect": [
+      13,
+      54,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Co chcesz, aby zrobił komputer?",
+     "id": "IDC_STATIC",
+     "rect": [
+      44,
+      54,
+      167,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SHUTDOWN_ACTION",
+     "rect": [
+      44,
+      67,
+      165,
+      210
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SHUTDOWN_DESCRIPTION",
+     "rect": [
+      44,
+      90,
+      200,
+      32
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      108,
+      127,
+      50,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      162,
+      127,
+      50,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    146
+   ],
+   "caption": "Zamykanie systemu ReactOS",
+   "font": 8
+  },
+  "IDD_SHUTDOWN_REASON": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO",
+     "id": "IDC_ROSLOGO",
+     "rect": [
+      0,
+      0,
+      275,
+      54
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_SHUTDOWN",
+     "id": "IDC_STATIC",
+     "rect": [
+      9,
+      57,
+      21,
+      20
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Co chcesz, aby zrobił komputer?",
+     "id": "IDC_STATIC",
+     "rect": [
+      39,
+      57,
+      167,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_SHUTDOWN_ACTION",
+     "rect": [
+      39,
+      70,
+      190,
+      210
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_SHUTDOWN_DESCRIPTION",
+     "rect": [
+      39,
+      93,
+      190,
+      27
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Śledzenie zdarzeń zamknięcia systemu",
+     "id": "IDC_STATIC",
+     "rect": [
+      9,
+      122,
+      257,
+      146
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Wybierz opcję, która najlepiej opisuje, dlaczego chcesz zakończyć pracę tego komputera.",
+     "id": "IDC_STATIC",
+     "rect": [
+      39,
+      134,
+      190,
+      17
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Opcja:",
+     "id": "IDC_STATIC",
+     "rect": [
+      39,
+      154,
+      80,
+      8
+     ]
+    },
+    {
+     "cls": "check",
+     "text": "&Planowane",
+     "id": "IDC_REASON_PLANNED",
+     "rect": [
+      182,
+      154,
+      47,
+      10
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDC_REASON_LIST",
+     "rect": [
+      39,
+      165,
+      190,
+      210
+     ],
+     "fixed": true
+    },
+    {
+     "cls": "static",
+     "text": "",
+     "id": "IDC_REASON_DESCRIPTION",
+     "rect": [
+      39,
+      184,
+      190,
+      27
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Komentarz:",
+     "id": "IDC_STATIC",
+     "rect": [
+      39,
+      214,
+      80,
+      8
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDC_REASON_COMMENT",
+     "rect": [
+      39,
+      224,
+      190,
+      35
+     ],
+     "multi": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      150,
+      276,
+      55,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      211,
+      276,
+      55,
+      14
+     ]
+    }
+   ],
+   "size": [
+    275,
+    297
+   ],
+   "caption": "Zamknij ReactOS",
+   "font": 8
+  },
+  "IDD_LEGALNOTICE": {
+   "ctl": [
+    {
+     "cls": "edit",
+     "id": "IDC_LEGALNOTICE_TEXT",
+     "rect": [
+      7,
+      7,
+      266,
+      165
+     ],
+     "multi": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      115,
+      179,
+      50,
+      14
+     ],
+     "def": true
+    }
+   ],
+   "size": [
+    280,
+    200
+   ],
+   "caption": "",
+   "font": 8
+  },
+  "IDD_SHUTDOWN_FANCY": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_DLG_BG",
+     "id": "IDC_DLG_BG",
+     "rect": [
+      0,
+      0,
+      208,
+      122
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO_FLAG",
+     "id": "IDC_ROSLOGO_WHITE",
+     "rect": [
+      176,
+      1,
+      32,
+      26
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Hibernacja",
+     "id": "IDC_BUTTON_HIBERNATE",
+     "rect": [
+      30093,
+      30049,
+      22,
+      20
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "&Uśpij",
+     "id": "IDC_BUTTON_SLEEP",
+     "rect": [
+      36,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Wyłącz",
+     "id": "IDC_BUTTON_SHUTDOWN",
+     "rect": [
+      93,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Uruchom &ponownie",
+     "id": "IDC_BUTTON_REBOOT",
+     "rect": [
+      150,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      162,
+      103,
+      40,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zamknij ReactOS",
+     "id": "IDC_TURN_OFF_STATIC",
+     "rect": [
+      4,
+      7,
+      130,
+      19
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Uśpij",
+     "id": "IDC_SLEEP_STATIC",
+     "rect": [
+      22,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Wyłącz",
+     "id": "IDC_SHUTDOWN_STATIC",
+     "rect": [
+      79,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Uruchom ponownie",
+     "id": "IDC_RESTART_STATIC",
+     "rect": [
+      130,
+      70,
+      61,
+      11
+     ],
+     "align": "c"
+    }
+   ],
+   "size": [
+    208,
+    122
+   ],
+   "font": 8
+  },
+  "IDD_SHUTDOWN_FANCY_LONG": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "IDI_DLG_BG",
+     "id": "IDC_DLG_BG",
+     "rect": [
+      0,
+      0,
+      264,
+      122
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "IDI_ROSLOGO_FLAG",
+     "id": "IDC_ROSLOGO_WHITE",
+     "rect": [
+      232,
+      1,
+      32,
+      26
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Hibernacja",
+     "id": "IDC_BUTTON_HIBERNATE",
+     "rect": [
+      36,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Uśpij",
+     "id": "IDC_BUTTON_SLEEP",
+     "rect": [
+      93,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Wyłącz",
+     "id": "IDC_BUTTON_SHUTDOWN",
+     "rect": [
+      150,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Uruchom &ponownie",
+     "id": "IDC_BUTTON_REBOOT",
+     "rect": [
+      207,
+      46,
+      22,
+      20
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      218,
+      103,
+      40,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Zamknij ReactOS",
+     "id": "IDC_TURN_OFF_STATIC",
+     "rect": [
+      4,
+      7,
+      130,
+      19
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Hibernacja",
+     "id": "IDC_HIBERNATE_STATIC",
+     "rect": [
+      22,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Uśpij",
+     "id": "IDC_SLEEP_STATIC",
+     "rect": [
+      79,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Wyłącz",
+     "id": "IDC_SHUTDOWN_STATIC",
+     "rect": [
+      136,
+      70,
+      51,
+      11
+     ],
+     "align": "c"
+    },
+    {
+     "cls": "static",
+     "text": "Uruchom ponownie",
+     "id": "IDC_RESTART_STATIC",
+     "rect": [
+      187,
+      70,
+      61,
+      11
+     ],
+     "align": "c"
+    }
+   ],
+   "size": [
+    264,
+    122
+   ],
+   "font": 8
+  }
+ }
+}

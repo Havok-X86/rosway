@@ -1,0 +1,23 @@
+#!/bin/sh
+# Sesja RosWay jako dodatkowe środowisko (wybierane na ekranie logowania GDM).
+# Programy RosWay są w /opt/rosway i tylko tutaj trafiają do PATH; ustawienia GNOME zostają nietknięte.
+# wersja rozwojowa (serwer MCP, narzędzie zbuduj): jeśli jest, wygrywa z zainstalowaną; usunięcie katalogu przywraca instalację
+export PATH="$HOME/.local/share/rosway/dev/bin:/opt/rosway/bin:$PATH"
+# gnome-keyring: agent SSH i Secret Service (bazę „login” odblokowuje PAM przy logowaniu)
+[ -z "$SSH_AUTH_SOCK" ] && for s in "$XDG_RUNTIME_DIR/gcr/ssh" "$XDG_RUNTIME_DIR/keyring/ssh"; do [ -S "$s" ] && export SSH_AUTH_SOCK="$s" && break; done
+export XDG_DATA_DIRS="/opt/rosway/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export XDG_CURRENT_DESKTOP=RosWay:labwc:wlroots XDG_SESSION_DESKTOP=rosway XDG_SESSION_TYPE=wayland
+export ROSWAY_LABWC_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/rosway/labwc"
+mkdir -p "$ROSWAY_LABWC_DIR"
+# rc.xml zostaje po pierwszym uruchomieniu (motyw okien zmieniany z Panelu sterowania); reszta zawsze świeża
+[ -f "$ROSWAY_LABWC_DIR/rc.xml" ] || cp /opt/rosway/share/labwc/rc.xml "$ROSWAY_LABWC_DIR/"
+for f in menu.xml environment autostart; do cp /opt/rosway/share/labwc/$f "$ROSWAY_LABWC_DIR/"; done
+LANG=pl_PL.UTF-8 xdg-user-dirs-update 2>/dev/null
+# portale mogły zostać po poprzedniej sesji (np. GNOME) z jej ustawieniami: uruchomią się na nowo z ustawieniami RosWay
+P="xdg-desktop-portal.service xdg-desktop-portal-gtk.service xdg-desktop-portal-wlr.service xdg-desktop-portal-gnome.service"
+systemctl --user stop $P 2>/dev/null
+labwc -C "$ROSWAY_LABWC_DIR" > "${XDG_RUNTIME_DIR:-/tmp}/rosway-labwc.log" 2>&1
+# po wylogowaniu: menedżer usług użytkownika działa dalej, więc nic z RosWay nie może przejść do następnej sesji (GNOME)
+systemctl --user unset-environment GTK_THEME ADW_DEBUG_COLOR_SCHEME QT_QPA_PLATFORMTHEME XCURSOR_THEME WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP 2>/dev/null
+systemctl --user stop $P 2>/dev/null
+exit 0

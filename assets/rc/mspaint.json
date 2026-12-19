@@ -1,0 +1,1009 @@
+{
+ "strings": {
+  "IDS_PROGRAMNAME": "Paint",
+  "IDS_WINDOWTITLE": "%s - Paint",
+  "IDS_INFOTITLE": "Paint dla ReactOS",
+  "IDS_INFOTEXT": "Dostępny na licencji GNU Lesser General Public License (LGPL, www.gnu.org)",
+  "IDS_SAVEPROMPTTEXT": "Czy chcesz zapisać zmiany do pliku %s?",
+  "IDS_DEFAULTFILENAME": "bez tytułu",
+  "IDS_MINIATURETITLE": "Miniatura",
+  "IDS_TOOLTIP1": "Zaznaczenie dowolne",
+  "IDS_TOOLTIP2": "Zaznaczenie",
+  "IDS_TOOLTIP3": "Gumka",
+  "IDS_TOOLTIP4": "Wypełnij kolorem",
+  "IDS_TOOLTIP5": "Wybierz kolor",
+  "IDS_TOOLTIP6": "Przybliżenie",
+  "IDS_TOOLTIP7": "Ołówek",
+  "IDS_TOOLTIP8": "Pędzel",
+  "IDS_TOOLTIP9": "Aerograf",
+  "IDS_TOOLTIP10": "Tekst",
+  "IDS_TOOLTIP11": "Linia",
+  "IDS_TOOLTIP12": "Krzywa Beziera",
+  "IDS_TOOLTIP13": "Prostokąt",
+  "IDS_TOOLTIP14": "Wielokąt",
+  "IDS_TOOLTIP15": "Elipsa",
+  "IDS_TOOLTIP16": "Zaokrąglony prostokąt",
+  "IDS_ALLFILES": "Wszystkie pliki",
+  "IDS_ALLPICTUREFILES": "Wszystkie pliki obrazów",
+  "IDS_FILESIZE": "%d bajtów",
+  "IDS_INTNUMBERS": "Wprowadź liczbę całkowitą.",
+  "IDS_PERCENTAGE": "Wprowadź liczbę całkowitą z zakresu od 1 do 500.",
+  "IDS_ANGLE": "Wprowadź liczbę całkowitą z zakresu od -89 do 89.",
+  "IDS_LOADERRORTEXT": "Plik %s nie może być załadowany.",
+  "IDS_ENLARGEPROMPTTEXT": "Obraz w schowku jest większy niż bitmapa.\nCzy chcesz powiększyć bitmapę?",
+  "IDS_BOLD": "Pogrubienie",
+  "IDS_ITALIC": "Kursywa",
+  "IDS_UNDERLINE": "Podkreślenie",
+  "IDS_VERTICAL": "Pionowe",
+  "IDS_PRINTRES": "%d x %d piksel/cm",
+  "IDS_CANTPASTE": "Nie można wkleić ze schowka. Format danych jest nieprawidłowy lub nieobsługiwany.",
+  "IDS_SAVEERROR": "Nie można zapisać bitmapy do pliku:\n\n%s",
+  "IDS_CANTSENDMAIL": "Nie można wysłać wiadomości e-mail.",
+  "IDS_LOSECOLOR": "Informacje o kolorach zostaną utracone podczas tej operacji. Czy na pewno chcesz kontynuować?"
+ },
+ "menus": {
+  "ID_MENU": [
+   {
+    "text": "&Plik",
+    "items": [
+     {
+      "text": "&Nowy\tCtrl+N",
+      "id": "IDM_FILENEW"
+     },
+     {
+      "text": "&Otwórz...\tCtrl+O",
+      "id": "IDM_FILEOPEN"
+     },
+     {
+      "text": "&Zapisz\tCtrl+S",
+      "id": "IDM_FILESAVE"
+     },
+     {
+      "text": "Z&apisz jako...",
+      "id": "IDM_FILESAVEAS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Ze skanera lub aparatu fotograficznego...",
+      "id": "IDM_FILEFROMSCANNERORCAMERA"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Podgląd wydruku",
+      "id": "IDM_FILEPAGEVIEW"
+     },
+     {
+      "text": "&Ustawienia strony...",
+      "id": "IDM_FILEPAGESETUP"
+     },
+     {
+      "text": "&Drukuj...\tCtrl+P",
+      "id": "IDM_FILEPRINT"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Wyślij...",
+      "id": "IDM_FILESEND"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Ustaw jako &tło (sąsiadująco)",
+      "id": "IDM_FILEASWALLPAPERPLANE"
+     },
+     {
+      "text": "U&staw jako tło (wyśrodkowane)",
+      "id": "IDM_FILEASWALLPAPERCENTERED"
+     },
+     {
+      "text": "Ustaw jako tło (rozciągnięte)",
+      "id": "IDM_FILEASWALLPAPERSTRETCHED"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Ostatnio używany plik",
+      "id": "IDM_FILEMOSTRECENTLYUSEDFILE",
+      "grayed": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Za&kończ\tAlt+F4",
+      "id": "IDM_FILEEXIT"
+     }
+    ]
+   },
+   {
+    "text": "&Edycja",
+    "items": [
+     {
+      "text": "&Cofnij\tCtrl+Z",
+      "id": "IDM_EDITUNDO"
+     },
+     {
+      "text": "&Powtórz\tCtrl+Y",
+      "id": "IDM_EDITREDO"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Wytnij\tCtrl+X",
+      "id": "IDM_EDITCUT"
+     },
+     {
+      "text": "&Kopiuj\tCtrl+C",
+      "id": "IDM_EDITCOPY"
+     },
+     {
+      "text": "Wkl&ej\tCtrl+V",
+      "id": "IDM_EDITPASTE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Crop &selection",
+      "id": "IDM_CROPSELECTION"
+     },
+     {
+      "text": "Wyczyść z&aznaczenie\tDel",
+      "id": "IDM_EDITDELETESELECTION"
+     },
+     {
+      "text": "Odwróć zaznaczenie",
+      "id": "IDM_EDITINVERTSELECTION"
+     },
+     {
+      "text": "&Zaznacz wszystko\tCtrl+A",
+      "id": "IDM_EDITSELECTALL"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Kopiuj &do...",
+      "id": "IDM_EDITCOPYTO"
+     },
+     {
+      "text": "Wk&lej z...",
+      "id": "IDM_EDITPASTEFROM"
+     }
+    ]
+   },
+   {
+    "text": "&Widok",
+    "items": [
+     {
+      "text": "&Przybornik\tCtrl+T",
+      "id": "IDM_VIEWTOOLBOX",
+      "checked": true
+     },
+     {
+      "text": "Pole &koloru\tCtrl+L",
+      "id": "IDM_VIEWCOLORPALETTE",
+      "checked": true
+     },
+     {
+      "text": "Pasek &stanu",
+      "id": "IDM_VIEWSTATUSBAR",
+      "checked": true
+     },
+     {
+      "text": "Pasek &narzędzi tekstowych",
+      "id": "IDM_FORMATICONBAR",
+      "checked": true,
+      "grayed": true
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Powięks&zenie",
+      "items": [
+       {
+        "text": "Zdefiniowane przez użytkownika",
+        "items": [
+         {
+          "text": "12,5%",
+          "id": "IDM_VIEWZOOM125"
+         },
+         {
+          "text": "25%",
+          "id": "IDM_VIEWZOOM25"
+         },
+         {
+          "text": "50%",
+          "id": "IDM_VIEWZOOM50"
+         },
+         {
+          "text": "100%",
+          "id": "IDM_VIEWZOOM100"
+         },
+         {
+          "text": "200%",
+          "id": "IDM_VIEWZOOM200"
+         },
+         {
+          "text": "400%",
+          "id": "IDM_VIEWZOOM400"
+         },
+         {
+          "text": "800%",
+          "id": "IDM_VIEWZOOM800"
+         }
+        ]
+       },
+       {
+        "sep": true
+       },
+       {
+        "text": "&Pokaż siatkę\tCtrl+G",
+        "id": "IDM_VIEWSHOWGRID"
+       },
+       {
+        "text": "Pokaż &miniaturę",
+        "id": "IDM_VIEWSHOWMINIATURE"
+       }
+      ]
+     },
+     {
+      "text": "Pokaż &mapę bitową\tCtrl+F",
+      "id": "IDM_VIEWFULLSCREEN"
+     }
+    ]
+   },
+   {
+    "text": "&Obraz",
+    "items": [
+     {
+      "text": "&Przerzuć/Obróć...\tCtrl+R",
+      "id": "IDM_IMAGEROTATEMIRROR"
+     },
+     {
+      "text": "Roz&ciągnij/Pochyl...\tCtrl+W",
+      "id": "IDM_IMAGESTRETCHSKEW"
+     },
+     {
+      "text": "Kadrowanie",
+      "id": "IDM_IMAGECROP"
+     },
+     {
+      "text": "&Odwróć kolory\tCtrl+I",
+      "id": "IDM_IMAGEINVERTCOLORS"
+     },
+     {
+      "text": "&Atrybuty...\tCtrl+E",
+      "id": "IDM_IMAGEATTRIBUTES"
+     },
+     {
+      "text": "&Wyczyść obraz\tCtrl+Shft+N",
+      "id": "IDM_IMAGEDELETEIMAGE"
+     },
+     {
+      "text": "&Rysuj nieprzezroczyste",
+      "id": "IDM_IMAGEDRAWOPAQUE"
+     }
+    ]
+   },
+   {
+    "text": "&Kolory",
+    "items": [
+     {
+      "text": "Edytuj kolory...",
+      "id": "IDM_COLORSEDITPALETTE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Nowoczesna paleta",
+      "id": "IDM_COLORSMODERNPALETTE"
+     },
+     {
+      "text": "Stara paleta",
+      "id": "IDM_COLORSOLDPALETTE"
+     }
+    ]
+   },
+   {
+    "text": "Pomo&c",
+    "items": [
+     {
+      "text": "&Tematy pomocy",
+      "id": "IDM_HELPHELPTOPICS"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "I&nformacje",
+      "id": "IDM_HELPINFO"
+     }
+    ]
+   }
+  ],
+  "ID_POPUPMENU": [
+   {
+    "text": "Popup #0",
+    "items": [
+     {
+      "text": "&Wytnij\tCtrl+X",
+      "id": "IDM_EDITCUT"
+     },
+     {
+      "text": "&Kopiuj\tCtrl+C",
+      "id": "IDM_EDITCOPY"
+     },
+     {
+      "text": "Wkl&ej\tCtrl+V",
+      "id": "IDM_EDITPASTE"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Crop &selection",
+      "id": "IDM_CROPSELECTION"
+     },
+     {
+      "text": "Wyczyść z&aznaczenie\tDel",
+      "id": "IDM_EDITDELETESELECTION"
+     },
+     {
+      "text": "&Zaznacz wszystko\tCtrl+A",
+      "id": "IDM_EDITSELECTALL"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "Kopiuj &do...",
+      "id": "IDM_EDITCOPYTO"
+     },
+     {
+      "text": "Wk&lej z...",
+      "id": "IDM_EDITPASTEFROM"
+     },
+     {
+      "sep": true
+     },
+     {
+      "text": "&Przerzuć/Obróć...\tCtrl+R",
+      "id": "IDM_IMAGEROTATEMIRROR"
+     },
+     {
+      "text": "Roz&ciągnij/Pochyl...\tCtrl+W",
+      "id": "IDM_IMAGESTRETCHSKEW"
+     },
+     {
+      "text": "&Odwróć kolory\tCtrl+I",
+      "id": "IDM_IMAGEINVERTCOLORS"
+     }
+    ]
+   }
+  ]
+ },
+ "dialogs": {
+  "IDD_MIRRORROTATE": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Przerzucanie lub obracanie",
+     "id": "IDD_MIRRORROTATEGROUP",
+     "rect": [
+      6,
+      6,
+      112,
+      86
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Przerzuć w poziomie",
+     "id": "IDD_MIRRORROTATERB1",
+     "rect": [
+      12,
+      18,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Przerzuć w pio&nie",
+     "id": "IDD_MIRRORROTATERB2",
+     "rect": [
+      12,
+      30,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Obróć o kąt:",
+     "id": "IDD_MIRRORROTATERB3",
+     "rect": [
+      12,
+      42,
+      100,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&90°",
+     "id": "IDD_MIRRORROTATERB4",
+     "rect": [
+      42,
+      54,
+      50,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "radio",
+     "text": "&180°",
+     "id": "IDD_MIRRORROTATERB5",
+     "rect": [
+      42,
+      66,
+      50,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "radio",
+     "text": "&270°",
+     "id": "IDD_MIRRORROTATERB6",
+     "rect": [
+      42,
+      78,
+      50,
+      10
+     ],
+     "disabled": true
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      125,
+      8,
+      48,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      125,
+      24,
+      48,
+      14
+     ]
+    }
+   ],
+   "size": [
+    180,
+    100
+   ],
+   "font": 8,
+   "caption": "Przerzucanie i obracanie"
+  },
+  "IDD_ATTRIBUTES": {
+   "ctl": [
+    {
+     "cls": "static",
+     "text": "&Szerokość:",
+     "id": "IDD_ATTRIBUTESTEXT1",
+     "rect": [
+      10,
+      42,
+      35,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_ATTRIBUTESEDIT1",
+     "rect": [
+      48,
+      40,
+      35,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&Wysokość:",
+     "id": "IDD_ATTRIBUTESTEXT2",
+     "rect": [
+      90,
+      42,
+      35,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_ATTRIBUTESEDIT2",
+     "rect": [
+      128,
+      40,
+      35,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Data:",
+     "id": "IDD_ATTRIBUTESTEXT3",
+     "rect": [
+      10,
+      5,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Rozmiar:",
+     "id": "IDD_ATTRIBUTESTEXT4",
+     "rect": [
+      10,
+      15,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Rozdzielczość:",
+     "id": "IDD_ATTRIBUTESTEXT5",
+     "rect": [
+      10,
+      25,
+      60,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Brak danych",
+     "id": "IDD_ATTRIBUTESTEXT6",
+     "rect": [
+      60,
+      5,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "Brak danych",
+     "id": "IDD_ATTRIBUTESTEXT7",
+     "rect": [
+      60,
+      15,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "ppcm",
+     "id": "IDD_ATTRIBUTESTEXT8",
+     "rect": [
+      60,
+      25,
+      90,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Jednostki",
+     "id": "IDD_ATTRIBUTESGROUP1",
+     "rect": [
+      6,
+      57,
+      158,
+      27
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Cale",
+     "id": "IDD_ATTRIBUTESRB1",
+     "rect": [
+      12,
+      69,
+      35,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Centy&metry",
+     "id": "IDD_ATTRIBUTESRB2",
+     "rect": [
+      52,
+      69,
+      55,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "&Piksele",
+     "id": "IDD_ATTRIBUTESRB3",
+     "rect": [
+      112,
+      69,
+      45,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Kolory",
+     "id": "IDD_ATTRIBUTESGROUP2",
+     "rect": [
+      6,
+      88,
+      158,
+      27
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "Czarno-&biały",
+     "id": "IDD_ATTRIBUTESRB4",
+     "rect": [
+      12,
+      100,
+      70,
+      10
+     ]
+    },
+    {
+     "cls": "radio",
+     "text": "K&olory",
+     "id": "IDD_ATTRIBUTESRB5",
+     "rect": [
+      92,
+      100,
+      42,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      170,
+      8,
+      48,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      170,
+      24,
+      48,
+      14
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "&Domyślne",
+     "id": "IDD_ATTRIBUTESSTANDARD",
+     "rect": [
+      170,
+      40,
+      48,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    120
+   ],
+   "font": 8,
+   "caption": "Atrybuty"
+  },
+  "IDD_STRETCHSKEW": {
+   "ctl": [
+    {
+     "cls": "group",
+     "text": "Rozciąganie",
+     "id": "IDD_STRETCHSKEWGROUPSTRETCH",
+     "rect": [
+      6,
+      6,
+      158,
+      66
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_HORZSTRETCH",
+     "id": "IDD_STRETCHSKEWICONHSTRETCH",
+     "rect": [
+      12,
+      18,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "W po&ziomie:",
+     "id": "IDD_STRETCHSKEWTEXTHSTRETCH",
+     "rect": [
+      45,
+      24,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITHSTRETCH",
+     "rect": [
+      90,
+      23,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%",
+     "id": "IDD_STRETCHSKEWTEXTHPERCENT",
+     "rect": [
+      125,
+      24,
+      15,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_VERTSTRETCH",
+     "id": "IDD_STRETCHSKEWICONVSTRETCH",
+     "rect": [
+      12,
+      43,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "&W pionie:",
+     "id": "IDD_STRETCHSKEWTEXTVSTRETCH",
+     "rect": [
+      45,
+      49,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITVSTRETCH",
+     "rect": [
+      90,
+      48,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "%",
+     "id": "IDD_STRETCHSKEWTEXTVPERCENT",
+     "rect": [
+      125,
+      49,
+      15,
+      10
+     ]
+    },
+    {
+     "cls": "group",
+     "text": "Pochylanie",
+     "id": "IDD_STRETCHSKEWGROUPSKEW",
+     "rect": [
+      6,
+      76,
+      158,
+      66
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_HORZSKEW",
+     "id": "IDD_STRETCHSKEWICONHSKEW",
+     "rect": [
+      12,
+      88,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "W pozio&mie:",
+     "id": "IDD_STRETCHSKEWTEXTHSKEW",
+     "rect": [
+      45,
+      94,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITHSKEW",
+     "rect": [
+      90,
+      93,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "stopni",
+     "id": "IDD_STRETCHSKEWTEXTHDEG",
+     "rect": [
+      125,
+      94,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "icon",
+     "text": "IDI_VERTSKEW",
+     "id": "IDD_STRETCHSKEWICONVSKEW",
+     "rect": [
+      12,
+      113,
+      32,
+      32
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "W pi&onie:",
+     "id": "IDD_STRETCHSKEWTEXTVSKEW",
+     "rect": [
+      45,
+      119,
+      40,
+      10
+     ]
+    },
+    {
+     "cls": "edit",
+     "id": "IDD_STRETCHSKEWEDITVSKEW",
+     "rect": [
+      90,
+      118,
+      32,
+      12
+     ]
+    },
+    {
+     "cls": "static",
+     "text": "stopni",
+     "id": "IDD_STRETCHSKEWTEXTVDEG",
+     "rect": [
+      125,
+      119,
+      30,
+      10
+     ]
+    },
+    {
+     "cls": "button",
+     "text": "OK",
+     "id": "IDOK",
+     "rect": [
+      170,
+      8,
+      48,
+      14
+     ],
+     "def": true
+    },
+    {
+     "cls": "button",
+     "text": "Anuluj",
+     "id": "IDCANCEL",
+     "rect": [
+      170,
+      24,
+      48,
+      14
+     ]
+    }
+   ],
+   "size": [
+    225,
+    150
+   ],
+   "font": 8,
+   "caption": "Rozciąganie i pochylanie"
+  },
+  "IDD_FONTS": {
+   "ctl": [
+    {
+     "cls": "combo",
+     "id": "IDD_FONTSNAMES",
+     "rect": [
+      5,
+      5,
+      110,
+      200
+     ]
+    },
+    {
+     "cls": "combo",
+     "id": "IDD_FONTSSIZES",
+     "rect": [
+      120,
+      5,
+      35,
+      250
+     ]
+    },
+    {
+     "cls": "toolbarwindow32",
+     "text": "",
+     "id": "IDD_FONTSTOOLBAR",
+     "rect": [
+      160,
+      5,
+      60,
+      20
+     ]
+    }
+   ],
+   "size": [
+    225,
+    25
+   ],
+   "caption": "Czcionki",
+   "font": 8
+  }
+ }
+}

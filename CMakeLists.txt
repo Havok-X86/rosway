@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.22)
+project(rosway VERSION 1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network DBus WaylandClient)
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)   # od Qt 6.10 moduły prywatne trzeba wskazać osobno (Ubuntu 26.04)
+  find_package(Qt6 REQUIRED COMPONENTS GuiPrivate WaylandClientPrivate)
+endif()
+find_package(LayerShellQt REQUIRED)
+# blokada ekranu: własny klient Wayland (ext-session-lock-v1), klawiatura przez xkbcommon, hasło przez PAM
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(WL REQUIRED IMPORTED_TARGET wayland-client wayland-cursor xkbcommon)
+pkg_get_variable(WL_PROTOCOLS wayland-protocols pkgdatadir)
+find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
+set(LOCK_XML ${WL_PROTOCOLS}/staging/ext-session-lock/ext-session-lock-v1.xml)
+add_custom_command(OUTPUT ext-session-lock-v1-client-protocol.h ext-session-lock-v1-protocol.c
+  COMMAND ${WAYLAND_SCANNER} client-header ${LOCK_XML} ext-session-lock-v1-client-protocol.h
+  COMMAND ${WAYLAND_SCANNER} private-code ${LOCK_XML} ext-session-lock-v1-protocol.c DEPENDS ${LOCK_XML})
+add_executable(rosway src/main.cpp src/res.cpp src/theme.cpp src/classic.cpp src/toplevels.cpp src/toplevels.h src/shell.cpp src/explorer.cpp src/notepad.cpp src/calc.cpp src/mspaint.cpp src/winmine.cpp src/sndvol.cpp src/taskmgr.cpp src/control.cpp src/charmap.cpp src/logon.cpp src/screenshot.cpp src/lock.cpp src/power.cpp src/sni.cpp src/webapps.cpp src/notify.cpp src/bluetooth.cpp ${CMAKE_BINARY_DIR}/ext-session-lock-v1-client-protocol.h ${CMAKE_BINARY_DIR}/ext-session-lock-v1-protocol.c)
+target_include_directories(rosway PRIVATE ${CMAKE_BINARY_DIR})
+qt6_generate_wayland_protocol_client_sources(rosway FILES ${CMAKE_SOURCE_DIR}/protocols/wlr-foreign-toplevel-management-unstable-v1.xml)
+target_link_libraries(rosway PRIVATE Qt6::Widgets Qt6::Network Qt6::DBus Qt6::WaylandClient Qt6::WaylandClientPrivate Qt6::GuiPrivate LayerShellQt::Interface PkgConfig::WL pam)
+install(TARGETS rosway DESTINATION bin)
+foreach(p explorer notepad calc mspaint winmine taskmgr control charmap winver screenshot sndvol32)  # „rosway lock” i „rosway powerbutton” bez skrótów
+  install(CODE "file(CREATE_LINK rosway \"\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/${p}\" SYMBOLIC)")
+endforeach()

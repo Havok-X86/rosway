@@ -15,11 +15,11 @@ To nie jest ReactOS ani Wine: programy Windows (.exe) nie działają. Projekt ni
 Pobierz z [Releases](../../releases) plik dla swojego systemu i w katalogu, w którym leży, wpisz:
 
 ```bash
-sudo apt install ./rosway_1.5_debian13_amd64.deb
+sudo apt install ./rosway_1.6_debian13_amd64.deb
 ```
 
 ```bash
-sudo apt install ./rosway_1.5_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_1.6_ubuntu26.04_amd64.deb
 ```
 
 Wyloguj się i na ekranie logowania wybierz sesję „RosWay”. Każda paczka pasuje tylko do swojego wydania, bo korzysta z prywatnego API tej wersji Qt. Jeśli po aktualizacji Qt apt chce usunąć RosWay, użyj kompilacji ze źródeł.
@@ -111,6 +111,10 @@ Kolory i wymiary pochodzą z motywów [LiberNT](https://github.com/LiberNT/Liber
 ## Ikony pulpitu
 
 Prawy przycisk na pulpicie → **Widok** zmienia wielkość ikon (małe, średnie, duże) i je ukrywa; wielkość zmienia też Ctrl + kółko myszy. W **Ekran → Pulpit → Dostosuj pulpit** można dodatkowo ukryć osobno Mój komputer, Moje dokumenty i Kosz.
+
+## Skróty `.desktop` z internetu
+
+Plik `.desktop` może uruchomić dowolne polecenie. Skróty zainstalowanych programów działają od razu, a przy każdym innym RosWay pokazuje całe polecenie i pyta o zgodę.
 
 ## Eksplorator w stylu Files
 

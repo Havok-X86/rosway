@@ -68,6 +68,7 @@ QWidget *logonStatus(QWidget *parent, const QString &text) {
 namespace {
 
 void banner(Dialog &d) {    // logo ReactOS i pasek pod nim (IDC_ROSLOGO, IDC_BAR)
+    d.setFixedSize(d.size());
     QPixmap logo = bmp("msginareactos").scaledToWidth(d.width(), Qt::SmoothTransformation);
     if (auto l = d.get<QLabel>("IDC_ROSLOGO")) { l->setPixmap(logo); l->setGeometry(0, 0, logo.width(), logo.height()); }
     if (auto l = d.get<QLabel>("IDC_BAR")) { l->setPixmap(bmp("msginaline").scaled(d.width(), 5)); l->setGeometry(0, logo.height(), d.width(), 5); l->raise(); }

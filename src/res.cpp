@@ -120,7 +120,7 @@ void fill(QWidget *host, const char *module, const QString &id) {
 Dialog::Dialog(const char *module, const QString &id, QWidget *parent) : QDialog(parent) {
     fill(this, module, id);
     setWindowTitle(dlg(module, id)["caption"].toString());
-    setFixedSize(dialogSize(module, id));
+    resize(dialogSize(module, id)); rescale(this, dialogSize(module, id));
     for (auto n : {"IDOK", "1"}) if (auto b = get<QPushButton>(n)) connect(b, &QPushButton::clicked, this, &QDialog::accept);
     for (auto n : {"IDCANCEL", "2"}) if (auto b = get<QPushButton>(n)) connect(b, &QPushButton::clicked, this, &QDialog::reject);
 }
@@ -183,12 +183,12 @@ void about(QWidget *parent, const QString &app, const QIcon &ic, const QString &
     set("IDC_ABOUT_APPNAME", app);
     QString pretty = "Debian"; QFile f("/etc/os-release");
     if (f.open(QIODevice::ReadOnly)) for (auto &l : QString(f.readAll()).split('\n')) if (l.startsWith("PRETTY_NAME=")) pretty = l.mid(12).remove('"');
-    set("IDC_ABOUT_VERSION", QString("RosWay 1.0, %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
+    set("IDC_ABOUT_VERSION", QString("RosWay " ROSWAY_VERSION ", %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
     set("IDC_ABOUT_OTHERSTUFF", other.isEmpty() ? TR("Interfejs na podstawie źródeł ReactOS 0.4.16 (GPL/LGPL).") : other);
     // nie jest to kopia ReactOS, więc podpis o rejestracji zastępujemy neutralnym
     set("IDC_ABOUT_REG_TO", TR("Użytkownik i komputer:"));
     set("IDC_ABOUT_REG_USERNAME", qEnvironmentVariable("USER")); set("IDC_ABOUT_REG_ORGNAME", QSysInfo::machineHostName());
-    for (auto l : d.findChildren<QLabel *>()) if (l->text() == "COPYRIGHT_YEAR") l->setText("2025"); else if (l->text().contains("ReactOS Team")) l->setText("ReactOS Team");
+    for (auto l : d.findChildren<QLabel *>()) if (l->text() == "COPYRIGHT_YEAR" || l->text().contains("ReactOS Team")) l->hide(); else if (l->text().startsWith("Copyright")) { l->setText("Copyright 1996-2025 ReactOS Team"); l->resize(d.width() - l->x() - 10, l->height()); }
     QFile mi("/proc/meminfo"); mi.open(QIODevice::ReadOnly);
     set("IDC_ABOUT_PHYSMEM", QLocale().toString(mi.readLine().simplified().split(' ').value(1).toLongLong()) + " KB");
     if (auto b = d.get<QPushButton>("IDC_ABOUT_AUTHORS")) {

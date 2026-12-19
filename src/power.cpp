@@ -86,7 +86,7 @@ void powerOptions() {
     QDialog d; d.setWindowTitle(TR("Właściwości: ") + str("powercfg", "IDS_CPLNAME")); d.setWindowIcon(icon("powercfg_acdc"));
     auto v = new QVBoxLayout(&d); v->setContentsMargins(7, 7, 7, 7); auto tabs = new QTabWidget; v->addWidget(tabs);
     bool bat = hasBattery(); QString sid = bat ? "IDD_POWERSCHEMESPAGE_ACDC" : "IDD_POWERSCHEMESPAGE_AC";
-    auto page = [&](const QString &id) { auto w = new QWidget; fill(w, "powercfg", id); w->setFixedSize(dialogSize("powercfg", id)); return w; };
+    auto page = [&](const QString &id) { return rcPage("powercfg", id); };
     auto s = page(sid), adv = page("IDD_PROPPAGEADVANCED"); tabs->addTab(s, TR("Schematy zasilania")); tabs->addTab(adv, TR("Zaawansowane"));
     for (auto w : {s, adv}) for (auto l : w->findChildren<QLabel *>()) {
         if (l->objectName() == "IDI_ACDC" || l->text() == "IDI_ACDC") { l->setPixmap(icon("powercfg_acdc").pixmap(32)); l->setFixedSize(32, 32); }
@@ -142,5 +142,5 @@ void powerOptions() {
     };
     QObject::connect(bb, &QDialogButtonBox::accepted, &d, [&] { save(); d.accept(); }); QObject::connect(bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
     QObject::connect(bb->button(QDialogButtonBox::Apply), &QPushButton::clicked, &d, save);
-    v->setSizeConstraint(QLayout::SetFixedSize); d.exec();
+    d.exec();
 }

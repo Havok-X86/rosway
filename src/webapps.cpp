@@ -60,7 +60,7 @@ void webAppsDialog() {
         : QString(TR("Wybrane programy Microsoft 365 działają w osobnych oknach przeglądarki %1, bez pasków przeglądarki, "
                   "i pojawiają się w menu Start (Programy → Biuro). Wszystkie korzystają z jednego profilu, "
                   "więc logujesz się tylko raz.")).arg(QFileInfo(br).fileName()));
-    info->setWordWrap(true); info->setFixedWidth(360); v->addWidget(info);
+    info->setWordWrap(true); info->setMinimumWidth(360); v->addWidget(info);
     auto g = new QGroupBox(TR("Programy")); auto gl = new QVBoxLayout(g); v->addWidget(g);
     QList<QPair<const WebApp *, QCheckBox *>> boxes;
     for (auto &a : apps()) {
@@ -72,7 +72,7 @@ void webAppsDialog() {
         if (QMessageBox::question(&d, "Microsoft 365", TR("Usunąć profil programów Microsoft 365 (logowanie, pamięć podręczną i ustawienia)?\nZamknij najpierw wszystkie ich okna.")) != QMessageBox::Yes) return;
         QDir(profileDir()).removeRecursively(); forget->setEnabled(false);
     });
-    v->addWidget(forget, 0, Qt::AlignLeft);
+    v->addWidget(forget, 0, Qt::AlignLeft); v->addStretch();
     auto bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply); v->addWidget(bb);
     auto save = [&] {
         QDir().mkpath(appsDir());
@@ -95,5 +95,5 @@ void webAppsDialog() {
     };
     QObject::connect(bb, &QDialogButtonBox::accepted, &d, [&] { save(); d.accept(); }); QObject::connect(bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
     QObject::connect(bb->button(QDialogButtonBox::Apply), &QPushButton::clicked, &d, save);
-    v->setSizeConstraint(QLayout::SetFixedSize); d.exec();
+    d.exec();
 }

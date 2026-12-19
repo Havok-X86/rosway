@@ -34,7 +34,7 @@ public:
 };
 
 static void properties(const QString &path, QWidget *parent) {
-    QFileInfo f(path); Dialog d("shell32", "IDD_FILE_PROPERTIES", parent); d.setWindowTitle(TR("Właściwości: ") + f.fileName()); d.setFixedHeight(d.height() + 34);
+    QFileInfo f(path); Dialog d("shell32", "IDD_FILE_PROPERTIES", parent); d.setWindowTitle(TR("Właściwości: ") + f.fileName()); d.setMinimumHeight(d.height() + 34); d.resize(d.minimumSize());
     QStringList val = {f.fileName(), Icons().type(f), f.absolutePath(), humanSize(f.size()) + " (" + QLocale().toString(f.size()) + TR(" bajtów)"), QLocale().toString(f.birthTime(), QLocale::LongFormat), QLocale().toString(f.lastModified(), QLocale::LongFormat), QLocale().toString(f.lastRead(), QLocale::LongFormat)};
     // własny, czytelny układ: pola .rc opisują atrybuty FAT, których ext4 nie ma
     for (auto w : d.findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly)) delete w;

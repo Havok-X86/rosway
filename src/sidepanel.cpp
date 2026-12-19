@@ -2,6 +2,10 @@
 // Na górze panelu są zakładki: szybkie ustawienia (kafelki i suwaki) i powiadomienia (ta sama historia co pod dzwonkiem na pasku LiberNT).
 #include <QVariantAnimation>
 #include "ros.h"
+#include "hass.h"
+#include <QJsonArray>
+#include <QLineEdit>
+#include <QRegularExpression>
 #include <LayerShellQt/Window>
 #include <QAbstractButton>
 #include <QAnimationDriver>
@@ -219,10 +223,110 @@ struct NoteGadget : QPlainTextEdit {   // treść w pliku, nie w shell.conf: zap
     ~NoteGadget() override { save(); }
     void save() { if (!dirty) return; QDir().mkpath(QFileInfo(path()).path()); QSaveFile f(path()); if (f.open(QIODevice::WriteOnly)) { f.write(toPlainText().toUtf8()); if (f.commit()) dirty = false; } }
 };
+// ---- Home Assistant: połączenie, wybór urządzeń i sterowanie
+std::function<void(std::function<void()>)> g_leave;   // zamknij panel, potem zrób
+void metroEdit(QLineEdit *e, const QString &hint) {
+    auto rgba = [](int a) { const QColor c = fore(); return QString("rgba(%1,%2,%3,%4)").arg(c.red()).arg(c.green()).arg(c.blue()).arg(a); };
+    e->setPlaceholderText(hint); e->setAccessibleName(hint); e->setFixedHeight(32); e->setFont(metro(13)); auto p = e->palette(); p.setColor(QPalette::PlaceholderText, wash(140)); e->setPalette(p);
+    e->setStyleSheet(QString("QLineEdit{background:%1;color:%2;border:1px solid %3;border-radius:0;padding:0 6px}QLineEdit:focus{border:2px solid %4;padding:0 5px}").arg(rgba(14), fore().name(), rgba(110), bright().name()));
+}
+QLabel *para(const QString &t, int a, int w = 281) { auto l = new QLabel(t); l->setFont(metro(12)); l->setTextFormat(Qt::PlainText); l->setWordWrap(true); auto p = l->palette(); p.setColor(QPalette::WindowText, wash(a)); l->setPalette(p); l->setFixedSize(w, l->heightForWidth(w)); return l; }
+struct HassRow : Button {   // jedno urządzenie: nazwa, stan albo przełącznik
+    Hass::Entity e; Fade lit{this, 200}; Slider *dim = nullptr; Small *less = nullptr, *more = nullptr; QTimer send; bool busy = false; double want = 0;
+    bool two() const { static const QStringList l{"light", "switch", "input_boolean", "fan", "cover", "automation", "media_player"}; return l.contains(e.domain()); }
+    bool fire() const { static const QStringList l{"scene", "script", "button", "input_button"}; return l.contains(e.domain()); }
+    bool on() const { return e.domain() == "cover" ? e.state == "open" || e.state == "opening" : e.domain() == "media_player" ? e.state == "playing" : e.state == "on"; }
+    HassRow(const Hass::Entity &x) {
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); e.id = x.id; send.setSingleShot(true); send.setInterval(150);
+        if (x.domain() == "light") { dim = new Slider; dim->setParent(this); dim->setRange(1, 100); dim->setAccessibleName(TR("Jasność")); dim->setToolTip(TR("Jasność")); connect(dim, &QSlider::valueChanged, this, [this] { if (!busy) send.start(); }); connect(&send, &QTimer::timeout, this, [this] { Hass::get().call(e.id, "turn_on", {{"brightness_pct", dim->value()}}); }); }
+        if (x.domain() == "climate") { less = new Small("rw_minus", TR("Chłodniej"), 28); more = new Small("rw_add", TR("Cieplej"), 28); for (auto b : {less, more}) { b->setParent(this); connect(b, &Button::clicked, this, [this, b] { double st = e.attr["target_temp_step"].toDouble(); if (st <= 0) st = .5; double t = (send.isActive() ? want : e.attr["temperature"].toDouble()) + (b == more ? st : -st); want = qBound(e.attr["min_temp"].toDouble(5), t, e.attr["max_temp"].toDouble(35)); send.start(); update(); }); }
+            send.setInterval(700); connect(&send, &QTimer::timeout, this, [this] { e.attr["temperature"] = want; Hass::get().call(e.id, "set_temperature", {{"temperature", want}}); }); }
+        connect(this, &Button::clicked, this, [this] {
+            auto &h = Hass::get(); const QString d = e.domain(); if (!e.ok()) return;
+            if (d == "light" || d == "switch" || d == "input_boolean" || d == "fan" || d == "automation") h.call(e.id, on() ? "turn_off" : "turn_on", {}, on() ? "off" : "on");
+            else if (d == "cover") h.call(e.id, on() ? "close_cover" : "open_cover", {}, on() ? "closing" : "opening"); else if (d == "media_player") h.call(e.id, "media_play_pause");
+            else if (fire()) { h.call(e.id, d == "button" || d == "input_button" ? "press" : "turn_on"); flash = 1; QTimer::singleShot(1200, this, [this] { flash = 0; update(); }); update(); }
+        });
+        setCursor(two() || fire() ? Qt::PointingHandCursor : Qt::ArrowCursor); if (!two() && !fire()) setFocusPolicy(Qt::NoFocus); set(x);
+    }
+    int flash = 0;
+    void set(const Hass::Entity &x) {
+        if (e.state == x.state && e.attr == x.attr && height() == want_()) return; e = x; setAccessibleName(e.name()); setAccessibleDescription(value()); setToolTip(e.name()); lit.to(on());
+        if (dim) { busy = true; if (!dim->isSliderDown() && !send.isActive() && e.attr.contains("brightness") && !e.attr["brightness"].isNull()) dim->setValue(qMax(1, qRound(e.attr["brightness"].toDouble() / 2.55))); busy = false; dim->setVisible(bright_()); }
+        for (auto b : {less, more}) if (b) b->setVisible(e.ok() && e.attr["temperature"].isDouble()); setFixedHeight(want_()); update();
+    }
+    bool bright_() const { if (!dim || !on()) return false; for (auto m : e.attr["supported_color_modes"].toArray()) if (m.toString() != "onoff") return true; return e.attr["brightness"].isDouble(); }
+    int want_() const { return bright_() ? 70 : 40; }
+    QSize sizeHint() const override { return {200, want_()}; }
+    void resizeEvent(QResizeEvent *) override { if (dim) dim->setGeometry(32, 38, width() - 40, 28); if (more) { more->move(width() - 28, 6); less->move(width() - 112, 6); } }
+    QString value() const {
+        if (!e.ok()) return TR("Niedostępne"); const QString u = e.attr["unit_of_measurement"].toString(); if (e.state == "unknown") return fire() ? QString() : "–"; if (e.domain() == "binary_sensor") return e.state == "on" ? TR("Tak") : TR("Nie");
+        if (e.domain() == "sensor") { bool n; const double v = e.state.toDouble(&n); if (!n) return e.state + (u.isEmpty() ? "" : " " + u); const int d = qMin(2, int(e.state.section('.', 1, 1).size())); return QLocale(english() ? "en_GB" : "pl_PL").toString(v, 'f', d) + (u.isEmpty() ? "" : " " + u); } return {};
+    }
+    const char *sign() const { const QString d = e.domain(); return d == "light" ? "rw_bulb" : d == "cover" ? "rw_blinds" : fire() || d == "media_player" ? "rw_play" : d == "sensor" || d == "binary_sensor" || d == "climate" ? "rw_gauge" : "rw_power"; }
+    void paintEvent(QPaintEvent *) override {
+        QPainter p(this); if (two() || fire()) frame(p, wash(22 * hov.v + 14 * prs.v)); if (!e.ok()) p.setOpacity(.5); p.drawPixmap(4, 10, glyph(sign(), mix(fore(), bright(), lit.v * (Theme::get().flat() ? 1 : 0)), 20)); p.setFont(metro(13)); p.setPen(fore()); const QFontMetrics m(metro(13)); int r = width() - 4; const QString v = value();
+        if (two() && e.ok()) {   // przełącznik Windows 8: płaska ramka i prostokątny uchwyt
+            const QRect s(r - 40, 12, 40, 16); p.fillRect(s.adjusted(2, 2, -2, -2), mix(wash(60), bright(), lit.v)); p.setPen(QPen(wash(150), 1)); p.setBrush(Qt::NoBrush); p.drawRect(s.adjusted(0, 0, -1, -1)); p.fillRect(QRectF(s.x() + lit.v * 30, s.y() - 1, 10, 18), fore()); r -= 48;
+        } else if (less && !less->isHidden()) { p.drawText(QRect(width() - 84, 0, 56, 40), Qt::AlignCenter, QLocale(english() ? "en_GB" : "pl_PL").toString(send.isActive() ? want : e.attr["temperature"].toDouble(), 'f', 1) + "°"); r -= 114; }
+        else { const QString t = flash ? TR("Wysłano") : fire() && e.ok() ? TR("Uruchom") : v; const QString c = m.elidedText(t, Qt::ElideRight, 120); p.setPen(wash(190)); p.drawText(QRect(0, 0, r, 40), Qt::AlignRight | Qt::AlignVCenter, c); r -= m.horizontalAdvance(c) + 8; }
+        p.setPen(fore()); p.drawText(QRect(32, 0, r - 32, 40), Qt::AlignVCenter, m.elidedText(e.name(), Qt::ElideRight, r - 32));
+    }
+};
+struct Tick : Button {   // pozycja listy wyboru urządzeń
+    Tick(const QString &t, const QString &sub) { setText(t); setToolTip(sub); setAccessibleName(t); setCheckable(true); setFixedHeight(30); setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); }
+    QSize sizeHint() const override { return {200, 30}; }
+    void paintEvent(QPaintEvent *) override {
+        QPainter p(this); frame(p, wash(26 * hov.v)); const QRect b(6, 7, 16, 16); p.setPen(QPen(fore(), 2)); p.drawRect(b.adjusted(1, 1, -1, -1)); if (isChecked()) p.fillRect(b.adjusted(4, 4, -4, -4), fore()); p.setFont(metro(13)); p.setPen(fore()); p.drawText(QRect(32, 0, width() - 36, height()), Qt::AlignVCenter, QFontMetrics(metro(13)).elidedText(text(), Qt::ElideRight, width() - 36));
+    }
+};
+struct HassGadget : QWidget {
+    enum Page { None, Setup, List, Pick } page = None; QVBoxLayout *v = new QVBoxLayout(this); QWidget *in = nullptr; QTimer poll; QHash<QString, HassRow *> rows; QStringList shown; QString fault; QLabel *warn = nullptr;
+    static QString &draft() { static QString d; return d; }   // wpisany adres przetrwa zamknięcie panelu (po token trzeba pójść do przeglądarki)
+    HassGadget() {
+        v->setContentsMargins(0, 0, 0, 0); auto &h = Hass::get(); connect(&h, &Hass::changed, this, [this] { sync(); }); connect(&poll, &QTimer::timeout, this, [this] { if (page == List) Hass::get().refresh(); }); poll.start(4000); sync(); h.refresh();
+    }
+    QVBoxLayout *fresh(Page p) { if (in) { in->hide(); in->deleteLater(); } page = p; rows.clear(); warn = nullptr; in = new QWidget; auto b = new QVBoxLayout(in); b->setContentsMargins(0, 0, 0, 0); b->setSpacing(6); v->addWidget(in); return b; }
+    void sync() {
+        auto &h = Hass::get(); if (page == Pick && h.configured()) return; if (!h.configured()) { if (page != Setup) setup(); return; }
+        if (page != List || shown != h.chosen() || fault != h.error) { list(); return; } for (auto it = rows.begin(); it != rows.end(); ++it) if (h.ents.contains(it.key())) it.value()->set(h.ents[it.key()]);
+    }
+    void setup() {
+        auto b = fresh(Setup); b->addWidget(para(TR("Podaj adres Home Assistant i token długoterminowy. Token utworzysz w swoim profilu, w zakładce Zabezpieczenia."), 190));
+        QLineEdit *a = new QLineEdit, *t = new QLineEdit; metroEdit(a, "http://homeassistant.local:8123"); metroEdit(t, TR("Token")); t->setEchoMode(QLineEdit::Password); a->setText(draft().isEmpty() ? Hass::get().url : draft()); connect(a, &QLineEdit::textChanged, this, [](const QString &s) { draft() = s; }); b->addWidget(a); b->addWidget(t);
+        auto err = new QLabel; err->setFont(metro(12)); err->setWordWrap(true); err->hide(); b->addWidget(err); auto h = new QHBoxLayout; Small *get = new Small(nullptr, TR("Utwórz token")), *ok = new Small(nullptr, TR("Połącz")); get->link = true; get->setCursor(Qt::PointingHandCursor); h->addWidget(get); h->addStretch(); h->addWidget(ok); b->addLayout(h);
+        auto say = [err](const QString &s) { err->setText(s); err->setFixedHeight(s.isEmpty() ? 0 : err->heightForWidth(281)); err->setVisible(!s.isEmpty()); };
+        connect(get, &Button::clicked, this, [a, say] { const QString u = Hass::cleanUrl(a->text()); if (u.isEmpty()) { say(TR("Najpierw wpisz adres.")); a->setFocus(); return; } auto go = [u] { QProcess::startDetached("xdg-open", {u + "/profile/security"}); }; if (g_leave) g_leave(go); });
+        auto go = [=, this] {
+            const QString u = Hass::cleanUrl(a->text()), k = t->text().trimmed(); if (u.isEmpty()) return say(TR("Adres jest niepoprawny.")); if (k.isEmpty() || k.contains(QRegularExpression("\\s"))) return say(TR("Wklej token."));
+            ok->setEnabled(false); say(TR("Łączenie…")); QPointer<QWidget> alive(in); QPointer<HassGadget> me(this); Hass::get().connectTo(u, k, [=](const QString &e) { if (e.isEmpty()) { draft().clear(); if (me && Hass::get().chosen().isEmpty()) me->pick(); } else if (alive) { ok->setEnabled(true); say(e); } });
+        };
+        connect(ok, &Button::clicked, this, go); connect(t, &QLineEdit::returnPressed, this, go); connect(a, &QLineEdit::returnPressed, t, qOverload<>(&QWidget::setFocus));
+    }
+    void list() {
+        auto &h = Hass::get(); auto b = fresh(List); b->setSpacing(2); shown = h.chosen(); fault = h.error; if (!fault.isEmpty()) b->addWidget(para(fault, 255)); if (!h.kept) b->addWidget(para(TR("Pęk kluczy jest niedostępny, więc token zostanie zapomniany po wylogowaniu."), 190));
+        if (shown.isEmpty()) b->addWidget(para(TR("Wybierz urządzenia, którymi chcesz sterować."), 190));
+        for (auto &id : shown) { auto r = new HassRow(h.ents.value(id, Hass::Entity{id, h.ents.isEmpty() ? "unknown" : "unavailable", {}})); rows[id] = r; b->addWidget(r); }
+        auto f = new QHBoxLayout; f->setContentsMargins(0, 4, 0, 0); Small *ch = new Small(nullptr, TR("Wybierz urządzenia")), *off = new Small(nullptr, TR("Rozłącz")); for (auto s : {ch, off}) { s->link = true; s->setCursor(Qt::PointingHandCursor); } f->addWidget(ch); f->addStretch(); f->addWidget(off); b->addLayout(f);
+        connect(ch, &Button::clicked, this, [this] { pick(); }); connect(off, &Button::clicked, this, [off] { if (!off->property("sure").toBool()) { off->setProperty("sure", true); off->setText(TR("Na pewno rozłączyć?")); off->updateGeometry(); return; } QTimer::singleShot(0, qApp, [] { Hass::get().forget(); }); });
+    }
+    void pick() {
+        auto b = fresh(Pick); auto q = new QLineEdit; metroEdit(q, TR("Szukaj")); b->addWidget(q); auto a = new QScrollArea; a->setFixedHeight(240); a->setWidgetResizable(true); a->setFrameShape(QFrame::NoFrame); a->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff); a->viewport()->setAutoFillBackground(false); thinBars(a); b->addWidget(a);
+        auto w = new QWidget; auto l = new QVBoxLayout(w); l->setContentsMargins(0, 0, 8, 0); l->setSpacing(0); a->setWidget(w); w->setAutoFillBackground(false); auto done = new Small(nullptr, TR("Gotowe")); b->addWidget(done, 0, Qt::AlignRight); auto sel = std::make_shared<QStringList>(Hass::get().chosen());
+        auto fill = [=, this] {
+            while (auto i = l->takeAt(0)) { delete i->widget(); delete i; } auto es = Hass::get().ents.values(); auto rank = [&](const Hass::Entity &e) { const QString d = e.domain(); return (sel->contains(e.id) ? 0 : 10) + (d == "light" ? 0 : d.endsWith("sensor") ? 3 : d == "switch" || d == "input_boolean" ? 1 : 2); };
+            std::sort(es.begin(), es.end(), [&](auto &x, auto &y) { const int i = rank(x), j = rank(y); return i != j ? i < j : x.name().localeAwareCompare(y.name()) < 0; }); int n = 0; const QString s = q->text().trimmed();
+            for (auto &e : es) { if (!s.isEmpty() && !e.name().contains(s, Qt::CaseInsensitive) && !e.id.contains(s, Qt::CaseInsensitive)) continue; if (++n > 200) break; auto t = new Tick(e.name(), e.id); t->setChecked(sel->contains(e.id)); connect(t, &Button::toggled, t, [sel, id = e.id](bool o) { sel->removeAll(id); if (o) *sel << id; }); l->addWidget(t); }
+            if (!n) l->addWidget(para(Hass::get().ents.isEmpty() ? TR("Wczytywanie…") : TR("Nic nie znaleziono."), 170, 260)); else if (n > 200) l->addWidget(para(TR("Lista jest długa. Wpisz nazwę, żeby zobaczyć resztę."), 170, 260)); l->addStretch();
+        };
+        fill(); connect(q, &QLineEdit::textChanged, in, fill); connect(&Hass::get(), &Hass::changed, in, [=, n = Hass::get().ents.size()]() mutable { if (Hass::get().ents.size() != n) { n = Hass::get().ents.size(); fill(); } }); Hass::get().refresh(true);
+        connect(done, &Button::clicked, this, [this, sel] { page = None; Hass::get().choose(*sel); }); if (in->isVisible()) q->setFocus();
+    }
+};
 struct GadgetKind { const char *id; QString name, about; std::function<QWidget *()> make; };
 QList<GadgetKind> gadgetKinds() {
     return {{"clock", TR("Zegar"), TR("Tarcza zegara i dzisiejsza data"), [] { return new ClockGadget; }}, {"calendar", TR("Kalendarz"), TR("Miesiąc z zaznaczonym dniem"), [] { return new CalendarGadget; }},
-            {"load", TR("Obciążenie komputera"), TR("Procesor, pamięć i miejsce na dysku"), [] { return new LoadGadget; }}, {"note", TR("Notatka"), TR("Krótki tekst, zapisuje się sam"), [] { return new NoteGadget; }}};
+            {"load", TR("Obciążenie komputera"), TR("Procesor, pamięć i miejsce na dysku"), [] { return new LoadGadget; }}, {"note", TR("Notatka"), TR("Krótki tekst, zapisuje się sam"), [] { return new NoteGadget; }}, {"hass", "Home Assistant", TR("Światła, gniazdka, sceny i czujniki"), [] { return new HassGadget; }}};
 }
 struct Plate : QWidget { void paintEvent(QPaintEvent *) override { QPainter p(this); p.setRenderHint(QPainter::Antialiasing); p.setPen(Qt::NoPen); p.setBrush(wash(22)); p.drawRect(rect()); } };
 struct Choice : Button {   // pozycja na liście do dodania
@@ -348,13 +452,13 @@ struct SidePanel : QWidget {
         body = new QWidget(this); { QPalette p(fore(), back()); for (auto r : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) p.setColor(r, fore()); body->setPalette(p); } body->setGeometry(width() - kWidth, 0, kWidth, height()); fill();
         setFocusPolicy(Qt::StrongFocus); slide(1); show(); setFocus();
     }
-    ~SidePanel() override { notifyWatch({}); }
+    ~SidePanel() override { g_leave = {}; notifyWatch({}); }
     void fill() {
         body->setFont(metro(13)); auto v = new QVBoxLayout(body); v->setContentsMargins(0, 0, 0, 0); v->setSpacing(0); auto h = new QHBoxLayout; h->setContentsMargins(20, 18, 8, 8); h->setSpacing(16); v->addLayout(h); auto st = new QStackedWidget; v->addWidget(st, 1);
         auto q = new Quick; auto n = new Notes; st->addWidget(q); st->addWidget(n); Tab *a = new Tab(TR("Szybkie ustawienia")), *b = new Tab(TR("Powiadomienia")); h->addWidget(a); h->addWidget(b); h->addStretch(); q->changed = [this] { if (running && !closing) shot.take(body); };
         auto sel = [st](int i) { g_tab = i; const bool turn = st->currentIndex() != i && st->isVisible() && animationsOn(); st->setCurrentIndex(i); if (turn) new Enter(st); if (i) notifyHide(); }; connect(a, &Button::clicked, this, [sel] { sel(0); }); connect(b, &Button::clicked, this, [sel] { sel(1); });
         auto upd = [n, b] { n->reload(); b->count = notifyHistory().size(); b->updateGeometry(); b->update(); }; upd(); notifyWatch(upd); (g_tab ? b : a)->setChecked(true); sel(g_tab);
-        q->leave = [this](std::function<void()> f) { after = f; dismiss(); };
+        g_leave = q->leave = [this](std::function<void()> f) { after = f; dismiss(); };
     }
     std::function<void()> after;   // po schowaniu panelu (zrzut ekranu ma go nie obejmować)
     void closeEvent(QCloseEvent *) override { if (after) QTimer::singleShot(120, qApp, after); }

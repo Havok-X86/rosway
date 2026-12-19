@@ -36,29 +36,35 @@ static bool unlock(const QDBusObjectPath &o, bool ask) {
     if (!qdbus_cast<QList<QDBusObjectPath>>(r.arguments().value(0)).isEmpty()) return true;
     return ask && prompt(r, 1);
 }
-static QList<QDBusObjectPath> find(const QString &uuid, bool *locked = nullptr) {
-    if (uuid.isEmpty()) return {};
-    auto r = call(ROOT, "Service", "SearchItems", {QVariant::fromValue(attrs(uuid))}); if (r.type() != QDBusMessage::ReplyMessage) return {};
+static Attrs hass(const QString &url) { return {{"xdg:schema", "org.rosway.HomeAssistant"}, {"url", url}}; }
+static QList<QDBusObjectPath> find(const Attrs &at, bool *locked = nullptr) {
+    for (auto &v : at) if (v.isEmpty()) return {};
+    auto r = call(ROOT, "Service", "SearchItems", {QVariant::fromValue(at)}); if (r.type() != QDBusMessage::ReplyMessage) return {};
     auto l = qdbus_cast<QList<QDBusObjectPath>>(r.arguments().value(0)); if (locked) *locked = l.isEmpty(); return l.isEmpty() ? qdbus_cast<QList<QDBusObjectPath>>(r.arguments().value(1)) : l;
 }
 bool Secrets::available() { return !session().path().isEmpty(); }
-bool Secrets::hasDiskPass(const QString &uuid) { return !find(uuid).isEmpty(); }
-QString Secrets::diskPass(const QString &uuid, bool ask) {
-    bool locked = false; auto l = find(uuid, &locked); if (l.isEmpty() || !available() || (locked && !unlock(l[0], ask))) return {};
+bool Secrets::hasDiskPass(const QString &uuid) { return !find(attrs(uuid)).isEmpty(); }
+static QString read(const Attrs &at, bool ask) {
+    bool locked = false; auto l = find(at, &locked); if (l.isEmpty() || !Secrets::available() || (locked && !unlock(l[0], ask))) return {};
     auto r = call(l[0].path(), "Item", "GetSecret", {QVariant::fromValue(session())}); if (r.type() != QDBusMessage::ReplyMessage) return {};
     return QString::fromUtf8(qdbus_cast<Secret>(r.arguments().value(0)).value);
 }
-bool Secrets::saveDiskPass(const QString &uuid, const QString &label, const QString &pass) {
-    if (uuid.isEmpty() || !available()) return false;
+QString Secrets::diskPass(const QString &uuid, bool ask) { return read(attrs(uuid), ask); }
+static bool write(const Attrs &at, const QString &label, const QString &pass, bool ask) {
+    if (!Secrets::available()) return false;
     auto r = call(ROOT, "Service", "ReadAlias", {QString("default")}); auto col = r.arguments().value(0).value<QDBusObjectPath>();
-    if (col.path().isEmpty() || col.path() == "/") {   // pierwszy zapis na tym koncie: pęk kluczy pyta o nowe hasło
+    if (col.path().isEmpty() || col.path() == "/") { if (!ask) return false;   // pierwszy zapis na tym koncie: pęk kluczy pyta o nowe hasło
         r = call(ROOT, "Service", "CreateCollection", {QVariantMap{{IF + "Collection.Label", "Login"}}, QString("default")}); if (r.type() != QDBusMessage::ReplyMessage || !prompt(r, 1)) return false;
         col = call(ROOT, "Service", "ReadAlias", {QString("default")}).arguments().value(0).value<QDBusObjectPath>(); if (col.path().isEmpty() || col.path() == "/") return false;
     }
-    if (!unlock(col, true)) return false;
-    QVariantMap props{{IF + "Item.Label", TR("Hasło dysku: ") + label}, {IF + "Item.Attributes", QVariant::fromValue(attrs(uuid))}};
+    if (!unlock(col, ask)) return false;
+    QVariantMap props{{IF + "Item.Label", label}, {IF + "Item.Attributes", QVariant::fromValue(at)}};
     r = call(col.path(), "Collection", "CreateItem", {props, QVariant::fromValue(Secret{session(), {}, pass.toUtf8(), "text/plain"}), true});
-    return r.type() == QDBusMessage::ReplyMessage && prompt(r, 1);
+    if (r.type() != QDBusMessage::ReplyMessage) return false; const QString p = r.arguments().value(1).value<QDBusObjectPath>().path(); return p.isEmpty() || p == "/" || (ask && prompt(r, 1));
 }
-void Secrets::forgetDiskPass(const QString &uuid) { for (auto &i : find(uuid)) { auto r = call(i.path(), "Item", "Delete", {}); if (r.type() == QDBusMessage::ReplyMessage) prompt(r, 0); } }
+bool Secrets::saveDiskPass(const QString &uuid, const QString &label, const QString &pass) { return !uuid.isEmpty() && write(attrs(uuid), TR("Hasło dysku: ") + label, pass, true); }
+QString Secrets::token(const QString &url) { return read(hass(url), false); }
+bool Secrets::saveToken(const QString &url, const QString &t) { return !url.isEmpty() && write(hass(url), "Home Assistant: " + url, t, false); }
+void Secrets::forgetToken(const QString &url) { for (auto &i : find(hass(url))) call(i.path(), "Item", "Delete", {}); }
+void Secrets::forgetDiskPass(const QString &uuid) { for (auto &i : find(attrs(uuid))) { auto r = call(i.path(), "Item", "Delete", {}); if (r.type() == QDBusMessage::ReplyMessage) prompt(r, 0); } }
 #include "secrets.moc"

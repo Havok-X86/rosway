@@ -123,3 +123,20 @@ int wallVideoMain(const QStringList &a) {   // plik tryb strefa ekran kolor
     pl.ready = [&w] { QMetaObject::invokeMethod(&w, [&w] { if (!w.isVisible()) w.show(); w.update(); }, Qt::QueuedConnection); }; QObject::connect(&pl, &QThread::finished, qApp, [] { qApp->exit(4); }); pl.start();   // okno dopiero z pierwszą klatką
     const int r = qApp->exec(); pl.stop = true; pl.wait(3000); return r;
 }
+
+// ---- mały podgląd filmu w oknie programu
+struct VideoView::Data { Player *pl = nullptr; QImage im; std::shared_ptr<std::atomic<bool>> wait = std::make_shared<std::atomic<bool>>(false); };
+VideoView::VideoView(QWidget *p) : QWidget(p), d(new Data) {}
+VideoView::~VideoView() { stop(); delete d; }
+void VideoView::stop() { if (!d->pl) return; d->pl->stop = true; d->pl->wait(); gst().obj_unref(d->pl->pipe); delete d->pl; d->pl = nullptr; }
+void VideoView::show(const QImage &im) { stop(); d->im = im; update(); }
+void VideoView::play(const QString &file) {
+    stop(); auto &g = gst(); if (!g.ok) return; P sink, pipe = g.open(file, "RGB", true, &sink); if (!pipe) return; auto pl = new Player; pl->pipe = pipe; pl->sink = sink; d->pl = pl; *d->wait = false;
+    pl->ready = [this, pl, w = d->wait] { if (w->exchange(true)) return; QMetaObject::invokeMethod(this, [this, pl, w] {   // najwyżej jedna klatka w kolejce okna
+        *w = false; if (d->pl != pl) return; std::shared_ptr<Frame> f; { QMutexLocker l(&pl->mx); f = pl->last; } const int st = f ? (f->w * 3 + 3) & ~3 : 0;
+        if (f && f->m.size >= size_t(st) * f->h) { d->im = QImage(f->m.data, f->w, f->h, st, QImage::Format_RGB888).copy(); update(); } }, Qt::QueuedConnection); };
+    pl->start();
+}
+void VideoView::paintEvent(QPaintEvent *) {
+    QPainter p(this); p.fillRect(rect(), Qt::black); if (d->im.isNull()) return; p.setRenderHint(QPainter::SmoothPixmapTransform); const QSize s = d->im.size().scaled(size(), Qt::KeepAspectRatio); p.drawImage(QRect(QPoint((width() - s.width()) / 2, (height() - s.height()) / 2), s), d->im);
+}

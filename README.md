@@ -116,6 +116,8 @@ Prawy przycisk na pulpicie → **Widok** zmienia wielkość ikon (małe, średni
 
 W **Ekran → Pulpit → Przeglądaj** można wybrać film (MP4, WebM, MKV). Gra w pętli, bez dźwięku, i zatrzymuje się, gdy zasłania go okno. Potrzebne są pakiety `gstreamer1.0-plugins-good` i `gstreamer1.0-libav`.
 
+**Animowane tapety…** (w tym samym oknie albo w Panelu sterowania) to przeglądarka tapet ze strony [motionbgs.com](https://motionbgs.com): wyszukiwanie, kategorie, podgląd i pobieranie w HD lub 4K. RosWay nie jest z nią powiązany, a prawa do tapet należą do ich autorów.
+
 ## Panel boczny
 
 Wskaźnik w prawym górnym rogu ekranu pokazuje kwadrat, a kliknięcie kwadratu wysuwa panel na wzór paska funkcji z Windows 8. Na górze ma zakładki **Szybkie ustawienia** (sieć, Bluetooth, „Nie przeszkadzać”, ciemne programy, zrzut ekranu, blokada, zamykanie systemu, głośność i jasność, a niżej gadżety dodawane przyciskiem **Dodaj**: zegar, kalendarz, obciążenie komputera, notatka i Home Assistant) i **Powiadomienia** (10 ostatnich, do czasu wylogowania). Zamyka go Esc albo kliknięcie obok; wyłącza się go w **Pasek zadań → Właściwości → Motyw paska**.

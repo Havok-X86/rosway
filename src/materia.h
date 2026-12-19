@@ -55,6 +55,8 @@ public:
         }
     }
     void drawControl(ControlElement e, const QStyleOption *o, QPainter *p, const QWidget *w) const override {
+        if (e == CE_ComboBoxLabel && (o->state & State_HasFocus)) if (auto cb = qstyleoption_cast<const QStyleOptionComboBox *>(o)) {   // zaznaczenie nie ma tu tła, więc napis zostaje w zwykłym kolorze
+            QStyleOptionComboBox x = *cb; x.state &= ~State_HasFocus; drawControl(e, &x, p, w); return; }
         switch (e) {
         case CE_PushButtonLabel: if (auto b = qstyleoption_cast<const QStyleOptionButton *>(o)) { QStyleOptionButton c(*b); if ((b->features & QStyleOptionButton::DefaultButton) && (o->state & State_Enabled)) c.palette.setColor(QPalette::ButtonText, t().sys("onprimary")); RosStyle::drawControl(e, &c, p, w); return; } break;
         case CE_TabBarTabLabel: if (auto b = qstyleoption_cast<const QStyleOptionTab *>(o)) { QStyleOptionTab c(*b); if (o->state & State_Selected) c.palette.setColor(QPalette::WindowText, t().sys("primary")); RosStyle::drawControl(e, &c, p, w); return; } break;

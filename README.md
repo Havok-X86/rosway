@@ -67,6 +67,11 @@ Paczka .deb: `sudo apt remove rosway`. Instalacja ze źródeł:
 
 Ręczna kompilacja: `cmake -S . -B build -G Ninja && cmake --build build`.
 
+## Autorzy
+
+- [Havok-X86](https://github.com/Havok-X86)
+- Claude (Anthropic), współautor: kod napisany w [Claude Code](https://claude.com/claude-code)
+
 ## Licencje
 
 RosWay zawiera zasoby [ReactOS](https://github.com/reactos/reactos) na licencji GPL (`LICENSE`, `assets/licenses/`) i motywy [RetroBar](https://github.com/dremin/RetroBar) na licencji Apache 2.0 (`assets/retrobar/LICENSE-RetroBar`). Czcionki mają własne licencje w `assets/licenses/fonts/`.

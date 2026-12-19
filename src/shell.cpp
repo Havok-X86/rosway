@@ -753,6 +753,10 @@ public:
         auto prog = sub("IDM_PROGRAMS", "shell20"); QMap<QString, QMenu *> cat;
         for (auto &e : appEntries()) { auto &m = cat[e.category]; if (!m) m = new QMenu(e.category, prog); m->addAction(entryIcon(e.icon), QString(e.name).replace("&", "&&"), [e] { runEntry(e); })->setData(entryId(e)); }
         for (auto m : cat) { m->setIcon(icon("shell20")); prog->addMenu(m); m->installEventFilter(this); }
+        prog->addSeparator(); auto am = prog->addMenu(icon("shell20"), TR("Autostart"));
+        for (auto &i : startupItems()) if (i.on) am->addAction(entryIcon(i.icon), QString(i.name).replace("&", "&&"), [i] { runStartup(i); });
+        if (am->isEmpty()) am->addAction(TR("(Puste)"))->setEnabled(false);
+        am->addSeparator(); am->addAction(icon("shell25"), TR("&Zmień programy..."), [] { launch("control startup"); });
         s->installEventFilter(this);   // prawy przycisk na programie: Otwórz / Przypnij do paska szybkiego uruchamiania; pisanie: wyszukiwanie
         for (auto m : s->findChildren<QMenu *>()) m->installEventFilter(this);
         x.m["IDM_FAVORITES"]->menuAction()->setVisible(false);
@@ -797,6 +801,9 @@ public:
             cm->setDefaultAction(cm->addAction(TR("&Otwórz"), a, &QAction::trigger)); cm->addSeparator();
             if (pinned(id)) cm->addAction(TR("&Odepnij z paska szybkiego uruchamiania"), this, [this, id] { unpin(id); rebuildQuick(); if (sm) sm->close(); });
             else cm->addAction(TR("&Przypnij do paska szybkiego uruchamiania"), this, [this, id] { pin(id); rebuildQuick(); if (sm) sm->close(); });
+            for (auto &e : appEntries()) if (entryId(e) == id) { bool on = startsUp(e); auto au = cm->addAction(TR("&Uruchamiaj po zalogowaniu"), this, [this, e, on] { setStartsUp(e, !on); if (sm) sm->close(); }); au->setCheckable(true); au->setChecked(on); break; }
+            cm->ensurePolished(); cm->winId(); auto ch = cm->windowHandle(); ch->setTransientParent(m->windowHandle());   // przy kursorze: położenie względem menu, nie ekranu
+            ch->setProperty("_q_waylandPopupAnchorRect", QRect(ce->pos(), QSize(1, 1))); ch->setProperty("_q_waylandPopupAnchor", QVariant::fromValue(Qt::Edges(Qt::BottomEdge | Qt::RightEdge))); ch->setProperty("_q_waylandPopupGravity", QVariant::fromValue(Qt::Edges(Qt::BottomEdge | Qt::RightEdge)));
             cm->popup(ce->globalPos()); return true;
         }
         if (o == qlw && (e->type() == QEvent::DragEnter || e->type() == QEvent::DragMove)) { auto d = static_cast<QDropEvent *>(e); if (!dropId(d->mimeData()).isEmpty()) d->acceptProposedAction(); return true; }
@@ -855,7 +862,7 @@ int desktopMain() {
     // tylko przy pierwszym starcie powłoki w sesji z ekranu logowania (nie po jej wznowieniu)
     QString faded = qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-logon-faded-" + qEnvironmentVariable("LABWC_PID"); LogonFade *lf = nullptr;   // znacznik: raz na sesję labwc
     if (animationsOn() && qEnvironmentVariableIsSet("ROSWAY_FROM_LOGON") && !QFile::exists(faded)) { QFile(faded).open(QIODevice::WriteOnly); lf = new LogonFade; lf->show(); QCoreApplication::processEvents(); }
-    applyLocale(); startSetup(); applyAnimations(); applyAppScheme(); QTimer::singleShot(0, [] { applyDisplayModes(); applyPower(); }); QTimer::singleShot(1500, [] { startAutoMount(); startUpdates(); });   // + wyłączanie ekranu, uśpienie i blokada (Opcje zasilania)   // jasne/ciemne programy, zapisana rozdzielczość i odświeżanie
+    applyLocale(); startSetup(); applyAnimations(); applyAppScheme(); QTimer::singleShot(0, [] { applyDisplayModes(); applyPower(); }); QTimer::singleShot(1500, [] { startAutoMount(); startUpdates(); }); QTimer::singleShot(2500, [] { startAutostart(); });   // + wyłączanie ekranu, uśpienie i blokada (Opcje zasilania)   // jasne/ciemne programy, zapisana rozdzielczość i odświeżanie
     auto d = new Desktop; auto l = layer(d, LW::LayerBackground, "desktop");
     l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); l->setExclusiveZone(0); l->setKeyboardInteractivity(LW::KeyboardInteractivityOnDemand); d->show();
     auto t = new Taskbar(d); t->show(); t->reload();

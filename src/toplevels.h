@@ -47,3 +47,11 @@ struct AppEntry { QString name, exec, icon, category, file; bool terminal = fals
 QList<AppEntry> &appEntries(bool reload = false);
 QIcon entryIcon(const QString &icon);
 void runEntry(const AppEntry &e);
+// autostart.cpp: programy uruchamiane po zalogowaniu
+struct StartupItem { QString id, name, exec, icon; bool terminal = false, on = true, own = false; int delay = 0; };
+QList<StartupItem> startupItems();
+bool runStartup(const StartupItem &i);
+bool startsUp(const AppEntry &e);
+void setStartsUp(const AppEntry &e, bool on);
+void startAutostart();
+void startupDialog();

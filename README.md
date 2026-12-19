@@ -94,6 +94,10 @@ Ręczna kompilacja: `cmake -S . -B build -G Ninja && cmake --build build`.
 - [Havok-X86](https://github.com/Havok-X86)
 - Claude (Anthropic), współautor: kod napisany w [Claude Code](https://claude.com/claude-code)
 
+## Autostart
+
+Programy uruchamiane po zalogowaniu ustawia się w **Panel sterowania → Autostart**, w menu **Start → Programy → Autostart** albo prawym przyciskiem na programie w menu Start (**Uruchamiaj po zalogowaniu**). Można dodać zainstalowany program lub własne polecenie. Wpisy RosWay są w `~/.config/rosway/autostart` i nie działają w innych pulpitach. Wpisy zakładane przez same programy (`~/.config/autostart`) też są na liście; te, które istniały wcześniej, są na początku wyłączone.
+
 ## Motyw Materia i ikony Papirus
 
 **Ekran → Wygląd** ma motywy **Materia** i **Materia Dark** wzorowane na [materia-theme](https://github.com/nana-4/materia-theme) oraz wybór ikon: ReactOS albo [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Ikony systemowe Papirus są w zestawie; ikony pozostałych programów pochodzą z pakietu `papirus-icon-theme`, który RosWay proponuje zainstalować. Jeśli jest pakiet `materia-gtk-theme`, obejmują one też programy GTK.

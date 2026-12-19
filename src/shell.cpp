@@ -144,7 +144,7 @@ public:
     static QString itemKey(QListWidgetItem *i) { return i->data(Qt::UserRole).toString(); }
     // pasek w stylu LiberNT jest przezroczysty: pulpit zajmuje cały ekran, a ikony omijają pasek (under: grubość paska przy krawędziach)
     LW *ls = nullptr; QMargins under; std::function<void()> wallChanged;
-    void setUnder(QMargins m) { if (m == under) return; under = m; ls->setExclusiveZone(m.isNull() ? 0 : -1); placeItems(); }
+    void setUnder(QMargins m) { if (m == under) return; under = m; ls->setExclusiveZone(m.isNull() ? 0 : -1); placeItems(); reload(); }
     int cols() const { return qMax(1, (viewport()->width() - under.left() - under.right()) / gridSize().width()); }
     int rows() const { return qMax(1, (viewport()->height() - under.top() - under.bottom()) / gridSize().height()); }
     QPoint cellPos(QPoint c) const { return QPoint(under.left() + c.x() * gridSize().width(), under.top() + c.y() * gridSize().height()); }
@@ -194,7 +194,7 @@ public:
         pressed = nullptr; saveCells();
     }
     Desktop() {
-        setWindowTitle(TR("Pulpit")); setFrameShape(NoFrame); setViewMode(IconMode); setFlow(TopToBottom); setWrapping(true); setMovement(Free); setDragEnabled(false); setResizeMode(Adjust);
+        setAttribute(Qt::WA_TranslucentBackground); setWindowTitle(TR("Pulpit")); setFrameShape(NoFrame); setViewMode(IconMode); setFlow(TopToBottom); setWrapping(true); setMovement(Free); setDragEnabled(false); setResizeMode(Adjust);
         setItemDelegate(new IconDelegate(this)); setSelectionMode(ExtendedSelection); setEditTriggers(NoEditTriggers);
         setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff); setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff); viewport()->setAutoFillBackground(false);
         QDir().mkpath(desktopDir()); QDir().mkpath(trashDir());
@@ -236,9 +236,30 @@ public:
             add(n, ic, f.filePath());
         }
     }
+    // ---- tapeta wideo: film gra osobny proces na warstwie tła, a pulpit przechodzi na warstwę wyżej i przestaje rysować obraz
+    QProcess *film = nullptr; QStringList filmArgs; bool live = false, posing = false, covered = false; int crashes = 0;
+    void setLive(bool on) { if (live == on) return; live = on; if (ls) ls->setLayer(on ? LW::LayerBottom : LW::LayerBackground); viewport()->update();
+        if (auto w = windowHandle() ? dynamic_cast<QtWaylandClient::QWaylandWindow *>(windowHandle()->handle()) : nullptr) w->commit();   // zasłonięte okno nie dostaje klatek, więc Qt samo nie zatwierdziłoby zmiany warstwy
+    }
+    void cover(bool on) { if (covered == on) return; covered = on; tellFilm(); }   // pasek zadań bywa półprzezroczysty, więc pod zmaksymalizowanym oknem film zatrzymuje powłoka
+    void tellFilm() { if (film) film->write(covered ? "p" : "g"); }
+    void playFilm(const QStringList &a) {
+        if (a == filmArgs) return; filmArgs = a; crashes = 0; startFilm();
+    }
+    void startFilm() {
+        if (film) { film->disconnect(); film->kill(); film->waitForFinished(500); film->deleteLater(); film = nullptr; } setLive(false); if (filmArgs.isEmpty()) return;
+        film = new QProcess(this); film->setProcessChannelMode(QProcess::ForwardedErrorChannel);
+        connect(film, &QProcess::readyReadStandardOutput, this, [this] { if (film->readAllStandardOutput().contains("gotowe")) { setLive(true); tellFilm(); } });
+        connect(film, &QProcess::finished, this, [this](int c) { setLive(false); if (c != 3 && ++crashes < 4) QTimer::singleShot(1500, this, [this, f = film] { if (film == f) startFilm(); }); });   // zostaje nieruchomy kadr
+        film->start(QCoreApplication::applicationFilePath(), QStringList{"wallvideo"} + filmArgs);
+    }
     void reload() {
         iconSettings(); QString w = cfg().value("wallpaper", dataDir() + "/wallpaper/Mizu.png").toString(), m = cfg().value("wallpaperMode", "fill").toString();
         back = QColor(cfg().value("background", Theme::get().sys("background", {33, 87, 141}).name()).toString());
+        if (isVideo(w) && QFile::exists(w)) {
+            if (width() >= 200) playFilm({w, m, QString::number(under.isNull() ? 0 : -1), screen()->name(), back.name()});
+            QString p = videoPoster(w); if (p.isEmpty() && !posing) { posing = true; auto q = new QProcess(this); connect(q, &QProcess::finished, this, [this, q, w] { q->deleteLater(); if (!videoPoster(w).isEmpty()) { posing = false; reload(); } }); q->start(QCoreApplication::applicationFilePath(), {"wallvideo", "--poster", w}); } w = p; if (m == "tile") m = "fill";
+        } else { posing = false; playFilm({}); }
         QString k = w + m + back.name() + QString::number(width()) + "x" + QString::number(height());
         if (k == key || width() < 200) return; key = k;
         qreal dpr = devicePixelRatioF(); QSize s = size() * dpr;
@@ -255,7 +276,7 @@ public:
         wall.setDevicePixelRatio(dpr); viewport()->update(); if (wallChanged) wallChanged();
     }
     void resizeEvent(QResizeEvent *e) override { QListWidget::resizeEvent(e); reload(); }
-    void paintEvent(QPaintEvent *e) override { { QPainter p(viewport()); p.drawPixmap(0, 0, wall); } QListWidget::paintEvent(e); }
+    void paintEvent(QPaintEvent *e) override { if (!live) { QPainter p(viewport()); p.drawPixmap(0, 0, wall); } QListWidget::paintEvent(e); }
     void contextMenuEvent(QContextMenuEvent *e) override {
         QMenu m(this); auto it = itemAt(e->pos());
         if (it) {
@@ -551,7 +572,7 @@ public:
         });
         connect(net, &QToolButton::clicked, this, [this] { wifiMenu(); });
         connect(bat, &QToolButton::clicked, this, [this] { QMessageBox::information(nullptr, TR("Zasilanie"), bat->toolTip()); });
-        connect(&tops, &Toplevels::changed, this, [this] { trackMru(); rebuild(); });
+        connect(&tops, &Toplevels::changed, this, [this] { trackMru(); rebuild(); auto n = desk->screen() ? desk->screen()->nativeInterface<QNativeInterface::QWaylandScreen>() : nullptr; bool c = false; for (auto t : tops.list) if ((t->maximized || t->full) && !t->minimized && (!n || t->outs.isEmpty() || t->outs.contains(n->output()))) c = true; desk->cover(c); });
         sw = new AppSwitch; sw->source = [this] { QList<Toplevel *> r; for (auto t : mru) if (t->ready && !t->child) r << t; return r; };
         auto t = new QTimer(this); connect(t, &QTimer::timeout, this, [this] { tick(); }); t->start(1000); tick(); netState(); batState();
         auto n = new QTimer(this); connect(n, &QTimer::timeout, this, [this] { netState(); batState(); }); n->start(5000);

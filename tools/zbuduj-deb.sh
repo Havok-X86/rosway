@@ -50,7 +50,7 @@ Priority: optional
 Maintainer: RosWay <noreply@users.noreply.github.com>
 Installed-Size: $(du -sk "$R" | cut -f1)
 Depends: $ZAL$QTW, labwc, swaybg, grim, wtype, wlr-randr, foot, xwayland, swayidle, wlopm, udisks2, brightnessctl, pipewire-bin, wireplumber, xdg-user-dirs, xdg-utils, xdg-desktop-portal-gtk, fontconfig, dbus-user-session
-Recommends: gnome-keyring, xdg-desktop-portal-wlr, qt6-image-formats-plugins, qt6-translations-l10n, qt6-gtk-platformtheme, qt6-svg-plugins
+Recommends: gnome-keyring, gstreamer1.0-plugins-good, gstreamer1.0-libav, xdg-desktop-portal-wlr, qt6-image-formats-plugins, qt6-translations-l10n, qt6-gtk-platformtheme, qt6-svg-plugins
 Suggests: papirus-icon-theme, materia-gtk-theme, fonts-roboto
 Description: Pulpit w stylu ReactOS na Waylandzie
  Pasek zadań, menu Start, Eksplorator, Panel sterowania i programy w stylu

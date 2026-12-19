@@ -593,5 +593,9 @@
  "Szukaj opcji albo programu": "Search options or programs",
  "Kończy edycję": "Finishes editing",
  "Dodaje i usuwa szybkie ustawienia": "Adds and removes quick settings",
- "Brak mikrofonu": "No microphone"
+ "Brak mikrofonu": "No microphone",
+ "Obrazy i filmy (*.png *.jpg *.jpeg *.bmp *.webp *.mp4 *.m4v *.webm *.mkv *.mov)": "Pictures and videos (*.png *.jpg *.jpeg *.bmp *.webp *.mp4 *.m4v *.webm *.mkv *.mov)",
+ "Tapeta": "Wallpaper",
+ "Do tapet wideo potrzebne są pakiety gstreamer1.0-plugins-good i gstreamer1.0-libav.": "Video wallpapers need the packages gstreamer1.0-plugins-good and gstreamer1.0-libav.",
+ "Nie udało się odtworzyć tego filmu. Plik jest uszkodzony albo brakuje dekodera (pakiet gstreamer1.0-libav).": "This video could not be played. The file is damaged or a decoder is missing (package gstreamer1.0-libav)."
 }

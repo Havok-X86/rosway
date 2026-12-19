@@ -10,7 +10,8 @@ class Toplevel : public QObject, public QtWayland::zwlr_foreign_toplevel_handle_
 public:
     explicit Toplevel(struct ::zwlr_foreign_toplevel_handle_v1 *h) : QtWayland::zwlr_foreign_toplevel_handle_v1(h) {}
     ~Toplevel() override { destroy(); }
-    QString title, appId; bool active = false, minimized = false, maximized = false, child = false, ready = false;
+    QString title, appId; bool active = false, minimized = false, maximized = false, full = false, child = false, ready = false;
+    QSet<struct ::wl_output *> outs;   // ekrany, na których widać okno
     QIcon icon() const;
     void raise() {
         if (minimized) unset_minimized();
@@ -21,10 +22,12 @@ protected:
     void zwlr_foreign_toplevel_handle_v1_title(const QString &t) override { title = t; }
     void zwlr_foreign_toplevel_handle_v1_app_id(const QString &t) override { appId = t; }
     void zwlr_foreign_toplevel_handle_v1_parent(struct ::zwlr_foreign_toplevel_handle_v1 *p) override { child = p; }
+    void zwlr_foreign_toplevel_handle_v1_output_enter(struct ::wl_output *o) override { outs << o; }
+    void zwlr_foreign_toplevel_handle_v1_output_leave(struct ::wl_output *o) override { outs.remove(o); }
     void zwlr_foreign_toplevel_handle_v1_state(wl_array *s) override {
-        active = minimized = maximized = false;
+        active = minimized = maximized = full = false;
         auto d = static_cast<uint32_t *>(s->data);
-        for (size_t i = 0; i < s->size / 4; i++) { if (d[i] == state_activated) active = true; if (d[i] == state_minimized) minimized = true; if (d[i] == state_maximized) maximized = true; }
+        for (size_t i = 0; i < s->size / 4; i++) { if (d[i] == state_activated) active = true; if (d[i] == state_minimized) minimized = true; if (d[i] == state_maximized) maximized = true; if (d[i] == 3) full = true; }   // 3: pełny ekran
     }
     void zwlr_foreign_toplevel_handle_v1_done() override { ready = true; Q_EMIT changed(); }
     void zwlr_foreign_toplevel_handle_v1_closed() override { Q_EMIT gone(this); }

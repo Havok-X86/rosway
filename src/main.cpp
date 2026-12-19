@@ -20,6 +20,7 @@ int main(int argc, char **argv) {
     QGuiApplication::setDesktopFileName(me); QCoreApplication::setApplicationName(me);
     applyTheme(); guardFixedWindows();
     if (me == "shell") return desktopMain();
+    if (me == "wallvideo") return wallVideoMain(a);
     if (me == "logon") return logonMain();
     if (me == "lock") return lockMain(a);
     if (me == "flip3d-test") return flip3dTestMain();

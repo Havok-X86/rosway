@@ -112,6 +112,10 @@ Kolory i wymiary pochodzą z motywów [LiberNT](https://github.com/LiberNT/Liber
 
 Prawy przycisk na pulpicie → **Widok** zmienia wielkość ikon (małe, średnie, duże) i je ukrywa; wielkość zmienia też Ctrl + kółko myszy. W **Ekran → Pulpit → Dostosuj pulpit** można dodatkowo ukryć osobno Mój komputer, Moje dokumenty i Kosz.
 
+## Tapety wideo
+
+W **Ekran → Pulpit → Przeglądaj** można wybrać film (MP4, WebM, MKV). Gra w pętli, bez dźwięku, i zatrzymuje się, gdy zasłania go okno. Potrzebne są pakiety `gstreamer1.0-plugins-good` i `gstreamer1.0-libav`.
+
 ## Panel boczny
 
 Wskaźnik w prawym górnym rogu ekranu pokazuje kwadrat, a kliknięcie kwadratu wysuwa panel na wzór paska funkcji z Windows 8. Na górze ma zakładki **Szybkie ustawienia** (sieć, Bluetooth, „Nie przeszkadzać”, ciemne programy, zrzut ekranu, blokada, zamykanie systemu, głośność i jasność, a niżej gadżety dodawane przyciskiem **Dodaj**: zegar, kalendarz, obciążenie komputera, notatka i Home Assistant) i **Powiadomienia** (10 ostatnich, do czasu wylogowania). Zamyka go Esc albo kliknięcie obok; wyłącza się go w **Pasek zadań → Właściwości → Motyw paska**.

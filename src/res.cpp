@@ -46,7 +46,7 @@ void openPath(const QString &path) {
     if (fi.isExecutable() && (mime.contains("executable") || mime.contains("sharedlib") || mime.contains("shellscript"))) {
         QProcess::startDetached(path, {}, fi.absolutePath()); return;
     }
-    if (mime.startsWith("image/")) QProcess::startDetached("mspaint", {path});
+    if (mime.startsWith("image/") && QImageReader::supportedMimeTypes().contains(mime.toLatin1())) QProcess::startDetached("shimgvw", {path});
     else if (mime.startsWith("text/") || fi.size() == 0 || mime.contains("json") || mime.contains("xml")) QProcess::startDetached("notepad", {path});
     else QProcess::startDetached("xdg-open", {path});
 }

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Przeglądarka obrazów i faksów
+TryExec=shimgvw
+Exec=shimgvw %f
+Icon=/usr/share/rosway/icons/48/shimgvw.png
+Categories=Graphics;Viewer;
+MimeType=image/png;image/jpeg;image/gif;image/bmp;image/webp;image/tiff;image/svg+xml;image/x-icon;image/vnd.microsoft.icon;

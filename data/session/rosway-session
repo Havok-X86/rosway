@@ -12,6 +12,9 @@ mkdir -p "$ROSWAY_LABWC_DIR"
 # rc.xml zostaje po pierwszym uruchomieniu (motyw okien zmieniany z Panelu sterowania); reszta zawsze świeża
 [ -f "$ROSWAY_LABWC_DIR/rc.xml" ] || cp /opt/rosway/share/labwc/rc.xml "$ROSWAY_LABWC_DIR/"
 for f in menu.xml environment autostart; do cp /opt/rosway/share/labwc/$f "$ROSWAY_LABWC_DIR/"; done
+# obrazy otwiera przeglądarka z ReactOS; plik działa tylko w sesji RosWay i po utworzeniu można go zmieniać
+M="${XDG_CONFIG_HOME:-$HOME/.config}/rosway-mimeapps.list"
+[ -e "$M" ] || { echo "[Default Applications]"; for t in png jpeg gif bmp webp tiff svg+xml x-icon vnd.microsoft.icon; do echo "image/$t=shimgvw.desktop"; done; } > "$M"
 LANG=pl_PL.UTF-8 xdg-user-dirs-update 2>/dev/null
 # portale mogły zostać po poprzedniej sesji (np. GNOME) z jej ustawieniami: uruchomią się na nowo z ustawieniami RosWay
 P="xdg-desktop-portal.service xdg-desktop-portal-gtk.service xdg-desktop-portal-wlr.service xdg-desktop-portal-gnome.service"

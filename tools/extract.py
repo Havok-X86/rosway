@@ -167,7 +167,7 @@ for n, d in {'explorer': 'base/shell/explorer', 'shell32': 'dll/win32/shell32', 
              'calc': 'base/applications/calc', 'notepad': 'base/applications/notepad', 'mspaint': 'base/applications/mspaint',
              'taskmgr': 'base/applications/taskmgr', 'winmine': 'base/applications/games/winmine',
              'charmap': 'base/applications/charmap', 'desk': 'dll/cpl/desk', 'sndvol32': 'base/applications/sndvol32',
-             'msgina': 'dll/win32/msgina', 'winlogon': 'base/system/winlogon', 'powercfg': 'dll/cpl/powercfg'}.items():
+             'msgina': 'dll/win32/msgina', 'winlogon': 'base/system/winlogon', 'powercfg': 'dll/cpl/powercfg', 'shimgvw': 'dll/win32/shimgvw'}.items():
     module(n, src / d)
 
 # ------------------------------------------------------------------- ikony
@@ -203,6 +203,7 @@ for p in (src / 'dll/win32/shell32/res/icons').glob('*.ico'): icon(p, f'shell{p.
 for p in (src / 'base/shell/explorer/res/ico').glob('*.ico'): icon(p, f'explorer{p.stem}'); n += 1
 icon(src / 'dll/win32/msgina/resources/109.ico', 'msgina109'); n += 1   # klawiatura z okna powitalnego
 icon(src / 'dll/win32/msgina/resources/115.ico', 'msgina115'); n += 1   # kłódka: komputer zablokowany
+icon(src / 'dll/win32/shimgvw/res/main.ico', 'shimgvw'); n += 1
 for f in ('left', 'right'): icon(APPS / f'sndvol32/resources/speaker_{f}.ico', f'sndvol32_{f}'); n += 1   # balans w mikserze
 for f in ('ac', 'dc', 'acdc', 'screen'): icon(src / f'dll/cpl/powercfg/resources/{f}.ico', f'powercfg_{f}'); n += 1   # Opcje zasilania
 for name, p in {'calc': 'calc/res/calc', 'notepad': 'notepad/res/notepad', 'mspaint': 'mspaint/img/paint', 'taskmgr': 'taskmgr/res/taskmgr',
@@ -229,6 +230,7 @@ for x in range(im.width):
 im.save(B / 'start.png')
 keyed(src / 'dll/cpl/desk/resources/monitor.bmp', B / 'monitor.png')
 for p in sorted((src / 'dll/win32/shell32/res/bitmaps').glob('*.bmp')): keyed(p, B / f'shell{p.stem}.png')
+for p in (src / 'dll/win32/shimgvw/res').glob('*.bmp'): keyed(p, B / f'shimgvw_{p.stem}.png', (255, 255, 255))   # przeglądarka obrazów
 for p in (src / 'base/shell/explorer/res/bmp').glob('1[45]*.bmp'): keyed(p, B / f'explorer{p.stem}.png', None)
 for f in ('reactos', 'line'): keyed(src / f'dll/win32/msgina/resources/{f}.bmp', B / f'msgina{f}.png', None)   # ekran logowania
 

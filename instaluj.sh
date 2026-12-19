@@ -27,7 +27,7 @@ for d in $ID $ID_LIKE; do case "$d" in
   opensuse*|suse) RODZINA=zypper ;; esac; [ -z "$RODZINA" ] || break; done
 case "$RODZINA" in
 apt)
-  PAKIETY="labwc swaybg grim wtype wlr-randr foot xwayland swayidle wlopm brightnessctl pipewire-bin wireplumber
+  PAKIETY="labwc swaybg grim wtype wlr-randr foot xwayland swayidle wlopm udisks2 brightnessctl pipewire-bin wireplumber
     xdg-user-dirs xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr fontconfig dbus-user-session
     build-essential cmake ninja-build pkg-config libwayland-dev libwayland-bin wayland-protocols libpam0g-dev libxkbcommon-dev
     qt6-base-dev qt6-base-private-dev qt6-wayland qt6-wayland-dev layer-shell-qt liblayershellqtinterface-dev qt6-svg-dev"
@@ -38,7 +38,7 @@ apt)
   instaluj() { sudo apt-get install -y -q --no-install-recommends "$@"; }
   wersja_qt() { apt-cache policy qt6-base-dev | awk '/Candidate/{print $2}'; } ;;
 dnf)
-  PAKIETY="labwc swaybg grim wtype wlr-randr foot xorg-x11-server-Xwayland swayidle wlopm brightnessctl pipewire-utils wireplumber
+  PAKIETY="labwc swaybg grim wtype wlr-randr foot xorg-x11-server-Xwayland swayidle wlopm udisks2 brightnessctl pipewire-utils wireplumber
     xdg-user-dirs xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr fontconfig
     gcc-c++ cmake ninja-build pkgconf-pkg-config wayland-devel wayland-protocols-devel pam-devel libxkbcommon-devel
     qt6-qtbase-devel qt6-qtbase-private-devel qt6-qtbase-gui qt6-qtwayland qt6-qtwayland-devel layer-shell-qt-devel qt6-qtsvg"
@@ -48,7 +48,7 @@ dnf)
   instaluj() { sudo dnf install -y "$@"; }
   wersja_qt() { dnf -q repoquery --latest-limit=1 --qf '%{version}\n' qt6-qtbase-devel 2>/dev/null | tail -1; } ;;
 pacman)
-  PAKIETY="labwc swaybg grim wtype wlr-randr foot xorg-xwayland swayidle wlopm brightnessctl pipewire wireplumber
+  PAKIETY="labwc swaybg grim wtype wlr-randr foot xorg-xwayland swayidle wlopm udisks2 brightnessctl pipewire wireplumber
     xdg-user-dirs xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr fontconfig
     base-devel cmake ninja wayland wayland-protocols pam libxkbcommon qt6-base qt6-wayland layer-shell-qt qt6-svg gtk3"
   DODATKOWE="qt6-imageformats qt6-translations"
@@ -58,7 +58,7 @@ pacman)
   instaluj() { sudo pacman -S --needed --noconfirm "$@" || blad "pacman nie pobrał pakietów. Najpierw zaktualizuj system: sudo pacman -Syu"; }
   wersja_qt() { pacman -Si qt6-base | awk -F': *' '/^Version/{print $2; exit}'; } ;;
 zypper)
-  PAKIETY="labwc swaybg grim wtype wlr-randr foot xwayland swayidle wlopm brightnessctl pipewire-tools wireplumber
+  PAKIETY="labwc swaybg grim wtype wlr-randr foot xwayland swayidle wlopm udisks2 brightnessctl pipewire-tools wireplumber
     xdg-user-dirs xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr fontconfig
     gcc-c++ cmake ninja pkgconf-pkg-config wayland-devel wayland-protocols-devel pam-devel libxkbcommon-devel
     qt6-base-devel qt6-base-private-devel qt6-wayland qt6-waylandclient-devel qt6-waylandclient-private-devel layer-shell-qt6-devel qt6-svg-devel"

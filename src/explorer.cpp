@@ -1,5 +1,6 @@
 // Eksplorator plików (menu i teksty z browseui/shell32).
 #include "ros.h"
+#include "disks.h"
 #include <QFileSystemModel>
 #include <QStorageInfo>
 #include <sys/stat.h>
@@ -51,9 +52,9 @@ static void properties(const QString &path, QWidget *parent) {
 class Explorer : public QMainWindow {
 public:
     Model *md = new Model(this); Icons ip; QStackedWidget *st = new QStackedWidget; QTreeWidget *pc = new QTreeWidget; QTreeView *tv = new QTreeView; QListView *lv = new QListView; QTreeView *tree = new QTreeView; Model *tm = new Model(this);
-    QComboBox *addr = new QComboBox; QString cur; QStringList back, fwd; Menus x; QAction *aBack, *aFwd, *aUp; QLabel *info = new QLabel; bool details = false;
+    QComboBox *addr = new QComboBox; QString cur; QStringList back, fwd; Menus x; QAction *aBack, *aFwd, *aUp; QLabel *info = new QLabel; bool details = false; Disks *dk = new Disks(this); QList<Disk> disks;
     Explorer() {
-        setWindowIcon(icon("shell4")); resize(760, 520); md->setIconProvider(&ip); md->setReadOnly(false); md->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot); md->setRootPath("/");
+        setWindowIcon(icon("shell4")); resize(800, 520); md->setIconProvider(&ip); md->setReadOnly(false); md->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot); md->setRootPath("/");
         tm->setIconProvider(&ip); tm->setFilter(QDir::Dirs | QDir::NoDotAndDotDot); tm->setRootPath("/"); tree->setModel(tm); tree->setHeaderHidden(true); for (int i = 1; i < 4; i++) tree->hideColumn(i); tree->setRootIndex(tm->index("/")); tree->setIndentation(16);
         connect(tree, &QTreeView::clicked, this, [this](const QModelIndex &i) { go(tm->filePath(i)); });
         lv->setModel(md); lv->setViewMode(QListView::IconMode); lv->setResizeMode(QListView::Adjust); lv->setWordWrap(true); tv->setModel(md); tv->setRootIsDecorated(false); tv->setItemsExpandable(false); tv->setSortingEnabled(true); tv->sortByColumn(0, Qt::AscendingOrder);
@@ -63,8 +64,10 @@ public:
             connect(v, &QWidget::customContextMenuRequested, this, [this, v](QPoint p) { if (!v->indexAt(p).isValid()) tv->clearSelection(); context(v->viewport()->mapToGlobal(p)); });
         }
         lv->setSelectionModel(tv->selectionModel()); connect(tv->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { status(); });
-        pc->setHeaderLabels({S("IDS_SHV_COLUMN_NAME"), S("IDS_SHV_COLUMN_TYPE"), S("IDS_SHV_COLUMN_DISK_CAPACITY"), S("IDS_SHV_COLUMN_DISK_AVAILABLE")}); pc->setRootIsDecorated(false); pc->setIconSize({32, 32}); pc->setColumnWidth(0, 240); pc->setColumnWidth(1, 120);
-        connect(pc, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem *i) { QString p = i->data(0, Qt::UserRole).toString(); if (p.startsWith("cmd:")) launch(p.mid(4)); else go(p); });
+        pc->setHeaderLabels({S("IDS_SHV_COLUMN_NAME"), S("IDS_SHV_COLUMN_TYPE"), S("IDS_SHV_COLUMN_DISK_CAPACITY"), S("IDS_SHV_COLUMN_DISK_AVAILABLE")}); pc->setRootIsDecorated(false); pc->setIconSize({32, 32}); pc->setColumnWidth(0, 205); pc->setColumnWidth(1, 195); pc->setColumnWidth(2, 95); pc->setTextElideMode(Qt::ElideRight);
+        connect(pc, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem *i) { QString p = i->data(0, Qt::UserRole).toString(); if (p.startsWith("cmd:")) launch(p.mid(4)); else if (p.startsWith("disk:")) openDisk(diskOf(i)); else go(p); });
+        pc->setContextMenuPolicy(Qt::CustomContextMenu); connect(pc, &QWidget::customContextMenuRequested, this, [this](QPoint p) { diskMenu(pc->itemAt(p), pc->viewport()->mapToGlobal(p)); });
+        connect(dk, &Disks::changed, this, [this] { if (cur == "computer:") { fillPc(); status(); } else if (!cur.isEmpty() && cur != "trash:" && !QFileInfo::exists(cur)) go("computer:", false); });
         st->addWidget(lv); st->addWidget(tv); st->addWidget(pc); auto sp = new QSplitter; sp->addWidget(tree); sp->addWidget(st); sp->setSizes({190, 570}); setCentralWidget(sp); sp->setStretchFactor(1, 1);
 
         x.build(menuBar(), "browseui", "IDM_CABINET_MAINMENU"); auto tb = addToolBar("Standardowy"); tb->setMovable(false); tb->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
@@ -99,17 +102,53 @@ public:
         if (hist && !cur.isEmpty() && cur != p) { back << cur; fwd.clear(); }
         cur = p; aBack->setEnabled(!back.isEmpty()); aFwd->setEnabled(!fwd.isEmpty()); aUp->setEnabled(p != "computer:");
         QString title = p == "computer:" ? S("IDS_MYCOMPUTER") : p == "trash:" ? S("IDS_RECYCLEBIN_FOLDER_NAME") : p == "/" ? "/" : QFileInfo(p).fileName(); setWindowTitle(title); addr->setCurrentText(p == "computer:" || p == "trash:" ? title : p);
-        if (p == "computer:") { fillPc(); st->setCurrentWidget(pc); }
+        if (p == "computer:") { fillPc(); st->setCurrentWidget(pc); if (!pc->currentItem()) pc->setCurrentItem(pc->topLevelItem(0)); pc->setFocus(); }
         else { if (p == "trash:") QDir().mkpath(trashFiles()); auto i = md->index(real(p)); md->setRootPath(real(p)); lv->setRootIndex(i); tv->setRootIndex(i); tv->setColumnWidth(0, 230); tv->setColumnWidth(2, 150); st->setCurrentWidget(view()); view()->setFocus(); if (p != "trash:") { auto ti = tm->index(p); tree->setCurrentIndex(ti); tree->expand(ti); tree->scrollTo(ti); } }
         status();
     }
     void typed() { QString t = addr->currentText().trimmed(); if (t == S("IDS_MYCOMPUTER")) t = "computer:"; if (t == S("IDS_RECYCLEBIN_FOLDER_NAME")) t = "trash:"; if (t.startsWith('~')) t = QDir::homePath() + t.mid(1); if (QFileInfo(t).isFile() || t.contains("://")) openPath(t); else go(t); }
     void up() { if (cur == "/" || cur == "trash:") go("computer:"); else if (cur != "computer:") go(QFileInfo(cur).path()); }
     void fillPc() {
-        pc->clear(); auto add = [this](QStringList t, const char *ic, const QString &p) { auto i = new QTreeWidgetItem(pc, t); i->setIcon(0, icon(ic)); i->setData(0, Qt::UserRole, p); };
+        QString was = pc->currentItem() ? pc->currentItem()->data(0, Qt::UserRole).toString() : QString(); pc->clear(); auto add = [this](QStringList t, const char *ic, const QString &p) { auto i = new QTreeWidgetItem(pc, t); i->setIcon(0, icon(ic)); i->setData(0, Qt::UserRole, p); };
         add({S("IDS_PERSONAL"), "Folder plików"}, "shell235", QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)); add({"Katalog użytkownika " + qEnvironmentVariable("USER"), "Folder plików"}, "shell4", QDir::homePath());
-        for (auto &s : QStorageInfo::mountedVolumes()) { if (!s.device().startsWith("/dev/") || s.rootPath().startsWith("/boot")) continue; add({(s.isRoot() ? QString("Dysk systemowy") : s.displayName()) + " (" + s.rootPath() + ")", S(s.fileSystemType() == "iso9660" ? "IDS_DRIVE_CDROM" : "IDS_DRIVE_FIXED"), humanSize(s.bytesTotal()), humanSize(s.bytesAvailable())}, s.fileSystemType() == "iso9660" ? "shell12" : "shell9", s.rootPath()); }
+        disks = dk->list();
+        for (auto &d : disks) { bool m = !d.mount.isEmpty(); QString t = S(d.typeId()); if (d.locked) t += ", zaszyfrowany"; else if (!m && !d.empty) t += ", niezamontowany"; add({d.name(), t, d.empty ? QString() : humanSize(d.size), m ? humanSize(d.free) : QString()}, d.icon(), "disk:" + (d.path.isEmpty() ? d.mount : d.path)); }
         add({S("IDS_CONTROLPANEL"), "Folder systemowy"}, "shell137", "cmd:control");
+        for (int i = 0; i < pc->topLevelItemCount(); i++) if (pc->topLevelItem(i)->data(0, Qt::UserRole).toString() == was) pc->setCurrentItem(pc->topLevelItem(i));
+    }
+    Disk diskOf(QTreeWidgetItem *i) const { QString p = i ? i->data(0, Qt::UserRole).toString().mid(5) : QString(); for (auto &d : disks) if (!p.isEmpty() && p == (d.path.isEmpty() ? d.mount : d.path)) return d; return {}; }
+    // brak uprawnień: udisksctl w wierszu poleceń sam zapyta o hasło administratora, a lista odświeży się po zmianie
+    void diskError(const QString &e, const QString &what, const QString &dev) { if (e == "auth") launch("cmd udisksctl " + what + " -b " + dev); else QMessageBox::critical(this, "Eksplorator", e); }
+    void openDisk(const Disk &d, bool show = true) {
+        if (d.dev.isEmpty()) return; if (!d.mount.isEmpty()) { go(d.mount); return; } if (d.empty) { QMessageBox::information(this, "Eksplorator", "Włóż dysk do stacji i spróbuj ponownie."); return; }
+        if (d.locked) {
+            bool ok; QString pass = QInputDialog::getText(this, "Zaszyfrowany dysk", d.name() + "\n\nPodaj hasło, aby odblokować dysk:", QLineEdit::Password, {}, &ok); if (!ok || pass.isEmpty()) return;
+            QApplication::setOverrideCursor(Qt::BusyCursor);
+            dk->unlock(d, pass, [=, this](QString e, QString obj) {
+                QApplication::restoreOverrideCursor(); if (!e.isEmpty()) { diskError(e.contains("No key available") || e.contains("Operation not permitted") || e.contains("Failed to activate") ? "Nieprawidłowe hasło." : e, "unlock", d.dev); return; }
+                for (auto &n : dk->list()) if (n.path == obj && !n.locked) { openDisk(n, show); return; }   // może to być LVM, wtedy jego woluminy są osobno na liście
+            });
+            return;
+        }
+        QApplication::setOverrideCursor(Qt::BusyCursor);
+        dk->mount(d, [=, this](QString e, QString m) { QApplication::restoreOverrideCursor(); if (!e.isEmpty()) diskError(e, "mount", d.dev); else if (show) go(m); });
+    }
+    void closeDisk(const Disk &d, bool eject) {
+        if (!d.mount.isEmpty() && (cur == d.mount || cur.startsWith(d.mount + "/"))) go("computer:");
+        auto done = [=, this](QString e, QString) { if (!e.isEmpty()) diskError(e, eject ? "power-off" : "unmount", d.dev); else if (eject && !d.optical) QMessageBox::information(this, "Eksplorator", "Możesz bezpiecznie odłączyć " + d.name().section(" (", 0, 0) + "."); };
+        if (eject) dk->eject(d, done); else dk->unmount(d, done);
+    }
+    void diskMenu(QTreeWidgetItem *i, QPoint g) {
+        QMenu m(this); if (!i) { m.addAction("&Odśwież", this, [this] { go(cur, false); }); m.exec(g); return; }
+        m.setDefaultAction(m.addAction("&Otwórz", this, [=, this] { emit pc->itemActivated(i, 0); })); Disk d = diskOf(i);
+        if (!d.path.isEmpty()) {
+            bool open = !d.mount.isEmpty(), un = open ? d.canUnmount() : !d.crypto.isEmpty(), ej = !d.drive.isEmpty() && (d.optical || d.removable) && (d.ejectable || d.powerOff) && (!open || d.canUnmount());
+            if ((!open && !d.empty) || un || ej) m.addSeparator();
+            if (!open && !d.empty) m.addAction(d.locked ? "Od&blokuj i zamontuj" : "Za&montuj", this, [=, this] { openDisk(d, false); });
+            if (un) m.addAction(open ? "O&dmontuj" : "Za&blokuj", this, [=, this] { closeDisk(d, false); });
+            if (ej) m.addAction(d.optical ? "&Wysuń" : "&Bezpiecznie odłącz", this, [=, this] { closeDisk(d, true); });
+        }
+        m.exec(g);
     }
     QStringList sel() { QStringList r; if (cur == "computer:") return r; for (auto &i : tv->selectionModel()->selectedIndexes()) if (i.column() == 0) r << md->filePath(i); r.removeDuplicates(); return r; }
     void status() {
@@ -146,7 +185,7 @@ public:
             if (tr) { m.setDefaultAction(m.addAction("&Przywróć", this, [this] { restore(); })); m.addAction("&Usuń", this, [this] { del(); }); }
             else {
                 m.setDefaultAction(m.addAction("&Otwórz", this, [=, this] { for (auto &p : s) if (QFileInfo(p).isDir() && s.size() == 1) go(p); else openPath(p); }));
-                if (s.size() == 1 && QFileInfo(s[0]).isFile()) { auto o = m.addMenu("Otwórz &za pomocą"); o->addAction(icon("notepad"), "Notatnik", [s] { QProcess::startDetached("notepad", s); }); o->addAction(icon("mspaint"), "Paint", [s] { QProcess::startDetached("mspaint", s); }); }
+                if (s.size() == 1 && QFileInfo(s[0]).isFile()) { auto o = m.addMenu("Otwórz &za pomocą"); o->addAction(icon("notepad"), "Notatnik", [s] { QProcess::startDetached("notepad", s); }); o->addAction(icon("shimgvw"), "Przeglądarka obrazów i faksów", [s] { QProcess::startDetached("shimgvw", s); }); o->addAction(icon("mspaint"), "Paint", [s] { QProcess::startDetached("mspaint", s); }); }
                 m.addSeparator(); m.addAction("Wy&tnij", this, [this] { clip(true); }); m.addAction("&Kopiuj", this, [this] { clip(false); }); m.addSeparator(); m.addAction("&Usuń", this, [this] { del(); }); m.addAction("Z&mień nazwę", this, [this] { rename(); });
             }
             m.addSeparator(); m.addAction("&Właściwości", this, [this] { props(); });

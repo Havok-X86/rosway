@@ -13,11 +13,11 @@ To nie jest ReactOS ani Wine: programy Windows (.exe) nie działają. Projekt ni
 Pobierz z [Releases](../../releases) plik dla swojego systemu i w katalogu, w którym leży, wpisz:
 
 ```bash
-sudo apt install ./rosway_1.0_debian13_amd64.deb
+sudo apt install ./rosway_1.1_debian13_amd64.deb
 ```
 
 ```bash
-sudo apt install ./rosway_1.0_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_1.1_ubuntu26.04_amd64.deb
 ```
 
 Wyloguj się i na ekranie logowania wybierz sesję „RosWay”. Każda paczka pasuje tylko do swojego wydania, bo korzysta z prywatnego API tej wersji Qt. Jeśli po aktualizacji Qt apt chce usunąć RosWay, użyj kompilacji ze źródeł.
@@ -51,6 +51,11 @@ Paczka .deb: `sudo apt remove rosway`. Instalacja ze źródeł:
 ```bash
 ./odinstaluj.sh
 ```
+
+## Dyski i obrazy
+
+- **Mój komputer** pokazuje podłączone dyski, także niezamontowane. Dwuklik montuje dysk i go otwiera, a przy zaszyfrowanym (LUKS) najpierw pyta o hasło. Odmontowanie i bezpieczne odłączenie są w menu pod prawym przyciskiem. Obrazy snap, partycje `/boot` i EFI są ukryte.
+- **Przeglądarka obrazów i faksów** (`shimgvw`) otwiera się po dwukliku na obrazie: następny i poprzedni z folderu, powiększanie (Ctrl+kółko), obracanie, pokaz slajdów (F11), drukowanie.
 
 ## Gdy coś nie działa
 

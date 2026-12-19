@@ -25,7 +25,7 @@ int main(int argc, char **argv) {
     if (me == "lock") return lockMain(a);
     if (me == "powerbutton") return powerButtonMain(a);
     if (me == "screenshot") return screenshotMain(a);
-    QHash<QString, QString> ic = {{"explorer", "shell4"}, {"notepad", "notepad"}, {"calc", "calc"}, {"mspaint", "mspaint"}, {"winmine", "winmine"}, {"taskmgr", "taskmgr"}, {"control", "shell137"}, {"charmap", "charmap"}, {"sndvol32", "sndvol32"}, {"winver", "explorer100"}};
+    QHash<QString, QString> ic = {{"explorer", "shell4"}, {"notepad", "notepad"}, {"calc", "calc"}, {"mspaint", "mspaint"}, {"shimgvw", "shimgvw"}, {"winmine", "winmine"}, {"taskmgr", "taskmgr"}, {"control", "shell137"}, {"charmap", "charmap"}, {"sndvol32", "sndvol32"}, {"winver", "explorer100"}};
     app.setWindowIcon(icon(ic.value(me, "shell3")));
     if (me == "run") { runDialog(); return 0; }
     if (me == "shutdown") { shutdownDialog(); return 0; }
@@ -34,6 +34,7 @@ int main(int argc, char **argv) {
     if (me == "notepad") return notepadMain(a);
     if (me == "calc") return calcMain();
     if (me == "mspaint") return paintMain(a);
+    if (me == "shimgvw") return viewerMain(a);
     if (me == "winmine") return mineMain();
     if (me == "taskmgr") return taskmgrMain();
     if (me == "control") return controlMain(a);

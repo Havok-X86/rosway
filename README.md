@@ -108,6 +108,10 @@ Ikona na pasku tytułowym: kliknięcie otwiera menu okna, dwuklik zamyka okno.
 
 Kolory i wymiary pochodzą z motywów [LiberNT](https://github.com/LiberNT/LiberNT) (GPL-2.0-or-later, projekt wyglądu: Earzu Chan), a symbole z [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT, `assets/liber/LICENSE-Fluent`). RosWay nie jest związany z projektem LiberNT i nie używa jego logo.
 
+## Panel boczny
+
+Wskaźnik w prawym górnym rogu ekranu pokazuje kwadrat, a kliknięcie kwadratu wysuwa panel na wzór paska funkcji z Windows 8. Panel jest na razie pusty. Zamyka go Esc albo kliknięcie obok; wyłącza się go w **Pasek zadań → Właściwości → Motyw paska**.
+
 ## Motyw Materia i ikony Papirus
 
 **Ekran → Wygląd** ma motywy **Materia** i **Materia Dark** wzorowane na [materia-theme](https://github.com/nana-4/materia-theme) oraz wybór ikon: ReactOS albo [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Ikony systemowe Papirus są w zestawie; ikony pozostałych programów pochodzą z pakietu `papirus-icon-theme`, który RosWay proponuje zainstalować. Jeśli jest pakiet `materia-gtk-theme`, obejmują one też programy GTK.

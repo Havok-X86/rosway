@@ -73,6 +73,7 @@ void taskbarProperties() {
     v3->addWidget(new QLabel(TR("&Wygląd paska zadań:"))); v3->addWidget(skinBox); v3->addSpacing(6); v3->addWidget(prev); v3->addStretch(); v3->addWidget(info);
     static_cast<QLabel *>(v3->itemAt(0)->widget())->setBuddy(skinBox);
     auto posBox = new QComboBox; posBox->addItems({TR("Dół ekranu"), TR("Góra ekranu"), TR("Lewa krawędź"), TR("Prawa krawędź")}); posBox->setCurrentIndex(taskbarPos()); auto pl = new QLabel(TR("&Położenie na ekranie:")); pl->setBuddy(posBox); v3->insertWidget(4, pl); v3->insertWidget(5, posBox);
+    auto side = new QCheckBox(TR("Panel &boczny w prawym górnym rogu ekranu")); side->setChecked(cfg().value("sidepanel/enabled", true).toBool()); cb["sidepanel/enabled"] = side; v3->insertSpacing(6, 6); v3->insertWidget(7, side);
     auto preview = [=] {
         int w = p3->width() - 18, h = 30; QPixmap pm(w, h); pm.fill(Qt::transparent); QPainter p(&pm);
         QString dir = skinBox->currentData().toString();
@@ -912,11 +913,11 @@ int desktopMain() {
     applyLocale(); startSetup(); applyAnimations(); applyAppScheme(); QTimer::singleShot(0, [] { applyDisplayModes(); applyPower(); applyIconClicks(); }); QTimer::singleShot(1500, [] { startAutoMount(); startUpdates(); }); QTimer::singleShot(2500, [] { startAutostart(); });   // + wyłączanie ekranu, uśpienie i blokada (Opcje zasilania)   // jasne/ciemne programy, zapisana rozdzielczość i odświeżanie
     auto d = new Desktop; auto l = layer(d, LW::LayerBackground, "desktop"); d->ls = l;
     l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); l->setExclusiveZone(0); l->setKeyboardInteractivity(LW::KeyboardInteractivityOnDemand); d->show();
-    auto t = new Taskbar(d); t->show(); t->reload();
+    auto t = new Taskbar(d); t->show(); t->reload(); applySidePanel();
     auto srv = new QLocalServer(qApp); QString path = qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell"; QLocalServer::removeServer(path); srv->listen(path);
     QObject::connect(srv, &QLocalServer::newConnection, t, [=] { auto s = srv->nextPendingConnection(); QObject::connect(s, &QLocalSocket::readyRead, t, [=] { QByteArray c = s->readAll().trimmed(); if (c == "start") t->startByKey(); else if (c == "desktop") t->toggleDesktop(); else if (c == "alttab") t->altTab(false); else if (c == "alttab-back") t->altTab(true); }); QObject::connect(s, &QLocalSocket::disconnected, s, &QObject::deleteLater); });
     auto fw = new QFileSystemWatcher({QFileInfo(cfg().fileName()).path()}, qApp); auto tm = new QTimer(qApp); tm->setSingleShot(true); tm->setInterval(250);
-    QObject::connect(fw, &QFileSystemWatcher::directoryChanged, tm, qOverload<>(&QTimer::start)); QObject::connect(tm, &QTimer::timeout, t, [t] { cfg().sync(); applyTheme(); applyAppScheme(); applyPower(); applyAnimations(); t->reload(); });
+    QObject::connect(fw, &QFileSystemWatcher::directoryChanged, tm, qOverload<>(&QTimer::start)); QObject::connect(tm, &QTimer::timeout, t, [t] { cfg().sync(); applyTheme(); applyAppScheme(); applyPower(); applyAnimations(); applySidePanel(); t->reload(); });
     if (lf) QTimer::singleShot(1200, lf, [lf] { lf->fade(); });   // tapeta i pasek zadań zdążą się narysować
     else QTimer::singleShot(800, [] { playSound("ReactOS_Startup.wav"); });
     return qApp->exec();

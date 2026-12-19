@@ -14,7 +14,7 @@ using namespace ros;
 using LW = LayerShellQt::Window;
 
 namespace {
-const int kCorner = 2, kHint = 56, kTop = 48, kWidth = 345;   // kwadrat jest niżej niż przyciski zmaksymalizowanego okna, żeby nie zasłaniał „Zamknij”
+const int kCorner = 2, kHint = 56, kWidth = 345;
 
 LW *layer(QWidget *w, QScreen *s, LW::Layer l, const char *scope, LW::Anchors a) {
     w->setAttribute(Qt::WA_TranslucentBackground); w->setWindowFlag(Qt::FramelessWindowHint); w->winId(); w->windowHandle()->setScreen(s);
@@ -50,17 +50,18 @@ struct SidePanel : QWidget {
 QPointer<SidePanel> g_panel;
 
 struct Hint : QWidget {
-    QVariantAnimation fade; QTimer hide_; double a = 0; bool over = false; QScreen *scr;
+    QVariantAnimation fade; QTimer hide_; double a = 0; bool over = false; QScreen *scr; QWidget *corner = nullptr;
     Hint(QScreen *s) : scr(s) {
         setFixedSize(kHint, kHint); auto l = layer(this, s, LW::LayerTop, "side-panel-hint", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
-        l->setExclusiveZone(0); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone); l->setMargins({0, kTop, 0, 0});
-        hide_.setSingleShot(true); hide_.setInterval(1200); connect(&hide_, &QTimer::timeout, this, [this] { hide(); });
+        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone);   // sam kąt, także nad paskiem zadań
+        hide_.setSingleShot(true); hide_.setInterval(350); connect(&hide_, &QTimer::timeout, this, [this] { if (corner->underMouse()) hide_.start(); else hide(); });   // zasłania przycisk „Zamknij” zmaksymalizowanego okna, więc znika zaraz po zjechaniu
         fade.setDuration(140); connect(&fade, &QVariantAnimation::valueChanged, this, [this](const QVariant &v) { a = v.toDouble(); update(); });
     }
     void pop() { over = false; hide_.start(); if (isVisible()) return; a = animationsOn() ? 0 : 1; show(); if (animationsOn()) { fade.setStartValue(0.0); fade.setEndValue(1.0); fade.start(); } }
     void enterEvent(QEnterEvent *) override { over = true; hide_.stop(); update(); }
     void leaveEvent(QEvent *) override { over = false; hide_.start(); update(); }
-    void mousePressEvent(QMouseEvent *e) override { if (e->button() != Qt::LeftButton) return; hide(); if (!g_panel) g_panel = new SidePanel(scr); }
+    void activate() { hide_.stop(); over = false; hide(); if (!g_panel) g_panel = new SidePanel(scr); }
+    void mousePressEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton) activate(); }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); p.setOpacity(a); p.fillRect(rect(), over ? back().lighter(Theme::get().dark() ? 160 : 108) : back());
         QColor c = fore(); c.setAlpha(70); p.setPen(c); p.drawRect(rect().adjusted(0, 0, -1, -1));
@@ -72,12 +73,13 @@ struct Hint : QWidget {
 struct Corner : QWidget {
     Hint hint; QTimer dwell;
     Corner(QScreen *s) : hint(s) {
-        setFixedSize(kCorner, kCorner); auto l = layer(this, s, LW::LayerTop, "side-panel-corner", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
+        hint.corner = this; setFixedSize(kCorner, kCorner); auto l = layer(this, s, LW::LayerTop, "side-panel-corner", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
         l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone);
         dwell.setSingleShot(true); dwell.setInterval(120); connect(&dwell, &QTimer::timeout, this, [this] { if (!g_panel) hint.pop(); }); show();
     }
     void enterEvent(QEnterEvent *) override { dwell.start(); }
     void leaveEvent(QEvent *) override { dwell.stop(); }
+    void mousePressEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton && hint.isVisible()) hint.activate(); }   // kliknięcie bez ruszenia wskaźnika po pokazaniu kwadratu
 };
 QHash<QScreen *, Corner *> g_corners;
 }

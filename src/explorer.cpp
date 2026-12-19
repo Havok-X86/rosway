@@ -12,6 +12,14 @@
 #include <QThreadPool>
 #include <QXmlStreamReader>
 #include <atomic>
+#include <QPixmapCache>
+#include <QRegularExpression>
+#include <QStandardPaths>
+#include <QWindow>
+#include <qdrawutil.h>
+#include <QtWaylandClient/private/qwaylanddisplay_p.h>
+#include <QtWaylandClient/private/qwaylandshellsurface_p.h>
+#include <QtWaylandClient/private/qwaylandwindow_p.h>
 #include <QStorageInfo>
 #include <sys/stat.h>
 using namespace ros;

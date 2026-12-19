@@ -692,5 +692,7 @@
  "Otwieraj foldery w układzie:": "Open folders in this layout:",
  "&ReactOS – menu, pasek adresu i drzewo folderów": "&ReactOS – menus, address bar and folder tree",
  "W stylu &Files – karty, pasek boczny i strona główna": "&Files style – tabs, sidebar and home page",
- "Układ i ikony pochodzą z projektu Files (MIT). Zmiana obejmie nowo otwarte okna.": "Layout and icons come from the Files project (MIT). The change applies to newly opened windows."
+ "Układ i ikony pochodzą z projektu Files (MIT). Zmiana obejmie nowo otwarte okna.": "Layout and icons come from the Files project (MIT). The change applies to newly opened windows.",
+ "Minimalizuj": "Minimize",
+ "Maksymalizuj": "Maximize"
 }

@@ -15,11 +15,11 @@ To nie jest ReactOS ani Wine: programy Windows (.exe) nie działają. Projekt ni
 Pobierz z [Releases](../../releases) plik dla swojego systemu i w katalogu, w którym leży, wpisz:
 
 ```bash
-sudo apt install ./rosway_1.2_debian13_amd64.deb
+sudo apt install ./rosway_1.2.1_debian13_amd64.deb
 ```
 
 ```bash
-sudo apt install ./rosway_1.2_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_1.2.1_ubuntu26.04_amd64.deb
 ```
 
 Wyloguj się i na ekranie logowania wybierz sesję „RosWay”. Każda paczka pasuje tylko do swojego wydania, bo korzysta z prywatnego API tej wersji Qt. Jeśli po aktualizacji Qt apt chce usunąć RosWay, użyj kompilacji ze źródeł.

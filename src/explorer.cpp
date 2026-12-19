@@ -67,7 +67,7 @@ public:
     Model *md = new Model(this); Icons ip; QStackedWidget *st = new QStackedWidget; QTreeWidget *pc = new QTreeWidget; QListWidget *cp = new QListWidget; QTreeView *tv = new QTreeView; QListView *lv = new QListView; QTreeView *tree = new QTreeView; Model *tm = new Model(this);
     QComboBox *addr = new QComboBox; QString cur; QStringList back, fwd; Menus x; QAction *aBack, *aFwd, *aUp; QLabel *info = new QLabel; bool details = false; Disks *dk = new Disks(this); QList<Disk> disks;
     // osadzony w oknie w stylu Files (files.h): bez własnych pasków, ze stroną główną i powiadomieniami o zmianach
-    const bool embed; QScrollArea *home = nullptr; std::function<void()> moved, stat; std::function<void(QMenu *, QStringList)> extra;
+    const bool embed; QScrollArea *home = nullptr; std::function<void()> moved, stat; std::function<void(QString)> leaving; std::function<void(QMenu *, QStringList)> extra;
     explicit Explorer(bool inside = false) : embed(inside) {
         setWindowIcon(icon("shell4")); resize(800, 520); md->setIconProvider(&ip); md->setReadOnly(false); md->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot); md->setRootPath("/");
         tm->setIconProvider(&ip); tm->setFilter(QDir::Dirs | QDir::NoDotAndDotDot); tm->setRootPath("/"); tree->setModel(tm); tree->setHeaderHidden(true); for (int i = 1; i < 4; i++) tree->hideColumn(i); tree->setRootIndex(tm->index("/")); tree->setIndentation(16);
@@ -120,6 +120,7 @@ public:
     void go(const QString &p0, bool hist = true) {
         QString p = p0.isEmpty() ? QDir::homePath() : p0; if (embed && p == "computer:") p = "home:";
         if (p != "computer:" && p != "control:" && p != "trash:" && (!embed || p != "home:")) { p = QDir::cleanPath(p); if (!QFileInfo(p).isDir()) { QMessageBox::critical(this, TR("Eksplorator"), QString(TR("Nie można odnaleźć „%1”. Sprawdź pisownię i spróbuj ponownie.")).arg(p)); return; } if (!QFileInfo(p).isReadable() || !QFileInfo(p).isExecutable()) { QMessageBox::critical(this, TR("Eksplorator"), p + TR("\n\nOdmowa dostępu.")); return; } }
+        if (leaving && !cur.isEmpty() && cur != p) leaving(p);
         if (hist && !cur.isEmpty() && cur != p) { back << cur; fwd.clear(); }
         cur = p; aBack->setEnabled(!back.isEmpty()); aFwd->setEnabled(!fwd.isEmpty()); aUp->setEnabled(p != "computer:");
         QString title = p == "computer:" ? S("IDS_MYCOMPUTER") : p == "control:" ? S("IDS_CONTROLPANEL") : p == "trash:" ? S("IDS_RECYCLEBIN_FOLDER_NAME") : p == "/" ? "/" : QFileInfo(p).fileName(); if (embed) title = p; setWindowTitle(title); addr->setCurrentText(p.endsWith(':') ? title : p); setWindowIcon(icon(p == "control:" ? "shell137" : p == "computer:" ? "shell16" : p == "trash:" ? "shell32" : "shell4"));
@@ -224,12 +225,13 @@ public:
         m.exec(g);
     }
 };
+#include "motion.h"
 #include "files.h"
 
 int explorerMain(const QStringList &a) {
     if (a.value(0) == "--empty-trash") { if (QMessageBox::question(nullptr, S("IDS_RECYCLEBIN_FOLDER_NAME"), TR("Czy na pewno chcesz trwale usunąć wszystkie elementy z Kosza?")) == QMessageBox::Yes) emptyTrash(); return 0; }
     QString p = a.value(0, "computer:"); if (p.startsWith("file://")) p = QUrl(p).toLocalFile();
-    if (cfg().value("explorer/style").toString() == "files") { files::Window w; w.begin(p); w.show(); return qApp->exec(); }
+    if (cfg().value("explorer/style").toString() == "files") { (new motion::Driver)->install(); files::Window w; w.begin(p); w.show(); return qApp->exec(); }
     Explorer e; e.go(p); if (e.cur.isEmpty()) return 1; e.show(); return qApp->exec();
 }
 #include "explorer.moc"

@@ -114,7 +114,7 @@ Prawy przycisk na pulpicie → **Widok** zmienia wielkość ikon (małe, średni
 
 ## Eksplorator w stylu Files
 
-**Panel sterowania → Eksplorator plików** (albo **Widok → Układ w stylu Files** w Eksploratorze) zamienia okno folderów z ReactOS na układ znany z [Files](https://github.com/files-community/Files): karty, przypięte foldery i dyski z boku, ścieżka z okruszków, pasek poleceń, miniatury, wyszukiwanie w podfolderach, okienko informacji i strona główna. Sam Files działa tylko w Windows (WinUI 3), więc RosWay odtwarza jego wygląd własnym kodem; ikony pochodzą z Files (MIT, `assets/files/LICENSE-Files`). Skróty: Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+L, Ctrl+F, Ctrl+H.
+**Panel sterowania → Eksplorator plików** (albo **Widok → Układ w stylu Files** w Eksploratorze) zamienia okno folderów z ReactOS na układ znany z [Files](https://github.com/files-community/Files): karty, przypięte foldery i dyski z boku, ścieżka z okruszków, pasek poleceń, miniatury, wyszukiwanie w podfolderach, okienko informacji i strona główna. Sam Files działa tylko w Windows (WinUI 3), więc RosWay odtwarza jego wygląd własnym kodem; ikony pochodzą z Files (MIT, `assets/files/LICENSE-Files`). Przejścia między folderami i kartami są animowane w częstotliwości odświeżania ekranu; wyłącza je opcja animacji we Właściwościach ekranu. Skróty: Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+L, Ctrl+F, Ctrl+H.
 
 ## Tapety wideo
 

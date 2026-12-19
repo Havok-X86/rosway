@@ -15,6 +15,7 @@ QString str(const char *module, const QString &id);          // tekst z STRINGTA
 QString strip(QString s);                                     // usuwa znaki & (skróty)
 QSettings &cfg();                                             // ~/.config/rosway/shell.conf
 bool launch(const QString &cmd, const QString &dir = {});
+void plainLabels();   // etykiety i dymki nie traktują cudzych tekstów jak HTML
 void openPath(const QString &path);                           // otwiera plik lub folder
 void playSound(const QString &file);
 QString humanSize(qint64 b);

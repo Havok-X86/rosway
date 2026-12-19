@@ -708,5 +708,10 @@
  "Powtarzaj utwór": "Repeat track",
  "Powtarzaj wszystko": "Repeat all",
  "Bez powtarzania": "No repeat",
- "Odtwarzacz %1 z %2 – następny": "Player %1 of %2 – next"
+ "Odtwarzacz %1 z %2 – następny": "Player %1 of %2 – next",
+ "Uruchamianie nieznanego skrótu": "Unknown shortcut",
+ "Plik „%1” to skrót, który uruchamia polecenie na Twoim koncie. Nie należy do żadnego zainstalowanego programu.\n\nNazwa podana w pliku: %2\nPolecenie:": "The file “%1” is a shortcut that runs a command on your account. It does not belong to any installed program.\n\nName given in the file: %2\nCommand:",
+ "Uruchom go tylko wtedy, gdy wiesz, skąd pochodzi.": "Run it only if you know where it came from.",
+ "&Nie pytaj więcej o ten plik, dopóki się nie zmieni": "&Don't ask again for this file until it changes",
+ "&Uruchom": "&Run"
 }

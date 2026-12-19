@@ -46,16 +46,63 @@ bool launch(const QString &cmd, const QString &dir) {
     if (QStandardPaths::findExecutable(prog).isEmpty()) return false;
     return QProcess::startDetached(prog, a, dir.isEmpty() ? QDir::homePath() : dir);
 }
+// ---- pliki .desktop: uruchamiają dowolne polecenie, więc bez pytania działają tylko skróty zainstalowanych programów
+static bool installedEntry(const QFileInfo &f) {   // leży w katalogu programów albo jest dowiązaniem do takiego pliku
+    QStringList dirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation); for (auto d : {QDir::homePath() + "/.local/share/applications", QString("/usr/local/share/applications"), QString("/usr/share/applications")}) dirs << d;
+    QSet<QString> real; for (auto &d : dirs) if (QString c = QFileInfo(d).canonicalFilePath(); !c.isEmpty()) real << c;
+    for (auto &p : {f.absoluteFilePath(), f.symLinkTarget(), f.canonicalFilePath()}) if (!p.isEmpty() && real.contains(QFileInfo(QFileInfo(p).absolutePath()).canonicalFilePath())) return true;
+    return false;
+}
+static QStringList execArgs(const QString &value) {   // Exec według specyfikacji: \\ i \s w wartości, potem argumenty w cudzysłowach; bez kodów %f %U
+    QString s; for (int i = 0; i < value.size(); i++) { if (value[i] != '\\' || i + 1 == value.size()) { s += value[i]; continue; } QChar c = value[++i]; if (c == 's') s += ' '; else if (c == 'n') s += '\n'; else if (c == 't') s += '\t'; else if (c == 'r') s += '\r'; else if (c == '\\') s += c; else { s += '\\'; s += c; } }
+    QStringList r; QString cur; bool q = false, any = false;
+    for (int i = 0; i < s.size(); i++) {
+        const QChar c = s[i];
+        if (c == '\\' && i + 1 < s.size()) { cur += s[++i]; any = true; }
+        else if (c == '"') { q = !q; any = true; }
+        else if (c.isSpace() && !q) { if (any) r << cur; cur.clear(); any = false; }
+        else if (c == '%' && i + 1 < s.size()) { if (s[++i] == '%') { cur += '%'; any = true; } }
+        else { cur += c; any = true; }
+    }
+    if (any) r << cur; return r;
+}
+static bool allowDesktop(const QFileInfo &f, const QByteArray &data, const QString &name, const QStringList &args) {
+    const QString mark = QCryptographicHash::hash(f.canonicalFilePath().toUtf8() + '\0' + data, QCryptographicHash::Sha256).toHex(); cfg().sync(); QStringList ok = cfg().value("explorer/allowed").toStringList(); if (ok.contains(mark)) return true;
+    auto clean = [](QString s) { for (auto &c : s) if (c.category() == QChar::Other_Control || c.category() == QChar::Other_Format || c.category() == QChar::Separator_Line || c.category() == QChar::Separator_Paragraph) c = QChar(0xfffd); return s; };   // znaki sterujące mogłyby ukryć część polecenia
+    QStringList shown; for (auto &a : args) shown << (a.isEmpty() || a.contains(QRegularExpression("[\\s\"'\\\\$`]")) ? "'" + QString(a).replace("'", "'\\''") + "'" : a);
+    QDialog d(QApplication::activeWindow()); d.setWindowTitle(TR("Uruchamianie nieznanego skrótu")); d.setWindowIcon(icon("shell3")); auto g = new QGridLayout(&d); g->setColumnStretch(1, 1);
+    auto ic = new QLabel; ic->setPixmap(QApplication::style()->standardIcon(QStyle::SP_MessageBoxWarning).pixmap(32, 32)); g->addWidget(ic, 0, 0, Qt::AlignTop);
+    auto t = new QLabel(QString(TR("Plik „%1” to skrót, który uruchamia polecenie na Twoim koncie. Nie należy do żadnego zainstalowanego programu.\n\nNazwa podana w pliku: %2\nPolecenie:")).arg(clean(f.fileName()), clean(name.left(120)))); t->setTextFormat(Qt::PlainText); t->setWordWrap(true); t->setMinimumWidth(400); g->addWidget(t, 0, 1);
+    auto e = new QPlainTextEdit(clean(shown.join(' '))); e->setReadOnly(true); e->setWordWrapMode(QTextOption::WrapAnywhere); e->setFixedHeight(84); e->setTabChangesFocus(true); g->addWidget(e, 1, 1);
+    auto w = new QLabel(TR("Uruchom go tylko wtedy, gdy wiesz, skąd pochodzi.")); w->setWordWrap(true); g->addWidget(w, 2, 1);
+    auto c = new QCheckBox(TR("&Nie pytaj więcej o ten plik, dopóki się nie zmieni")); g->addWidget(c, 3, 1);
+    auto b = new QDialogButtonBox; auto run = b->addButton(TR("&Uruchom"), QDialogButtonBox::AcceptRole), no = b->addButton(TR("Anuluj"), QDialogButtonBox::RejectRole); run->setAutoDefault(false); no->setDefault(true); no->setFocus(); g->addWidget(b, 4, 0, 1, 2);
+    QObject::connect(b, &QDialogButtonBox::accepted, &d, &QDialog::accept); QObject::connect(b, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    if (d.exec() != QDialog::Accepted) return false;
+    if (c->isChecked()) { ok << mark; while (ok.size() > 100) ok.removeFirst(); cfg().setValue("explorer/allowed", ok); cfg().sync(); }
+    return true;
+}
+static void openDesktop(const QFileInfo &fi) {
+    QFile f(fi.filePath()); if (!fi.isFile() || fi.size() > 1 << 20 || !f.open(QIODevice::ReadOnly)) return; const QByteArray data = f.read(1 << 20);   // pytamy o to samo, co potem uruchamiamy
+    QHash<QString, QString> k; bool in = false; for (QString s : QString::fromUtf8(data).split('\n')) { if (s.startsWith('[')) { in = s.startsWith("[Desktop Entry]"); continue; } int e = s.indexOf('='); if (in && e > 0) k[s.left(e).trimmed()] = s.mid(e + 1).trimmed(); }
+    if (k["Type"] == "Link") { const QUrl u(k["URL"], QUrl::StrictMode); if (u.isValid() && (u.scheme() == "https" || u.scheme() == "http")) { QProcess::startDetached("xdg-open", {u.toString(QUrl::FullyEncoded)}); return; } }
+    QStringList a = execArgs(k["Exec"]); if (k["Type"] != "Application" || a.isEmpty()) { QProcess::startDetached("notepad", {fi.absoluteFilePath()}); return; }
+    if (k["Terminal"] == "true") a.prepend("foot");
+    if (!installedEntry(fi) && !allowDesktop(fi, data, k["Name"], a)) return;
+    const QString prog = a.takeFirst(); if (QStandardPaths::findExecutable(prog).isEmpty() || !QProcess::startDetached(prog, a, QDir::homePath())) QMessageBox::warning(QApplication::activeWindow(), fi.fileName(), str("shell32", "IDS_INVALID_PROGRAM"));
+}
+// Nazwy plików, tytuły okien i stron, sieci Wi-Fi czy powiadomienia to cudze teksty. Etykiety, dymki i komunikaty Qt same uznają je
+// za HTML, gdy na niego wyglądają, i wczytują wskazane obrazki, więc domyślnie każda etykieta pokazuje zwykły tekst.
+void plainLabels() {
+    struct F : QObject { using QObject::QObject; bool eventFilter(QObject *o, QEvent *e) override { if (e->type() == QEvent::Polish) if (auto l = qobject_cast<QLabel *>(o); l && l->textFormat() == Qt::AutoText) l->setTextFormat(Qt::PlainText); return false; } };
+    qApp->installEventFilter(new F(qApp));
+}
 void openPath(const QString &path) {
     QFileInfo fi(path);
     if (path.contains("://")) { QProcess::startDetached("xdg-open", {path}); return; }
     if (fi.isDir()) { QProcess::startDetached("explorer", {fi.absoluteFilePath()}); return; }
-    if (fi.suffix() == "desktop") {
-        QSettings d(path, QSettings::IniFormat);
-        QString e = d.value("Desktop Entry/Exec").toString().remove(QRegularExpression("%[a-zA-Z]")).trimmed();
-        if (launch(e)) return;
-    }
     QString mime = QMimeDatabase().mimeTypeForFile(fi).name();
+    if (fi.suffix().compare("desktop", Qt::CaseInsensitive) == 0 || mime == "application/x-desktop") { openDesktop(fi); return; }
     if (fi.isExecutable() && (mime.contains("executable") || mime.contains("sharedlib") || mime.contains("shellscript"))) {
         QProcess::startDetached(path, {}, fi.absolutePath()); return;
     }

@@ -19,6 +19,7 @@ public:
     QStringList chosen() const; void choose(const QStringList &l);
     void refresh(bool all = false);
     void call(const QString &id, const QString &service, const QJsonObject &extra = {}, const QString &expect = {});   // expect: stan pokazywany, zanim odpowie serwer
+    QStringList extra;                                        // urządzenia z kafelków szybkich ustawień, odświeżane razem z wybranymi
     QString url, error; bool kept = true;                     // kept: token zapisany na stałe
     QMap<QString, Entity> ents;
 signals:

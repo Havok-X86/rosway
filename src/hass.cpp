@@ -41,7 +41,7 @@ void Hass::forget() { gen++; if (!url.isEmpty()) Secrets::forgetToken(url); url.
 void Hass::take(const QJsonObject &o) { Entity e{o["entity_id"].toString(), o["state"].toString(), o["attributes"].toObject()}; if (validId(e.id) && supported(e.domain())) ents[e.id] = e; }
 void Hass::refresh(bool all) {
     if (!configured() || refused || pending) return;   // po odrzuceniu tokenu nie próbujemy dalej: Home Assistant może zablokować adres komputera
-    const auto l = chosen(); QStringList paths; if (all || l.size() > 12) paths << "/api/states"; else for (auto &i : l) paths << "/api/states/" + i;
+    auto l = chosen(); for (auto &i : extra) if (validId(i) && !l.contains(i)) l << i; QStringList paths; if (all || l.size() > 12) paths << "/api/states"; else for (auto &i : l) paths << "/api/states/" + i;
     for (auto &p : paths) {
         pending++; auto r = net.get(req(url, token, p));
         connect(r, &QNetworkReply::finished, this, [this, r, p, g = gen] {

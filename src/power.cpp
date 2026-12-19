@@ -43,9 +43,10 @@ void runAction(const QString &a) {
 }
 
 // ------------------------------------------------------------------ w powłoce: wołane przy starcie, zmianie ustawień i co 10 s (zasilacz/bateria)
+bool keepAwake(int set) { static bool on = false; if (set >= 0 && on != bool(set)) { on = set; applyPower(); } return on; }   // „Nie usypiaj” w panelu bocznym, do wylogowania
 void applyPower() {
     static QProcess *idle = nullptr, *inhibit = nullptr; static QStringList lastArgs, lastWhat; static QTimer *poll = nullptr; static bool wasClosed = false;
-    bool ac = onAC(); int mon = value(ac ? "monAC" : "monDC"), sb = value(ac ? "sbAC" : "sbDC");
+    bool ac = onAC(); int mon = value(ac ? "monAC" : "monDC"), sb = value(ac ? "sbAC" : "sbDC"); if (keepAwake()) mon = sb = 0;
     QStringList a{"-w"};
     if (mon > 0) a << "timeout" << QString::number(mon * 60) << "wlopm --off '*'" << "resume" << "wlopm --on '*'";
     if (sb > 0) a << "timeout" << QString::number(sb * 60) << "systemctl suspend";

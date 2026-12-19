@@ -116,6 +116,8 @@ Prawy przycisk na pulpicie → **Widok** zmienia wielkość ikon (małe, średni
 
 Wskaźnik w prawym górnym rogu ekranu pokazuje kwadrat, a kliknięcie kwadratu wysuwa panel na wzór paska funkcji z Windows 8. Na górze ma zakładki **Szybkie ustawienia** (sieć, Bluetooth, „Nie przeszkadzać”, ciemne programy, zrzut ekranu, blokada, zamykanie systemu, głośność i jasność, a niżej gadżety dodawane przyciskiem **Dodaj**: zegar, kalendarz, obciążenie komputera, notatka i Home Assistant) i **Powiadomienia** (10 ostatnich, do czasu wylogowania). Zamyka go Esc albo kliknięcie obok; wyłącza się go w **Pasek zadań → Właściwości → Motyw paska**.
 
+Kafelek **Dodaj** włącza edycję szybkich ustawień: można dołożyć kolejne opcje (mikrofon, „Nie usypiaj”, uśpienie, mikser i inne), dowolny program albo urządzenie z Home Assistant, a zbędne kafelki usunąć.
+
 Gadżet **Home Assistant** steruje światłami, gniazdkami, roletami, ogrzewaniem i scenami oraz pokazuje czujniki. Potrzebuje adresu serwera i tokenu długoterminowego (profil → Zabezpieczenia); token trafia do pęku kluczy, a nie do pliku ustawień.
 
 ## Motyw Materia i ikony Papirus

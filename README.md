@@ -94,6 +94,10 @@ Ręczna kompilacja: `cmake -S . -B build -G Ninja && cmake --build build`.
 - [Havok-X86](https://github.com/Havok-X86)
 - Claude (Anthropic), współautor: kod napisany w [Claude Code](https://claude.com/claude-code)
 
+## Motyw Materia i ikony Papirus
+
+**Ekran → Wygląd** ma motyw **Materia** (jasny i ciemny) wzorowany na [materia-theme](https://github.com/nana-4/materia-theme) oraz wybór ikon: ReactOS albo [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Ikony systemowe Papirus są w zestawie; ikony pozostałych programów pochodzą z pakietu `papirus-icon-theme`, który RosWay proponuje zainstalować. Jeśli jest pakiet `materia-gtk-theme`, motyw Materia obejmuje też programy GTK.
+
 ## Licencje
 
-RosWay zawiera zasoby [ReactOS](https://github.com/reactos/reactos) na licencji GPL (`LICENSE`, `assets/licenses/`) i motywy [RetroBar](https://github.com/dremin/RetroBar) na licencji Apache 2.0 (`assets/retrobar/LICENSE-RetroBar`). Czcionki mają własne licencje w `assets/licenses/fonts/`.
+RosWay zawiera zasoby [ReactOS](https://github.com/reactos/reactos) na licencji GPL (`LICENSE`, `assets/licenses/`) i motywy [RetroBar](https://github.com/dremin/RetroBar) na licencji Apache 2.0 (`assets/retrobar/LICENSE-RetroBar`). Czcionki mają własne licencje w `assets/licenses/fonts/`. Motyw Materia korzysta z kolorów i wymiarów [materia-theme](https://github.com/nana-4/materia-theme) (GPL-2.0), a ikony w `assets/papirus/` pochodzą z [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) (GPL-3.0, `assets/papirus/LICENSE-Papirus`).

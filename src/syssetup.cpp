@@ -120,7 +120,7 @@ public:
         bool n = ntp->isChecked(); if (n != ntp0) { if (!call("SetNTP", {n, false})) root << QString("timedatectl set-ntp %1").arg(n ? "true" : "false"); done << (n ? TR("Zegar synchronizowany z internetem") : TR("Zegar ustawiany ręcznie")); }
         if (edited && !n) { QDateTime t(date->date(), time->time(), QTimeZone(Z.toUtf8())); if (!call("SetTime", {qlonglong(t.toMSecsSinceEpoch() * 1000), false, false})) root << "timedatectl set-time '" + t.toString("yyyy-MM-dd HH:mm:ss") + "'"; done << TR("Data i godzina: ") + QLocale().toString(t, "d MMMM yyyy, HH:mm"); }
         QString T = themes->currentItem() ? themes->currentItem()->data(Qt::UserRole).toString() : QString(); bool cl = T == Theme::classicName();
-        if (!T.isEmpty() && T != cfg().value("theme", "Mizu").toString()) { cfg().setValue("theme", T); if (cl) cfg().setValue("scheme", cfg().value("scheme", 0).toInt()); cfg().sync(); applyLabwcTheme(cl ? T + "-" + QString::number(cfg().value("scheme", 0).toInt()) : T); done << TR("Motyw: ") + T; }
+        if (!T.isEmpty() && T != cfg().value("theme", "Mizu").toString()) { cfg().setValue("theme", T); int sc = cfg().value("scheme", 0).toInt(); if (sc >= Theme::schemesOf(T).size()) sc = 0; cfg().setValue("scheme", sc); cfg().sync(); applyLabwcTheme(Theme::labwcName(T, sc)); done << TR("Motyw: ") + T; }
         if (bool dk = apps->currentIndex() == 1; dk != cfg().value("apps/dark", false).toBool()) { cfg().setValue("apps/dark", dk); cfg().sync(); applyAppScheme(); done << QString(TR("Programy GTK i Qt: ")) + (dk ? "ciemne" : "jasne"); }
         QApplication::restoreOverrideCursor(); bool ok = true;
         if (!root.isEmpty()) { fin->setText(TR("Dokończ w oknie wiersza poleceń…")); ok = runRoot(root.join(" && ")); }

@@ -156,3 +156,11 @@ public slots:
 };
 void startUpdates() { new UpdateNotifier; }
 #include "update.moc"
+
+// Papirus w RosWay obejmuje ikony systemowe; ikony pozostałych programów dostarcza pakiet dystrybucji
+void offerPapirus(QWidget *p) {
+    for (auto &d : QIcon::themeSearchPaths()) if (QDir(d + "/Papirus").exists()) return;
+    if (QStandardPaths::findExecutable("apt-get").isEmpty() || QMessageBox::question(p, TR("Ikony Papirus"), TR("Ikony systemowe zmienią się od razu. Ikony pozostałych programów (np. Firefox, GIMP) są w pakiecie papirus-icon-theme.\n\nZainstalować go teraz?")) != QMessageBox::Yes) return;
+    // niezależny proces: okno właściwości zaraz się zamknie
+    QProcess::startDetached("cmd", {"sh", "-c", TR("echo 'Instalowanie ikon Papirus (potrzebne hasło administratora)'; sudo apt-get install -y papirus-icon-theme && pkill -u \"$(id -u)\" -f '^rosway shell$'") + TR("; printf '\\nNaciśnij Enter, aby zamknąć to okno. '; read -r x"), "sh"});
+}

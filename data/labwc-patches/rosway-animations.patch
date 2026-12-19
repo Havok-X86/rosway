@@ -739,6 +739,54 @@ index 0000000..a664168
 +		anim_destroy(a, false);
 +	}
 +}
+diff --git a/src/desktop-entry.c b/src/desktop-entry.c
+index 5ba8a2f..b067194 100644
+--- a/src/desktop-entry.c
++++ b/src/desktop-entry.c
+@@ -5,7 +5,9 @@
+ #include <sfdo-icon.h>
+ #include <sfdo-basedir.h>
+ #include <stdlib.h>
++#include <stdio.h>
+ #include <string.h>
++#include <unistd.h>
+ #include <strings.h>
+ #include <wlr/util/log.h>
+ #include "common/mem.h"
+@@ -226,10 +228,32 @@ out:
+ 	return ret;
+ }
+ 
++/* rosway: own icons have ReactOS and Papirus variants, picked with <theme><icon> */
++static char *
++rosway_icon_variant(const char *path)
++{
++	const char *p = strstr(path, "/rosway/icons/");
++	if (!p || !rc.icon_theme_name || strncmp(rc.icon_theme_name, "Papirus", 7)) {
++		return NULL;
++	}
++	const char *rest = p + strlen("/rosway/icons/");
++	const char *home = getenv("HOME");
++	char buf[4096];
++	snprintf(buf, sizeof(buf), "%.*s/rosway/papirus/%s", (int)(p - path), path, rest);
++	if (access(buf, R_OK)) {
++		snprintf(buf, sizeof(buf), "%s/.local/share/rosway/dev/assets/papirus/%s",
++			home ? home : "", rest);
++	}
++	return access(buf, R_OK) ? NULL : xstrdup(buf);
++}
++
+ static int
+ process_abs_name(struct icon_ctx *ctx, const char *icon_name)
+ {
+-	ctx->path = xstrdup(icon_name);
++	ctx->path = rosway_icon_variant(icon_name);
++	if (!ctx->path) {
++		ctx->path = xstrdup(icon_name);
++	}
+ 	if (str_endswith_ignore_case(icon_name, ".png")) {
+ 		ctx->format = SFDO_ICON_FILE_FORMAT_PNG;
+ 	} else if (str_endswith_ignore_case(icon_name, ".svg")) {
 diff --git a/src/foreign-toplevel/wlr-foreign.c b/src/foreign-toplevel/wlr-foreign.c
 index f5b5811..8dad3c5 100644
 --- a/src/foreign-toplevel/wlr-foreign.c

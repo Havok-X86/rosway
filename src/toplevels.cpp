@@ -1,10 +1,11 @@
 #include "toplevels.h"
 using namespace ros;
 QIcon entryIcon(const QString &n) {
-    if (n.startsWith(dataDir())) return ros::icon(QFileInfo(n).completeBaseName());
+    if (n.startsWith(dataDir()) || n.contains("/rosway/icons/")) return ros::icon(QFileInfo(n).completeBaseName());
     if (n.startsWith('/')) return QIcon(n);
     static bool once = [] {   // bez motywu platformy Qt zna tylko hicolor: ikony ogólne (biuro, poczta…) z Yaru albo Adwaita
         for (auto t : {"Yaru", "Adwaita", "breeze"}) if (QDir("/usr/share/icons/" + QString(t)).exists()) { QIcon::setFallbackThemeName(t); break; }
+        if (papirus()) { QString t = Theme::get().dark() ? "Papirus-Dark" : "Papirus"; for (auto &d : QIcon::themeSearchPaths()) if (QDir(d + "/" + t).exists()) { QIcon::setThemeName(t); break; } }   // pakiet papirus-icon-theme
         return true;
     }();
     Q_UNUSED(once);

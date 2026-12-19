@@ -3,9 +3,11 @@
 #include <QStyleFactory>
 namespace ros {
 Theme &Theme::get() { static Theme t; return t; }
-QStringList Theme::available() { return QDir(dataDir() + "/themes").entryList(QDir::Dirs | QDir::NoDotAndDotDot) << classicName(); }
+QStringList Theme::available() { return QDir(dataDir() + "/themes").entryList(QDir::Dirs | QDir::NoDotAndDotDot) << materiaName() << classicName(); }
+QStringList Theme::schemesOf(const QString &t) { return t == classicName() ? schemeNames() : t == materiaName() ? QStringList{TR("Jasny"), TR("Ciemny")} : QStringList(); }
 void Theme::load(const QString &n, int scheme) {
     if (n == classicName()) { loadClassic(scheme); return; }
+    if (n == materiaName()) { loadMateria(scheme); return; }
     QFile f(dataDir() + "/themes/" + n + "/theme.ini");
     if (!f.open(QIODevice::ReadOnly)) { qWarning() << "brak motywu" << n; return; }
     m_name = n; m_scheme = 0; m_sec.clear(); m_img.clear();
@@ -41,12 +43,14 @@ QPixmap Theme::image(QString file) const {
 }
 QSize Theme::partSize(const QString &c) const {
     if (classic()) return c.startsWith("Start") ? QSize(38 + QFontMetrics(startFont()).horizontalAdvance("Start"), 24) : QSize();
+    if (materia()) return c.startsWith("Start") ? QSize(44 + QFontMetrics(startFont()).horizontalAdvance("Start"), 30) : QSize();
     auto s = sec(c); if (!s) return {};
     QPixmap p = image(s->value("imagefile", s->value("imagefile1")));
     return {p.width(), p.height() / qMax(1, s->value("imagecount", "1").toInt())};
 }
 bool Theme::draw(QPainter *p, const QRect &r, const QString &cls, int st) const {
     if (classic()) return !r.isEmpty() && drawClassic(p, r, cls, st);
+    if (materia()) return !r.isEmpty() && drawMateria(p, r, cls, st);
     auto s = sec(cls);
     if (!s || r.isEmpty()) return false;
     QString bg = s->value("bgtype").toLower();
@@ -100,6 +104,12 @@ QPalette Theme::palette() const {
         p.setColor(g, QPalette::Base, sys("window")); p.setColor(g, QPalette::AlternateBase, sys("window")); p.setColor(g, QPalette::Text, sys("windowtext")); p.setColor(g, QPalette::WindowText, sys("btntext")); p.setColor(g, QPalette::ButtonText, sys("btntext"));
         p.setColor(g, QPalette::Light, sys("btnhighlight")); p.setColor(g, QPalette::Midlight, sys("light3d")); p.setColor(g, QPalette::Dark, sys("btnshadow")); p.setColor(g, QPalette::Mid, sys("btnshadow")); p.setColor(g, QPalette::Shadow, sys("dkshadow3d"));
         p.setColor(g, QPalette::ToolTipBase, sys("infobk")); p.setColor(g, QPalette::ToolTipText, sys("infotext")); p.setColor(g, QPalette::Link, sys("hotlight"));
+    }
+    if (materia()) for (auto g : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
+        for (auto r : {QPalette::Text, QPalette::WindowText, QPalette::ButtonText}) p.setColor(g, r, sys("windowtext"));
+        p.setColor(g, QPalette::Base, sys("window")); p.setColor(g, QPalette::AlternateBase, sys("btnface")); p.setColor(g, QPalette::PlaceholderText, sys("graytext")); p.setColor(g, QPalette::Accent, sys("primary"));
+        p.setColor(g, QPalette::Light, sys("btnhighlight")); p.setColor(g, QPalette::Midlight, sys("light3d")); p.setColor(g, QPalette::Dark, sys("btnshadow")); p.setColor(g, QPalette::Mid, sys("btnshadow")); p.setColor(g, QPalette::Shadow, sys("dkshadow3d"));
+        p.setColor(g, QPalette::ToolTipBase, {97, 97, 97}); p.setColor(g, QPalette::ToolTipText, Qt::white); p.setColor(g, QPalette::Link, sys("primary"));
     }
     for (auto r : {QPalette::Text, QPalette::WindowText, QPalette::ButtonText}) p.setColor(QPalette::Disabled, r, gray);
     return p;
@@ -317,13 +327,14 @@ public:
         return QProxyStyle::subControlRect(c, o, s, w);
     }
 };
-QStyle *createStyle() { return new RosStyle; }
+#include "materia.h"
+QStyle *createStyle() { return Theme::get().materia() ? static_cast<QStyle *>(new MateriaStyle) : new RosStyle; }
 
 void applyTheme() {
     static QFileSystemWatcher *fw = nullptr;
     QString n = cfg().value("theme", "Mizu").toString();
     int sch = cfg().value("scheme", 0).toInt();
-    if (n != Theme::get().name() || (Theme::get().classic() && sch != Theme::get().scheme())) {
+    if (n != Theme::get().name() || ((Theme::get().classic() || Theme::get().materia()) && sch != Theme::get().scheme())) {
         Theme::get().load(n, sch);
         qApp->setStyle(createStyle()); qApp->setPalette(Theme::get().palette());
         QFont f = Theme::get().font("sysmetrics", "msgboxfont"); QApplication::setFont(f);

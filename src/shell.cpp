@@ -256,7 +256,7 @@ public:
 // ------------------------------------------------------------------ menu Start
 class StartMenu : public QMenu {
 public:
-    QPixmap ban = bmp("startmenu");
+    QPixmap ban = Theme::get().materia() ? QPixmap() : bmp("startmenu");
     explicit StartMenu(QWidget *p) : QMenu(p) { setProperty("bigIcons", true); setContentsMargins(ban.width() + 1, 0, 0, 0); }
     void paintEvent(QPaintEvent *e) override {
         QMenu::paintEvent(e); QPainter p(this); QRect r; { int f = style()->pixelMetric(QStyle::PM_MenuPanelWidth); r = QRect(f, f, ban.width(), height() - 2 * f); }

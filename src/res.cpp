@@ -8,13 +8,21 @@ QString dataDir() {
                      : QFile::exists(QDir::homePath() + "/.local/share/rosway/dev/assets/rc") ? QDir::homePath() + "/.local/share/rosway/dev/assets" : QString("/usr/share/rosway");
     return d;
 }
+bool papirus() { return cfg().value("icons").toString() == "papirus"; }
 QIcon icon(const QString &name) {
+    static const bool pap = papirus();   // zmiana ikon uruchamia powłokę ponownie
+    const bool dark = Theme::get().dark() && (name == "explorer250" || name == "explorer251");   // czarne strzałki Wstecz i Dalej
     static QHash<QString, QIcon> c;
-    auto it = c.find(name);
+    auto it = c.find(dark ? name + "*" : name);
     if (it != c.end()) return *it;
     QIcon i;
-    for (int s : {16, 24, 32, 48}) i.addFile(QString("%1/icons/%2/%3.png").arg(dataDir()).arg(s).arg(name), {s, s});
-    return c[name] = i;
+    QString set = pap && QFile::exists(QString("%1/papirus/48/%2.png").arg(dataDir(), name)) ? "papirus" : "icons";
+    for (int s : {16, 24, 32, 48}) {
+        QString f = QString("%1/%2/%3/%4.png").arg(dataDir(), set).arg(s).arg(name);
+        if (dark) { QImage m(f); if (!m.isNull()) { m.invertPixels(); i.addPixmap(QPixmap::fromImage(m)); } }
+        else i.addFile(f, {s, s});
+    }
+    return c[dark ? name + "*" : name] = i;
 }
 QPixmap bmp(const QString &n) { return QPixmap(dataDir() + "/bmp/" + n + ".png"); }
 static int g_en = -1;
@@ -65,7 +73,7 @@ QSize dialogSize(const char *m, const QString &id) { auto s = dlg(m, id)["size"]
 
 void fill(QWidget *host, const char *module, const QString &id) {
     QLabel *pending = nullptr;
-    QFont f("Tahoma"); f.setPointSize(8); host->setFont(f);
+    QFont f("Tahoma"); f.setPointSize(8); if (Theme::get().materia()) f = Theme::get().font("sysmetrics", "msgboxfont"); host->setFont(f);
     QWidget *first = nullptr;
     for (const auto &v : dlg(module, id)["ctl"].toArray()) {
         QJsonObject c = v.toObject();

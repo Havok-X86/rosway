@@ -9,7 +9,7 @@ bool english(); QString TR(const char *pl); void setLanguage(bool en);
 namespace ros {
 // ---- zasoby
 QString dataDir();
-QIcon icon(const QString &name);
+QIcon icon(const QString &name); bool papirus();   // ikony: ReactOS albo Papirus ([icons] w shell.conf)
 QPixmap bmp(const QString &name);
 QString str(const char *module, const QString &id);          // tekst z STRINGTABLE
 QString strip(QString s);                                     // usuwa znaki & (skróty)
@@ -55,6 +55,13 @@ public:
     static QString classicName() { return "Klasyczny"; }
     static QStringList schemeNames();
     bool classic() const { return m_name == classicName(); }
+    // Material Design według motywu GTK Materia (materia.cpp), schematy: jasny i ciemny
+    static QString materiaName() { return "Materia"; }
+    bool materia() const { return m_name == materiaName(); }
+    bool dark() const { return materia() && m_scheme == 1; }
+    QColor ink(double a) const { QColor c(dark() ? Qt::white : Qt::black); c.setAlphaF(a); return c; }   // nakładka na powierzchni
+    static QStringList schemesOf(const QString &theme);   // puste: motyw nie ma schematów kolorów
+    static QString labwcName(const QString &theme, int scheme) { return schemesOf(theme).isEmpty() ? theme : theme + "-" + QString::number(scheme); }
     int scheme() const { return m_scheme; }
     void edge(QPainter *p, QRect r, Edge e) const;
     QFont startFont() const;
@@ -67,6 +74,8 @@ public:
     QPalette palette() const;
 private:
     void loadClassic(int scheme);
+    void loadMateria(int scheme);
+    bool drawMateria(QPainter *p, const QRect &r, const QString &cls, int state) const;
     bool drawClassic(QPainter *p, const QRect &r, const QString &cls, int state) const;
     const QHash<QString, QString> *sec(QString cls) const;
     QPixmap image(QString file) const;

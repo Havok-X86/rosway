@@ -45,7 +45,7 @@ bool authenticate(const QString &user, const QString &pw, QString &err) {
 
 QColor logonBackground() {   // kolor pulpitu logowania: COLOR_BACKGROUND bieżącego schematu klasycznego
     QFile f(dataDir() + "/classic.json"); f.open(QIODevice::ReadOnly);
-    auto a = QJsonDocument::fromJson(f.readAll()).array(); int n = Theme::get().classic() ? Theme::get().scheme() : 0;
+    auto a = QJsonDocument::fromJson(f.readAll()).array(); int n = Theme::get().classic() ? Theme::get().scheme() : 0; if (Theme::get().materia()) return Theme::get().sys("background");
     QColor c(a.at(n)["colors"]["COLOR_BACKGROUND"].toString()); return c.isValid() ? c : QColor("#3a6ea5");
 }
 

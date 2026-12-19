@@ -128,5 +128,5 @@ bool Theme::drawClassic(QPainter *p, const QRect &r, const QString &cls, int st)
     if (c == "window.framebottom") { p->fillRect(r.adjusted(2, 0, -2, 0), face); p->fillRect(QRect(r.x(), r.bottom(), r.width(), 1), sys("dkshadow3d")); p->fillRect(QRect(r.x() + 1, r.bottom() - 1, r.width() - 2, 1), sys("btnshadow")); return true; }
     return false;
 }
-QFont Theme::startFont() const { QFont f("Tahoma"); f.setPointSize(9); f.setBold(true); return f; }
+QFont Theme::startFont() const { if (materia()) { QFont f = font("sysmetrics", "captionfont"); f.setPointSize(10); return f; } QFont f("Tahoma"); f.setPointSize(9); f.setBold(true); return f; }
 }

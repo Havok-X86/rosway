@@ -3,6 +3,15 @@
 #include "disks.h"
 #include "secrets.h"
 #include <QFileSystemModel>
+#include <QDirIterator>
+#include <QElapsedTimer>
+#include <QImageReader>
+#include <QPainterPath>
+#include <QShortcut>
+#include <QTextLayout>
+#include <QThreadPool>
+#include <QXmlStreamReader>
+#include <atomic>
 #include <QStorageInfo>
 #include <sys/stat.h>
 using namespace ros;
@@ -50,11 +59,16 @@ static void properties(const QString &path, QWidget *parent) {
     if (nm->text() != f.fileName() && !nm->text().isEmpty() && !nm->text().contains('/') && !QFile::rename(path, f.absolutePath() + "/" + nm->text())) QMessageBox::warning(parent, TR("Błąd"), TR("Nie można zmienić nazwy."));
 }
 
+static void swapExplorer(bool files, const QString &path) { cfg().setValue("explorer/style", files ? "files" : "reactos"); cfg().sync(); QProcess::startDetached(QCoreApplication::applicationFilePath(), {"explorer", path}); }
+
 class Explorer : public QMainWindow {
+    Q_OBJECT
 public:
     Model *md = new Model(this); Icons ip; QStackedWidget *st = new QStackedWidget; QTreeWidget *pc = new QTreeWidget; QListWidget *cp = new QListWidget; QTreeView *tv = new QTreeView; QListView *lv = new QListView; QTreeView *tree = new QTreeView; Model *tm = new Model(this);
     QComboBox *addr = new QComboBox; QString cur; QStringList back, fwd; Menus x; QAction *aBack, *aFwd, *aUp; QLabel *info = new QLabel; bool details = false; Disks *dk = new Disks(this); QList<Disk> disks;
-    Explorer() {
+    // osadzony w oknie w stylu Files (files.h): bez własnych pasków, ze stroną główną i powiadomieniami o zmianach
+    const bool embed; QScrollArea *home = nullptr; std::function<void()> moved, stat; std::function<void(QMenu *, QStringList)> extra;
+    explicit Explorer(bool inside = false) : embed(inside) {
         setWindowIcon(icon("shell4")); resize(800, 520); md->setIconProvider(&ip); md->setReadOnly(false); md->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot); md->setRootPath("/");
         tm->setIconProvider(&ip); tm->setFilter(QDir::Dirs | QDir::NoDotAndDotDot); tm->setRootPath("/"); tree->setModel(tm); tree->setHeaderHidden(true); for (int i = 1; i < 4; i++) tree->hideColumn(i); tree->setRootIndex(tm->index("/")); tree->setIndentation(16);
         connect(tree, &QTreeView::clicked, this, [this](const QModelIndex &i) { go(tm->filePath(i)); });
@@ -88,29 +102,36 @@ public:
         x.on("IDM_GOTO_BACK", [this] { aBack->trigger(); }); x.on("IDM_GOTO_FORWARD", [this] { aFwd->trigger(); }); x.on("IDM_GOTO_UPONELEVEL", [this] { up(); }); x.on("IDM_GOTO_HOMEPAGE", [this] { go(QDir::homePath()); }); x.on("IDM_VIEW_REFRESH", [this] { go(cur, false); })->setShortcut(QKeySequence("F5"));
         auto hid = new QAction(TR("Pokaż &ukryte pliki"), this); hid->setCheckable(true); connect(hid, &QAction::toggled, this, [this](bool b) { auto f = md->filter(); f.setFlag(QDir::Hidden, b); md->setFilter(f); }); x.m["FCIDM_MENU_VIEW"]->addAction(hid);
         auto ha = x.on("IDM_HELP_ABOUT", [this] { about(this, TR("Eksplorator"), icon("shell4")); }); ha->setText(TR("&Eksplorator - informacje")); x.m["FCIDM_MENU_FAVORITES"]->menuAction()->setVisible(false); x.m["FCIDM_MENU_TOOLS"]->menuAction()->setVisible(false);
-        statusBar()->addPermanentWidget(info); view(cfg().value("explorer/view", 32).toInt()); connect(md, &QFileSystemModel::directoryLoaded, this, [this] { status(); });
+        statusBar()->addPermanentWidget(info); view(embed ? cfg().value("files/view", 96).toInt() : cfg().value("explorer/view", 32).toInt());
+        if (embed) {
+            for (auto t : findChildren<QToolBar *>()) t->hide(); tree->hide(); statusBar()->hide(); menuBar()->hide(); home = new QScrollArea; home->setWidgetResizable(true); home->setFrameShape(QFrame::NoFrame); home->viewport()->setAutoFillBackground(false); st->addWidget(home); setWindowFlags(Qt::Widget);
+            for (auto c : findChildren<QAction *>()) { if (c->shortcut() == QKeySequence("F5")) c->setShortcut({}); if (!c->shortcut().isEmpty()) { c->setShortcutContext(Qt::WidgetWithChildrenShortcut); addAction(c); } } auto f = md->filter(); f.setFlag(QDir::Hidden, cfg().value("files/hidden", false).toBool()); md->setFilter(f);
+        } else { auto vm = x.m["FCIDM_MENU_VIEW"]; vm->addSeparator(); vm->addAction(TR("Układ w stylu &Files"), this, [this] { swapExplorer(true, cur); close(); }); } connect(md, &QFileSystemModel::directoryLoaded, this, [this] { status(); });
     }
     QAbstractItemView *view() { return details ? (QAbstractItemView *)tv : lv; }
     void view(int s) {
-        details = s < 0; cfg().setValue("explorer/view", s);
-        if (!details) { bool list = s == 0; lv->setViewMode(s == 32 ? QListView::IconMode : QListView::ListMode); lv->setWrapping(true); lv->setFlow(list ? QListView::TopToBottom : QListView::LeftToRight); lv->setIconSize(s == 32 ? QSize(32, 32) : QSize(16, 16)); lv->setGridSize(s == 32 ? QSize(90, 78) : s == 16 ? QSize(190, 22) : QSize()); lv->setResizeMode(QListView::Adjust); lv->setWordWrap(s == 32); lv->setMovement(QListView::Static); lv->setDragEnabled(true); }
-        if (st->currentWidget() != pc && st->currentWidget() != cp) st->setCurrentWidget(view());
+        details = s < 0; if (const char *k = embed ? "files/view" : "explorer/view"; cfg().value(k).toString() != QString::number(s)) cfg().setValue(k, s);
+        if (!details) { bool list = s == 0; lv->setViewMode(s == 32 ? QListView::IconMode : QListView::ListMode); lv->setWrapping(true); lv->setFlow(list ? QListView::TopToBottom : QListView::LeftToRight); lv->setIconSize(s == 32 ? QSize(32, 32) : QSize(16, 16)); lv->setGridSize(s == 32 ? QSize(90, 78) : s == 16 ? QSize(190, 22) : QSize()); lv->setResizeMode(QListView::Adjust); lv->setWordWrap(s == 32); lv->setMovement(QListView::Static); lv->setDragEnabled(true);
+            if (embed) { const bool big = s >= 64; lv->setViewMode(big ? QListView::IconMode : QListView::ListMode); lv->setFlow(big ? QListView::LeftToRight : QListView::TopToBottom); lv->setWrapping(true); lv->setResizeMode(QListView::Adjust); lv->setIconSize(big ? QSize(s, s) : QSize(16, 16)); lv->setGridSize(s == 96 ? QSize(128, 150) : s == 64 ? QSize(104, 116) : QSize(230, 32)); lv->setWordWrap(big); lv->setMovement(QListView::Static); lv->setDragEnabled(true); } }
+        if (st->currentWidget() != pc && st->currentWidget() != cp && (!home || st->currentWidget() != home)) st->setCurrentWidget(view());
     }
-    bool virt() const { return cur == "computer:" || cur == "control:"; }   // foldery bez plików na dysku
+    bool virt() const { return cur == "computer:" || cur == "control:" || cur == "home:"; }   // foldery bez plików na dysku
     QString real(const QString &p) const { return p == "trash:" ? trashFiles() : p; }
     void go(const QString &p0, bool hist = true) {
-        QString p = p0.isEmpty() ? QDir::homePath() : p0;
-        if (p != "computer:" && p != "control:" && p != "trash:") { p = QDir::cleanPath(p); if (!QFileInfo(p).isDir()) { QMessageBox::critical(this, TR("Eksplorator"), QString(TR("Nie można odnaleźć „%1”. Sprawdź pisownię i spróbuj ponownie.")).arg(p)); return; } if (!QFileInfo(p).isReadable() || !QFileInfo(p).isExecutable()) { QMessageBox::critical(this, TR("Eksplorator"), p + TR("\n\nOdmowa dostępu.")); return; } }
+        QString p = p0.isEmpty() ? QDir::homePath() : p0; if (embed && p == "computer:") p = "home:";
+        if (p != "computer:" && p != "control:" && p != "trash:" && (!embed || p != "home:")) { p = QDir::cleanPath(p); if (!QFileInfo(p).isDir()) { QMessageBox::critical(this, TR("Eksplorator"), QString(TR("Nie można odnaleźć „%1”. Sprawdź pisownię i spróbuj ponownie.")).arg(p)); return; } if (!QFileInfo(p).isReadable() || !QFileInfo(p).isExecutable()) { QMessageBox::critical(this, TR("Eksplorator"), p + TR("\n\nOdmowa dostępu.")); return; } }
         if (hist && !cur.isEmpty() && cur != p) { back << cur; fwd.clear(); }
         cur = p; aBack->setEnabled(!back.isEmpty()); aFwd->setEnabled(!fwd.isEmpty()); aUp->setEnabled(p != "computer:");
-        QString title = p == "computer:" ? S("IDS_MYCOMPUTER") : p == "control:" ? S("IDS_CONTROLPANEL") : p == "trash:" ? S("IDS_RECYCLEBIN_FOLDER_NAME") : p == "/" ? "/" : QFileInfo(p).fileName(); setWindowTitle(title); addr->setCurrentText(p.endsWith(':') ? title : p); setWindowIcon(icon(p == "control:" ? "shell137" : p == "computer:" ? "shell16" : p == "trash:" ? "shell32" : "shell4"));
-        if (p == "computer:") { fillPc(); st->setCurrentWidget(pc); if (!pc->currentItem()) pc->setCurrentItem(pc->topLevelItem(0)); pc->setFocus(); }
+        QString title = p == "computer:" ? S("IDS_MYCOMPUTER") : p == "control:" ? S("IDS_CONTROLPANEL") : p == "trash:" ? S("IDS_RECYCLEBIN_FOLDER_NAME") : p == "/" ? "/" : QFileInfo(p).fileName(); if (embed) title = p; setWindowTitle(title); addr->setCurrentText(p.endsWith(':') ? title : p); setWindowIcon(icon(p == "control:" ? "shell137" : p == "computer:" ? "shell16" : p == "trash:" ? "shell32" : "shell4"));
+        if (embed && p == "home:") { st->setCurrentWidget(home); home->setFocus(); }
+        else if (p == "computer:") { fillPc(); st->setCurrentWidget(pc); if (!pc->currentItem()) pc->setCurrentItem(pc->topLevelItem(0)); pc->setFocus(); }
         else if (p == "control:") { cp->clear(); for (auto &c : controlItems()) { auto i = new QListWidgetItem(c.icon, c.name, cp); i->setData(Qt::UserRole, c.cmd); } st->setCurrentWidget(cp); cp->setCurrentRow(0); cp->setFocus(); }
-        else { if (p == "trash:") QDir().mkpath(trashFiles()); auto i = md->index(real(p)); md->setRootPath(real(p)); lv->setRootIndex(i); tv->setRootIndex(i); tv->setColumnWidth(0, 230); tv->setColumnWidth(2, 150); st->setCurrentWidget(view()); view()->setFocus(); if (p != "trash:") { auto ti = tm->index(p); tree->setCurrentIndex(ti); tree->expand(ti); tree->scrollTo(ti); } }
-        status();
+        else { if (p == "trash:") QDir().mkpath(trashFiles()); auto i = md->index(real(p)); if (tv->rootIndex() != i) tv->selectionModel()->clear();   // zaznaczenie z poprzedniego folderu byłoby niewidoczne
+            md->setRootPath(real(p)); lv->setRootIndex(i); tv->setRootIndex(i); tv->setColumnWidth(0, 230); tv->setColumnWidth(2, 150); st->setCurrentWidget(view()); view()->setFocus(); if (p != "trash:" && !embed) { auto ti = tm->index(p); tree->setCurrentIndex(ti); tree->expand(ti); tree->scrollTo(ti); } }
+        status(); if (moved) moved();
     }
     void typed() { QString t = addr->currentText().trimmed(); if (t == S("IDS_MYCOMPUTER")) t = "computer:"; if (t == S("IDS_RECYCLEBIN_FOLDER_NAME")) t = "trash:"; if (t == S("IDS_CONTROLPANEL")) t = "control:"; if (t.startsWith('~')) t = QDir::homePath() + t.mid(1); if (QFileInfo(t).isFile() || t.contains("://")) openPath(t); else go(t); }
-    void up() { if (cur == "/" || cur == "trash:" || cur == "control:") go("computer:"); else if (cur != "computer:") go(QFileInfo(cur).path()); }
+    void up() { if (cur == "home:") return; if (cur == "/" || cur == "trash:" || cur == "control:") go("computer:"); else if (cur != "computer:") go(QFileInfo(cur).path()); }
     void fillPc() {
         QString was = pc->currentItem() ? pc->currentItem()->data(0, Qt::UserRole).toString() : QString(); pc->clear(); auto add = [this](QStringList t, const char *ic, const QString &p) { auto i = new QTreeWidgetItem(pc, t); i->setIcon(0, icon(ic)); i->setData(0, Qt::UserRole, p); };
         add({S("IDS_PERSONAL"), TR("Folder plików")}, "shell235", QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)); add({TR("Katalog użytkownika ") + qEnvironmentVariable("USER"), TR("Folder plików")}, "shell4", QDir::homePath());
@@ -147,14 +168,17 @@ public:
         }
         m.exec(g);
     }
-    QStringList sel() { QStringList r; if (virt()) return r; for (auto &i : tv->selectionModel()->selectedIndexes()) if (i.column() == 0) r << md->filePath(i); r.removeDuplicates(); return r; }
+    QStringList sel() { QStringList r; if (virt()) return r; for (auto &i : tv->selectionModel()->selectedIndexes()) if (i.column() == 0 && i.parent() == tv->rootIndex()) r << md->filePath(i); r.removeDuplicates(); return r; }
     void status() {
+        if (stat) stat(); if (cur == "home:") return;
         if (cur == "control:") { statusBar()->showMessage(QString(TR("Obiektów: %1")).arg(cp->count())); info->setText(S("IDS_CONTROLPANEL")); return; }
         if (cur == "computer:") { statusBar()->showMessage(QString(TR("Obiektów: %1")).arg(pc->topLevelItemCount())); info->setText(S("IDS_MYCOMPUTER")); return; }
         auto s = sel(); qint64 b = 0; for (auto &p : s) if (QFileInfo(p).isFile()) b += QFileInfo(p).size();
         statusBar()->showMessage(s.isEmpty() ? QString(TR("Obiektów: %1")).arg(md->rowCount(tv->rootIndex())) : QString(TR("Zaznaczono obiektów: %1")).arg(s.size())); info->setText(b ? humanSize(b) : TR("Wolne: ") + humanSize(QStorageInfo(real(cur)).bytesAvailable()));
     }
     void newFolder() { if (cur.endsWith(':')) return; QString n = S("IDS_NEWFOLDER"), p = cur + "/" + n; for (int i = 2; QFileInfo::exists(p); i++) p = QString("%1/%2 (%3)").arg(cur, n).arg(i); if (!QDir().mkdir(p)) { QMessageBox::critical(this, TR("Błąd"), TR("Nie można utworzyć folderu. Odmowa dostępu.")); return; } auto i = md->index(p); view()->setCurrentIndex(i); view()->edit(i); }
+    void newText() { QString n = TR("Nowy dokument tekstowy"), p = cur + "/" + n + ".txt"; for (int i = 2; QFileInfo::exists(p); i++) p = QString("%1/%2 (%3).txt").arg(cur, n).arg(i); QFile f(p); if (!f.open(QIODevice::WriteOnly | QIODevice::NewOnly)) { QMessageBox::critical(this, TR("Błąd"), TR("Nie można utworzyć pliku. Odmowa dostępu.")); return; } f.close(); auto i = md->index(p); view()->setCurrentIndex(i); view()->edit(i); }
+    void askEmpty() { if (QMessageBox::question(this, S("IDS_RECYCLEBIN_FOLDER_NAME"), TR("Czy na pewno chcesz trwale usunąć wszystkie elementy z Kosza?")) == QMessageBox::Yes) emptyTrash(); }
     void rename() { if (!cur.endsWith(':') && view()->currentIndex().isValid()) view()->edit(view()->currentIndex().siblingAtColumn(0)); }
     void del() {
         auto s = sel(); if (s.isEmpty()) return; bool tr = cur == "trash:" || cur.startsWith(trashFiles());
@@ -188,18 +212,24 @@ public:
             }
             m.addSeparator(); m.addAction(TR("&Właściwości"), this, [this] { props(); });
         } else {
-            if (tr) m.addAction(TR("&Opróżnij Kosz"), this, [this] { if (QMessageBox::question(this, S("IDS_RECYCLEBIN_FOLDER_NAME"), TR("Czy na pewno chcesz trwale usunąć wszystkie elementy z Kosza?")) == QMessageBox::Yes) emptyTrash(); });
+            if (tr) m.addAction(TR("&Opróżnij Kosz"), this, [this] { askEmpty(); });
             else {
                 auto vm = m.addMenu(TR("&Widok")); Menus vx; vx.build(vm, "shell32", "MENU_001", false); vx.on("FCIDM_SHVIEW_BIGICON", [this] { view(32); }); vx.on("FCIDM_SHVIEW_SMALLICON", [this] { view(16); }); vx.on("FCIDM_SHVIEW_LISTVIEW", [this] { view(0); }); vx.on("FCIDM_SHVIEW_REPORTVIEW", [this] { view(-1); });
                 m.addAction(TR("&Odśwież"), this, [this] { go(cur, false); }); m.addSeparator(); m.addAction(TR("Wkl&ej"), this, [this] { paste(); })->setEnabled(QApplication::clipboard()->mimeData() && QApplication::clipboard()->mimeData()->hasUrls()); m.addSeparator();
-                auto n = m.addMenu(S("FCIDM_SHVIEW_NEW")); n->addAction(icon("shell4"), S("FCIDM_SHVIEW_NEWFOLDER"), this, [this] { newFolder(); }); n->addAction(icon("shell152"), TR("&Dokument tekstowy"), this, [this] { QString p = cur + "/Nowy dokument tekstowy.txt"; QFile f(p); if (!f.open(QIODevice::NewOnly)) return; f.close(); view()->edit(md->index(p)); });
+                auto n = m.addMenu(S("FCIDM_SHVIEW_NEW")); n->addAction(icon("shell4"), S("FCIDM_SHVIEW_NEWFOLDER"), this, [this] { newFolder(); }); n->addAction(icon("shell152"), TR("&Dokument tekstowy"), this, [this] { newText(); });
                 m.addAction(TR("Otwórz wiersz poleceń tutaj"), this, [this] { launch("cmd", cur); }); m.addSeparator(); m.addAction(TR("&Właściwości"), this, [this] { props(); });
             }
         }
+        if (extra) extra(&m, s);
         m.exec(g);
     }
 };
+#include "files.h"
+
 int explorerMain(const QStringList &a) {
     if (a.value(0) == "--empty-trash") { if (QMessageBox::question(nullptr, S("IDS_RECYCLEBIN_FOLDER_NAME"), TR("Czy na pewno chcesz trwale usunąć wszystkie elementy z Kosza?")) == QMessageBox::Yes) emptyTrash(); return 0; }
-    Explorer e; QString p = a.value(0, "computer:"); if (p.startsWith("file://")) p = QUrl(p).toLocalFile(); e.go(p); if (e.cur.isEmpty()) return 1; e.show(); return qApp->exec();
+    QString p = a.value(0, "computer:"); if (p.startsWith("file://")) p = QUrl(p).toLocalFile();
+    if (cfg().value("explorer/style").toString() == "files") { files::Window w; w.begin(p); w.show(); return qApp->exec(); }
+    Explorer e; e.go(p); if (e.cur.isEmpty()) return 1; e.show(); return qApp->exec();
 }
+#include "explorer.moc"

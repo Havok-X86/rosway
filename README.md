@@ -112,6 +112,10 @@ Kolory i wymiary pochodzą z motywów [LiberNT](https://github.com/LiberNT/Liber
 
 Prawy przycisk na pulpicie → **Widok** zmienia wielkość ikon (małe, średnie, duże) i je ukrywa; wielkość zmienia też Ctrl + kółko myszy. W **Ekran → Pulpit → Dostosuj pulpit** można dodatkowo ukryć osobno Mój komputer, Moje dokumenty i Kosz.
 
+## Eksplorator w stylu Files
+
+**Panel sterowania → Eksplorator plików** (albo **Widok → Układ w stylu Files** w Eksploratorze) zamienia okno folderów z ReactOS na układ znany z [Files](https://github.com/files-community/Files): karty, przypięte foldery i dyski z boku, ścieżka z okruszków, pasek poleceń, miniatury, wyszukiwanie w podfolderach, okienko informacji i strona główna. Sam Files działa tylko w Windows (WinUI 3), więc RosWay odtwarza jego wygląd własnym kodem; ikony pochodzą z Files (MIT, `assets/files/LICENSE-Files`). Skróty: Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+L, Ctrl+F, Ctrl+H.
+
 ## Tapety wideo
 
 W **Ekran → Pulpit → Przeglądaj** można wybrać film (MP4, WebM, MKV). Gra w pętli, bez dźwięku, i zatrzymuje się, gdy zasłania go okno. Potrzebne są pakiety `gstreamer1.0-plugins-good` i `gstreamer1.0-libav`.

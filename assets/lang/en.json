@@ -517,5 +517,22 @@
  "Małe": "Small",
  "Średnie": "Medium",
  "Duże": "Large",
- "Ikony systemowe": "System icons"
+ "Ikony systemowe": "System icons",
+ "Procesor": "Processor",
+ "Pamięć": "Memory",
+ "Dysk": "Disk",
+ "Wpisz notatkę…": "Type a note…",
+ "Zegar": "Clock",
+ "Tarcza zegara i dzisiejsza data": "Clock face and today's date",
+ "Miesiąc z zaznaczonym dniem": "Month with today marked",
+ "Obciążenie komputera": "Computer load",
+ "Procesor, pamięć i miejsce na dysku": "Processor, memory and disk space",
+ "Notatka": "Note",
+ "Krótki tekst, zapisuje się sam": "Short text, saved automatically",
+ "Dodaj": "Add",
+ "Nie ma jeszcze żadnych gadżetów.": "There are no gadgets yet.",
+ "Gadżety": "Gadgets",
+ "Usuń gadżet": "Remove gadget",
+ "Zmień ustawienia komputera": "Change PC settings",
+ "Przewodowa": "Wired"
 }

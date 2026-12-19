@@ -37,7 +37,7 @@ void applyDisplayModes() {
 void applyAppScheme() {
     bool dark = cfg().value("apps/dark", false).toBool();
     QString gt = QFile::exists("/usr/share/themes/Yaru/gtk-3.0/gtk.css") ? "Yaru" : "Adwaita";   // Ubuntu: Yaru jak w GNOME
-    bool mat = cfg().value("theme").toString() == Theme::materiaName() && QFile::exists(dark ? "/usr/share/themes/Materia-dark/gtk-3.0/gtk.css" : "/usr/share/themes/Materia/gtk-3.0/gtk.css");   // pakiet materia-gtk-theme
+    bool mat = cfg().value("theme").toString().startsWith(Theme::materiaName()) && QFile::exists(dark ? "/usr/share/themes/Materia-dark/gtk-3.0/gtk.css" : "/usr/share/themes/Materia/gtk-3.0/gtk.css");   // pakiet materia-gtk-theme
     qputenv("GTK_THEME", mat ? QByteArray(dark ? "Materia-dark" : "Materia") : (gt + (dark ? ":dark" : "")).toUtf8());                   // GTK 3 i 4 (też LibreOffice, Firefox)
     qputenv("ADW_DEBUG_COLOR_SCHEME", dark ? "prefer-dark" : "prefer-light");      // programy libadwaita
     QStringList vars{"GTK_THEME", "ADW_DEBUG_COLOR_SCHEME"};

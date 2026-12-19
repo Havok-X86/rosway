@@ -55,13 +55,14 @@ public:
     static QString classicName() { return "Klasyczny"; }
     static QStringList schemeNames();
     bool classic() const { return m_name == classicName(); }
-    // Material Design według motywu GTK Materia (materia.cpp), schematy: jasny i ciemny
+    // Material Design według motywu GTK Materia (materia.cpp), jasny i ciemny jako dwa motywy
     static QString materiaName() { return "Materia"; }
-    bool materia() const { return m_name == materiaName(); }
-    bool dark() const { return materia() && m_scheme == 1; }
+    static QString materiaDarkName() { return "Materia Dark"; }
+    bool materia() const { return m_name == materiaName() || dark(); }
+    bool dark() const { return m_name == materiaDarkName(); }
     QColor ink(double a) const { QColor c(dark() ? Qt::white : Qt::black); c.setAlphaF(a); return c; }   // nakładka na powierzchni
     static QStringList schemesOf(const QString &theme);   // puste: motyw nie ma schematów kolorów
-    static QString labwcName(const QString &theme, int scheme) { return schemesOf(theme).isEmpty() ? theme : theme + "-" + QString::number(scheme); }
+    static QString labwcName(const QString &theme, int scheme) { if (theme == materiaName()) return "Materia-0"; if (theme == materiaDarkName()) return "Materia-1"; return schemesOf(theme).isEmpty() ? theme : theme + "-" + QString::number(scheme); }
     int scheme() const { return m_scheme; }
     void edge(QPainter *p, QRect r, Edge e) const;
     QFont startFont() const;

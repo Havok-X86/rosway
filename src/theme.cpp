@@ -3,11 +3,11 @@
 #include <QStyleFactory>
 namespace ros {
 Theme &Theme::get() { static Theme t; return t; }
-QStringList Theme::available() { return QDir(dataDir() + "/themes").entryList(QDir::Dirs | QDir::NoDotAndDotDot) << materiaName() << classicName(); }
-QStringList Theme::schemesOf(const QString &t) { return t == classicName() ? schemeNames() : t == materiaName() ? QStringList{TR("Jasny"), TR("Ciemny")} : QStringList(); }
+QStringList Theme::available() { return QDir(dataDir() + "/themes").entryList(QDir::Dirs | QDir::NoDotAndDotDot) << materiaName() << materiaDarkName() << classicName(); }
+QStringList Theme::schemesOf(const QString &t) { return t == classicName() ? schemeNames() : QStringList(); }
 void Theme::load(const QString &n, int scheme) {
     if (n == classicName()) { loadClassic(scheme); return; }
-    if (n == materiaName()) { loadMateria(scheme); return; }
+    if (n == materiaName() || n == materiaDarkName()) { loadMateria(n == materiaDarkName()); return; }
     QFile f(dataDir() + "/themes/" + n + "/theme.ini");
     if (!f.open(QIODevice::ReadOnly)) { qWarning() << "brak motywu" << n; return; }
     m_name = n; m_scheme = 0; m_sec.clear(); m_img.clear();
@@ -334,7 +334,7 @@ void applyTheme() {
     static QFileSystemWatcher *fw = nullptr;
     QString n = cfg().value("theme", "Mizu").toString();
     int sch = cfg().value("scheme", 0).toInt();
-    if (n != Theme::get().name() || ((Theme::get().classic() || Theme::get().materia()) && sch != Theme::get().scheme())) {
+    if (n != Theme::get().name() || (Theme::get().classic() && sch != Theme::get().scheme())) {
         Theme::get().load(n, sch);
         qApp->setStyle(createStyle()); qApp->setPalette(Theme::get().palette());
         QFont f = Theme::get().font("sysmetrics", "msgboxfont"); QApplication::setFont(f);

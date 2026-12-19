@@ -4,7 +4,7 @@
 #include <QFontDatabase>
 namespace ros {
 void Theme::loadMateria(int n) {
-    m_name = materiaName(); m_scheme = qBound(0, n, 1); m_sec.clear(); m_img.clear(); const bool d = m_scheme == 1;
+    m_name = n ? materiaDarkName() : materiaName(); m_scheme = 0; m_sec.clear(); m_img.clear(); const bool d = n == 1;
     auto &s = m_sec["sysmetrics"]; auto set = [&](const char *k, const char *light, const char *dk) { QColor c(d ? dk : light); s[k] = QString("%1 %2 %3").arg(c.red()).arg(c.green()).arg(c.blue()); };
     set("btnface", "#f9f9f9", "#121212"); set("window", "#ffffff", "#1e1e1e"); set("menu", "#ffffff", "#2e2e2e"); set("menubar", "#f9f9f9", "#121212");   // $surface-z0, z1, z8
     set("menuhilight", "#ebebeb", "#3f3f3f"); set("primary", "#1967d2", "#8ab4f8"); set("onprimary", "#ffffff", "#121212"); set("highlight", "#1967d2", "#8ab4f8"); set("highlighttext", "#ffffff", "#121212"); set("hotlight", "#1967d2", "#8ab4f8");

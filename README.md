@@ -96,7 +96,7 @@ Ręczna kompilacja: `cmake -S . -B build -G Ninja && cmake --build build`.
 
 ## Motyw Materia i ikony Papirus
 
-**Ekran → Wygląd** ma motyw **Materia** (jasny i ciemny) wzorowany na [materia-theme](https://github.com/nana-4/materia-theme) oraz wybór ikon: ReactOS albo [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Ikony systemowe Papirus są w zestawie; ikony pozostałych programów pochodzą z pakietu `papirus-icon-theme`, który RosWay proponuje zainstalować. Jeśli jest pakiet `materia-gtk-theme`, motyw Materia obejmuje też programy GTK.
+**Ekran → Wygląd** ma motywy **Materia** i **Materia Dark** wzorowane na [materia-theme](https://github.com/nana-4/materia-theme) oraz wybór ikon: ReactOS albo [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Ikony systemowe Papirus są w zestawie; ikony pozostałych programów pochodzą z pakietu `papirus-icon-theme`, który RosWay proponuje zainstalować. Jeśli jest pakiet `materia-gtk-theme`, obejmują one też programy GTK.
 
 ## Licencje
 

@@ -100,7 +100,7 @@ public:
     void show_() { if (edited) return; busy = true; auto n = QDateTime::currentDateTimeUtc().toTimeZone(QTimeZone(zone->currentData().toString().toUtf8())); date->setDate(n.date()); time->setTime(n.time()); busy = false; }
     void theme(Page *p) {
         themes = p->put("IDC_THEMEPICKER", new QListWidget); int h = p->body->height(); themes->setGeometry(22, 4, p->width() - 44, h - 36); themes->setViewMode(QListView::IconMode); themes->setMovement(QListView::Static); themes->setIconSize({180, 163}); themes->setGridSize({194, 192}); themes->setWordWrap(true);
-        QString cur = cfg().value("theme", "Mizu").toString(); for (auto &t : Theme::available()) { bool cl = t == Theme::classicName(); auto i = new QListWidgetItem(QIcon(bmp("syssetup_thm" + (cl ? QString("classic") : t.toLower()))), t, themes); i->setData(Qt::UserRole, t); if (t == cur) themes->setCurrentItem(i); }
+        QString cur = cfg().value("theme", "Mizu").toString(); for (auto &t : Theme::available()) { bool cl = t == Theme::classicName(); auto i = new QListWidgetItem(QIcon(bmp("syssetup_thm" + (cl ? QString("classic") : t.toLower().remove(' ')))), t, themes); i->setData(Qt::UserRole, t); if (t == cur) themes->setCurrentItem(i); }
         auto al = new QLabel(TR("&Programy GTK i Qt:"), p->body); apps->setParent(p->body); al->setBuddy(apps); apps->addItems({TR("Jasne"), TR("Ciemne")}); apps->setCurrentIndex(cfg().value("apps/dark", false).toBool()); al->setGeometry(22, h - 24, 120, 16); apps->setGeometry(146, h - 27, 130, 22); al->show(); apps->show();
     }
     bool call(const char *m, const QVariantList &a) { return td.callWithArgumentList(QDBus::Block, m, a).type() != QDBusMessage::ErrorMessage; }

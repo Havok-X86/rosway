@@ -18,8 +18,8 @@ QIcon icon(const QString &name) {
     if (it != c.end()) return *it;
     QIcon i;
     QString set = pap && QFile::exists(QString("%1/papirus/48/%2.png").arg(dataDir(), name)) ? "papirus" : "icons";
-    for (int s : {16, 24, 32, 48}) {
-        QString f = QString("%1/%2/%3/%4.png").arg(dataDir(), set).arg(s).arg(name);
+    for (int s : {16, 24, 32, 48, 96}) {   // 96: tylko ikony pulpitu z Papirusa
+        QString f = QString("%1/%2/%3/%4.png").arg(dataDir(), set).arg(s).arg(name); if (s == 96 && !QFile::exists(f)) continue;
         if (dark) { QImage m(f); if (!m.isNull()) { m.invertPixels(); i.addPixmap(QPixmap::fromImage(m)); } }
         else i.addFile(f, {s, s});
     }

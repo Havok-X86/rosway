@@ -507,5 +507,15 @@
  "Ciemne programy": "Dark apps",
  "Zablokuj": "Lock",
  "Wycisz": "Mute",
- "Panel sterowania": "Control Panel"
+ "Panel sterowania": "Control Panel",
+ "&Duże ikony": "La&rge icons",
+ "Ś&rednie ikony": "&Medium icons",
+ "&Małe ikony": "&Small icons",
+ "&Pokaż ikony pulpitu": "Show &desktop icons",
+ "Elementy pulpitu": "Desktop Items",
+ "&Wielkość ikon:": "Icon &size:",
+ "Małe": "Small",
+ "Średnie": "Medium",
+ "Duże": "Large",
+ "Ikony systemowe": "System icons"
 }

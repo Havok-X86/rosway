@@ -118,14 +118,19 @@ void taskbarProperties() {
 class IconDelegate : public QStyledItemDelegate {
 public:
     using QStyledItemDelegate::QStyledItemDelegate;
-    QSize sizeHint(const QStyleOptionViewItem &, const QModelIndex &) const override { return {84, 80}; }
+    QSize cell{90, 84};
+    QSize sizeHint(const QStyleOptionViewItem &, const QModelIndex &) const override { return cell - QSize(6, 4); }
     void paint(QPainter *p, const QStyleOptionViewItem &o, const QModelIndex &i) const override {
         bool sel = o.state & QStyle::State_Selected;
-        QRect ir(o.rect.center().x() - 16, o.rect.top() + 6, 32, 32);
-        QIcon ic = i.data(Qt::DecorationRole).value<QIcon>(); ic.paint(p, ir, Qt::AlignCenter, sel ? QIcon::Selected : QIcon::Normal);
+        const int z = o.decorationSize.width(); QRect ir(o.rect.center().x() - z / 2, o.rect.top() + 6, z, z); const qreal dpr = p->device()->devicePixelRatioF();
+        QPixmap pm = i.data(Qt::DecorationRole).value<QIcon>().pixmap(QSize(z, z), dpr, sel ? QIcon::Selected : QIcon::Normal); QSizeF ps = pm.deviceIndependentSize();
+        if (!pm.isNull()) {   // ikony ReactOS mają najwyżej 48 px: większe powstają przez powiększenie
+            if (qMax(ps.width(), ps.height()) < z) { pm = pm.scaled(QSize(z, z) * dpr, Qt::KeepAspectRatio, Qt::SmoothTransformation); pm.setDevicePixelRatio(dpr); ps = pm.deviceIndependentSize(); }
+            p->drawPixmap(QPointF(ir.x() + qRound((z - ps.width()) / 2), ir.y() + qRound((z - ps.height()) / 2)), pm);
+        }
         QFont f = Theme::get().font("sysmetrics", "icontitlefont"); p->setFont(f);
         QTextOption to(Qt::AlignHCenter); to.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
-        QRect tr = o.rect.adjusted(2, 42, -2, 0); QString t = i.data().toString();
+        QRect tr = o.rect.adjusted(2, z + 10, -2, 0); QString t = i.data().toString();
         if (sel) { QRect b = p->fontMetrics().boundingRect(tr, Qt::AlignHCenter | Qt::TextWordWrap, t).adjusted(-3, -1, 3, 1); p->fillRect(b & o.rect, QColor(0, 102, 214)); }
         else { p->setPen(QColor(0, 0, 0, 200)); p->drawText(QRectF(tr.translated(1, 1)), t, to); }
         p->setPen(Qt::white); p->drawText(QRectF(tr), t, to);
@@ -156,7 +161,9 @@ public:
         int k = 0; for (auto it : rest) { QPoint c; do { c = QPoint(k / rows(), k % rows()); k++; } while (used.contains({c.x(), c.y()}) && k < 10000); used.insert({c.x(), c.y()}); cells[it] = c; }
         for (auto it = cells.begin(); it != cells.end(); ++it) setPositionForIndex(cellPos(it.value()), indexFromItem(it.key()));
     }
-    void saveCells() { QStringList l; for (auto it = cells.begin(); it != cells.end(); ++it) l << QString("%1 %2 %3").arg(it.value().x()).arg(it.value().y()).arg(itemKey(it.key())); cfg().setValue("desktop/icons", l); cfg().sync(); }
+    void saveCells() { QStringList l; QSet<QString> here; for (int i = 0; i < count(); i++) here << itemKey(item(i)); auto old = savedCells();
+        for (auto it = old.begin(); it != old.end(); ++it) if (it.key().startsWith("cmd:") && !here.contains(it.key())) l << QString("%1 %2 %3").arg(it.value().x()).arg(it.value().y()).arg(it.key());   // ukryte ikony systemowe pamiętają miejsce
+        for (auto it = cells.begin(); it != cells.end(); ++it) l << QString("%1 %2 %3").arg(it.value().x()).arg(it.value().y()).arg(itemKey(it.key())); cfg().setValue("desktop/icons", l); cfg().sync(); }
     void doItemsLayout() override { QListWidget::doItemsLayout(); placeItems(); }
     // krótkie wsunięcie ikony na miejsce w siatce (120 ms, łagodne zwolnienie)
     void glide(QListWidgetItem *it, QPoint to) {
@@ -188,25 +195,38 @@ public:
     }
     Desktop() {
         setWindowTitle(TR("Pulpit")); setFrameShape(NoFrame); setViewMode(IconMode); setFlow(TopToBottom); setWrapping(true); setMovement(Free); setDragEnabled(false); setResizeMode(Adjust);
-        setIconSize({32, 32}); setGridSize({90, 84}); setItemDelegate(new IconDelegate(this)); setSelectionMode(ExtendedSelection); setEditTriggers(NoEditTriggers);
+        setItemDelegate(new IconDelegate(this)); setSelectionMode(ExtendedSelection); setEditTriggers(NoEditTriggers);
         setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff); setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff); viewport()->setAutoFillBackground(false);
         QDir().mkpath(desktopDir()); QDir().mkpath(trashDir());
         fw.addPaths({desktopDir(), trashDir()});
         connect(&fw, &QFileSystemWatcher::directoryChanged, this, [this] { refresh(); });
         connect(this, &QListWidget::itemActivated, this, [](QListWidgetItem *i) { openItem(i); });
-        refresh(); reload();
+        iconSettings(); reload();
+    }
+    // wielkość i widoczność ikon jak w Windows: shell.conf [desktop] iconSize (32, 48, 96), showIcons, computer, documents, recycle
+    QString iconKey;
+    static int iconPx() { int z = cfg().value("desktop/iconSize", 32).toInt(); return z >= 96 ? 96 : z >= 48 ? 48 : 32; }
+    static bool shown(const char *k) { return cfg().value(QString("desktop/") + k, true).toBool(); }
+    void iconSettings() {
+        const int z = iconPx(); QString k = QString("%1 %2%3%4%5").arg(z).arg(shown("showIcons")).arg(shown("computer")).arg(shown("documents")).arg(shown("recycle")); if (k == iconKey) return; iconKey = k;
+        QSize g(qMax(90, z + 24), z + 52); static_cast<IconDelegate *>(itemDelegate())->cell = g; setIconSize({z, z}); setGridSize(g); refresh();
+    }
+    void setIcon(const char *k, const QVariant &v) { cfg().setValue(QString("desktop/") + k, v); cfg().sync(); iconSettings(); }
+    void wheelEvent(QWheelEvent *e) override {   // Ctrl + kółko: wielkość ikon
+        if (!(e->modifiers() & Qt::ControlModifier) || !e->angleDelta().y()) return;
+        const int z = iconPx(), n = e->angleDelta().y() > 0 ? (z == 32 ? 48 : 96) : (z == 96 ? 48 : 32); if (n != z) setIcon("iconSize", n);
     }
     static void openItem(QListWidgetItem *i) {
         QString t = i->data(Qt::UserRole).toString();
         if (t.startsWith("cmd:")) launch(t.mid(4)); else openPath(t);
     }
     void refresh() {
-        clear();
+        pressed = nullptr; dragging = false; startCell.clear(); cells.clear(); clear(); if (!shown("showIcons")) return;
         auto add = [this](const QString &n, const QIcon &i, const QString &t) { auto x = new QListWidgetItem(i, n, this); x->setData(Qt::UserRole, t); x->setToolTip(t.startsWith("cmd:") ? n : t); };
-        add(str("shell32", "IDS_MYCOMPUTER"), icon("shell16"), "cmd:explorer computer:");
-        add(str("shell32", "IDS_PERSONAL"), icon("shell235"), "cmd:explorer " + QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+        if (shown("computer")) add(str("shell32", "IDS_MYCOMPUTER"), icon("shell16"), "cmd:explorer computer:");
+        if (shown("documents")) add(str("shell32", "IDS_PERSONAL"), icon("shell235"), "cmd:explorer " + QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
         bool full = !QDir(trashDir()).isEmpty();
-        add(str("shell32", "IDS_RECYCLEBIN_FOLDER_NAME"), icon(full ? "shell33" : "shell32"), "cmd:explorer trash:");
+        if (shown("recycle")) add(str("shell32", "IDS_RECYCLEBIN_FOLDER_NAME"), icon(full ? "shell33" : "shell32"), "cmd:explorer trash:");
         QFileIconProvider ip;
         for (auto &f : QDir(desktopDir()).entryInfoList(QDir::AllEntries | QDir::NoDotAndDotDot, QDir::DirsFirst | QDir::Name)) {
             QString n = f.fileName(); QIcon ic = icon(f.isDir() ? "shell4" : "shell1");
@@ -217,7 +237,7 @@ public:
         }
     }
     void reload() {
-        QString w = cfg().value("wallpaper", dataDir() + "/wallpaper/Mizu.png").toString(), m = cfg().value("wallpaperMode", "fill").toString();
+        iconSettings(); QString w = cfg().value("wallpaper", dataDir() + "/wallpaper/Mizu.png").toString(), m = cfg().value("wallpaperMode", "fill").toString();
         back = QColor(cfg().value("background", Theme::get().sys("background", {33, 87, 141}).name()).toString());
         QString k = w + m + back.name() + QString::number(width()) + "x" + QString::number(height());
         if (k == key || width() < 200) return; key = k;
@@ -248,6 +268,9 @@ public:
             } else if (t.endsWith("computer:")) { m.addSeparator(); m.addAction(strip(str("explorer", "IDS_PROPERTIES")), [] { launch("winver"); }); }
             m.exec(e->globalPos()); return;
         }
+        auto vm = m.addMenu(TR("&Widok")); auto sg = new QActionGroup(vm);
+        for (auto [t, z] : {std::pair<QString, int>(TR("&Duże ikony"), 96), std::pair<QString, int>(TR("Ś&rednie ikony"), 48), std::pair<QString, int>(TR("&Małe ikony"), 32)}) { auto a = vm->addAction(t, this, [this, z] { setIcon("iconSize", z); }); a->setCheckable(true); a->setChecked(z == iconPx()); a->setEnabled(shown("showIcons")); sg->addAction(a); }
+        vm->addSeparator(); auto sa = vm->addAction(TR("&Pokaż ikony pulpitu"), this, [this] { setIcon("showIcons", !shown("showIcons")); }); sa->setCheckable(true); sa->setChecked(shown("showIcons"));
         m.addAction(TR("&Rozmieść ikony według nazwy"), this, [this] { cfg().remove("desktop/icons"); cfg().sync(); placeItems(); viewport()->update(); });
         m.addAction(TR("&Odśwież"), this, [this] { refresh(); }); m.addSeparator();
         m.addAction(TR("Wkl&ej"), [] { if (auto d = QApplication::clipboard()->mimeData()) for (auto &u : d->urls()) if (u.isLocalFile()) QProcess::startDetached("cp", {"-rn", u.toLocalFile(), desktopDir()}); })->setEnabled(QApplication::clipboard()->mimeData() && QApplication::clipboard()->mimeData()->hasUrls());

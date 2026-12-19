@@ -30,15 +30,15 @@ struct Fade {   // wartość 0–1 płynnie dążąca do celu
     void to(double g) { if (g == goal) return; goal = g; a.stop(); if (!w->isVisible() || !animationsOn()) { v = g; w->update(); return; } a.setStartValue(v); a.setEndValue(g); a.start(); }
 };
 struct Fold : QWidget {   // płynne rozwijanie i zwijanie w pionie
-    QWidget *in; double k; QVariantAnimation a; std::function<void()> moved, done; int Top;
-    Fold(QWidget *w, bool open, int top = 8, QWidget *parent = nullptr) : QWidget(parent), in(w), k(open), Top(top) {
+    QWidget *in; double k, goal; QVariantAnimation a; std::function<void()> moved, done; int Top;
+    Fold(QWidget *w, bool open, int top = 8, QWidget *parent = nullptr) : QWidget(parent), in(w), k(open), goal(open), Top(top) {
         w->setParent(this); setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); a.setDuration(360); a.setEasingCurve(metroCurve()); apply();
         connect(&a, &QVariantAnimation::valueChanged, this, [this](const QVariant &v) { k = v.toDouble(); apply(); if (moved) moved(); }); connect(&a, &QVariantAnimation::finished, this, [this] { end(); });
     }
     void end() { if (moved) QTimer::singleShot(40, this, [this] { moved(); }); if (done) done(); }
     int full() const { return Top + in->sizeHint().height(); }
     void apply() { const int h = qRound(full() * k); setFixedHeight(h); in->setGeometry(0, Top, width(), full() - Top); setVisible(h > 0); }
-    void go(bool open) { a.stop(); if (!animationsOn() || !parentWidget() || !parentWidget()->isVisible()) { k = open; apply(); end(); return; } a.setStartValue(k); a.setEndValue(open ? 1.0 : 0.0); a.start(); }
+    void go(bool open) { a.stop(); goal = open; if (!animationsOn() || !parentWidget() || !parentWidget()->isVisible()) { k = open; apply(); end(); return; } a.setStartValue(k); a.setEndValue(open ? 1.0 : 0.0); a.start(); }
     void resizeEvent(QResizeEvent *) override { in->setGeometry(0, Top, width(), full() - Top); }
     bool event(QEvent *e) override { if ((e->type() == QEvent::LayoutRequest || e->type() == QEvent::FontChange || e->type() == QEvent::Show) && a.state() != QAbstractAnimation::Running) apply(); return QWidget::event(e); }
 };

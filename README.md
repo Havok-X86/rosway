@@ -128,6 +128,8 @@ Wskaźnik w prawym górnym rogu ekranu pokazuje kwadrat, a kliknięcie kwadratu 
 
 Kafelek **Dodaj** włącza edycję szybkich ustawień: można dołożyć kolejne opcje (mikrofon, „Nie usypiaj”, uśpienie, mikser i inne), dowolny program albo urządzenie z Home Assistant, a zbędne kafelki usunąć.
 
+Gdy coś gra w przeglądarce, Spotify, VLC albo innym programie z obsługą MPRIS, na dole panelu pojawia się odtwarzacz: okładka, tytuł, przewijanie, poprzedni i następny utwór, pauza, odtwarzanie losowe i powtarzanie. Kliknięcie tytułu pokazuje okno programu.
+
 Gadżet **Home Assistant** steruje światłami, gniazdkami, roletami, ogrzewaniem i scenami oraz pokazuje czujniki. Potrzebuje adresu serwera i tokenu długoterminowego (profil → Zabezpieczenia); token trafia do pęku kluczy, a nie do pliku ustawień.
 
 ## Motyw Materia i ikony Papirus

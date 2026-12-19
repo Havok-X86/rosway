@@ -694,5 +694,19 @@
  "W stylu &Files – karty, pasek boczny i strona główna": "&Files style – tabs, sidebar and home page",
  "Układ i ikony pochodzą z projektu Files (MIT). Zmiana obejmie nowo otwarte okna.": "Layout and icons come from the Files project (MIT). The change applies to newly opened windows.",
  "Minimalizuj": "Minimize",
- "Maksymalizuj": "Maximize"
+ "Maksymalizuj": "Maximize",
+ "Losowo": "Shuffle",
+ "Powtarzanie": "Repeat",
+ "Poprzedni": "Previous",
+ "Następny": "Next",
+ "Miejsce w utworze": "Position in track",
+ "Nieznany utwór": "Unknown track",
+ "Wstrzymaj": "Pause",
+ "Odtwarzaj": "Play",
+ "Losowo: włączone": "Shuffle: on",
+ "Losowo: wyłączone": "Shuffle: off",
+ "Powtarzaj utwór": "Repeat track",
+ "Powtarzaj wszystko": "Repeat all",
+ "Bez powtarzania": "No repeat",
+ "Odtwarzacz %1 z %2 – następny": "Player %1 of %2 – next"
 }

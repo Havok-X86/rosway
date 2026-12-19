@@ -4,6 +4,7 @@
 #include "ros.h"
 #include "motion.h"
 #include "hass.h"
+#include "media.h"
 #include "toplevels.h"
 #include <QJsonArray>
 #include <QLineEdit>
@@ -121,7 +122,7 @@ struct Small : Button {   // sam symbol albo przycisk z ramką; link: sam napis,
     void paintEvent(QPaintEvent *) override {
         QPainter p(this);
         if (!ic) { const bool inv = !link && isDown(); frame(p, inv ? fore() : wash(link ? 0 : 45 * hov.v)); if (!link) { p.setPen(QPen(fore(), 2)); p.setBrush(Qt::NoBrush); p.drawRect(rect().adjusted(1, 1, -1, -1)); } p.setFont(metro(13)); p.setPen(inv ? back() : link ? wash(200 + 55 * hov.v) : fore()); p.drawText(rect(), link ? Qt::AlignLeft | Qt::AlignVCenter : Qt::AlignCenter, text()); return; }
-        frame(p, wash(40 * hov.v + 20 * prs.v)); const int z = width() < 30 ? 12 : 20; p.drawPixmap((width() - z) / 2, (height() - z) / 2, glyph(ic, fore(), z));
+        if (!isEnabled()) p.setOpacity(.4); frame(p, wash(isEnabled() ? 40 * hov.v + 20 * prs.v : 0)); const int z = width() < 30 ? 12 : 20; p.drawPixmap((width() - z) / 2, (height() - z) / 2, glyph(ic, fore(), z));
     }
 };
 struct Slider : QSlider {   // gruby płaski pasek z prostokątnym uchwytem
@@ -350,6 +351,52 @@ const QList<QuickKind> &quickKinds() {
 const QuickKind *quickKind(const QString &id) { for (auto &k : quickKinds()) if (id == k.id) return &k; return nullptr; }
 QString appId(const AppEntry &e) { return "app:" + QFileInfo(e.file).completeBaseName(); }
 
+// ---- odtwarzacz na dole panelu: tylko gdy coś gra; po wstrzymaniu zostaje do zamknięcia panelu, żeby dało się wznowić
+struct Song : Button {   // okładka, tytuł i wykonawca; kliknięcie pokazuje okno odtwarzacza
+    QString artist, app, url = "-"; QPixmap art, old; Fade swap{this, 260}; static constexpr int Z = 60;
+    Song() { setFixedHeight(Z); setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); }
+    void cover(const QImage &im) { old = art; art = {}; if (!im.isNull()) { const double r = devicePixelRatioF(); const int n = qRound(Z * r); QImage k = im.scaled(n, n, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation); art = QPixmap::fromImage(k.copy((k.width() - n) / 2, (k.height() - n) / 2, n, n)); art.setDevicePixelRatio(r); } swap.a.stop(); swap.v = swap.goal = 0; swap.to(1); update(); }
+    void paintEvent(QPaintEvent *) override {
+        QPainter p(this); squeeze(p); frame(p, wash(22 * hov.v)); auto pic = [&](const QPixmap &m, double o) { p.setOpacity(o); if (m.isNull()) { p.fillRect(0, 0, Z, Z, wash(30)); p.drawPixmap((Z - 28) / 2, (Z - 28) / 2, glyph("rw_music", wash(200), 28)); } else p.drawPixmap(0, 0, m); p.setOpacity(1); };
+        if (swap.v < 1) pic(old, 1 - swap.v); pic(art, swap.v); const int x = Z + 12, w = width() - x - 4; auto put = [&](int y, int px, int a, const QString &t) { const QFont f = metro(px); p.setFont(f); p.setPen(wash(a)); p.drawText(QRect(x, y, w, 20), Qt::AlignVCenter, QFontMetrics(f).elidedText(t, Qt::ElideRight, w)); };
+        const bool two = !artist.isEmpty(); put(two ? 1 : 10, 15, 255, text()); if (two) put(21, 13, 200, artist); put(two ? 40 : 31, 12, 140, app);
+    }
+};
+struct Round : Button {   // przycisk odtwarzania: koło jak na pasku aplikacji Windows 8
+    const char *ic, *was = nullptr; Fade turn{this, 180}; Round(const char *i) : ic(i) { setFixedSize(44, 44); turn.v = turn.goal = 1; }
+    void set(const char *i, const QString &tip) { setToolTip(tip); setAccessibleName(tip); if (!qstrcmp(i, ic)) return; was = ic; ic = i; turn.a.stop(); turn.v = turn.goal = 0; turn.to(1); update(); }
+    void paintEvent(QPaintEvent *) override { QPainter p(this); squeeze(p); p.setRenderHint(QPainter::Antialiasing); const QColor f = mix(fore(), back(), prs.v); p.setPen(QPen(fore(), 2)); p.setBrush(mix(wash(45 * hov.v), fore(), prs.v)); p.drawEllipse(QRectF(rect()).adjusted(2, 2, -2, -2)); if (hasFocus()) { p.setPen(QPen(fore(), 1, Qt::DotLine)); p.setBrush(Qt::NoBrush); p.drawRect(rect().adjusted(0, 0, -1, -1)); } if (was && turn.v < 1) { p.setOpacity(1 - turn.v); p.drawPixmap(12, 12, glyph(was, f)); } p.setOpacity(turn.v); p.drawPixmap(12, 12, glyph(ic, f)); }
+};
+struct Mode : Small {   // losowo, powtarzanie: włączone w kolorze akcentu
+    bool on = false; Mode(const char *i, const QString &t) : Small(i, t) {} void set(bool o, const char *i, const QString &t) { on = o; ic = i; setToolTip(t); setAccessibleName(t); update(); }
+    void paintEvent(QPaintEvent *) override { QPainter p(this); frame(p, wash(40 * hov.v + 20 * prs.v)); p.drawPixmap(6, 6, glyph(ic, on ? bright() : wash(170))); if (on) p.fillRect(13, 27, 6, 2, bright()); }
+};
+Toplevel *windowOf(const Media::Player &p) {   // okno odtwarzacza; przeglądarki nie pozwalają pokazać się przez MPRIS, a karta z filmem ma jego tytuł w nazwie okna
+    Toplevel *best = nullptr; int top = 0; if (!Toplevels::first) return best; const QString key = p.bus.section('.', 3, 3).toLower();
+    for (auto t : Toplevels::first->list) { const QString a = t->appId.toLower(); if (!t->ready || a.isEmpty()) continue; int n = (a.contains(key) || key.contains(a) || a == p.entry.toLower()) ? 1 : 0; if (n && !p.title.isEmpty() && t->title.contains(p.title)) n = 2; if (n > top) { top = n; best = t; } } return best;
+}
+struct PlayerBar : QWidget {
+    Song *song = new Song; Slider *at = new Slider; QLabel *t0 = new QLabel, *t1 = new QLabel; Mode *mix_ = new Mode("rw_shuffle", TR("Losowo")), *rep = new Mode("rw_repeat", TR("Powtarzanie")); Small *prev = new Small("rw_prev", TR("Poprzedni")), *next = new Small("rw_next", TR("Następny")), *more = new Small(nullptr, " "); Round *play = new Round("rw_pause"); QWidget *times = new QWidget; QTimer tick; int left = 0;
+    static QString clock(qint64 us) { const qint64 s = us / 1000000; return s >= 3600 ? QString("%1:%2:%3").arg(s / 3600).arg(s / 60 % 60, 2, 10, QChar('0')).arg(s % 60, 2, 10, QChar('0')) : QString("%1:%2").arg(s / 60).arg(s % 60, 2, 10, QChar('0')); }
+    PlayerBar() {
+        auto v = new QVBoxLayout(this); v->setContentsMargins(20, 12, 20, 4); v->setSpacing(4); more->link = true; more->setCursor(Qt::PointingHandCursor); v->addWidget(more); v->addWidget(song); auto h = new QHBoxLayout(times); h->setContentsMargins(0, 2, 0, 0); h->setSpacing(8); for (auto t : {t0, t1}) { t->setFont(metro(12)); t->setMinimumWidth(34); } t1->setAlignment(Qt::AlignRight | Qt::AlignVCenter); h->addWidget(t0); h->addWidget(at, 1); h->addWidget(t1); v->addWidget(times); at->setAccessibleName(TR("Miejsce w utworze"));
+        auto b = new QHBoxLayout; b->setSpacing(8); b->addWidget(mix_); b->addStretch(); b->addWidget(prev); b->addWidget(play); b->addWidget(next); b->addStretch(); b->addWidget(rep); v->addLayout(b); for (QWidget *w : {(QWidget *)mix_, (QWidget *)rep}) { auto p = w->sizePolicy(); p.setRetainSizeWhenHidden(true); w->setSizePolicy(p); }
+        auto &m = Media::get(); connect(play, &Button::clicked, this, [] { Media::get().call("PlayPause"); }); connect(prev, &Button::clicked, this, [] { Media::get().call("Previous"); }); connect(next, &Button::clicked, this, [] { Media::get().call("Next"); });
+        connect(mix_, &Button::clicked, this, [] { if (auto p = Media::get().current()) Media::get().set("Shuffle", !p->shuffle); }); connect(rep, &Button::clicked, this, [] { if (auto p = Media::get().current()) Media::get().set("LoopStatus", p->loop == "None" ? "Playlist" : p->loop == "Playlist" ? "Track" : "None"); });
+        connect(more, &Button::clicked, this, [] { auto &m = Media::get(); auto l = m.live(); auto c = m.current(); if (l.size() > 1) m.choose(l[(l.indexOf(c) + 1) % l.size()]->bus); }); connect(song, &Button::clicked, this, [] { auto p = Media::get().current(); if (!p || !g_leave) return; if (windowOf(*p)) g_leave([b = *p] { if (auto t = windowOf(b)) t->raise(); }); else if (p->raise) g_leave([] { Media::get().call("Raise", {}, true); }); });
+        connect(at, &QSlider::valueChanged, this, [this](int x) { t0->setText(clock(qint64(x) * 1000)); }); connect(at, &QSlider::sliderReleased, this, [this] { Media::get().seek(qint64(at->value()) * 1000); }); connect(&tick, &QTimer::timeout, this, [this] { step(); if (++left % 8 == 0) Media::get().refresh(); }); tick.start(500); connect(&m, &Media::changed, this, [this] { load(); }); load();
+    }
+    void step() { auto p = Media::get().current(); if (p && p->len > 0 && !at->isSliderDown()) at->setValue(p->now() / 1000); }
+    void load() {
+        auto &m = Media::get(); auto p = m.current(); if (!p) return; const QString t = p->title.isEmpty() ? TR("Nieznany utwór") : p->title; if (song->text() != t || song->artist != p->artist || song->app != p->name) { song->setText(t); song->artist = p->artist; song->app = p->name; song->setAccessibleName(t + (p->artist.isEmpty() ? QString() : ", " + p->artist)); song->setToolTip(song->accessibleName()); song->update(); }
+        song->setCursor(p->raise || windowOf(*p) ? Qt::PointingHandCursor : Qt::ArrowCursor); if (song->url != p->art) { song->url = p->art; const QString u = p->art; if (u.isEmpty()) song->cover({}); else m.cover(u, song, [this, u](const QImage &i) { if (song->url == u) song->cover(i); }); }
+        play->set(p->playing ? "rw_pause" : "rw_play", p->playing ? TR("Wstrzymaj") : TR("Odtwarzaj")); play->setEnabled(p->pause); for (auto [b, on] : {std::pair(prev, p->prev), std::pair(next, p->next)}) { b->setEnabled(on); b->setVisible(on || p->prev || p->next); } mix_->setVisible(p->hasShuffle); mix_->set(p->shuffle, "rw_shuffle", p->shuffle ? TR("Losowo: włączone") : TR("Losowo: wyłączone"));
+        rep->setVisible(!p->loop.isEmpty()); rep->set(p->loop == "Track" || p->loop == "Playlist", p->loop == "Track" ? "rw_repeat1" : "rw_repeat", p->loop == "Track" ? TR("Powtarzaj utwór") : p->loop == "Playlist" ? TR("Powtarzaj wszystko") : TR("Bez powtarzania"));
+        times->setVisible(p->len > 0); if (p->len > 0) { at->setEnabled(p->seek); if (!at->isSliderDown()) at->setRange(0, int(p->len / 1000)); t1->setText(clock(p->len)); step(); t0->setText(clock(qint64(at->value()) * 1000)); }
+        auto l = m.live(); more->setVisible(l.size() > 1); if (l.size() > 1) { const QString s = TR("Odtwarzacz %1 z %2 – następny").arg(l.indexOf(p) + 1).arg(l.size()); more->setText(s); more->setAccessibleName(s); more->updateGeometry(); more->update(); }
+    }
+};
+
 struct Quick : QWidget {
     struct Last { bool ok = false, wifi = false, radio = false, on = false, info = false, muted = false; const char *ic = nullptr; QString sub, text; int vol = -1; }; static Last &last() { static Last l; return l; }   // żeby po otwarciu nic nie przeskakiwało, zanim odpowiedzą nmcli i wpctl
     std::function<void()> changed; Small *all_ = new Small(nullptr, TR("Zmień ustawienia komputera"));
@@ -410,7 +457,8 @@ struct Quick : QWidget {
         auto sun = new QLabel; sun->setPixmap(glyph("brightness_high", fore())); sun->setFixedSize(32, 32); sun->setAlignment(Qt::AlignCenter);
         v->addSpacing(8); v->addWidget(volRow = line(mute, vol, TR("Głośność"))); v->addWidget(briRow = line(sun, bri, TR("Jasność ekranu"))); bri->setMinimum(5); briRow->setVisible(brightnessPct() >= 0); row(volRow)->setEnabled(false); row(briRow); row(all_);
         v->addSpacing(10); auto gad = new Gadgets; v->addWidget(gad); v->addStretch(); area->setWidget(in); in->setAutoFillBackground(false); gad->reveal = [area](QWidget *w) { area->ensureWidgetVisible(w, 0, 8); };
-        auto all = all_; all->link = true; all->setCursor(Qt::PointingHandCursor); auto foot = new QHBoxLayout; foot->setContentsMargins(20, 10, 20, 20); foot->addWidget(all); foot->addStretch(); o->addLayout(foot);
+        auto all = all_; all->link = true; all->setCursor(Qt::PointingHandCursor); auto foot = new QHBoxLayout; foot->setContentsMargins(20, 10, 20, 20); foot->addWidget(all); foot->addStretch(); auto bar = new PlayerBar; auto player = new Fold(bar, Media::get().playing(), 0, this); o->addWidget(player); o->addLayout(foot);
+        connect(&Media::get(), &Media::changed, player, [this, player, bar] { const bool on = Media::get().playing() || (player->goal > 0 && Media::get().current()); if (on != (player->goal > 0)) { player->go(on); if (changed) changed(); } else if (player->a.state() != QAbstractAnimation::Running) player->apply(); });
         btWatch(this, [this] { refresh(); }); connect(&Hass::get(), &Hass::changed, this, [this] { hass(); }); connect(all, &Button::clicked, this, [this] { leave([] { launch("control"); }); });
         connect(vol, &QSlider::valueChanged, this, [this](int x) { if (!busy) QProcess::startDetached("wpctl", {"set-volume", "@DEFAULT_AUDIO_SINK@", QString::number(x) + "%"}); });
         connect(bri, &QSlider::valueChanged, this, [this](int x) { if (!busy) QProcess::startDetached("brightnessctl", {"-q", "set", QString::number(x) + "%"}); });
@@ -560,7 +608,7 @@ QHash<QScreen *, Corner *> g_corners;
 void applySidePanel() {
     static bool once = false;
     if (!once) {
-        once = true; (new Driver)->install(); QObject::connect(qApp, &QGuiApplication::screenAdded, qApp, [] { applySidePanel(); });
+        once = true; (new Driver)->install(); Media::get(); QObject::connect(qApp, &QGuiApplication::screenAdded, qApp, [] { applySidePanel(); });
         QObject::connect(qApp, &QGuiApplication::screenRemoved, qApp, [](QScreen *s) { delete g_corners.take(s); if (g_panel && g_panel->screen() == s) delete g_panel; });
     }
     if (!cfg().value("sidepanel/enabled", true).toBool()) { qDeleteAll(g_corners); g_corners.clear(); return; }

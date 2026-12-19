@@ -35,7 +35,9 @@ protected:
 class Toplevels : public QWaylandClientExtensionTemplate<Toplevels>, public QtWayland::zwlr_foreign_toplevel_manager_v1 {
     Q_OBJECT
 public:
-    Toplevels() : QWaylandClientExtensionTemplate(3) { initialize(); }
+    static inline Toplevels *first = nullptr;   // lista paska zadań
+    Toplevels() : QWaylandClientExtensionTemplate(3) { initialize(); if (!first) first = this; }
+    ~Toplevels() override { if (first == this) first = nullptr; }
     QList<Toplevel *> list;
 Q_SIGNALS: void changed();
 protected:

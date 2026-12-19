@@ -78,7 +78,7 @@ public:
     void mouseReleaseEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton && closed) closed(true); }
 };
 
-QList<NoteInfo> history;   // ostatnie powiadomienia dla dzwonka na pasku (tylko w pamięci)
+std::function<void()> historyChanged; QList<NoteInfo> history;   // ostatnie powiadomienia dla dzwonka na pasku (tylko w pamięci)
 class Server; Server *server = nullptr;
 class Server : public QObject {
     Q_OBJECT
@@ -143,7 +143,8 @@ public slots:
         for (auto &q : queue) if (replaces && q.id == replaces) { n.id = replaces; q = n; return n.id; }
         n.id = next++; if (!next) next = 1;
         { QIcon i = n.icon.isEmpty() ? QIcon() : n.icon.startsWith("file://") ? QIcon(QUrl(n.icon).toLocalFile()) : entryIcon(n.icon); if (i.isNull() && !n.image.isNull()) i = QIcon(QPixmap::fromImage(n.image)); history.prepend({n.id, i, n.summary.isEmpty() ? n.app : n.summary, n.body}); while (history.size() > 10) history.removeLast(); }
-        if (liber::bar() >= 0 && !n.critical && cfg().value("notify/dnd", false).toBool()) { uint id = n.id; QTimer::singleShot(0, this, [this, id] { emit NotificationClosed(id, 1); }); return id; }   // „Nie przeszkadzać”: bez chmurki, zostaje pod dzwonkiem
+        if (historyChanged) historyChanged();
+        if ((liber::bar() >= 0 || cfg().value("sidepanel/enabled", true).toBool()) && !n.critical && cfg().value("notify/dnd", false).toBool()) { uint id = n.id; QTimer::singleShot(0, this, [this, id] { emit NotificationClosed(id, 1); }); return id; }   // „Nie przeszkadzać”: bez chmurki, zostaje pod dzwonkiem
         if (!cur.id) show(n); else if (n.critical) { queue.prepend(cur); timer.stop(); show(n); } else queue << n;
         return n.id;
     }
@@ -165,9 +166,10 @@ void startNotifications(std::function<int(const QString &)> anchorX, std::functi
     if (!bus.registerService("org.freedesktop.Notifications")) qWarning("rosway: serwer powiadomień już działa, chmurki wyłączone");
 }
 
-void notifyHide() { if (server) server->finish(2); }   // otwarto listę pod dzwonkiem
+void notifyHide() { if (server) { auto q = server->queue; server->queue.clear(); server->finish(2); for (auto &n : q) emit server->NotificationClosed(n.id, 2); } }   // otwarto listę albo włączono „Nie przeszkadzać”: także czekające chmurki
+void notifyWatch(std::function<void()> f) { historyChanged = f; }   // panel boczny odświeża swoją listę
 QList<NoteInfo> notifyHistory() { return history; }
-void notifyForget(uint id) { if (!id) history.clear(); else history.removeIf([id](auto &n) { return n.id == id; }); }
+void notifyForget(uint id) { if (!id) history.clear(); else history.removeIf([id](auto &n) { return n.id == id; }); if (historyChanged) historyChanged(); }
 // powiadomienie od samej powłoki (np. Bluetooth)
 void notify(const QString &app, const QString &icon, const QString &summary, const QString &body) {
     QDBusInterface n("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications");

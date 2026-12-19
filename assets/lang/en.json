@@ -493,5 +493,19 @@
  "&Nie przeszkadzać": "&Do not disturb",
  "W stylu LiberNT (jasny)": "LiberNT style (light)",
  "W stylu LiberNT (ciemny)": "LiberNT style (dark)",
- "Panel &boczny w prawym górnym rogu ekranu": "&Side panel in the top right corner of the screen"
+ "Panel &boczny w prawym górnym rogu ekranu": "&Side panel in the top right corner of the screen",
+ "Sieć": "Network",
+ "Nie przeszkadzać": "Do not disturb",
+ "Jasność ekranu": "Screen brightness",
+ "Włączone": "On",
+ "Wyłączone": "Off",
+ "Brak połączenia": "Not connected",
+ "Usuń": "Remove",
+ "Wyczyść wszystkie": "Clear all",
+ "Szybkie ustawienia": "Quick settings",
+ "Powiadomienia": "Notifications",
+ "Ciemne programy": "Dark apps",
+ "Zablokuj": "Lock",
+ "Wycisz": "Mute",
+ "Panel sterowania": "Control Panel"
 }

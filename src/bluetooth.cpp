@@ -276,4 +276,12 @@ void bluetoothManager(bool scan) {
     d.exec();
     if (bScan->isChecked()) sys().call(QDBusMessage::createMethodCall(B, m.adapter, AD, "StopDiscovery"), QDBus::Block, 2000);
 }
+// dla panelu bocznego: -1 brak adaptera, 0 wyłączony, 1 włączony; what = nazwy połączonych urządzeń
+int btState(QString *what) {
+    auto &m = Model::get(); if (!m.present) return -1; if (what) { QStringList l; for (auto &d : m.list(false)) if (d.connected()) l << d.name(); *what = l.join(", "); }
+    return m.powered();
+}
+void btPower(bool on) { auto &m = Model::get(); if (m.present) m.set(m.adapter, AD, "Powered", on); }
+void btWatch(QObject *ctx, std::function<void()> f) { QObject::connect(&Model::get(), &Model::changed, ctx, f); }
+
 #include "bluetooth.moc"

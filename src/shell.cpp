@@ -444,7 +444,7 @@ public:
 
 // jasność ekranu laptopa: /sys/class/backlight, zmiana przez brightnessctl (grupa video lub logind)
 static QString backlight() { return QDir("/sys/class/backlight").entryList(QDir::Dirs | QDir::NoDotAndDotDot).value(0); }
-static int brightnessPct() {
+int brightnessPct() {
     QString b = backlight(); if (b.isEmpty()) return -1;
     auto rd = [&](const char *f) { QFile x("/sys/class/backlight/" + b + "/" + f); return x.open(QIODevice::ReadOnly) ? x.readAll().trimmed().toDouble() : 0.0; };
     double m = rd("max_brightness"); return m > 0 ? qRound(rd("brightness") * 100 / m) : -1;
@@ -578,7 +578,7 @@ public:
         for (auto &n : l) { auto a = m->addAction(n.icon, m->fontMetrics().elidedText(QString(n.body.isEmpty() ? n.title : n.title + " – " + n.body).simplified(), Qt::ElideRight, 360).replace("&", "&&")); a->setToolTip(n.body); connect(a, &QAction::triggered, this, [id = n.id] { notifyForget(id); }); }
         if (l.isEmpty()) m->addAction(TR("Brak nowych powiadomień"))->setEnabled(false);
         m->addSeparator(); if (!l.isEmpty()) m->addAction(TR("&Wyczyść wszystkie"), [] { notifyForget(0); });
-        auto d = m->addAction(TR("&Nie przeszkadzać"), this, [this] { cfg().setValue("notify/dnd", !dnd()); cfg().sync(); trayLook(); }); d->setCheckable(true); d->setChecked(dnd()); popup(m, at(bell, -40));
+        auto d = m->addAction(TR("&Nie przeszkadzać"), this, [this] { cfg().setValue("notify/dnd", !dnd()); cfg().sync(); trayLook(); if (dnd()) notifyHide(); }); d->setCheckable(true); d->setChecked(dnd()); popup(m, at(bell, -40));
     }
     void reload() { Skin::get().load(cfg().value("taskbar/skin").toString()); const int was = lb; lb = liber::bar(); const int h = lb >= 0 ? 48 : 30; glassPm = {}; trayLook(); if (int n = taskbarPos(); n != pos || h != H || (was < 0) != (lb < 0) || (vert() && width() != thick())) { pos = n; H = h; dock(); } desk->setUnder(lb < 0 ? QMargins() : pos == 0 ? QMargins(0, 0, 0, H) : pos == 1 ? QMargins(0, H, 0, 0) : pos == 2 ? QMargins(thick(), 0, 0, 0) : QMargins(0, 0, thick(), 0)); clock->setText({}); tick(); rebuildQuick(); qlw->setVisible(lb < 0 && cfg().value("taskbar/quickLaunch", true).toBool()); ls->setLayer(cfg().value("taskbar/onTop", true).toBool() ? LW::LayerTop : LW::LayerBottom); arrange(); rebuild(); update(); desk->reload(); desk->viewport()->update(); }
     void arrange() {

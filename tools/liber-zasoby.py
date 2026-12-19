@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ramki okien labwc i symbole paska dla stylu LiberNT: assets/labwc-themes/ReactOS-Earzu-{0,1}, assets/liber/*.png.
-tools/liber/{earzu,libernt}-*.svg: przyciski okien z media/themes/KDE/aurorae (GPL-2.0-or-later), reszta: Fluent UI System Icons (MIT)."""
+tools/liber/{earzu,libernt}-*.svg: przyciski okien z media/themes/KDE/aurorae (GPL-2.0-or-later), rw_*.svg: własne, reszta: Fluent UI System Icons (MIT)."""
 import pathlib, re, gi
 gi.require_version('Rsvg', '2.0'); from gi.repository import Rsvg
 R = pathlib.Path(__file__).resolve().parent; A = R.parent / 'assets'

@@ -110,7 +110,7 @@ Kolory i wymiary pochodzą z motywów [LiberNT](https://github.com/LiberNT/Liber
 
 ## Panel boczny
 
-Wskaźnik w prawym górnym rogu ekranu pokazuje kwadrat, a kliknięcie kwadratu wysuwa panel na wzór paska funkcji z Windows 8. Panel jest na razie pusty. Zamyka go Esc albo kliknięcie obok; wyłącza się go w **Pasek zadań → Właściwości → Motyw paska**.
+Wskaźnik w prawym górnym rogu ekranu pokazuje kwadrat, a kliknięcie kwadratu wysuwa panel na wzór paska funkcji z Windows 8. Na górze ma zakładki **Szybkie ustawienia** (sieć, Bluetooth, „Nie przeszkadzać”, ciemne programy, zrzut ekranu, blokada, zamykanie systemu, głośność i jasność) i **Powiadomienia** (10 ostatnich, do czasu wylogowania). Zamyka go Esc albo kliknięcie obok; wyłącza się go w **Pasek zadań → Właściwości → Motyw paska**.
 
 ## Motyw Materia i ikony Papirus
 

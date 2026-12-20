@@ -62,7 +62,7 @@ QString profileDir(const Suite &s) { return QStandardPaths::writableLocation(QSt
 QString host() { const QString p = QCoreApplication::applicationDirPath() + "/rosway-web"; return QFileInfo(p).isExecutable() ? p : QString(); }
 // sam plik nie wystarczy: pakiet .deb tylko poleca bibliotekę silnika, więc może jej brakować
 bool engine() { static int ok = -1; if (ok < 0) { ok = 0; if (!host().isEmpty()) { QProcess p; p.start("ldd", {host()}); ok = p.waitForFinished(5000) && !p.readAll().contains("not found"); } } return ok; }
-QString missing(const Suite &s) { return s.none.arg(QFile::exists("/etc/debian_version") ? "libqt6webenginewidgets6" : "qt6-webengine"); }
+QString missing(const Suite &s) { return s.none.arg("libqt6webenginewidgets6"); }
 bool put(const QString &file, const QString &text) { QFile f(file); if (f.open(QIODevice::ReadOnly) && f.readAll() == text.toUtf8()) return false; f.close(); QSaveFile o(file); return o.open(QIODevice::WriteOnly) && o.write(text.toUtf8()) >= 0 && o.commit(); }
 bool writeEntry(const Suite &s, const WebApp &a) {
     QDir().mkpath(appsDir());

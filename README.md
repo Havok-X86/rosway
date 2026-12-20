@@ -17,19 +17,17 @@ This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The projec
 
 ## Installation
 
-### .deb package (Debian 13 and Ubuntu 26.04, 64-bit)
+FireDesktop supports **Ubuntu 26.04** (64-bit) only.
 
-Download the file for your system from [Releases](../../releases), then run this in the folder you saved it to:
+### .deb package
 
-```bash
-sudo apt install ./rosway_1.7_debian13_amd64.deb
-```
+Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
 sudo apt install ./rosway_1.7_ubuntu26.04_amd64.deb
 ```
 
-Log out and choose the **FireDesktop** session on the login screen. Each package fits only its own release, because it uses the private API of that Qt version. If apt wants to remove FireDesktop after a Qt update, build it from source instead.
+Log out and choose the **FireDesktop** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove FireDesktop after a Qt update, build it from source instead.
 
 ### From source
 
@@ -39,17 +37,9 @@ Run this as a regular user (the installer asks for the sudo password itself):
 ./instaluj.sh
 ```
 
-Then log out and choose the **FireDesktop** session on the login screen. The installer gets packages from your system's repositories and compiles the program on your computer, so it needs an internet connection and a few minutes.
+Then log out and choose the **FireDesktop** session on the login screen. The installer gets packages from the Ubuntu repositories and compiles the program on your computer, so it needs an internet connection and a few minutes.
 
-| Distribution | Version | Window animations | Status |
-|---|---|---|---|
-| Ubuntu | 26.04 | yes | supported |
-| Debian | 13 | no | supported |
-| Fedora | 43 or newer | no | experimental, untested |
-| Arch Linux | current | no | experimental, untested |
-| openSUSE | Tumbleweed | no | experimental, untested |
-
-Qt 6.8 or newer is required, so Ubuntu 24.04 and Linux Mint 22 are not supported. The installer checks this before it changes anything. Systems with a read-only image (Fedora Silverblue, Kinoite) are not supported either.
+Other systems are not supported: older Ubuntu releases and Linux Mint have a Qt that is too old. The installer checks the system before it changes anything.
 
 Options: `--check` (show the packages, install nothing), `--yes` (no questions), `--no-animations`.
 

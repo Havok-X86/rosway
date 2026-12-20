@@ -1,11 +1,11 @@
 #!/bin/bash
-# Buduje paczkę .deb dla systemu, na którym działa (RosWay używa prywatnego API Qt, więc paczka pasuje tylko do tego wydania).
+# Buduje paczkę .deb dla Ubuntu 26.04, na którym trzeba to uruchomić (program używa prywatnego API Qt, więc paczka pasuje tylko do tego wydania).
 #   tools/zbuduj-deb.sh <katalog wyjściowy> [plik labwc z animacjami]
 # Wymaga pakietów do kompilacji (te same co instaluj.sh), dpkg-dev i fakeroot. Nie potrzebuje roota.
 set -euo pipefail; cd "$(dirname "$(readlink -f "$0")")/.."
 export LC_ALL=C.UTF-8; umask 022
 W=$(readlink -f "${1:?podaj katalog wyjściowy}"); LABWC=${2:-}
-WERSJA=$(sed -n 's/^project(rosway VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt); . /etc/os-release; ARCH=$(dpkg --print-architecture)
+WERSJA=$(sed -n 's/^project(rosway VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt); . /etc/os-release; [ "$ID $VERSION_ID" = "ubuntu 26.04" ] || { echo "ERROR: only Ubuntu 26.04 is supported." >&2; exit 1; }; ARCH=$(dpkg --print-architecture)
 T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT; R="$T/debian/rosway"; mkdir -p "$R/DEBIAN"
 cmake -S . -B "$T/b" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/rosway >/dev/null
 J=$(awk '/^MemAvailable/{print int($2/1500000)}' /proc/meminfo); N=$(nproc); [ "$J" -lt "$N" ] || J=$N; [ "$J" -ge 1 ] || J=1

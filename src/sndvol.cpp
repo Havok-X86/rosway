@@ -172,6 +172,14 @@ QList<std::tuple<int, QString, bool>> audioOutputs() {
     return r;
 }
 void setAudioOutput(int id) { setDefault(id); }
+void audioNodes(QObject *ctx, std::function<void(QList<AudioNode>)> f) {   // dla panelu bocznego, bez czekania na pw-dump
+    auto p = new QProcess(ctx); QObject::connect(p, &QProcess::errorOccurred, ctx, [p, f](QProcess::ProcessError e) { if (e == QProcess::FailedToStart) { f({}); p->deleteLater(); } });
+    QObject::connect(p, &QProcess::finished, ctx, [p, f] {
+        const Graph g = readGraph(p->readAllStandardOutput()); p->deleteLater(); QList<AudioNode> r;
+        for (const auto &n : g.nodes) { const int k = n.sink() ? 0 : n.source() ? 1 : n.cls == "Stream/Output/Audio" ? 2 : 3; r << AudioNode{n.id, k, n.title(), k > 1 ? streamIcon(n) : QIcon(), qRound(qMin(1.0, n.vol()) * 100), n.mute, k == 0 ? n.name == g.defSink : n.name == g.defSource}; }
+        f(r);
+    }); p->start("pw-dump", {});
+}
 
 int sndvolMain(const QStringList &args) {
     auto w = new Mixer(args.contains("-r") || args.contains("/r")); w->setAttribute(Qt::WA_DeleteOnClose); w->show();

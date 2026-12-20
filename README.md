@@ -96,6 +96,11 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 Move the pointer to the top right corner of the screen and click the square that appears. The panel has:
 
 - **Quick settings**: network, Bluetooth, do not disturb, dark apps, screenshot, lock, shutdown, volume and brightness. **Add** lets you add or remove tiles, including programs and Home Assistant devices.
+- **Options for each tile**: right-click a tile to open its options across the whole panel: Wi-Fi networks and VPN, volume of each program and device selection, Bluetooth devices, power timeouts, timed do not disturb and more.
+- **Programs in the panel**: a pinned program can run in its own window or inside the side panel (right-click its tile). The panel is then 30% wider (drag its left edge to change the width, remembered for each program), the program fills its whole height and stays above other windows. The handle on the left edge hides it, returns to the tiles, moves the program to its own window or closes it.
+- **Drag a window into the panel**: while you drag a window by its title bar, a square appears in the top right corner of the screen. Drop the window there to dock it in the panel. This lasts until you move it back to its own window or close it.
+- **Easy mode** (Control Panel, Personalization or Taskbar): a left click on a tile opens its options and a right click switches it.
+- **System icons on the taskbar** (network, Bluetooth, battery, brightness, volume, notifications) open their page in this panel. If the side panel is turned off, they show their own menus.
 - **Gadgets**: clock, calendar, computer load, note and **Home Assistant** (lights, sockets, blinds, heating, scenes and sensors). Home Assistant needs the server address and a long-lived access token; the token is stored in the keyring, not in the settings file.
 - **Notifications**: the last 10, kept until you log out.
 - A **media player** that appears only while something is playing in a program with MPRIS support.
@@ -111,6 +116,7 @@ Animated wallpapers and effects (animations, Flip 3D) need a graphics card with 
 ## Drives and pictures
 
 - **My Computer** shows connected drives, including unmounted ones. A double-click mounts and opens a drive, and asks for the password if it is encrypted (LUKS). Removable drives mount by themselves; you can turn this off in the drive's menu.
+- **Web apps**: **Microsoft 365** (Word, Excel, Outlook, Teams…) and **iCloud** (Pages, Photos, Notes, Mail, Drive…) with **Apple Music** run in windows of their own on a built-in Chromium engine (Qt WebEngine), independent of the browsers you use, and stay signed in. Choose them in Control Panel.
 - **Picture and Fax Viewer** opens pictures: next and previous, zoom (Ctrl + mouse wheel), rotation, slide show (F11) and printing.
 
 ## Updates and safety

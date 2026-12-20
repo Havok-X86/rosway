@@ -252,6 +252,8 @@ def t_zbuduj(a):
     tmp = DEV + '/bin/rosway.new'
     shutil.copy2(BUILD + '/rosway', tmp)
     os.replace(tmp, DEV + '/bin/rosway')
+    if os.path.exists(BUILD + '/rosway-web'):   # okna programów internetowych (Qt WebEngine), jeśli silnik był przy budowaniu
+        shutil.copy2(BUILD + '/rosway-web', tmp); os.replace(tmp, DEV + '/bin/rosway-web')
     for p in PROGRAMS:
         l = DEV + '/bin/' + p
         if not os.path.islink(l):

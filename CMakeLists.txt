@@ -29,3 +29,10 @@ install(TARGETS rosway DESTINATION bin)
 foreach(p explorer notepad calc mspaint shimgvw winmine taskmgr control charmap winver screenshot sndvol32 wupdmgr)  # „rosway lock” i „rosway powerbutton” bez skrótów
   install(CODE "file(CREATE_LINK rosway \"\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/${p}\" SYMBOLIC)")
 endforeach()
+# okna programów internetowych (Microsoft 365, iCloud) na własnym silniku Chromium; bez Qt WebEngine ten program się nie buduje, reszta działa
+find_package(Qt6 QUIET OPTIONAL_COMPONENTS WebEngineWidgets)
+if(TARGET Qt6::WebEngineWidgets AND Qt6_VERSION VERSION_GREATER_EQUAL 6.8)
+  add_executable(rosway-web src/webhost.cpp)
+  target_link_libraries(rosway-web PRIVATE Qt6::WebEngineWidgets Qt6::Network)
+  install(TARGETS rosway-web DESTINATION bin)
+endif()

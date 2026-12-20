@@ -6,7 +6,7 @@ int main(int argc, char **argv) {
     QString me = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName(); QStringList a;
     for (int i = 1; i < argc; i++) a << QString::fromLocal8Bit(argv[i]);
     if (me == "rosway" && !a.isEmpty()) me = a.takeFirst();
-    if (me == "start" || me == "desktop" || me == "alttab" || me == "alttab-back") {     // polecenie dla działającej powłoki
+    if (me == "start" || me == "desktop" || me == "alttab" || me == "alttab-back" || me == "drag") {     // polecenie dla działającej powłoki
         QCoreApplication app(argc, argv); QLocalSocket s; s.connectToServer(qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell");
         if (!s.waitForConnected(500)) return 1; s.write(me.toUtf8()); s.waitForBytesWritten(500); return 0;
     }
@@ -29,6 +29,7 @@ int main(int argc, char **argv) {
     if (me == "screenshot") return screenshotMain(a);
     QHash<QString, QString> ic = {{"explorer", "shell4"}, {"notepad", "notepad"}, {"calc", "calc"}, {"mspaint", "mspaint"}, {"shimgvw", "shimgvw"}, {"wupdmgr", "shell47"}, {"winmine", "winmine"}, {"taskmgr", "taskmgr"}, {"control", "shell137"}, {"charmap", "charmap"}, {"sndvol32", "sndvol32"}, {"winver", "explorer100"}};
     app.setWindowIcon(icon(ic.value(me, "shell3")));
+    if (me == "webapp") return webAppMain(a);
     if (me == "setup") return setupMain();
     if (me == "themefade") return themeFadeMain(a);
     if (me == "run") { runDialog(); return 0; }

@@ -42,6 +42,9 @@ void runAction(const QString &a) {
 }
 }
 
+bool powerOnAC() { return onAC(); } int powerMinutes(const QString &k) { return value(k); }
+void setPowerMinutes(const QString &k, int m) { cfg().setValue(QString("power/%1/%2").arg(scheme()).arg(k), m); cfg().sync(); applyPower(); }
+
 // ------------------------------------------------------------------ w powłoce: wołane przy starcie, zmianie ustawień i co 10 s (zasilacz/bateria)
 bool keepAwake(int set) { static bool on = false; if (set >= 0 && on != bool(set)) { on = set; applyPower(); } return on; }   // „Nie usypiaj” w panelu bocznym, do wylogowania
 void applyPower() {

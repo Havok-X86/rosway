@@ -181,6 +181,7 @@ void startBluetooth(QToolButton *btn, std::function<void(QMenu *)> popup, std::f
         notify("Bluetooth", d.icon().isEmpty() ? "bluetooth" : d.icon(), on ? TR("Połączono urządzenie Bluetooth") : TR("Rozłączono urządzenie Bluetooth"), d.name());
     });
     QObject::connect(btn, &QToolButton::clicked, btn, [btn, popup] {
+        if (openSidePanel("bt", btn->screen())) return;
         auto &m = Model::get(); auto menu = new QMenu(btn);
         auto pw = menu->addAction(TR("Bluetooth &włączony"), [] { auto &m = Model::get(); m.set(m.adapter, AD, "Powered", !m.powered()); });
         pw->setCheckable(true); pw->setChecked(m.powered());
@@ -282,6 +283,9 @@ int btState(QString *what) {
     return m.powered();
 }
 void btPower(bool on) { auto &m = Model::get(); if (m.present) m.set(m.adapter, AD, "Powered", on); }
+QList<BtDevice> btDevices() { QList<BtDevice> r; for (auto &d : Model::get().list(false)) r << BtDevice{d.path, d.name(), kind(d.icon()), devIcon(d.icon()), d.connected(), d.battery}; return r; }
+void btConnect(const QString &path, bool on, std::function<void(QString)> done) { if (on) Model::get().connectDev(path, done); else Model::get().disconnectDev(path, done); }
+bool btVisible(int set) { auto &m = Model::get(); if (set >= 0 && m.present) m.set(m.adapter, AD, "Discoverable", bool(set)); return m.ad.value("Discoverable").toBool(); }
 void btWatch(QObject *ctx, std::function<void()> f) { QObject::connect(&Model::get(), &Model::changed, ctx, f); }
 
 #include "bluetooth.moc"

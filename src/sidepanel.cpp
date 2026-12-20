@@ -32,9 +32,14 @@
 #include <QScrollBar>
 #include <QTimer>
 #include <QWindow>
+#include <QContextMenuEvent>
+#include <QDir>
+#include <QFileInfo>
 using namespace ros;
 using namespace motion;
 using LW = LayerShellQt::Window;
+
+bool startsUp(const AppEntry &e); void setStartsUp(const AppEntry &e, bool on);
 
 namespace {
 const int kCorner = 2, kHint = 56, kWidth = 345;
@@ -102,12 +107,15 @@ struct Tab : Button {   // nagłówki jak w Metro: duży cienki napis, nieaktywn
         if (hasFocus()) { p.setPen(QPen(fore(), 1, Qt::DotLine)); p.drawRect(rect().adjusted(0, 0, -1, -1)); }
     }
 };
-struct Tile : Button {   // symbol nad podpisem, trzy w rzędzie; włączony ma wypełnione tło
+bool easyMode() { return cfg().value("sidepanel/easy", false).toBool(); }   // tryb ułatwiony: lewy przycisk otwiera opcje, prawy przełącza od razu
+QString moreTip() { return easyMode() ? TR("Prawy przycisk: przełącz od razu") : TR("Prawy przycisk: więcej opcji"); }
+struct Tile : Button {   // symbol nad podpisem, trzy w rzędzie; włączony ma wypełnione tło; prawy przycisk otwiera opcje
+    std::function<void()> more; void contextMenuEvent(QContextMenuEvent *e) override { if (more) { e->accept(); more(); } }
     const char *ic; QString sub; bool on = false, info = false; Fade lit{this, 220}, del{this, 180}, pop{this, 260}; QIcon pic;   // info: podpis to nazwa sieci albo urządzenia
     Tile(const char *i, const QString &t) : ic(i) { setText(t); setFixedHeight(88); setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); setAccessibleName(t); setToolTip(t); }
     QSize sizeHint() const override { return {98, 88}; }
     QSize minimumSizeHint() const override { return {60, 88}; }
-    void set(bool o, const QString &s, bool i = false) { if (on == o && sub == s && info == i) return; on = o; lit.to(o); sub = s; info = i; setToolTip(text() + ": " + s); setAccessibleDescription(s); update(); }
+    void set(bool o, const QString &s, bool i = false) { if (on == o && sub == s && info == i) return; on = o; lit.to(o); sub = s; info = i; setToolTip(text() + ": " + s + (more ? "\n" + moreTip() : QString())); setAccessibleDescription(s); update(); }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); if (pop.goal) { p.setOpacity(pop.v); const double k = .85 + .15 * pop.v; p.translate(width() / 2.0, height() / 2.0); p.scale(k, k); p.translate(-width() / 2.0, -height() / 2.0); } if (!isEnabled()) p.setOpacity(.4); squeeze(p); const QColor f = mix(fore(), onFore(), lit.v); frame(p, mix(wash(32 * hov.v + 20 * prs.v), onBack().lighter(100 + 8 * hov.v), lit.v));
         if (pic.isNull()) p.drawPixmap((width() - 32) / 2, 12, glyph(ic, f, 32)); else pic.paint(&p, QRect((width() - 32) / 2, 12, 32, 32)); p.setFont(metro(12)); p.setPen(f); const QRect r(4, 49, width() - 8, 34); const QString t = info && !sub.isEmpty() ? sub : text();
@@ -351,6 +359,10 @@ const QList<QuickKind> &quickKinds() {
 const QuickKind *quickKind(const QString &id) { for (auto &k : quickKinds()) if (id == k.id) return &k; return nullptr; }
 QString appId(const AppEntry &e) { return "app:" + QFileInfo(e.file).completeBaseName(); }
 
+bool insidePanel(const QString &id); void setInsidePanel(const QString &id, bool on);
+#include "quickpages.h"
+#include "dockapp.h"
+
 // ---- odtwarzacz na dole panelu: tylko gdy coś gra; po wstrzymaniu zostaje do zamknięcia panelu, żeby dało się wznowić
 struct Song : Button {   // okładka, tytuł i wykonawca; kliknięcie pokazuje okno odtwarzacza
     QString artist, app, url = "-"; QPixmap art, old; Fade swap{this, 260}; static constexpr int Z = 60;
@@ -409,7 +421,7 @@ struct Quick : QWidget {
         if (id == "net") t = net; else if (id == "bt") t = btState() >= 0 ? bt : nullptr; else if (id == "dnd") t = dnd; else if (id == "dark") t = dark; else if (auto k = quickKind(id)) t = new Tile(k->ic, k->name);
         else if (id.startsWith("app:")) { for (auto &e : appEntries()) if (appId(e) == id) { t = new Tile("window", e.name); t->pic = entryIcon(e.icon); if (t->pic.isNull()) t->pic = icon("window"); break; } }
         else if (id.startsWith("ha:")) { const QString e = id.mid(3); t = new Tile(hassSign(e.section('.', 0, 0)), Hass::get().ents.value(e, {e, {}, {}}).name()); }
-        if (!t) return nullptr; tiles[id] = row(t); if (id == "anim") needsVulkan(t); connect(t, &Button::clicked, this, [this, id] { if (picker) drop(id); else run(id); }); return t;
+        if (!t) return nullptr; tiles[id] = row(t); if (id == "anim") needsVulkan(t); connect(t, &Button::clicked, this, [this, id] { if (picker) drop(id); else if (easyMode() && deepen) deepen(id, true); else run(id); }); t->more = [this, id] { if (picker) return; if (easyMode()) run(id); else if (deepen) deepen(id, true); }; t->setToolTip(t->text() + "\n" + moreTip()); return t;
     }
     void arrange(const QString &fresh = {}) {
         while (auto i = g->takeAt(0)) delete i; int n = 0; QSet<Tile *> used; QStringList ha;
@@ -421,13 +433,13 @@ struct Quick : QWidget {
     void drop(const QString &id) { auto l = list(); l.removeAll(id); store(l); arrange(); if (refill) refill(); }
     void run(const QString &id) {
         if (id == "net") { if (wifi) { QProcess::startDetached("nmcli", {"radio", "wifi", radio ? "off" : "on"}); QTimer::singleShot(700, this, [this] { refresh(); }); } else leave([] { launch("nm-connection-editor"); }); }
-        else if (id == "bt") btPower(btState() != 1); else if (id == "dnd") { flip("notify/dnd"); if (cfg().value("notify/dnd").toBool()) notifyHide(); } else if (id == "dark") { flip("apps/dark"); applyAppScheme(); }
+        else if (id == "bt") btPower(btState() != 1); else if (id == "dnd") { setQuiet(!cfg().value("notify/dnd", false).toBool()); refresh(); } else if (id == "dark") { flip("apps/dark"); applyAppScheme(); }
         else if (id == "mic") { QProcess::startDetached("wpctl", {"set-mute", "@DEFAULT_AUDIO_SOURCE@", mic() == 1 ? "1" : "0"}); QTimer::singleShot(150, this, [this] { refresh(); }); }
-        else if (id == "awake") { keepAwake(!keepAwake()); refresh(); } else if (id == "anim") { cfg().setValue("effects/animations", !animationsOn()); cfg().sync(); applyAnimations(); refresh(); }
-        else if (auto k = quickKind(id)) leave([c = k->cmd] { launch(c); }); else if (id.startsWith("app:")) { for (auto &e : appEntries()) if (appId(e) == id) { leave([e] { runEntry(e); }); break; } }
+        else if (id == "awake") { setAwake(!keepAwake()); refresh(); } else if (id == "anim") { cfg().setValue("effects/animations", !animationsOn()); cfg().sync(); applyAnimations(); refresh(); }
+        else if (auto k = quickKind(id)) leave([c = k->cmd] { launch(c); }); else if (id.startsWith("app:")) { if (insidePanel(id) && embed) return embed(id); for (auto &e : appEntries()) if (appId(e) == id) { leave([e] { runEntry(e); }); break; } }
         else if (id.startsWith("ha:")) hassAct(Hass::get().ents.value(id.mid(3)));
     }
-    std::function<void()> refill;
+    std::function<void()> refill; std::function<void(QString, bool)> deepen; std::function<void(QString)> embed;   // otwórz opcje kafelka na całym panelu
     void editing(bool on) {   // tryb edycji: krzyżyki na kafelkach i lista opcji pod nimi
         if (picker) { auto f = picker; picker = nullptr; refill = {}; f->moved = {}; f->done = [f] { f->deleteLater(); }; f->go(false); }
         if (on) {
@@ -455,7 +467,7 @@ struct Quick : QWidget {
         auto in = new QWidget; auto v = new QVBoxLayout(in); v->setContentsMargins(20, 8, 20, 8); v->setSpacing(8); thinBars(area); col = v; g->setSpacing(4); for (int c : {0, 1, 2}) g->setColumnStretch(c, 1); v->addLayout(g);
         edit->setToolTip(TR("Dodaje i usuwa szybkie ustawienia")); connect(edit, &Button::clicked, this, [this] { editing(!picker); }); reveal = [area](QWidget *w) { area->ensureWidgetVisible(w, 0, 8); }; arrange();
         auto sun = new QLabel; sun->setPixmap(glyph("brightness_high", fore())); sun->setFixedSize(32, 32); sun->setAlignment(Qt::AlignCenter);
-        v->addSpacing(8); v->addWidget(volRow = line(mute, vol, TR("Głośność"))); v->addWidget(briRow = line(sun, bri, TR("Jasność ekranu"))); bri->setMinimum(5); briRow->setVisible(brightnessPct() >= 0); row(volRow)->setEnabled(false); row(briRow); row(all_);
+        v->addSpacing(8); v->addWidget(volRow = line(mute, vol, TR("Głośność"))); v->addWidget(briRow = line(sun, bri, TR("Jasność ekranu"))); bri->setMinimum(5); briRow->setVisible(brightnessPct() >= 0); row(volRow)->setEnabled(false); row(briRow); row(all_); for (auto [w, p] : {std::pair(volRow, "sound"), std::pair(briRow, "display")}) { w->setContextMenuPolicy(Qt::CustomContextMenu); connect(w, &QWidget::customContextMenuRequested, this, [this, p = QString(p)] { if (deepen) deepen(p, false); }); }
         v->addSpacing(10); auto gad = new Gadgets; v->addWidget(gad); v->addStretch(); area->setWidget(in); in->setAutoFillBackground(false); gad->reveal = [area](QWidget *w) { area->ensureWidgetVisible(w, 0, 8); };
         auto all = all_; all->link = true; all->setCursor(Qt::PointingHandCursor); auto foot = new QHBoxLayout; foot->setContentsMargins(20, 10, 20, 20); foot->addWidget(all); foot->addStretch(); auto bar = new PlayerBar; auto player = new Fold(bar, Media::get().playing(), 0, this); o->addWidget(player); o->addLayout(foot);
         connect(&Media::get(), &Media::changed, player, [this, player, bar] { const bool on = Media::get().playing() || (player->goal > 0 && Media::get().current()); if (on != (player->goal > 0)) { player->go(on); if (changed) changed(); } else if (player->a.state() != QAbstractAnimation::Running) player->apply(); });
@@ -469,7 +481,6 @@ struct Quick : QWidget {
     }
     void flip(const char *k) { cfg().setValue(k, !cfg().value(k, false).toBool()); cfg().sync(); refresh(); }
     void hass() { for (auto it = tiles.begin(); it != tiles.end(); ++it) if (it.key().startsWith("ha:")) { auto e = Hass::get().ents.value(it.key().mid(3)); if (e.id.isEmpty()) continue; it.value()->setText(e.name()); it.value()->set(e.ok() && hassTwo(e.domain()) && hassOn(e), e.ok() ? hassTwo(e.domain()) ? onOff(hassOn(e)) : TR("Uruchom") : TR("Niedostępne")); } }
-    static QString onOff(bool b) { return b ? TR("Włączone") : TR("Wyłączone"); }
     void refresh() {
         bool d = cfg().value("notify/dnd", false).toBool(), k = cfg().value("apps/dark", false).toBool(); dnd->set(d, onOff(d)); dark->set(k, onOff(k));
         if (auto t = tiles.value("awake")) t->set(keepAwake(), onOff(keepAwake())); if (auto t = tiles.value("anim")) t->set(animationsOn(), vulkan() ? onOff(animationsOn()) : TR("Niedostępne")); hass(); if (!Hass::get().extra.isEmpty()) Hass::get().refresh();
@@ -519,32 +530,84 @@ int g_tab = 0;   // ostatnio otwarta zakładka
 // zajmuje cały ekran, więc kliknięcie obok panelu go zamyka
 struct SidePanel : QWidget {
     QWidget *body; double open = 0, from = 0, goal = 0, now = 0; bool closing = false, running = false; Bands shot; QElapsedTimer clock; QPointer<QWidget> fwd;
-    SidePanel(QScreen *s) {
+    QStackedWidget *deep = nullptr; Quick *quick = nullptr; QPointer<OptionsPage> page; bool direct = false; // page: opcje na cały panel; direct: otwarte ikoną z paska zadań
+    SidePanel(QScreen *s, const QString &first = {}) {
+        appEntries(true);   // programy zainstalowane od ostatniego razu (np. iCloud z Panelu sterowania)
         setAttribute(Qt::WA_DeleteOnClose); resize(s->size());
         auto l = layer(this, s, LW::LayerOverlay, "side-panel", LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight));
-        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityExclusive); windowHandle()->installEventFilter(this);
-        body = new QWidget(this); { QPalette p(fore(), back()); for (auto r : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) p.setColor(r, fore()); body->setPalette(p); } body->setGeometry(width() - kWidth, 0, kWidth, height()); fill();
+        ls = l; l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityExclusive); windowHandle()->installEventFilter(this);
+        connect(&wide.a, &QVariantAnimation::valueChanged, this, [this] { if (!running) { body->setGeometry(strip()); follow(); } }); connect(&seat, &QTimer::timeout, this, [this] { sit(); }); late.setSingleShot(true); connect(&late, &QTimer::timeout, this, [this] { if (waiting && app) { waiting = false; if (splash) return dismiss(); app->say(TR("Program nie otworzył nowego okna. Możliwe, że już działa.")); } });
+        body = new QWidget(this); { QPalette p(fore(), back()); for (auto r : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) p.setColor(r, fore()); body->setPalette(p); } body->setGeometry(width() - kWidth, 0, kWidth, height()); if (!first.isEmpty()) g_tab = first == "notes"; fill(); if (first.startsWith("app:")) embed(first); else if (!first.isEmpty() && first != "notes") { direct = true; go(first, false); }
         setFocusPolicy(Qt::StrongFocus); slide(1); show(); setFocus();
     }
-    ~SidePanel() override { g_leave = {}; notifyWatch({}); }
+    // ---- program w panelu: panel szerszy o 30% (albo tyle, ile ustawiono krawędzią), okno programu pod otworem (dockapp.h)
+    QPointer<DockPage> app; QPointer<Grip> grip; QPointer<Toplevel> win; QString appTile; QSet<Toplevel *> before; bool waiting = false, placed = false; int tries = 0; bool quit = false, splash = false; QElapsedTimer since; QTimer late, seat; LW *ls = nullptr; Fade veil{this, 220}, wide{this, 320};
+    int wid() const { return qMin(width(), kWidth + qRound((appW - kWidth) * wide.v)); }
+    QRect hole() const { const int w = qMin(width(), appW); return {width() - w, 0, w, height()}; }
+    static constexpr int kApp = kWidth * 13 / 10; int appW = kApp; QPointer<Edge> rim; QElapsedTimer keyed;
+    int fit(int w) const { return qBound(360, w, qMax(360, screen()->geometry().width() * 7 / 10)); }   // 360: tyle mieszczą najwęższe okna GTK
+    void keys() { taskbarYield(screen(), hole().width()); dockKeys(hole().translated(screen()->geometry().topLeft()), screen()->geometry()); keyed.start(); }
+    void follow() { const int x = strip().x(); if (rim) rim->setGeometry(x - Edge::Z, 0, Edge::Z, height()); if (grip) grip->at(x); }
+    void frameOn() { if (!grip) return; follow(); rim->show(); rim->raise(); grip->show(); grip->raise(); }
+    void stretch() {   // w czasie przeciągania program zakrywa zasłona, a okno dostaje rozmiar po puszczeniu
+        rim->begun = [this] { placed = false; seat.stop(); windowHandle()->setMask({}); veil.to(1); app->say(QString("%1 px").arg(appW)); };
+        rim->moved = [this](int x) { appW = fit(width() - x); body->setGeometry(strip()); follow(); app->say(QString("%1 px").arg(appW)); update(); };
+        rim->done = [this] { cfg().setValue("sidepanel/width/" + appTile.mid(4), appW); cfg().sync(); keys(); tries = 0; if (win) seat.start(50); };
+    }
+    void aim() { if (placed && grip) windowHandle()->setMask(QRegion(grip->geometry()) + rim->geometry()); }   // poza uchwytem kliknięcia trafiają do programu
+    void embed(const QString &id) {
+        const AppEntry *e = nullptr; for (auto &x : appEntries()) if (appId(x) == id) e = &x; if (!e) return; auto all = Toplevels::first; if (!all) { leaveWith([x = *e] { runEntry(x); }); return; }
+        appTile = id; app = new DockPage(*e, &veil.v); veil.v = veil.goal = 1; placed = false; 
+        appW = fit(cfg().value("sidepanel/width/" + id.mid(4), kApp).toInt()); delete grip; delete rim; rim = new Edge(this); stretch(); grip = new Grip(this); grip->moved = [this] { aim(); }; connect(grip->back, &Button::clicked, this, [this] { unembed(); }); connect(grip->hide_, &Button::clicked, this, [this] { dismiss(); }); connect(grip->pop, &Button::clicked, this, [this] { release(); }); connect(grip->shut, &Button::clicked, this, [this] { if (win) { quit = true; win->close(); } else dismiss(); });   // gdy program pyta o zapis, panel zostaje
+        quit = splash = false; if (!running && isVisible()) frameOn(); else { grip->hide(); rim->hide(); }
+        ls->setKeyboardInteractivity(LW::KeyboardInteractivityNone); deep->addWidget(app); deep->setCurrentWidget(app); if (isVisible()) wide.to(1); else wide.v = wide.goal = 1; keys(); since.start();
+        connect(all, &Toplevels::changed, app, [this] { watch(); }); for (auto t : all->list) if (!t->child && (g_docked.value(id) == t || (!g_docked.contains(id) && ownerOf(id, t)))) return take(t);   // już uruchomiony
+        before = QSet<Toplevel *>(all->list.begin(), all->list.end()); waiting = true; late.start(25000); if (!launch(e->terminal ? "foot " + e->exec : e->exec)) { waiting = false; late.stop(); app->say(TR("Nie można uruchomić programu")); }
+    }
+    void take(Toplevel *t) {
+        waiting = false; late.stop(); win = t; g_docked[appTile] = t; if (entryIdForApp(t->appId) != appTile.mid(4)) { cfg().setValue("sidepanel/appid/" + appTile.mid(4), t->appId); cfg().sync(); }
+        connect(t, &Toplevel::gone, app, [this] { const bool shown = placed; win = nullptr; placed = false; windowHandle()->setMask({}); veil.to(1); g_docked.remove(appTile); if (!quit && since.elapsed() < 12000) { before.clear(); for (auto x : Toplevels::first->list) before << x; waiting = splash = true; late.start(shown ? 700 : 8000); } else dismiss(); });   // okno powitalne zastępuje zaraz właściwe; gdy nic nie przyszło, program zamknięto i panel znika
+        tries = 0; t->raise(); seat.start(50);
+    }
+    void sit() {   // okno jest aktywne, a panel stoi: ustaw je pod otworem i odsłoń
+        if (!win || !app) return seat.stop(); if (running || wide.v < 1 || keyed.elapsed() < 450 || !win->active || win->minimized) { if (++tries % 20 == 0 && !running) win->raise(); if (tries > 120) { seat.stop(); app->say(TR("Nie można uruchomić programu")); } return; }
+        seat.stop(); dockPress("F19"); QTimer::singleShot(260, app, [this] { if (!win || closing) return; placed = true; grip->pop->setEnabled(true); aim(); veil.to(0); });
+    }
+    void watch() {
+        if (closing || !app) return; const auto &l = Toplevels::first->list;
+        if (waiting) { for (auto t : l) if (!before.contains(t) && t->ready && !t->child && !dialogApp(t->appId)) return take(t); return; }
+        if (!win || !placed) return; if (win->minimized) { win->active = false; return dismiss(); }
+    }
+    void cover() { windowHandle()->setMask({}); veil.a.stop(); veil.v = veil.goal = 1; seat.stop(); late.stop(); placed = waiting = false; taskbarYield(screen(), 0); if (rim) { rim->hide(); rim->deleteLater(); rim = nullptr; } if (grip) { grip->hide(); grip->deleteLater(); grip = nullptr; } }
+    void unembed() {   // strzałka wstecz: program zostaje schowany, panel wraca do kafelków
+        cover(); if (win) win->set_minimized(); win = nullptr; auto a = app; app = nullptr; deep->setCurrentIndex(0); QTimer::singleShot(0, a, [a] { a->hide(); a->deleteLater(); }); wide.to(0); ls->setKeyboardInteractivity(LW::KeyboardInteractivityExclusive); quick->refresh(); update(); setFocus();
+    }
+    void release() { if (!win) return; win->raise(); dockPress("F20"); g_docked.remove(appTile); win = nullptr; QTimer::singleShot(120, this, [this] { dismiss(); }); }   // z powrotem zwykłe okno
+    void leaveWith(std::function<void()> f) { after = f; dismiss(); }
+
+    ~SidePanel() override { if (app) taskbarYield(screen(), 0); g_leave = {}; notifyWatch({}); }
     void fill() {
-        body->setFont(metro(13)); auto v = new QVBoxLayout(body); v->setContentsMargins(0, 0, 0, 0); v->setSpacing(0); auto h = new QHBoxLayout; h->setContentsMargins(20, 18, 8, 8); h->setSpacing(16); v->addLayout(h); auto st = new QStackedWidget; v->addWidget(st, 1);
-        auto q = new Quick; auto n = new Notes; st->addWidget(q); st->addWidget(n); Tab *a = new Tab(TR("Szybkie ustawienia")), *b = new Tab(TR("Powiadomienia")); h->addWidget(a); h->addWidget(b); h->addStretch(); q->changed = [this] { if (running && !closing) shot.take(body); };
+        body->setFont(metro(13)); auto out = new QVBoxLayout(body); out->setContentsMargins(0, 0, 0, 0); deep = new QStackedWidget; out->addWidget(deep); auto base = new QWidget; deep->addWidget(base); auto v = new QVBoxLayout(base); v->setContentsMargins(0, 0, 0, 0); v->setSpacing(0); auto h = new QHBoxLayout; h->setContentsMargins(20, 18, 8, 8); h->setSpacing(16); v->addLayout(h); auto st = new QStackedWidget; v->addWidget(st, 1);
+        auto q = quick = new Quick; q->deepen = [this](const QString &id, bool tile) { direct = false; go(id, tile); }; q->embed = [this](const QString &id) { embed(id); }; auto n = new Notes; st->addWidget(q); st->addWidget(n); Tab *a = new Tab(TR("Szybkie ustawienia")), *b = new Tab(TR("Powiadomienia")); h->addWidget(a); h->addWidget(b); h->addStretch(); q->changed = [this] { if (running && !closing) shot.take(body); };
         auto sel = [st](int i) { g_tab = i; const bool turn = st->currentIndex() != i && st->isVisible() && animationsOn(); st->setCurrentIndex(i); if (turn) new Enter(st); if (i) notifyHide(); }; connect(a, &Button::clicked, this, [sel] { sel(0); }); connect(b, &Button::clicked, this, [sel] { sel(1); });
         auto upd = [n, b] { n->reload(); b->count = notifyHistory().size(); b->updateGeometry(); b->update(); }; upd(); notifyWatch(upd); (g_tab ? b : a)->setChecked(true); sel(g_tab);
         g_leave = q->leave = [this](std::function<void()> f) { after = f; dismiss(); };
     }
+    void go(const QString &id, bool tile) {
+        auto old = page; page = new OptionsPage(id, tile, [this] { home(); }); page->drop = [this, id] { quick->drop(id); }; page->embed = [this](const QString &id) { embed(id); if (page) { auto p = page; page = nullptr; p->poll.stop(); p->deleteLater(); } }; page->changed = [this] { if (running && !closing) shot.take(body); }; deep->addWidget(page); deep->setCurrentWidget(page); if (old) old->deleteLater(); if (deep->isVisible() && animationsOn()) new Enter(deep);
+    }
+    void home() { if (!page) return; direct = false; deep->setCurrentIndex(0); auto p = page; page = nullptr; p->poll.stop(); QTimer::singleShot(0, p, [p] { p->hide(); p->deleteLater(); }); quick->refresh(); if (animationsOn()) new Enter(deep); setFocus(); }
     std::function<void()> after;   // po schowaniu panelu (zrzut ekranu ma go nie obejmować)
     void closeEvent(QCloseEvent *) override { if (after) QTimer::singleShot(120, qApp, after); }
-    QRect strip() const { int w = qMin(kWidth, width()); return {width() - qRound(w * open), 0, w, height()}; }
+    QRect strip() const { int w = wid(); return {width() - qRound(w * open), 0, w, height()}; }
     // W czasie ruchu rysowany jest gotowy obraz treści, a kolejne klatki wyznacza kompozytor (requestUpdate), więc ruch ma częstotliwość ekranu.
     static constexpr double In = 480, Out = 320;
     void slide(double to) {
         if (!animationsOn()) { open = goal = to; end(); return; }
-        shot.take(body); body->hide(); from = open; goal = to; now = 0; running = true; clock.invalidate(); update(QRect(width() - kWidth - 1, 0, kWidth + 1, height()));
+        shot.take(body); body->hide(); from = open; goal = to; now = 0; running = true; clock.invalidate(); update(QRect(width() - wid() - 1, 0, wid() + 1, height()));
         QTimer::singleShot(1500, this, [this, to] { if (running && goal == to) end(); });   // gdyby kompozytor przestał zamawiać klatki (wygaszony ekran)
     }
-    void end() { running = false; open = goal; if (closing) { close(); return; } body->setGeometry(strip()); body->show(); shot = {}; update(); }
+    void end() { running = false; open = goal; if (closing) { close(); return; } body->setGeometry(strip()); body->show(); frameOn(); shot = {}; update(); }
     bool eventFilter(QObject *o, QEvent *e) override {
         if (o != windowHandle() || e->type() != QEvent::UpdateRequest || !running) return false;
         now = clock.nsecsElapsed() / 1e6; const double len = closing ? Out : In; const auto was = strip(); open = from + (goal - from) * eased(now, len);
@@ -552,11 +615,11 @@ struct SidePanel : QWidget {
         repaint((was | strip()).adjusted(-2, 0, 0, 0)); windowHandle()->requestUpdate(); return true;
     }
     static constexpr int kLag = 60;   // treść rusza chwilę po panelu
-    void dismiss() { if (!closing) { if (running) { body->setGeometry(width() - kWidth, 0, kWidth, height()); } closing = true; slide(0); } }
-    void resizeEvent(QResizeEvent *) override { if (!running) body->setGeometry(strip()); else if (body->height() != height()) { body->setGeometry(width() - kWidth, 0, kWidth, height()); shot.take(body); } }
+    void dismiss() { if (!closing) { if (app) { if (win) win->set_minimized(); cover(); } if (running) { body->setGeometry(width() - wid(), 0, wid(), height()); } closing = true; slide(0); } }
+    void resizeEvent(QResizeEvent *) override { if (!running) body->setGeometry(strip()); else if (body->height() != height()) { body->setGeometry(width() - wid(), 0, wid(), height()); shot.take(body); } }
     void paintEvent(QPaintEvent *) override {
-        QPainter p(this); const double w = qMin(kWidth, width()), x = width() - w * open; p.setRenderHint(QPainter::Antialiasing); p.setRenderHint(QPainter::SmoothPixmapTransform);
-        p.fillRect(QRectF(x, 0, w, height()), back()); p.fillRect(QRectF(x - 1, 0, 1, height()), wash(40)); if (!running) return;
+        QPainter p(this); const double w = wid(), x = width() - w * open; p.setRenderHint(QPainter::Antialiasing); p.setRenderHint(QPainter::SmoothPixmapTransform);
+        if (app) p.setOpacity(veil.v); p.fillRect(QRectF(x, 0, w, height()), back()); p.setOpacity(1); p.fillRect(QRectF(x - 1, 0, 1, height()), wash(40)); if (!running) return;
         shot.draw(p, {x, 0}, closing ? 1e6 : now - kLag); if (!clock.isValid()) { clock.start(); windowHandle()->requestUpdate(); }
     }
     void mousePressEvent(QMouseEvent *e) override {
@@ -566,9 +629,13 @@ struct SidePanel : QWidget {
     void mouseReleaseEvent(QMouseEvent *e) override { if (fwd) pass(e); fwd = nullptr; }
     void mouseMoveEvent(QMouseEvent *e) override { if (fwd) pass(e); }
     void pass(QMouseEvent *e) { QMouseEvent m(e->type(), fwd->mapFromGlobal(e->globalPosition()), e->globalPosition(), e->button(), e->buttons(), e->modifiers()); QApplication::sendEvent(fwd, &m); }
-    void keyPressEvent(QKeyEvent *e) override { if (e->key() == Qt::Key_Escape) dismiss(); }
+    void keyPressEvent(QKeyEvent *e) override { if (e->key() != Qt::Key_Escape) return; if (page && !direct) home(); else dismiss(); }
 };
 QPointer<SidePanel> g_panel;
+void watchDocked() {   // schowane okno przywrócone z paska zadań wraca razem z panelem
+    static bool once = false; if (once || !Toplevels::first) return; once = true;
+    QObject::connect(Toplevels::first, &Toplevels::changed, qApp, [] { if (g_panel) return; for (auto i = g_docked.cbegin(); i != g_docked.cend(); ++i) if (auto t = i.value(); t && t->active && !t->minimized) { const QString id = i.key(); openSidePanel(id, nullptr); return; } });
+}
 
 struct Hint : QWidget {
     Fade seen{this, 180}, hot{this, 160}; QTimer hide_; bool over = false; QScreen *scr; QWidget *corner = nullptr;
@@ -603,14 +670,52 @@ struct Corner : QWidget {
     void mousePressEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton && hint.isVisible()) hint.activate(); }   // kliknięcie bez ruszenia wskaźnika po pokazaniu kwadratu
 };
 QHash<QScreen *, Corner *> g_corners;
+
+// ---- okno przeciągnięte w prawy górny róg trafia do panelu. Tylko to okno: bez kafelka i bez zmiany sposobu uruchamiania programu. Początek przeciągania zgłasza belka okna (rc.xml: „rosway drag”). W trakcie labwc nie mówi
+// nikomu, gdzie jest wskaźnik, ale po puszczeniu od razu oddaje go powierzchni pod nim: przezroczysta warstwa na cały ekran dowiaduje się więc, że okno
+// puszczono i gdzie, po czym znika.
+struct Drop : QWidget {
+    Fade seen{this, 180}; QTimer tired; static inline QList<Drop *> all; static constexpr int Z = kHint + 16;
+    Drop(QScreen *s) {
+        all << this; setAttribute(Qt::WA_DeleteOnClose); auto l = layer(this, s, LW::LayerOverlay, "side-panel-drop", LW::Anchors(LW::AnchorTop | LW::AnchorRight | LW::AnchorBottom | LW::AnchorLeft)); resize(s->size());
+        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone); tired.setSingleShot(true); connect(&tired, &QTimer::timeout, this, [] { done({}); }); tired.start(120000); show(); seen.to(1);
+    }
+    ~Drop() override { all.removeAll(this); }
+    static QString target(Toplevel **w) {   // kafelek aktywnego okna; pusto: nie da się go przypiąć
+        if (!Toplevels::first) return {}; for (auto t : Toplevels::first->list) if (t->active && !t->minimized) {
+            if (t->child || t->full || t->appId.isEmpty()) return {}; QString id = webAppId(t->appId, t->title); if (id.isEmpty()) id = entryIdForApp(t->appId); if (id.isEmpty()) return {}; id = "app:" + id;
+            if (auto d = g_docked.value(id); d && d != t) return {}; bool known = false; for (auto &e : appEntries()) known |= appId(e) == id; if (!known) return {}; *w = t; return id; }
+        return {};
+    }
+    static void done(std::function<void()> f) { for (auto d : std::as_const(all)) { d->tired.stop(); d->hide(); d->deleteLater(); } all.clear(); if (f) QTimer::singleShot(0, qApp, f); }
+    void enterEvent(QEnterEvent *e) override {
+        if (all.isEmpty()) return; const QPointF p = e->position(); if (p.x() < width() - Z || p.y() > Z) return done({});
+        done([s = QPointer<QScreen>(screen())] { Toplevel *t = nullptr; const QString id = target(&t); if (id.isEmpty()) return; g_docked[id] = t; openSidePanel(id, s); });
+    }
+    void paintEvent(QPaintEvent *) override {
+        QPainter p(this); const QRect r(width() - kHint, 0, kHint, kHint); p.setOpacity(seen.v); p.translate(kHint * .4 * (1 - seen.v), 0); p.fillRect(r, back()); p.setPen(wash(70)); p.drawRect(r.adjusted(0, 0, -1, -1)); p.drawPixmap(r.center() - QPoint(11, 11), glyph("rw_side", fore(), 24));
+    }
+};
+void dragKeys() {   // belki okien w rc.xml z wersji bez przypinania
+    QFile f(qEnvironmentVariable("ROSWAY_LABWC_DIR", QDir::homePath() + "/.config/labwc") + "/rc.xml"); if (!f.open(QIODevice::ReadOnly)) return; QString s = f.readAll(); f.close(); const int at = s.lastIndexOf("</mouse>"); if (at < 0 || s.contains("\"rosway drag\"")) return;
+    QString k; for (auto [c, b] : {std::pair("Title", "Left"), std::pair("Frame", "A-Left")}) k += QString("\n    <context name=\"%1\"><mousebind button=\"%2\" action=\"Drag\"><action name=\"Execute\" command=\"rosway drag\"/><action name=\"Move\"/></mousebind></context>").arg(c, b);
+    s.insert(at, k + "\n  "); QSaveFile o(f.fileName()); if (!o.open(QIODevice::WriteOnly)) return; o.write(s.toUtf8()); if (o.commit()) QProcess::startDetached("labwc", {"--reconfigure"});
+}
+}
+
+void windowDragged() {
+    if (!cfg().value("sidepanel/enabled", true).toBool()) return; Drop::done({}); Toplevel *t = nullptr; if (Drop::target(&t).isEmpty()) return; for (auto s : qApp->screens()) if (!s->name().isEmpty()) new Drop(s);
 }
 
 void applySidePanel() {
     static bool once = false;
     if (!once) {
-        once = true; (new Driver)->install(); Media::get(); QObject::connect(qApp, &QGuiApplication::screenAdded, qApp, [] { applySidePanel(); });
+        once = true; watchDocked(); dragKeys(); resumeQuiet(); (new Driver)->install(); Media::get(); QObject::connect(qApp, &QGuiApplication::screenAdded, qApp, [] { applySidePanel(); });
         QObject::connect(qApp, &QGuiApplication::screenRemoved, qApp, [](QScreen *s) { delete g_corners.take(s); if (g_panel && g_panel->screen() == s) delete g_panel; });
     }
     if (!cfg().value("sidepanel/enabled", true).toBool()) { qDeleteAll(g_corners); g_corners.clear(); return; }
     for (auto s : qApp->screens()) if (!g_corners.contains(s) && !s->name().isEmpty()) g_corners[s] = new Corner(s);
+}
+bool openSidePanel(const QString &page, QScreen *s) {
+    if (!cfg().value("sidepanel/enabled", true).toBool()) return false; if (!s) s = qApp->primaryScreen(); if (!s) return false; watchDocked(); if (g_panel && g_panel->app && !g_panel->closing) { g_panel->leaveWith([page, s = QPointer<QScreen>(s)] { openSidePanel(page, s); }); return true; } if (!g_panel) g_panel = new SidePanel(s, page); return true;
 }

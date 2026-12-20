@@ -58,7 +58,7 @@ struct Cap : QAbstractButton {   // minimalizuj, maksymalizuj, zamknij – te sa
 struct Title : QWidget {   // pusta część belki: przeciąganie, dwuklik i menu okna
     QPoint at; bool down = false; std::function<void()> menu; QColor text() const { return Frame::get().text(); }
     void mousePressEvent(QMouseEvent *e) override { down = e->button() == Qt::LeftButton; at = e->pos(); if (e->button() == Qt::RightButton) menu(); }
-    void mouseMoveEvent(QMouseEvent *e) override { if (down && (e->pos() - at).manhattanLength() > 4) { down = false; window()->windowHandle()->startSystemMove(); } }
+    void mouseMoveEvent(QMouseEvent *e) override { if (down && (e->pos() - at).manhattanLength() > 4) { down = false; QProcess::startDetached("rosway", {"drag"}); window()->windowHandle()->startSystemMove(); } }
     void mouseReleaseEvent(QMouseEvent *) override { down = false; }
     void mouseDoubleClickEvent(QMouseEvent *e) override { down = false; if (e->button() == Qt::LeftButton) { if (window()->isMaximized()) window()->showNormal(); else window()->showMaximized(); } }
 };

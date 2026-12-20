@@ -74,6 +74,7 @@ void taskbarProperties() {
     static_cast<QLabel *>(v3->itemAt(0)->widget())->setBuddy(skinBox);
     auto posBox = new QComboBox; posBox->addItems({TR("Dół ekranu"), TR("Góra ekranu"), TR("Lewa krawędź"), TR("Prawa krawędź")}); posBox->setCurrentIndex(taskbarPos()); auto pl = new QLabel(TR("&Położenie na ekranie:")); pl->setBuddy(posBox); v3->insertWidget(4, pl); v3->insertWidget(5, posBox);
     auto side = new QCheckBox(TR("Panel &boczny w prawym górnym rogu ekranu")); side->setChecked(cfg().value("sidepanel/enabled", true).toBool()); cb["sidepanel/enabled"] = side; v3->insertSpacing(6, 6); v3->insertWidget(7, side);
+    auto easy = new QCheckBox(TR("&Tryb ułatwiony: kliknięcie kafelka otwiera jego opcje")); easy->setChecked(cfg().value("sidepanel/easy", false).toBool()); cb["sidepanel/easy"] = easy; v3->insertWidget(8, easy); easy->setEnabled(side->isChecked()); QObject::connect(side, &QCheckBox::toggled, easy, &QWidget::setEnabled);
     auto preview = [=] {
         int w = p3->width() - 18, h = 30; QPixmap pm(w, h); pm.fill(Qt::transparent); QPainter p(&pm);
         QString dir = skinBox->currentData().toString();
@@ -426,14 +427,15 @@ static const AppEntry *findEntry(const QString &id) {
 }
 // program okna (app_id) → wpis .desktop: nazwa pliku, jej koniec (flatpak, snap) albo nazwa polecenia
 static const AppEntry *entryForApp(const QString &appId) {
-    if (appId.isEmpty()) return nullptr; QString a = appId.toLower();
+    if (appId.isEmpty()) return nullptr; const QString web = webAppId(appId, {}); QString a = (web.isEmpty() ? appId : web).toLower();
     for (auto &e : appEntries()) { QString b = entryId(e).toLower(); if (b == a || b.endsWith("." + a) || b.endsWith("_" + a)) return &e; }
     for (auto &e : appEntries()) if (QFileInfo(e.exec.section(' ', 0, 0)).fileName().toLower() == a) return &e;
     return nullptr;
 }
+QString entryIdForApp(const QString &appId) { auto e = entryForApp(appId); return e ? entryId(*e) : QString(); }
 // podpis grupy okien na pasku: nazwa programu z menu zamiast app_id
 static QString groupName(const QString &appId) {
-    if (appId == "rosway-m365") return "Microsoft 365";
+    if (auto n = webSuiteName(appId); !n.isEmpty()) return n;
     if (auto e = entryForApp(appId)) return e->name;
     return appId;
 }
@@ -511,9 +513,14 @@ public:
     void sync() { busy = true; s->setValue(qMax(5, brightnessPct())); pct->setText(QString("%1%").arg(s->value())); busy = false; }
 };
 
+QStringList nmFields(const QString &l) {          // nmcli -t: pola oddzielone ':', a '\:' to dwukropek w nazwie
+    QStringList r{QString()}; for (int i = 0; i < l.size(); i++) { if (l[i] == '\\' && i + 1 < l.size()) r.last() += l[++i]; else if (l[i] == ':') r << QString(); else r.last() += l[i]; } return r;
+}
+
 class Taskbar : public QWidget {
 public:
     int lb = liber::bar(), H = lb >= 0 ? 48 : 30; int pos = taskbarPos(); bool vert() const { return pos > 1; }   // pos: 0 dół, 1 góra, 2 lewo, 3 prawo
+    void yield(int px) { ls->setMargins(QMargins(0, 0, px, 0)); update(); if (windowHandle()) windowHandle()->requestUpdate(); }   // program w panelu bocznym sięga do dołu ekranu, więc pasek kończy się przed nim
     int thick() const { return vert() ? qMax(72, startW()) : H; }
     int startW() const { return lb >= 0 ? 56 : Skin::get().on() ? Skin::get().startWidth(H) : qMax(43, Theme::get().partSize("Start::Button").width()) + 4; }
     int at(QWidget *w, int d = 0) { QPoint p = w->mapTo(this, QPoint(0, 0)); return vert() ? p.y() : p.x() + d; }   // miejsce wzdłuż paska
@@ -544,7 +551,7 @@ public:
         band = new QWidget(this); tray = new QWidget(this); tray->installEventFilter(this); band->installEventFilter(this);
         auto tl = new QHBoxLayout(tray); tl->setContentsMargins(10, 0, 8, 0); tl->setSpacing(2);
         net = new TrayIcon(tray); bat = new TrayIcon(tray); bat->hide(); bri = new TrayIcon(tray); bri->setIcon(sunIcon()); bri->hide(); vol = new TrayIcon(tray); vol->setIcon(icon("sndvol32")); vol->setToolTip(TR("Głośność")); clock = new QLabel(tray); clock->installEventFilter(this);
-        bt = new TrayIcon(tray); bt->hide(); bell = new TrayIcon(tray); bell->hide(); bell->setToolTip(TR("Powiadomienia")); connect(bell, &QToolButton::clicked, this, [this] { notifyMenu(); });
+        bt = new TrayIcon(tray); bt->hide(); bell = new TrayIcon(tray); bell->hide(); bell->setToolTip(TR("Powiadomienia")); connect(bell, &QToolButton::clicked, this, [this] { if (!side("notes")) notifyMenu(); });
         desk->wallChanged = [this] { glassPm = {}; update(); };
         tl->addWidget(net); tl->addWidget(bt); tl->addWidget(bat); tl->addWidget(bri); tl->addWidget(vol); tl->addSpacing(4); tl->addWidget(clock); tl->addWidget(bell);
         dock();
@@ -561,17 +568,19 @@ public:
             return tray->x() + hit->x() + (hit == clock ? 12 : hit->width() / 2);
         }, [this] { return vert() ? width() : height(); });
         vp = new VolumePopup(this); bp = new BrightnessPopup(this);
-        connect(bri, &QToolButton::clicked, this, [this] { bp->sync(); bp->adjustSize(); anchor(bp, at(bri, -20)); bp->show(); });
-        connect(vol, &QToolButton::clicked, this, [this] { vp->sync(); vp->adjustSize(); anchor(vp, at(vol, -20)); vp->show(); });
+        connect(bri, &QToolButton::clicked, this, [this] { if (side("display")) return; bp->sync(); bp->adjustSize(); anchor(bp, at(bri, -20)); bp->show(); });
+        connect(vol, &QToolButton::clicked, this, [this] { if (side("sound")) return; vp->sync(); vp->adjustSize(); anchor(vp, at(vol, -20)); vp->show(); });
         vol->setContextMenuPolicy(Qt::CustomContextMenu);   // jak w ReactOS: Otwórz regulację głośności; RosWay: wybór głośnika
         connect(vol, &QWidget::customContextMenuRequested, this, [this](QPoint) {
+            if (side("sound")) return;
             auto m = new QMenu(this); m->addAction(TR("&Otwórz regulację głośności"), [] { launch("sndvol32"); });
             m->addAction(TR("Regulacja &nagrywania"), [] { launch("sndvol32 -r"); }); m->addSeparator();
             auto g = new QActionGroup(m); for (auto [id, name, def] : audioOutputs()) { auto a = m->addAction(name, [id] { setAudioOutput(id); }); a->setCheckable(true); a->setChecked(def); g->addAction(a); }
             popup(m, at(vol));
         });
-        connect(net, &QToolButton::clicked, this, [this] { wifiMenu(); });
-        connect(bat, &QToolButton::clicked, this, [this] { QMessageBox::information(nullptr, TR("Zasilanie"), bat->toolTip()); });
+        connect(net, &QToolButton::clicked, this, [this] { if (!side("net")) wifiMenu(); });
+        connect(bat, &QToolButton::clicked, this, [this] { if (!side("power")) QMessageBox::information(nullptr, TR("Zasilanie"), bat->toolTip()); });
+        for (auto b : {net, bt, bat, bri, bell}) { b->setContextMenuPolicy(Qt::CustomContextMenu); connect(b, &QWidget::customContextMenuRequested, this, [b] { b->click(); }); }
         connect(&tops, &Toplevels::changed, this, [this] { trackMru(); rebuild(); auto n = desk->screen() ? desk->screen()->nativeInterface<QNativeInterface::QWaylandScreen>() : nullptr; bool c = false; for (auto t : tops.list) if ((t->maximized || t->full) && !t->minimized && (!n || t->outs.isEmpty() || t->outs.contains(n->output()))) c = true; desk->cover(c); });
         sw = new AppSwitch; sw->source = [this] { QList<Toplevel *> r; for (auto t : mru) if (t->ready && !t->child) r << t; return r; };
         auto t = new QTimer(this); connect(t, &QTimer::timeout, this, [this] { tick(); }); t->start(1000); tick(); netState(); batState();
@@ -616,6 +625,7 @@ public:
         netState(); batState(); emit bt->windowIconTextChanged({});
         bri->setIcon(lb >= 0 ? liber::glyph("brightness_high", lb) : sunIcon()); vol->setIcon(lb >= 0 ? liber::glyph("speaker_2", lb) : icon("sndvol32")); bell->setIcon(liber::glyph(dnd() ? "alert_snooze" : "alert", lb != 0)); bell->setVisible(lb >= 0);
     }
+    bool side(const char *page) { return openSidePanel(page, screen()); }   // ikony systemowe otwierają swoje strony w panelu bocznym; gdy jest wyłączony, zostają menu
     static bool dnd() { return cfg().value("notify/dnd", false).toBool(); }
     void notifyMenu() {   // ostatnie powiadomienia i „Nie przeszkadzać”
         notifyHide(); auto m = new QMenu(this); auto l = notifyHistory();
@@ -744,9 +754,6 @@ public:
         if (lb >= 0) net->setIcon(liber::glyph(on.isEmpty() ? "plug_disconnected" : wifi ? "wifi_1" : "desktop", lb)); else net->setIcon(icon(on.isEmpty() ? "shell11" : "shell18")); net->setToolTip(on.isEmpty() ? TR("Brak połączenia sieciowego") : on.trimmed());
     }
     // menu sieci w zasobniku: lista Wi-Fi z NetworkManagera (nmcli), łączenie, ustawienia
-    static QStringList nmFields(const QString &l) {          // nmcli -t: pola oddzielone ':', a '\:' to dwukropek w nazwie
-        QStringList r{QString()}; for (int i = 0; i < l.size(); i++) { if (l[i] == '\\' && i + 1 < l.size()) r.last() += l[++i]; else if (l[i] == ':') r << QString(); else r.last() += l[i]; } return r;
-    }
     static QString nm(const QStringList &a, int ms = 4000) { QProcess p; p.start("nmcli", a); p.waitForFinished(ms); return QString::fromUtf8(p.readAllStandardOutput()); }
     void wifiConnect(const QString &ssid, bool secured) {
         auto p = new QProcess(this); QString pw;
@@ -922,6 +929,8 @@ public:
         } else if (!Theme::get().draw(&p, rect(), bg[pos]) && !Theme::get().draw(&p, rect(), bg[0])) p.fillRect(rect(), QColor(0, 80, 135));
     }
 };
+static QPointer<Taskbar> g_bar;
+void taskbarYield(QScreen *s, int px) { if (g_bar && (!px || g_bar->screen() == s) && taskbarPos() != 2) g_bar->yield(px); }
 
 // po ekranie logowania: tło logowania z oknem stanu przykrywa pulpit, dopóki się nie wczyta, a potem płynnie znika
 class LogonFade : public QWidget {
@@ -958,9 +967,9 @@ int desktopMain() {
     applyLocale(); startSetup(); applyAnimations(); applyAppScheme(); QTimer::singleShot(0, [] { applyDisplayModes(); applyPower(); applyIconClicks(); }); QTimer::singleShot(1500, [] { startAutoMount(); startUpdates(); }); QTimer::singleShot(2500, [] { startAutostart(); });   // + wyłączanie ekranu, uśpienie i blokada (Opcje zasilania)   // jasne/ciemne programy, zapisana rozdzielczość i odświeżanie
     auto d = new Desktop; auto l = layer(d, LW::LayerBackground, "desktop"); d->ls = l;
     l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); l->setExclusiveZone(0); l->setKeyboardInteractivity(LW::KeyboardInteractivityOnDemand); d->show();
-    auto t = new Taskbar(d); t->show(); t->reload(); applySidePanel();
+    refreshWebApps(); auto t = new Taskbar(d); g_bar = t; t->show(); t->reload(); applySidePanel();
     auto srv = new QLocalServer(qApp); QString path = qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell"; QLocalServer::removeServer(path); srv->listen(path);
-    QObject::connect(srv, &QLocalServer::newConnection, t, [=] { auto s = srv->nextPendingConnection(); QObject::connect(s, &QLocalSocket::readyRead, t, [=] { QByteArray c = s->readAll().trimmed(); if (c == "start") t->startByKey(); else if (c == "desktop") t->toggleDesktop(); else if (c == "alttab") t->altTab(false); else if (c == "alttab-back") t->altTab(true); }); QObject::connect(s, &QLocalSocket::disconnected, s, &QObject::deleteLater); });
+    QObject::connect(srv, &QLocalServer::newConnection, t, [=] { auto s = srv->nextPendingConnection(); QObject::connect(s, &QLocalSocket::readyRead, t, [=] { QByteArray c = s->readAll().trimmed(); if (c == "start") t->startByKey(); else if (c == "desktop") t->toggleDesktop(); else if (c == "alttab") t->altTab(false); else if (c == "alttab-back") t->altTab(true); else if (c == "drag") windowDragged(); }); QObject::connect(s, &QLocalSocket::disconnected, s, &QObject::deleteLater); });
     auto fw = new QFileSystemWatcher({QFileInfo(cfg().fileName()).path()}, qApp); auto tm = new QTimer(qApp); tm->setSingleShot(true); tm->setInterval(250);
     QObject::connect(fw, &QFileSystemWatcher::directoryChanged, tm, qOverload<>(&QTimer::start)); QObject::connect(tm, &QTimer::timeout, t, [t] { cfg().sync(); applyTheme(); applyAppScheme(); applyPower(); applyAnimations(); applySidePanel(); t->reload(); });
     if (lf) QTimer::singleShot(1200, lf, [lf] { lf->fade(); });   // tapeta i pasek zadań zdążą się narysować

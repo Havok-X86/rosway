@@ -32,7 +32,7 @@ apt)
     build-essential cmake ninja-build pkg-config libwayland-dev libwayland-bin wayland-protocols libpam0g-dev libxkbcommon-dev
     qt6-base-dev qt6-base-private-dev qt6-wayland qt6-wayland-dev layer-shell-qt liblayershellqtinterface-dev qt6-svg-dev"
   # nazwy, których nie ma w każdej wersji Debiana i Ubuntu
-  DODATKOWE="papirus-icon-theme libvulkan1 mesa-vulkan-drivers qt6-wayland-private-dev qt6-wayland-dev-tools qt6-gtk-platformtheme qt6-image-formats-plugins qt6-translations-l10n"
+  DODATKOWE="papirus-icon-theme libvulkan1 mesa-vulkan-drivers qt6-wayland-private-dev qt6-wayland-dev-tools qt6-gtk-platformtheme qt6-image-formats-plugins qt6-translations-l10n qt6-webengine-dev"
   dostepne() { apt-cache policy "$@" | awk '/^[a-z0-9]/{p=$1; sub(/:$/,"",p)} /Candidate:/&&$2!="(none)"{print p}'; }
   odswiez() { sudo apt-get update -q; }
   instaluj() { sudo apt-get install -y -q --no-install-recommends "$@"; }
@@ -42,7 +42,7 @@ dnf)
     xdg-user-dirs xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr fontconfig
     gcc-c++ cmake ninja-build pkgconf-pkg-config wayland-devel wayland-protocols-devel pam-devel libxkbcommon-devel
     qt6-qtbase-devel qt6-qtbase-private-devel qt6-qtbase-gui qt6-qtwayland qt6-qtwayland-devel layer-shell-qt-devel qt6-qtsvg"
-  DODATKOWE="papirus-icon-theme vulkan-loader mesa-vulkan-drivers qt6-qtimageformats qt6-qttranslations"
+  DODATKOWE="papirus-icon-theme vulkan-loader mesa-vulkan-drivers qt6-qtimageformats qt6-qttranslations qt6-qtwebengine-devel"
   dostepne() { dnf -q repoquery --qf '%{name}\n' "$@"; }
   odswiez() { :; }
   instaluj() { sudo dnf install -y "$@"; }
@@ -51,7 +51,7 @@ pacman)
   PAKIETY="labwc swaybg grim wtype wlr-randr foot xorg-xwayland swayidle wlopm udisks2 brightnessctl pipewire wireplumber
     xdg-user-dirs xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr fontconfig
     base-devel cmake ninja wayland wayland-protocols pam libxkbcommon qt6-base qt6-wayland layer-shell-qt qt6-svg gtk3"
-  DODATKOWE="papirus-icon-theme vulkan-icd-loader qt6-imageformats qt6-translations"
+  DODATKOWE="papirus-icon-theme vulkan-icd-loader qt6-imageformats qt6-translations qt6-webengine"
   dostepne() { pacman -Si "$@" 2>/dev/null | awk -F': *' '/^Name/{print $2}'; }
   odswiez() { :; }
   # Arch nie wspiera częściowych aktualizacji, więc nie odświeżamy samej listy pakietów
@@ -62,7 +62,7 @@ zypper)
     xdg-user-dirs xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr fontconfig
     gcc-c++ cmake ninja pkgconf-pkg-config wayland-devel wayland-protocols-devel pam-devel libxkbcommon-devel
     qt6-base-devel qt6-base-private-devel qt6-wayland qt6-waylandclient-devel qt6-waylandclient-private-devel layer-shell-qt6-devel qt6-svg-devel"
-  DODATKOWE="papirus-icon-theme libvulkan1 libvulkan_intel libvulkan_radeon qt6-wayland-devel qt6-wayland-private-devel qt6-platformtheme-gtk3 qt6-imageformats qt6-translations"
+  DODATKOWE="papirus-icon-theme libvulkan1 libvulkan_intel libvulkan_radeon qt6-wayland-devel qt6-wayland-private-devel qt6-platformtheme-gtk3 qt6-imageformats qt6-translations qt6-webenginewidgets-devel"
   dostepne() { zypper -n -q search -x "$@" | awk -F'|' 'NF>3{gsub(/ /,"",$2); print $2}'; }
   odswiez() { sudo zypper -n refresh; }
   instaluj() { sudo zypper -n install --no-recommends "$@"; }

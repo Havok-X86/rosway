@@ -41,5 +41,9 @@
     <keybind key="W-Up"><action name="Maximize"/></keybind>
     <keybind key="W-Down"><action name="UnMaximize"/></keybind>
   </keyboard>
-  <mouse><default/></mouse>
+  <mouse>
+    <default/>
+    <context name="Title"><mousebind button="Left" action="Drag"><action name="Execute" command="rosway drag"/><action name="Move"/></mousebind></context>
+    <context name="Frame"><mousebind button="A-Left" action="Drag"><action name="Execute" command="rosway drag"/><action name="Move"/></mousebind></context>
+  </mouse>
 </labwc_config>

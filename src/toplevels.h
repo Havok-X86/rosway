@@ -52,6 +52,8 @@ struct AppEntry { QString name, exec, icon, category, file; bool terminal = fals
 QList<AppEntry> &appEntries(bool reload = false);
 QIcon entryIcon(const QString &icon);
 void runEntry(const AppEntry &e);
+QString entryIdForApp(const QString &appId);   // app_id okna → nazwa pliku .desktop
+void taskbarYield(QScreen *s, int px);        // ustąp miejsca z prawej programowi w panelu bocznym; 0: cały pasek
 // autostart.cpp: programy uruchamiane po zalogowaniu
 struct StartupItem { QString id, name, exec, icon; bool terminal = false, on = true, own = false; int delay = 0; };
 QList<StartupItem> startupItems();

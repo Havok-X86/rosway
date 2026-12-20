@@ -31,7 +31,7 @@ QList<Opt> options() {
         {"system", "rw_gauge", TR("Menedżer zadań"), TR("Uruchomione programy i obciążenie komputera"), "taskmgr"},
         {"system", "rw_camera", TR("Zrzut ekranu"), TR("Cały ekran, okno albo zaznaczony obszar"), "rosway screenshot"},
         {"system", "rw_term", TR("Wiersz poleceń"), TR("Okno poleceń systemu"), "cmd"},
-        {"system", "rw_info", TR("Informacje"), TR("Wersja FireDesktop i systemu"), "winver"},
+        {"system", "rw_info", TR("Informacje"), TR("Wersja Firesktop i systemu"), "winver"},
         {"devices", "bluetooth", "Bluetooth", {}, {}, [] { return btState() == 1; }, [](bool on) { btPower(on); }},
         {"devices", "rw_add", TR("Urządzenia Bluetooth"), TR("Parowanie, łączenie i usuwanie"), "control bluetooth"},
         {"network", "wifi_1", TR("Połączenia sieciowe"), TR("Wi-Fi, sieć przewodowa, VPN"), "nm-connection-editor"},
@@ -41,7 +41,7 @@ QList<Opt> options() {
         {"look", "rw_style", TR("Wybór stylu"), TR("Wygląd Eksploratora i Panelu sterowania"), "control styles", {}, {}, {}, true},
         {"look", "rw_dark", TR("Ciemne programy"), TR("Ciemny wygląd programów GTK i Qt"), {}, is("apps/dark", false), [](bool on) { flag("apps/dark", on); applyAppScheme(); }, {}, true},
         {"look", "rw_motion", TR("Animacje"), TR("Animacje okien i pulpitu"), {}, [] { return animationsOn(); }, [](bool on) { flag("effects/animations", on); applyAnimations(); }, v},
-        {"look", "rw_flip", "Flip 3D", flip3dSupported() ? TR("Alt+Tab w trójwymiarze, jak w Windows 7") : TR("Działa z labwc z łatką FireDesktop, po ponownym zalogowaniu"), {}, [] { return vulkan() && cfg().value("effects/flip3d", false).toBool(); }, [](bool on) { flag("effects/flip3d", on); }, v},
+        {"look", "rw_flip", "Flip 3D", flip3dSupported() ? TR("Alt+Tab w trójwymiarze, jak w Windows 7") : TR("Działa z labwc z łatką Firesktop, po ponownym zalogowaniu"), {}, [] { return vulkan() && cfg().value("effects/flip3d", false).toBool(); }, [](bool on) { flag("effects/flip3d", on); }, v},
         {"look", "rw_taskbar", TR("Pasek zadań i menu Start"), TR("Położenie, motyw paska i ikony zasobnika"), "control taskbar"},
         {"look", "rw_side", TR("Panel boczny"), TR("Szybkie ustawienia w prawym górnym rogu ekranu"), {}, is("sidepanel/enabled", true), [](bool on) { flag("sidepanel/enabled", on); }},
         {"look", "rw_settings", TR("Tryb ułatwiony panelu bocznego"), TR("Kliknięcie kafelka otwiera jego opcje zamiast go przełączać"), {}, is("sidepanel/easy", false), [](bool on) { flag("sidepanel/easy", on); }},
@@ -52,7 +52,7 @@ QList<Opt> options() {
         {"apps", "rw_folder", TR("Pliki"), TR("Otwiera Eksplorator"), "explorer"},
         {"time", "rw_clock", TR("Data i godzina"), TR("Kalendarz i strefa czasowa"), "control date"},
         {"time", "rw_globe", TR("Język i klawiatura"), TR("Kreator ustawień: język, układ klawiatury, strefa czasowa"), "rosway setup"},
-        {"update", "rw_update", TR("Aktualizacje automatyczne"), TR("Nowe wersje FireDesktop i pakiety systemu"), "wupdmgr", {}, {}, {}, true}};
+        {"update", "rw_update", TR("Aktualizacje automatyczne"), TR("Nowe wersje Firesktop i pakiety systemu"), "wupdmgr", {}, {}, {}, true}};
     l.removeIf([](const Opt &o) { return !o.cmd.isEmpty() && QStandardPaths::findExecutable(o.cmd.section(' ', 0, 0)).isEmpty(); }); return l;
 }
 struct Page { QString id, ic, name; };
@@ -99,7 +99,7 @@ struct Hero : QWidget {   // strona główna: tapeta, nazwa komputera i system
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform); const QRectF a(0, 2, 150, 88); QPainterPath c; c.addRoundedRect(a, radius() / 2.0, radius() / 2.0); p.fillPath(c, QColor(cfg().value("background", "#21578d").toString()));
         if (!wall.isNull()) { p.setClipPath(c); const QSizeF s = QSizeF(wall.size()).scaled(a.size(), Qt::KeepAspectRatioByExpanding); p.drawPixmap(QRectF(a.center().x() - s.width() / 2, a.center().y() - s.height() / 2, s.width(), s.height()), wall, wall.rect()); p.setClipping(false); }
-        const int x = 170, w = width() - x; p.setFont(sized(1.45, true)); p.setPen(ink(240)); p.drawText(QRect(x, 18, w, 30), Qt::AlignVCenter, QFontMetrics(p.font()).elidedText(QSysInfo::machineHostName(), Qt::ElideRight, w)); p.setFont(font()); p.setPen(ink(155)); p.drawText(QRect(x, 50, w, 20), Qt::AlignVCenter, fontMetrics().elidedText(os + " · FireDesktop", Qt::ElideRight, w));
+        const int x = 170, w = width() - x; p.setFont(sized(1.45, true)); p.setPen(ink(240)); p.drawText(QRect(x, 18, w, 30), Qt::AlignVCenter, QFontMetrics(p.font()).elidedText(QSysInfo::machineHostName(), Qt::ElideRight, w)); p.setFont(font()); p.setPen(ink(155)); p.drawText(QRect(x, 50, w, 20), Qt::AlignVCenter, fontMetrics().elidedText(os + " · Firesktop", Qt::ElideRight, w));
     }
 };
 struct Rise : QWidget {   // strona wjeżdża od dołu, jak w Windows 11

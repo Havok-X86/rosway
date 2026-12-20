@@ -25,7 +25,7 @@ static QString trashDir() { return QDir::homePath() + "/.local/share/Trash/files
 void runDialog() {
     Dialog d("shell32", "IDD_RUN");
     d.setWindowIcon(icon("shell25")); d.get<QLabel>("IDC_RUNDLG_ICON")->setPixmap(icon("shell25").pixmap(32));
-    for (auto l : d.findChildren<QLabel *>()) if (l->text().contains("system FireDesktop")) l->setText(l->text().replace("system FireDesktop", "system"));
+    for (auto l : d.findChildren<QLabel *>()) if (l->text().contains("system Firesktop")) l->setText(l->text().replace("system Firesktop", "system"));
     auto c = d.get<QComboBox>("IDC_RUNDLG_EDITPATH");
     QStringList h = cfg().value("runHistory").toStringList(); c->addItems(h); c->setCurrentText(h.value(0)); c->lineEdit()->selectAll();
     d.press("12288", [&] { QString f = QFileDialog::getOpenFileName(&d, strip(str("shell32", "IDS_OPEN_VERB"))); if (!f.isEmpty()) c->setCurrentText(f); });

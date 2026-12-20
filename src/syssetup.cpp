@@ -31,7 +31,7 @@ public:
         setFixedSize(W, H);
         if (title) {
             auto h = new QFrame(this); h->setGeometry(0, 0, W, 58); h->setAutoFillBackground(true); QPalette p = h->palette(); p.setColor(QPalette::Window, Qt::white); p.setColor(QPalette::WindowText, Qt::black); h->setPalette(p);
-            auto t = new QLabel(S(title), h); QFont f("Tahoma"); f.setPointSize(8); f.setBold(true); t->setFont(f); t->setGeometry(22, 9, W - 136, 16); auto s = new QLabel(S(sub).replace("System FireDesktop", "FireDesktop"), h); f.setBold(false); s->setFont(f); s->setWordWrap(true); s->setGeometry(42, 25, W - 156, 30);
+            auto t = new QLabel(S(title), h); QFont f("Tahoma"); f.setPointSize(8); f.setBold(true); t->setFont(f); t->setGeometry(22, 9, W - 136, 16); auto s = new QLabel(S(sub).replace("System Firesktop", "Firesktop"), h); f.setBold(false); s->setFont(f); s->setWordWrap(true); s->setGeometry(42, 25, W - 156, 30);
             auto i = new QLabel(h); i->setPixmap(bmp("syssetup_header")); i->setGeometry(W - 110, 4, 104, 49); auto l = new QFrame(this); l->setFrameStyle(QFrame::HLine | QFrame::Sunken); l->setGeometry(0, 58, W, 2);
         }
         body = new QWidget(this); int y = title ? 66 : 0; body->setGeometry(0, y, W, H - y); fill(body, "syssetup", id); QSignalBlocker b(this);
@@ -50,12 +50,12 @@ public:
     QComboBox *lang = new QComboBox, *kbd = new QComboBox, *zone, *apps = new QComboBox; QDateEdit *date; QTimeEdit *time; QCheckBox *ntp; QListWidget *themes; QTimer tick; bool edited = false;
     QDBusInterface td{"org.freedesktop.timedate1", "/org/freedesktop/timedate1", "org.freedesktop.timedate1", QDBusConnection::systemBus()}; QString zone0, kbd0, lang0; bool ntp0 = false; QSet<QString> have;
     Wizard() {
-        setWindowTitle(TR("Kreator FireDesktop")); setWindowIcon(icon("shell16")); auto v = new QVBoxLayout(this); v->setContentsMargins(0, 0, 0, 0); v->setSpacing(0); v->addWidget(st); auto ln = new QFrame; ln->setFrameStyle(QFrame::HLine | QFrame::Sunken); v->addWidget(ln);
+        setWindowTitle(TR("Kreator Firesktop")); setWindowIcon(icon("shell16")); auto v = new QVBoxLayout(this); v->setContentsMargins(0, 0, 0, 0); v->setSpacing(0); v->addWidget(st); auto ln = new QFrame; ln->setFrameStyle(QFrame::HLine | QFrame::Sunken); v->addWidget(ln);
         auto h = new QHBoxLayout; h->setContentsMargins(11, 10, 11, 10); v->addLayout(h); h->addStretch(); h->setSpacing(0); h->addWidget(bk); h->addWidget(nx); h->addSpacing(10); h->addWidget(ca); bk->setAutoDefault(false); ca->setAutoDefault(false); nx->setDefault(true);
         connect(bk, &QPushButton::clicked, this, [this] { to(st->currentIndex() - 1); }); connect(ca, &QPushButton::clicked, this, &QDialog::reject); connect(nx, &QPushButton::clicked, this, [this] { if (st->currentIndex() + 1 < st->count()) { if (st->currentIndex() + 2 == st->count()) apply(); to(st->currentIndex() + 1); } else accept(); });
         QSize z = dialogSize("syssetup", "IDD_WELCOMEPAGE"); int W = z.width(), H = qMax(z.height(), dialogSize("syssetup", "IDD_THEMEPAGE").height() + 70);
 
-        auto w = new Page("IDD_WELCOMEPAGE", nullptr, nullptr, W, H); st->addWidget(w); outer(w, "IDC_WELCOMETITLE", TR("Witamy w Kreatorze ustawień FireDesktop"));
+        auto w = new Page("IDD_WELCOMEPAGE", nullptr, nullptr, W, H); st->addWidget(w); outer(w, "IDC_WELCOMETITLE", TR("Witamy w Kreatorze ustawień Firesktop"));
         if (auto l = w->label(TR("Ten Kreator"))) { l->setText(TR("Ten Kreator pomoże ustawić język, klawiaturę, datę i godzinę oraz wygląd pulpitu.\n\nKreator można później otworzyć z Panelu sterowania.")); l->setFixedHeight(90); }
 
         // język okien RosWay: po zmianie kreator zaczyna się od nowa w wybranym języku, a powłoka (zasłonięta) uruchamia się ponownie
@@ -65,7 +65,7 @@ public:
         auto d = new Page("IDD_DATETIMEPAGE", "IDS_DATETIMETITLE", "IDS_DATETIMESUBTITLE", W, H, 3); st->addWidget(d); clock(d);
         auto t = new Page("IDD_THEMEPAGE", "IDS_THEMESELECTIONTITLE", "IDS_THEMESELECTIONSUBTITLE", W, H); st->addWidget(t); theme(t);
 
-        auto f = new Page("IDD_FINISHPAGE", nullptr, nullptr, W, H); st->addWidget(f); outer(f, "IDC_FINISHTITLE", TR("Kończenie pracy Kreatora ustawień FireDesktop")); f->body->findChild<QWidget *>("IDC_RESTART_PROGRESS")->hide();
+        auto f = new Page("IDD_FINISHPAGE", nullptr, nullptr, W, H); st->addWidget(f); outer(f, "IDC_FINISHTITLE", TR("Kończenie pracy Kreatora ustawień Firesktop")); f->body->findChild<QWidget *>("IDC_RESTART_PROGRESS")->hide();
         if (auto x = f->label("Your computer")) x->hide(); fin = f->label(TR("Instalacja systemu")); fin->setFixedHeight(150);
         v->setSizeConstraint(QLayout::SetFixedSize); to(0);
     }
@@ -79,7 +79,7 @@ public:
         if (QFile::exists("/etc/locale.gen")) for (auto x : {"pl_PL", "en_US", "en_GB", "de_DE", "fr_FR", "es_ES", "it_IT", "pt_BR", "cs_CZ", "sk_SK", "uk_UA", "ru_RU", "lt_LT", "nl_NL", "sv_SE", "nb_NO", "ja_JP", "zh_CN"}) { QString n = QString(x) + ".UTF-8"; if (!l.contains(n)) l << n; }
         if (!l.contains(lang0)) l << lang0; QCollator c; std::sort(l.begin(), l.end(), [&](auto &a, auto &b) { return c.compare(localeName(a), localeName(b)) < 0; }); l.removeDuplicates();
         for (auto &x : l) { lang->addItem(localeName(x) + (have.contains(x) ? "" : TR(" – do pobrania")), x); } lang->setCurrentIndex(lang->findData(lang0));
-        p->put("IDC_LOCALETEXT", lang); lang->resize(lang->width() * 0.92, 22); if (auto t = p->label(TR("By zmienić"))) t->setText(TR("Dotyczy programów. Okna FireDesktop są po polsku.")), t->setFixedWidth(300);
+        p->put("IDC_LOCALETEXT", lang); lang->resize(lang->width() * 0.92, 22); if (auto t = p->label(TR("By zmienić"))) t->setText(TR("Dotyczy programów. Okna Firesktop są po polsku.")), t->setFixedWidth(300);
         p->body->findChild<QWidget *>("IDC_CUSTOMLOCALE")->hide(); p->body->findChild<QWidget *>("IDC_CUSTOMLAYOUT")->hide(); if (auto t = p->label(TR("Aby zmienić układ"))) t->hide();
         QFile f("/usr/share/X11/xkb/rules/evdev.lst"); bool in = false; QList<std::pair<QString, QString>> ks; bindtextdomain("xkeyboard-config", "/usr/share/locale"); bind_textdomain_codeset("xkeyboard-config", "UTF-8"); QByteArray lg = qgetenv("LANGUAGE"); qputenv("LANGUAGE", "pl"); textdomain(textdomain(nullptr));   // nazwy układów po polsku, jak reszta okien
         if (f.open(QIODevice::ReadOnly)) for (auto &x : f.readAll().split('\n')) { if (x.startsWith('!')) { in = x.contains("layout"); continue; } QString y = QString::fromUtf8(x).trimmed(); if (!in || y.isEmpty()) continue; QString id = y.section(' ', 0, 0), n = y.section(' ', 1).trimmed(); if (id != "custom") ks << std::pair(QString::fromUtf8(dgettext("xkeyboard-config", n.toUtf8().constData())), id); }
@@ -142,7 +142,7 @@ class Cover : public QWidget {
 public:
     QWidget *box = nullptr;
     Cover(QScreen *s, bool keys) {
-        using LW = LayerShellQt::Window; setWindowTitle(TR("Kreator FireDesktop")); setScreen(s); QPalette p = palette(); p.setColor(QPalette::Window, logonBackground()); setPalette(p); setAutoFillBackground(true); setGeometry(s->geometry());
+        using LW = LayerShellQt::Window; setWindowTitle(TR("Kreator Firesktop")); setScreen(s); QPalette p = palette(); p.setColor(QPalette::Window, logonBackground()); setPalette(p); setAutoFillBackground(true); setGeometry(s->geometry());
         winId(); windowHandle()->setScreen(s); auto l = LW::get(windowHandle()); l->setLayer(LW::LayerOverlay); l->setScope("setup"); l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); l->setExclusiveZone(-1); l->setKeyboardInteractivity(keys ? LW::KeyboardInteractivityExclusive : LW::KeyboardInteractivityNone);
     }
     void hold(QWidget *w) {

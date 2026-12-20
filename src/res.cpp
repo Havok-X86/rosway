@@ -35,7 +35,7 @@ static const QJsonObject &mod(const char *m) {
     QFile f(dataDir() + (english() ? "/rc/en/" : "/rc/") + m + ".json");
     if (!f.open(QIODevice::ReadOnly)) qWarning() << "brak zasobów" << f.fileName();
     // okna przeniesione z ReactOS pokazują nazwę tego pulpitu; podpis autorów zostaje
-    QByteArray j = f.readAll(); j.replace("ReactOS Team", "\x01").replace("ReactOS", "FireDesktop").replace("\x01", "ReactOS Team"); return c[m] = QJsonDocument::fromJson(j).object();
+    QByteArray j = f.readAll(); j.replace("ReactOS Team", "\x01").replace("ReactOS", "Firesktop").replace("\x01", "ReactOS Team"); return c[m] = QJsonDocument::fromJson(j).object();
 }
 QString str(const char *m, const QString &id) { return mod(m)["strings"][id].toString(id); }
 QString strip(QString s) { return s.remove('&'); }
@@ -244,7 +244,7 @@ void about(QWidget *parent, const QString &app, const QIcon &ic, const QString &
     set("IDC_ABOUT_APPNAME", app);
     QString pretty = "Debian"; QFile f("/etc/os-release");
     if (f.open(QIODevice::ReadOnly)) for (auto &l : QString(f.readAll()).split('\n')) if (l.startsWith("PRETTY_NAME=")) pretty = l.mid(12).remove('"');
-    set("IDC_ABOUT_VERSION", QString("FireDesktop " ROSWAY_VERSION ", %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
+    set("IDC_ABOUT_VERSION", QString("Firesktop " ROSWAY_VERSION ", %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
     set("IDC_ABOUT_OTHERSTUFF", other.isEmpty() ? TR("Interfejs na podstawie źródeł ReactOS 0.4.16 (GPL/LGPL).") : other);
     // nie jest to kopia ReactOS, więc podpis o rejestracji zastępujemy neutralnym
     set("IDC_ABOUT_REG_TO", TR("Użytkownik i komputer:"));

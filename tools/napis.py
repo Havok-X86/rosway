@@ -3,7 +3,7 @@
 Czcionka URW Gothic Book (pakiet fonts-urw-base35), krojem zbliżona do napisu ReactOS; w obrazkach jest tylko wyrysowany tekst."""
 import math, pathlib
 from PIL import Image, ImageDraw, ImageFont
-B = pathlib.Path(__file__).resolve().parent.parent / 'assets/bmp'; N = 'FireDesktop'; F = '/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf'
+B = pathlib.Path(__file__).resolve().parent.parent / 'assets/bmp'; N = 'Firesktop'; F = '/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf'
 def text(w, h, size, color, K=4):
     im = Image.new('RGBA', (w * K, h * K), color + (0,)); ImageDraw.Draw(im).text((w * K / 2, h * K / 2), N, font=ImageFont.truetype(F, size * K), fill=color + (255,), anchor='mm'); return im.resize((w, h), Image.LANCZOS)
 W, H = 826, 144; a, b = (186, 202, 215), (247, 250, 252); im = Image.new('RGB', (W, H)); px = im.load()   # jasny środek jak w oryginalnym banerze

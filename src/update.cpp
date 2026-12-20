@@ -17,15 +17,15 @@ class Updates : public QObject {
 public:
     explicit Updates(QObject *p) : QObject(p) {}
     QNetworkAccessManager net;
-    QNetworkRequest req(const QString &u) { QNetworkRequest r{QUrl(u)}; r.setHeader(QNetworkRequest::UserAgentHeader, "FireDesktop/" ROSWAY_VERSION); r.setTransferTimeout(30000); r.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy); return r; }
+    QNetworkRequest req(const QString &u) { QNetworkRequest r{QUrl(u)}; r.setHeader(QNetworkRequest::UserAgentHeader, "Firesktop/" ROSWAY_VERSION); r.setTransferTimeout(30000); r.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy); return r; }
     void release(std::function<void(Release, QString)> done) {
         auto r = net.get(req(API)); connect(r, &QNetworkReply::finished, this, [r, done] {
             r->deleteLater(); if (r->error()) { done({}, TR("Nie udało się połączyć z GitHubem: ") + r->errorString()); return; }
             auto o = QJsonDocument::fromJson(r->readAll()).object(); Release x; x.version = o["tag_name"].toString(); if (x.version.startsWith('v')) x.version.remove(0, 1); x.notes = o["body"].toString();
             x.newer = QVersionNumber::compare(QVersionNumber::fromString(x.version), QVersionNumber::fromString(ROSWAY_VERSION)) > 0;
-            // paczka dla tego wydania systemu, a gdy jej nie ma: zip ze źródłami i instalatorem
+            // paczka .deb dla tego wydania systemu
             QSettings os("/etc/os-release", QSettings::IniFormat); QString deb = QString("_%1%2_%3.deb").arg(os.value("ID").toString(), os.value("VERSION_ID").toString(), hasApt() ? ::run("dpkg", {"--print-architecture"}) : "-");
-            for (QString want : {deb, QString("rosway-instalator.zip")}) { for (auto v : o["assets"].toArray()) { auto a = v.toObject(); if (a["name"].toString().endsWith(want)) { x.file = a["name"].toString(); x.url = a["browser_download_url"].toString(); x.size = a["size"].toInteger(); x.sha = a["digest"].toString(); break; } } if (!x.file.isEmpty()) break; }
+            for (auto v : o["assets"].toArray()) if (auto a = v.toObject(); a["name"].toString().endsWith(deb)) { x.file = a["name"].toString(); x.url = a["browser_download_url"].toString(); x.size = a["size"].toInteger(); x.sha = a["digest"].toString(); break; }
             done(x, x.version.isEmpty() ? TR("GitHub nie podał żadnego wydania.") : QString());
         });
     }
@@ -74,19 +74,18 @@ static void terminal(QObject *ctx, const QString &script, const QString &arg, st
     auto p = new QProcess(ctx); QObject::connect(p, &QProcess::finished, ctx, [=] { p->deleteLater(); done(); }); QObject::connect(p, &QProcess::errorOccurred, ctx, [=](QProcess::ProcessError e) { if (e == QProcess::FailedToStart) { p->deleteLater(); done(); } });
     p->start("cmd", {"sh", "-c", script + TR("; printf '\\nNaciśnij Enter, aby zamknąć to okno. '; read -r x"), "sh", arg});
 }
-static const char *INSTALL_DEB = /*pl*/"echo 'Instalowanie aktualizacji FireDesktop (potrzebne hasło administratora)'; sudo apt-get install -y \"$1\" && echo && echo 'FireDesktop jest zaktualizowany.' && ok=1";
-static const char *INSTALL_ZIP = "cd \"$(dirname \"$1\")\" && { unzip -q -o \"$1\" 2>/dev/null || python3 -m zipfile -e \"$1\" .; } && bash rosway-instalator/instaluj.sh --tak && ok=1";
+static const char *INSTALL_DEB = /*pl*/"echo 'Instalowanie aktualizacji Firesktop (potrzebne hasło administratora)'; sudo apt-get install -y \"$1\" && echo && echo 'Firesktop jest zaktualizowany.' && ok=1";
 // wersja rozwojowa (serwer MCP) przesłaniałaby zaktualizowaną: odkładamy ją na bok; powłoka startuje wtedy z nowej wersji
 static const char *AFTER = /*pl*/"; if [ -n \"$ok\" ]; then d=\"$HOME/.local/share/rosway/dev\"; [ ! -e \"$d\" ] || mv \"$d\" \"$d-$(date +%Y%m%d-%H%M%S)\"; pkill -u \"$(id -u)\" -f '^rosway shell$'; echo 'Wyloguj się i zaloguj ponownie, aby zaktualizować także menedżer okien.'; else echo; echo 'Aktualizacja się nie powiodła. Poprzednia wersja działa dalej.'; fi";
 
 class UpdateWindow : public QDialog {
 public:
-    Updates u{this}; Release rel; QLabel *rs = new QLabel, *ps = new QLabel; QPushButton *ri = new QPushButton(TR("Zainstaluj &FireDesktop…")), *pi = new QPushButton(TR("Zainstaluj &pakiety…")), *chk = new QPushButton(TR("&Sprawdź teraz")); QTextBrowser *notes = new QTextBrowser; QTreeWidget *tr = new QTreeWidget; int busy = 0;
+    Updates u{this}; Release rel; QLabel *rs = new QLabel, *ps = new QLabel; QPushButton *ri = new QPushButton(TR("Zainstaluj &Firesktop…")), *pi = new QPushButton(TR("Zainstaluj &pakiety…")), *chk = new QPushButton(TR("&Sprawdź teraz")); QTextBrowser *notes = new QTextBrowser; QTreeWidget *tr = new QTreeWidget; int busy = 0;
     UpdateWindow() {
         setWindowTitle(TR("Aktualizacje automatyczne")); setWindowIcon(icon("shell47")); resize(560, 540); auto v = new QVBoxLayout(this);
-        auto h = new QHBoxLayout; v->addLayout(h); auto ic = new QLabel; ic->setPixmap(icon("shell47").pixmap(32, 32)); h->addWidget(ic, 0, Qt::AlignTop); auto t = new QLabel(TR("FireDesktop może sprawdzać, czy są nowe wersje pulpitu i pakietów systemu. Przed instalacją zawsze pyta o zgodę i hasło administratora.")); t->setWordWrap(true); h->addWidget(t, 1);
-        auto g = new QGroupBox("FireDesktop"); v->addWidget(g); auto gl = new QGridLayout(g); rs->setWordWrap(true); gl->addWidget(rs, 0, 0); gl->addWidget(ri, 0, 1, Qt::AlignTop); gl->setColumnStretch(0, 1); notes->setMaximumHeight(110); notes->setOpenLinks(false); notes->hide(); gl->addWidget(notes, 1, 0, 1, 2);
-        auto c1 = new QCheckBox(TR("Powiadamiaj o nowych &wersjach FireDesktop")); gl->addWidget(c1, 2, 0, 1, 2);
+        auto h = new QHBoxLayout; v->addLayout(h); auto ic = new QLabel; ic->setPixmap(icon("shell47").pixmap(32, 32)); h->addWidget(ic, 0, Qt::AlignTop); auto t = new QLabel(TR("Firesktop może sprawdzać, czy są nowe wersje pulpitu i pakietów systemu. Przed instalacją zawsze pyta o zgodę i hasło administratora.")); t->setWordWrap(true); h->addWidget(t, 1);
+        auto g = new QGroupBox("Firesktop"); v->addWidget(g); auto gl = new QGridLayout(g); rs->setWordWrap(true); gl->addWidget(rs, 0, 0); gl->addWidget(ri, 0, 1, Qt::AlignTop); gl->setColumnStretch(0, 1); notes->setMaximumHeight(110); notes->setOpenLinks(false); notes->hide(); gl->addWidget(notes, 1, 0, 1, 2);
+        auto c1 = new QCheckBox(TR("Powiadamiaj o nowych &wersjach Firesktop")); gl->addWidget(c1, 2, 0, 1, 2);
         auto s = new QGroupBox(TR("Pakiety systemu (apt)")); v->addWidget(s, 1); auto sl = new QGridLayout(s); ps->setWordWrap(true); sl->addWidget(ps, 0, 0); sl->addWidget(pi, 0, 1, Qt::AlignTop); sl->setColumnStretch(0, 1); sl->addWidget(tr, 1, 0, 1, 2); tr->setHeaderLabels({TR("Pakiet"), TR("Zainstalowana"), TR("Nowa"), TR("Rodzaj")}); tr->setRootIsDecorated(false); tr->setColumnWidth(0, 170); tr->setColumnWidth(1, 120); tr->setColumnWidth(2, 120);
         auto c2 = new QCheckBox(TR("Powiadamiaj o nowych p&akietach")); sl->addWidget(c2, 2, 0, 1, 2); s->setVisible(hasApt());
         for (auto [c, k] : {std::pair(c1, "update/rosway"), std::pair(c2, "update/apt")}) { c->setChecked(cfg().value(k, true).toBool()); connect(c, &QCheckBox::toggled, this, [k = QString(k)](bool b) { cfg().setValue(k, b); cfg().sync(); }); }
@@ -100,7 +99,7 @@ public:
         work(1); rs->setText(TR("Sprawdzanie na GitHubie…")); ri->setEnabled(false);
         u.release([this](Release r, QString e) {
             work(-1); rel = r; QString have = TR("Zainstalowana wersja: ") + ROSWAY_VERSION ".\n"; notes->setVisible(r.newer);
-            if (!e.isEmpty()) rs->setText(have + e); else if (!r.newer) rs->setText(have + TR("To jest najnowsza wersja.")); else { rs->setText(have + QString(TR("Dostępna jest wersja %1 (%2, %3).")).arg(r.version, r.file, humanSize(r.size))); notes->setMarkdown(r.notes); ri->setEnabled(!r.file.isEmpty()); }
+            if (!e.isEmpty()) rs->setText(have + e); else if (!r.newer) rs->setText(have + TR("To jest najnowsza wersja.")); else if (r.file.isEmpty()) { rs->setText(have + QString(TR("Dostępna jest wersja %1, ale nie ma w niej paczki dla tego systemu.")).arg(r.version)); notes->setMarkdown(r.notes); } else { rs->setText(have + QString(TR("Dostępna jest wersja %1 (%2, %3).")).arg(r.version, r.file, humanSize(r.size))); notes->setMarkdown(r.notes); ri->setEnabled(true); }
         });
         if (!hasApt()) return;
         work(1); ps->setText(refresh ? TR("Pobieranie list pakietów…") : TR("Sprawdzanie pakietów…")); pi->setEnabled(false);
@@ -114,7 +113,7 @@ public:
         work(1); ri->setEnabled(false); QString base = rs->text();
         u.download(rel, [this](int p) { rs->setText(QString(TR("Pobieranie %1: %2%")).arg(rel.file).arg(p)); }, [=, this](QString f, QString e) {
             if (!e.isEmpty()) { work(-1); rs->setText(base); ri->setEnabled(true); QMessageBox::critical(this, TR("Aktualizacje automatyczne"), e); return; }
-            rs->setText(TR("Instalowanie w wierszu poleceń…")); terminal(this, QString(f.endsWith(".deb") ? TR(INSTALL_DEB) : INSTALL_ZIP) + TR(AFTER), f, [this] { work(-1); rs->setText(TR("Okno pokazuje wersję sprzed instalacji. Otwórz je ponownie, aby sprawdzić wynik.")); });
+            rs->setText(TR("Instalowanie w wierszu poleceń…")); terminal(this, TR(INSTALL_DEB) + TR(AFTER), f, [this] { work(-1); rs->setText(TR("Okno pokazuje wersję sprzed instalacji. Otwórz je ponownie, aby sprawdzić wynik.")); });
         });
     }
 };
@@ -133,7 +132,7 @@ public:
     void tick() {
         bool r = cfg().value("update/rosway", true).toBool(), a = hasApt() && cfg().value("update/apt", true).toBool(); QFileInfo s(stamp()); if ((!r && !a) || (s.exists() && s.lastModified().secsTo(QDateTime::currentDateTime()) < 23 * 3600)) return;
         text.clear(); sig.clear(); if (!r) { apt(a, false); return; }
-        u.release([=, this](Release x, QString e) { if (x.newer) { text = "FireDesktop " + x.version; sig = x.version + ";"; } apt(a, !e.isEmpty()); });
+        u.release([=, this](Release x, QString e) { if (x.newer) { text = "Firesktop " + x.version; sig = x.version + ";"; } apt(a, !e.isEmpty()); });
     }
     void apt(bool on, bool failed) {
         if (!on) { finish(failed); return; }

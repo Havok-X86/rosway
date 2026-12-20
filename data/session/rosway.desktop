@@ -1,6 +1,7 @@
 [Desktop Entry]
-Name=RosWay
-Comment=Pulpit w stylu ReactOS (labwc)
+Name=FireDesktop
+Comment=ReactOS-style desktop (labwc)
+Comment[pl]=Pulpit w stylu ReactOS (labwc)
 Exec=/opt/rosway/bin/rosway-session
 Type=Application
 DesktopNames=labwc;wlroots

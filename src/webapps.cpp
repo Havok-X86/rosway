@@ -81,7 +81,7 @@ void webAppsDialog() {
             if (!c->isChecked()) { QFile::remove(f); continue; }
             QFile o(f); if (!o.open(QIODevice::WriteOnly | QIODevice::Truncate)) continue;
             QString exec = QString("\"%1\" --user-data-dir=\"%2\" --class=rosway-m365 --no-first-run --no-default-browser-check --app=%3").arg(br, profileDir(), a->url);
-            o.write(QString(TR("[Desktop Entry]\nType=Application\nName=%1\nGenericName=%2\nComment=%2 (w przeglądarce)\nExec=%3\nIcon=%4\n"
+            o.write(QString(TR("[Desktop Entry]\nType=Application\nName=%1\nGenericName=%2\nComment=%2 (web)\nExec=%3\nIcon=%4\n"
                             "Categories=Office;\nStartupWMClass=rosway-m365\nStartupNotify=true\nX-RosWay-WebApp=%5\n"))
                     .arg(a->name, a->generic, exec, a->icon, a->id).toUtf8());
         }

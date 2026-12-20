@@ -25,7 +25,7 @@ static QString trashDir() { return QDir::homePath() + "/.local/share/Trash/files
 void runDialog() {
     Dialog d("shell32", "IDD_RUN");
     d.setWindowIcon(icon("shell25")); d.get<QLabel>("IDC_RUNDLG_ICON")->setPixmap(icon("shell25").pixmap(32));
-    for (auto l : d.findChildren<QLabel *>()) if (l->text().contains("system ReactOS")) l->setText(l->text().replace("system ReactOS", "system"));
+    for (auto l : d.findChildren<QLabel *>()) if (l->text().contains("system FireDesktop")) l->setText(l->text().replace("system FireDesktop", "system"));
     auto c = d.get<QComboBox>("IDC_RUNDLG_EDITPATH");
     QStringList h = cfg().value("runHistory").toStringList(); c->addItems(h); c->setCurrentText(h.value(0)); c->lineEdit()->selectAll();
     d.press("12288", [&] { QString f = QFileDialog::getOpenFileName(&d, strip(str("shell32", "IDS_OPEN_VERB"))); if (!f.isEmpty()) c->setCurrentText(f); });
@@ -257,7 +257,7 @@ public:
         iconSettings(); QString w = cfg().value("wallpaper", dataDir() + "/wallpaper/Mizu.png").toString(), m = cfg().value("wallpaperMode", "fill").toString();
         back = QColor(cfg().value("background", Theme::get().sys("background", {33, 87, 141}).name()).toString());
         if (isVideo(w) && QFile::exists(w)) {
-            if (width() >= 200) playFilm({w, m, QString::number(under.isNull() ? 0 : -1), screen()->name(), back.name()});
+            if (!vulkan()) playFilm({}); else if (width() >= 200) playFilm({w, m, QString::number(under.isNull() ? 0 : -1), screen()->name(), back.name()});
             QString p = videoPoster(w); if (p.isEmpty() && !posing) { posing = true; auto q = new QProcess(this); connect(q, &QProcess::finished, this, [this, q, w] { q->deleteLater(); if (!videoPoster(w).isEmpty()) { posing = false; reload(); } }); q->start(QCoreApplication::applicationFilePath(), {"wallvideo", "--poster", w}); } w = p; if (m == "tile") m = "fill";
         } else { posing = false; playFilm({}); }
         QString k = w + m + back.name() + QString::number(width()) + "x" + QString::number(height());
@@ -951,6 +951,7 @@ public:
 
 int desktopMain() {
     qApp->setQuitOnLastWindowClosed(false); QGuiApplication::setDesktopFileName("rosway-shell");
+    vulkanRefresh();   // sterownik mógł dojść od poprzedniego logowania
     // tylko przy pierwszym starcie powłoki w sesji z ekranu logowania (nie po jej wznowieniu)
     QString faded = qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-logon-faded-" + qEnvironmentVariable("LABWC_PID"); LogonFade *lf = nullptr;   // znacznik: raz na sesję labwc
     if (animationsOn() && qEnvironmentVariableIsSet("ROSWAY_FROM_LOGON") && !QFile::exists(faded)) { QFile(faded).open(QIODevice::WriteOnly); lf = new LogonFade; lf->show(); QCoreApplication::processEvents(); }

@@ -151,7 +151,7 @@ bool flip3dSupported() {
 }
 bool flip3d(bool back, std::function<QList<Toplevel *>()> source, QWidget *desktop) {
     static Flip3D *f = nullptr; if (f && f->isVisible()) { f->step(back ? -1 : 1); return true; }
-    if (!cfg().value("effects/flip3d", false).toBool() || !flip3dSupported()) return false;
+    if (!cfg().value("effects/flip3d", false).toBool() || !flip3dSupported() || !vulkan()) return false;
     auto l = source(); if (l.isEmpty()) return true; if (!f) f = new Flip3D; f->start(back, l, desktop); return true;
 }
 

@@ -61,7 +61,7 @@ void applyPower() {
     QStringList what{"handle-power-key", "handle-suspend-key"}; bool lid = !lidFile().isEmpty() && action("lid") != "sleep"; if (lid) what << "handle-lid-switch";
     if (what != lastWhat || !inhibit || inhibit->state() == QProcess::NotRunning) {
         if (inhibit) { inhibit->disconnect(); inhibit->kill(); inhibit->waitForFinished(1000); inhibit->deleteLater(); }
-        inhibit = new QProcess; inhibit->start("systemd-inhibit", {"--what=" + what.join(':'), "--who=RosWay", "--why=Opcje zasilania", "--mode=block",
+        inhibit = new QProcess; inhibit->start("systemd-inhibit", {"--what=" + what.join(':'), "--who=FireDesktop", "--why=Opcje zasilania", "--mode=block",
                                                                   "sh", "-c", "while kill -0 $1 2>/dev/null; do sleep 2; done", "sh", QString::number(getpid())});
         lastWhat = what;
     }

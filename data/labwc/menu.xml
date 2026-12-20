@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_menu>
 <menu id="client-menu">
-  <item label="Minimalizuj"><action name="Iconify"/></item>
-  <item label="Maksymalizuj / przywróć"><action name="ToggleMaximize"/></item>
-  <item label="Zawsze na wierzchu"><action name="ToggleAlwaysOnTop"/></item>
+  <item label="Minimize"><action name="Iconify"/></item>
+  <item label="Maximize / Restore"><action name="ToggleMaximize"/></item>
+  <item label="Always on Top"><action name="ToggleAlwaysOnTop"/></item>
   <separator/>
-  <item label="Zamknij"><action name="Close"/></item>
+  <item label="Close"><action name="Close"/></item>
 </menu>
-<menu id="root-menu"><item label="Uruchom..."><action name="Execute" command="rosway run"/></item></menu>
+<menu id="root-menu"><item label="Run..."><action name="Execute" command="rosway run"/></item></menu>
 </openbox_menu>

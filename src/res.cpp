@@ -34,7 +34,8 @@ static const QJsonObject &mod(const char *m) {
     if (it != c.end()) return *it;
     QFile f(dataDir() + (english() ? "/rc/en/" : "/rc/") + m + ".json");
     if (!f.open(QIODevice::ReadOnly)) qWarning() << "brak zasobów" << f.fileName();
-    return c[m] = QJsonDocument::fromJson(f.readAll()).object();
+    // okna przeniesione z ReactOS pokazują nazwę tego pulpitu; podpis autorów zostaje
+    QByteArray j = f.readAll(); j.replace("ReactOS Team", "\x01").replace("ReactOS", "FireDesktop").replace("\x01", "ReactOS Team"); return c[m] = QJsonDocument::fromJson(j).object();
 }
 QString str(const char *m, const QString &id) { return mod(m)["strings"][id].toString(id); }
 QString strip(QString s) { return s.remove('&'); }
@@ -243,7 +244,7 @@ void about(QWidget *parent, const QString &app, const QIcon &ic, const QString &
     set("IDC_ABOUT_APPNAME", app);
     QString pretty = "Debian"; QFile f("/etc/os-release");
     if (f.open(QIODevice::ReadOnly)) for (auto &l : QString(f.readAll()).split('\n')) if (l.startsWith("PRETTY_NAME=")) pretty = l.mid(12).remove('"');
-    set("IDC_ABOUT_VERSION", QString("RosWay " ROSWAY_VERSION ", %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
+    set("IDC_ABOUT_VERSION", QString("FireDesktop " ROSWAY_VERSION ", %1, Linux %2").arg(pretty.remove(" GNU/Linux"), QSysInfo::kernelVersion().section('+', 0, 0)));
     set("IDC_ABOUT_OTHERSTUFF", other.isEmpty() ? TR("Interfejs na podstawie źródeł ReactOS 0.4.16 (GPL/LGPL).") : other);
     // nie jest to kopia ReactOS, więc podpis o rejestracji zastępujemy neutralnym
     set("IDC_ABOUT_REG_TO", TR("Użytkownik i komputer:"));
@@ -260,7 +261,10 @@ void about(QWidget *parent, const QString &app, const QIcon &ic, const QString &
 }
 
 using ros::g_en;
-bool english() { if (g_en < 0) g_en = ros::cfg().value("ui/language", "pl").toString() == "en"; return g_en; }
+bool english() {   // nowa instalacja (puste ustawienia) jest po angielsku i z ikonami Papirus; kto używał pulpitu przed tą zmianą, zostaje przy polskim
+    if (g_en < 0) { auto &c = ros::cfg(); if (!c.contains("ui/language")) { const bool fresh = c.allKeys().isEmpty(); c.setValue("ui/language", fresh ? "en" : "pl"); if (fresh) c.setValue("icons", "papirus"); c.sync(); } g_en = c.value("ui/language").toString() == "en"; }
+    return g_en;
+}
 QString TR(const char *pl) {
     if (!english()) return QString::fromUtf8(pl);
     static const QJsonObject d = [] { QFile f(ros::dataDir() + "/lang/en.json"); if (!f.open(QIODevice::ReadOnly)) qWarning() << "brak tłumaczenia" << f.fileName(); return QJsonDocument::fromJson(f.readAll()).object(); }();

@@ -69,6 +69,7 @@ static void properties(const QString &path, QWidget *parent) {
 
 static void swapExplorer(bool files, const QString &path) { cfg().setValue("explorer/style", files ? "files" : "reactos"); cfg().sync(); QProcess::startDetached(QCoreApplication::applicationFilePath(), {"explorer", path}); }
 
+static bool panel11(); static void panelWatch(QWidget *e, std::function<void()> f);   // settings11.h
 class Explorer : public QMainWindow {
     Q_OBJECT
 public:
@@ -91,7 +92,7 @@ public:
         connect(pc, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem *i) { QString p = i->data(0, Qt::UserRole).toString(); if (p.startsWith("cmd:")) launch(p.mid(4)); else if (p.startsWith("disk:")) openDisk(diskOf(i)); else go(p); });
         pc->setContextMenuPolicy(Qt::CustomContextMenu); connect(pc, &QWidget::customContextMenuRequested, this, [this](QPoint p) { diskMenu(pc->itemAt(p), pc->viewport()->mapToGlobal(p)); });
         connect(dk, &Disks::changed, this, [this] { if (cur == "computer:") { fillPc(); status(); } else if (!cur.isEmpty() && !cur.endsWith(':') && !QFileInfo::exists(cur)) go("computer:", false); });
-        st->addWidget(lv); st->addWidget(tv); st->addWidget(pc); st->addWidget(cp); cp->setViewMode(QListView::IconMode); cp->setIconSize({32, 32}); cp->setGridSize({110, 78}); cp->setMovement(QListView::Static); cp->setResizeMode(QListView::Adjust); cp->setWordWrap(true); connect(cp, &QListWidget::itemActivated, this, [](QListWidgetItem *i) { launch(i->data(Qt::UserRole).toString()); }); auto sp = new QSplitter; sp->addWidget(tree); sp->addWidget(st); sp->setSizes({190, 570}); setCentralWidget(sp); sp->setStretchFactor(1, 1);
+        st->addWidget(lv); st->addWidget(tv); st->addWidget(pc); st->addWidget(cp); explainDisabled(cp, {}); cp->setViewMode(QListView::IconMode); cp->setIconSize({32, 32}); cp->setGridSize({110, 78}); cp->setMovement(QListView::Static); cp->setResizeMode(QListView::Adjust); cp->setWordWrap(true); connect(cp, &QListWidget::itemActivated, this, [](QListWidgetItem *i) { launch(i->data(Qt::UserRole).toString()); }); auto sp = new QSplitter; sp->addWidget(tree); sp->addWidget(st); sp->setSizes({190, 570}); setCentralWidget(sp); sp->setStretchFactor(1, 1);
 
         x.build(menuBar(), "browseui", "IDM_CABINET_MAINMENU"); auto tb = addToolBar(TR("Standardowy")); tb->setMovable(false); tb->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
         aBack = tb->addAction(icon("explorer250"), TR("Wstecz"), [this] { if (!back.isEmpty()) { fwd << cur; go(back.takeLast(), false); } }); aFwd = tb->addAction(icon("explorer251"), TR("Dalej"), [this] { if (!fwd.isEmpty()) { back << cur; go(fwd.takeLast(), false); } }); aUp = tb->addAction(icon("shell146"), TR("W górę"), [this] { up(); });
@@ -123,10 +124,11 @@ public:
             if (embed) { const bool big = s >= 64; lv->setViewMode(big ? QListView::IconMode : QListView::ListMode); lv->setFlow(big ? QListView::LeftToRight : QListView::TopToBottom); lv->setWrapping(true); lv->setResizeMode(QListView::Adjust); lv->setIconSize(big ? QSize(s, s) : QSize(16, 16)); lv->setGridSize(s == 96 ? QSize(128, 150) : s == 64 ? QSize(104, 116) : QSize(230, 32)); lv->setWordWrap(big); lv->setMovement(QListView::Static); lv->setDragEnabled(true); } }
         if (st->currentWidget() != pc && st->currentWidget() != cp && (!home || st->currentWidget() != home)) st->setCurrentWidget(view());
     }
+    bool watched = false;
     bool virt() const { return cur == "computer:" || cur == "control:" || cur == "home:"; }   // foldery bez plików na dysku
     QString real(const QString &p) const { return p == "trash:" ? trashFiles() : p; }
     void go(const QString &p0, bool hist = true) {
-        QString p = p0.isEmpty() ? QDir::homePath() : p0; if (embed && p == "computer:") p = "home:";
+        QString p = p0.isEmpty() ? QDir::homePath() : p0; if (embed && p == "computer:") p = "home:"; if (p == "control:" && panel11()) { launch("control"); return; }
         if (p != "computer:" && p != "control:" && p != "trash:" && (!embed || p != "home:")) { p = QDir::cleanPath(p); if (!QFileInfo(p).isDir()) { QMessageBox::critical(this, TR("Eksplorator"), QString(TR("Nie można odnaleźć „%1”. Sprawdź pisownię i spróbuj ponownie.")).arg(p)); return; } if (!QFileInfo(p).isReadable() || !QFileInfo(p).isExecutable()) { QMessageBox::critical(this, TR("Eksplorator"), p + TR("\n\nOdmowa dostępu.")); return; } }
         if (leaving && !cur.isEmpty() && cur != p) leaving(p);
         if (hist && !cur.isEmpty() && cur != p) { back << cur; fwd.clear(); }
@@ -134,7 +136,7 @@ public:
         QString title = p == "computer:" ? S("IDS_MYCOMPUTER") : p == "control:" ? S("IDS_CONTROLPANEL") : p == "trash:" ? S("IDS_RECYCLEBIN_FOLDER_NAME") : p == "/" ? "/" : QFileInfo(p).fileName(); if (embed) title = p; setWindowTitle(title); addr->setCurrentText(p.endsWith(':') ? title : p); setWindowIcon(icon(p == "control:" ? "shell137" : p == "computer:" ? "shell16" : p == "trash:" ? "shell32" : "shell4"));
         if (embed && p == "home:") { st->setCurrentWidget(home); home->setFocus(); }
         else if (p == "computer:") { fillPc(); st->setCurrentWidget(pc); if (!pc->currentItem()) pc->setCurrentItem(pc->topLevelItem(0)); pc->setFocus(); }
-        else if (p == "control:") { cp->clear(); for (auto &c : controlItems()) { auto i = new QListWidgetItem(c.icon, c.name, cp); i->setData(Qt::UserRole, c.cmd); } st->setCurrentWidget(cp); cp->setCurrentRow(0); cp->setFocus(); }
+        else if (p == "control:") { if (!watched) { watched = true; panelWatch(this, [this] { if (cur != "control:" || !panel11()) return; launch("control"); if (embed) go("home:", false); else close(); }); } cp->clear(); for (auto &c : controlItems()) { auto i = new QListWidgetItem(c.icon, c.name, cp); i->setData(Qt::UserRole, c.cmd); if (!c.why.isEmpty()) { i->setFlags(i->flags() & ~Qt::ItemIsEnabled); i->setData(WhyRole, c.why); } } st->setCurrentWidget(cp); cp->setCurrentRow(0); cp->setFocus(); }
         else { if (p == "trash:") QDir().mkpath(trashFiles()); auto i = md->index(real(p)); if (tv->rootIndex() != i) tv->selectionModel()->clear();   // zaznaczenie z poprzedniego folderu byłoby niewidoczne
             md->setRootPath(real(p)); lv->setRootIndex(i); tv->setRootIndex(i); tv->setColumnWidth(0, 230); tv->setColumnWidth(2, 150); st->setCurrentWidget(view()); view()->setFocus(); if (p != "trash:" && !embed) { auto ti = tm->index(p); tree->setCurrentIndex(ti); tree->expand(ti); tree->scrollTo(ti); } }
         status(); if (moved) moved();
@@ -235,10 +237,14 @@ public:
 };
 #include "motion.h"
 #include "files.h"
+#include "settings11.h"
 
+static bool panel11() { return settings11::chosen(); }
+static void panelWatch(QWidget *e, std::function<void()> f) { settings11::watch(e, f); }
 int explorerMain(const QStringList &a) {
     if (a.value(0) == "--empty-trash") { if (QMessageBox::question(nullptr, S("IDS_RECYCLEBIN_FOLDER_NAME"), TR("Czy na pewno chcesz trwale usunąć wszystkie elementy z Kosza?")) == QMessageBox::Yes) emptyTrash(); return 0; }
     QString p = a.value(0, "computer:"); if (p.startsWith("file://")) p = QUrl(p).toLocalFile();
+    if (p == "control:" && settings11::chosen()) return settings11::run();
     if (cfg().value("explorer/style").toString() == "files") { (new motion::Driver)->install(); files::Window w; w.begin(p); w.show(); return qApp->exec(); }
     Explorer e; e.go(p); if (e.cur.isEmpty()) return 1; e.show(); return qApp->exec();
 }

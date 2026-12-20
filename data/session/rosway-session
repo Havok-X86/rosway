@@ -12,6 +12,9 @@ mkdir -p "$ROSWAY_LABWC_DIR"
 # rc.xml zostaje po pierwszym uruchomieniu (motyw okien zmieniany z Panelu sterowania); reszta zawsze świeża
 [ -f "$ROSWAY_LABWC_DIR/rc.xml" ] || cp /opt/rosway/share/labwc/rc.xml "$ROSWAY_LABWC_DIR/"
 for f in menu.xml environment autostart; do cp /opt/rosway/share/labwc/$f "$ROSWAY_LABWC_DIR/"; done
+# menu okna po polsku, gdy tak ustawiono (albo gdy ustawienia są starsze niż wybór języka)
+S="${XDG_CONFIG_HOME:-$HOME/.config}/rosway/shell.conf"
+[ ! -s "$S" ] || grep -q '^language=en$' "$S" || cp /opt/rosway/share/labwc/menu.pl.xml "$ROSWAY_LABWC_DIR/menu.xml"
 # język i klawiatura z Kreatora ustawień (Panel sterowania)
 C="${XDG_CONFIG_HOME:-$HOME/.config}/rosway/locale.conf"
 if [ -f "$C" ]; then

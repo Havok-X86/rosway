@@ -71,7 +71,7 @@ public:
     bool liber() const { return m_name == liberName() || m_name == liberDarkName(); }
     bool flat() const { return materia() || liber(); }   // rysowane w kodzie, płaskie
     bool dark() const { return m_name == materiaDarkName() || m_name == liberDarkName(); }
-    static QString title(const QString &n) { return n == liberName() ? TR("W stylu LiberNT (jasny)") : n == liberDarkName() ? TR("W stylu LiberNT (ciemny)") : n; }
+    static QString title(const QString &n) { return n == liberName() ? TR("W stylu LiberNT (jasny)") : n == liberDarkName() ? TR("W stylu LiberNT (ciemny)") : n == classicName() ? TR("Klasyczny") : n; }
     QColor ink(double a) const { QColor c(dark() ? Qt::white : Qt::black); c.setAlphaF(a); return c; }   // nakładka na powierzchni
     static QStringList schemesOf(const QString &theme);   // puste: motyw nie ma schematów kolorów
     static QString labwcName(const QString &theme, int scheme) { if (theme == materiaName()) return "Materia-0"; if (theme == materiaDarkName()) return "Materia-1"; if (theme == liberName()) return "Earzu-0"; if (theme == liberDarkName()) return "Earzu-1"; return schemesOf(theme).isEmpty() ? theme : theme + "-" + QString::number(scheme); }
@@ -107,14 +107,21 @@ int bar(); QColor text(bool dark); QIcon glyph(const QString &name, bool dark); 
 void panel(QPainter *p, const QRect &r, bool dark); void start(QPainter *p, const QRect &r, bool dark, int state); void cell(QPainter *p, const QRect &r, bool dark, bool on, bool hover, bool down, int windows);
 }
 
+// gpu.cpp: animowane tapety i efekty tylko z kartą obsługującą Vulkana
+bool vulkan(); void vulkanRefresh(); QString vulkanWhy(); int vulkanTestMain();
+constexpr int WhyRole = Qt::UserRole + 77;                                       // powód przy wyszarzonej pozycji listy
+void needsVulkan(QWidget *w); void explainDisabled(QWidget *w, const QString &why);   // wyszarzona opcja pokazuje po najechaniu chmurkę z powodem
+
 // programy
-struct ControlItem { QString name; QIcon icon; QString cmd; }; QList<ControlItem> controlItems();
+struct ControlItem { QString name; QIcon icon; QString cmd, why; };   // why: powód, dla którego pozycja jest wyszarzona
+ QList<ControlItem> controlItems();
 int desktopMain(); int explorerMain(const QStringList &); int notepadMain(const QStringList &);
 struct VideoView : QWidget {   // podgląd filmu w pętli, bez dźwięku
     explicit VideoView(QWidget *p = nullptr); ~VideoView() override; void play(const QString &file); void show(const QImage &im); void stop();
 protected: void paintEvent(QPaintEvent *) override;
 private: struct Data; Data *d;
 };
+void stylesDialog();   // „Wybór stylu”: Eksplorator i Panel sterowania
 QString motionDialog(QWidget *parent);   // okno „Animowane tapety”; zwraca ustawiony plik
 int wallVideoMain(const QStringList &); bool isVideo(const QString &file); QString videoPoster(const QString &file, bool make = false, int *code = nullptr);
 int calcMain(); int paintMain(const QStringList &); int viewerMain(const QStringList &); int updateMain(); int setupMain(); int themeFadeMain(const QStringList &); void freezeForTheme(); void startSetup(); void applyLocale(); void applyLabwcTheme(const QString &); void startUpdates(); int mineMain(); int taskmgrMain(); int controlMain(const QStringList &); int charmapMain();

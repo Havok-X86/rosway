@@ -1033,7 +1033,7 @@
     },
     {
      "cls": "button",
-     "text": ",",
+     "text": ".",
      "id": "IDC_BUTTON_DOT",
      "rect": [
       208,
@@ -1549,7 +1549,7 @@
     },
     {
      "cls": "button",
-     "text": ",",
+     "text": ".",
      "id": "IDC_BUTTON_DOT",
      "rect": [
       88,
@@ -1973,7 +1973,7 @@
     },
     {
      "cls": "button",
-     "text": ",",
+     "text": ".",
      "id": "IDC_BUTTON_DOT",
      "rect": [
       240,

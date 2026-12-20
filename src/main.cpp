@@ -34,7 +34,7 @@ int main(int argc, char **argv) {
     if (me == "themefade") return themeFadeMain(a);
     if (me == "run") { runDialog(); return 0; }
     if (me == "shutdown") { shutdownDialog(); return 0; }
-    if (me == "winver") { about(nullptr, "Firesktop", icon("explorer100")); return 0; }
+    if (me == "winver") { about(nullptr, "Atom Desktop Environment", icon("explorer100")); return 0; }
     if (me == "explorer") return explorerMain(a);
     if (me == "notepad") return notepadMain(a);
     if (me == "calc") return calcMain();

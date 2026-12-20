@@ -2,8 +2,8 @@
 Type=Application
 Name=Automatic Updates
 Name[pl]=Aktualizacje automatyczne
-Comment=New versions of Firesktop and system packages
-Comment[pl]=Nowe wersje Firesktop i pakietów systemu
+Comment=New versions of AtomDE and system packages
+Comment[pl]=Nowe wersje AtomDE i pakietów systemu
 TryExec=wupdmgr
 Exec=wupdmgr
 Icon=/usr/share/rosway/icons/48/shell47.png

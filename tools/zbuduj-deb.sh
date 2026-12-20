@@ -24,7 +24,7 @@ install -m 644 data/session/rosway.desktop "$R/usr/share/wayland-sessions/"
 install -m 644 data/session/rosway-portals.conf "$R/usr/share/xdg-desktop-portal/"
 install -m 755 mcp/rosway_mcp.py "$R/opt/rosway/share/mcp/"; install -m 644 data/pam/rosway-lock "$R/etc/pam.d/"
 [ -z "$LABWC" ] || install -m 755 -s "$LABWC" "$R/opt/rosway/bin/labwc"
-{ echo "Firesktop (formerly FireDesktop and RosWay). Code: GPL-2+ (/usr/share/common-licenses/GPL-2). ReactOS assets: GPL; taskbar themes: RetroBar, Apache-2.0; fonts: /usr/share/rosway/licenses/fonts."; [ -z "$LABWC" ] || echo "labwc (GPL-2) with data/labwc-patches/rosway-animations.patch from the Firesktop sources; upstream: https://github.com/labwc/labwc"; } > "$R/usr/share/doc/rosway/copyright"
+{ echo "Atom Desktop Environment, AtomDE (formerly Firesktop, FireDesktop and RosWay). Code: GPL-2+ (/usr/share/common-licenses/GPL-2). ReactOS assets: GPL; taskbar themes: RetroBar, Apache-2.0; fonts: /usr/share/rosway/licenses/fonts."; [ -z "$LABWC" ] || echo "labwc (GPL-2) with data/labwc-patches/rosway-animations.patch from the AtomDE sources; upstream: https://github.com/labwc/labwc"; } > "$R/usr/share/doc/rosway/copyright"
 echo /etc/pam.d/rosway-lock > "$R/DEBIAN/conffiles"
 cat > "$R/DEBIAN/postinst" <<'P'
 #!/bin/sh
@@ -47,14 +47,14 @@ Version: $WERSJA~$ID$VERSION_ID
 Architecture: $ARCH
 Section: x11
 Priority: optional
-Maintainer: Firesktop <noreply@users.noreply.github.com>
+Maintainer: AtomDE <noreply@users.noreply.github.com>
 Installed-Size: $(du -sk "$R" | cut -f1)
 Depends: $ZAL$QTW, labwc, swaybg, grim, wtype, wlr-randr, foot, xwayland, swayidle, wlopm, udisks2, brightnessctl, pipewire-bin, wireplumber, xdg-user-dirs, xdg-utils, xdg-desktop-portal-gtk, fontconfig, dbus-user-session
 Recommends: gnome-keyring, libvulkan1, mesa-vulkan-drivers, papirus-icon-theme, gstreamer1.0-plugins-good, gstreamer1.0-libav, xdg-desktop-portal-wlr, qt6-image-formats-plugins, qt6-translations-l10n, qt6-gtk-platformtheme, qt6-svg-plugins, libqt6webenginewidgets6
 Suggests: materia-gtk-theme, fonts-roboto
-Description: Firesktop: a ReactOS-style desktop for Wayland
+Description: Atom Desktop Environment: a ReactOS-style desktop for Wayland
  Taskbar, Start menu, Explorer, Control Panel and ReactOS-style programs on the
- labwc compositor. Installs as an additional "Firesktop" session next to your
+ labwc compositor. Installs as an additional "AtomDE" session next to your
  existing desktop. It does not run Windows programs.
 C
 find "$R" -type d -exec chmod 755 {} +; F="$W/rosway_${WERSJA}_$ID${VERSION_ID}_$ARCH.deb"

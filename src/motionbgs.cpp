@@ -22,7 +22,7 @@ struct Picker : QDialog {
     bool local() const { return cat->currentData().toString() == "@"; }
 
     QNetworkReply *get(const QString &path, qint64 cap, bool cached = false) {
-        QNetworkRequest r(QUrl(site() + path)); r.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::SameOriginRedirectPolicy); r.setHeader(QNetworkRequest::UserAgentHeader, "Mozilla/5.0 (X11; Linux) Firesktop/" ROSWAY_VERSION); r.setTransferTimeout(20000);
+        QNetworkRequest r(QUrl(site() + path)); r.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::SameOriginRedirectPolicy); r.setHeader(QNetworkRequest::UserAgentHeader, "Mozilla/5.0 (X11; Linux) AtomDE/" ROSWAY_VERSION); r.setTransferTimeout(20000);
         r.setAttribute(QNetworkRequest::CacheLoadControlAttribute, cached ? QNetworkRequest::PreferCache : QNetworkRequest::PreferNetwork); r.setAttribute(QNetworkRequest::CacheSaveControlAttribute, cached);
         auto q = net->get(r); connect(q, &QNetworkReply::downloadProgress, q, [q, cap](qint64 n) { if (n > cap) q->abort(); }); connect(q, &QNetworkReply::finished, q, &QObject::deleteLater); return q;
     }

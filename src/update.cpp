@@ -17,7 +17,7 @@ class Updates : public QObject {
 public:
     explicit Updates(QObject *p) : QObject(p) {}
     QNetworkAccessManager net;
-    QNetworkRequest req(const QString &u) { QNetworkRequest r{QUrl(u)}; r.setHeader(QNetworkRequest::UserAgentHeader, "Firesktop/" ROSWAY_VERSION); r.setTransferTimeout(30000); r.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy); return r; }
+    QNetworkRequest req(const QString &u) { QNetworkRequest r{QUrl(u)}; r.setHeader(QNetworkRequest::UserAgentHeader, "AtomDE/" ROSWAY_VERSION); r.setTransferTimeout(30000); r.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy); return r; }
     void release(std::function<void(Release, QString)> done) {
         auto r = net.get(req(API)); connect(r, &QNetworkReply::finished, this, [r, done] {
             r->deleteLater(); if (r->error()) { done({}, TR("Nie udało się połączyć z GitHubem: ") + r->errorString()); return; }
@@ -74,18 +74,18 @@ static void terminal(QObject *ctx, const QString &script, const QString &arg, st
     auto p = new QProcess(ctx); QObject::connect(p, &QProcess::finished, ctx, [=] { p->deleteLater(); done(); }); QObject::connect(p, &QProcess::errorOccurred, ctx, [=](QProcess::ProcessError e) { if (e == QProcess::FailedToStart) { p->deleteLater(); done(); } });
     p->start("cmd", {"sh", "-c", script + TR("; printf '\\nNaciśnij Enter, aby zamknąć to okno. '; read -r x"), "sh", arg});
 }
-static const char *INSTALL_DEB = /*pl*/"echo 'Instalowanie aktualizacji Firesktop (potrzebne hasło administratora)'; sudo apt-get install -y \"$1\" && echo && echo 'Firesktop jest zaktualizowany.' && ok=1";
+static const char *INSTALL_DEB = /*pl*/"echo 'Instalowanie aktualizacji AtomDE (potrzebne hasło administratora)'; sudo apt-get install -y \"$1\" && echo && echo 'AtomDE jest zaktualizowany.' && ok=1";
 // wersja rozwojowa (serwer MCP) przesłaniałaby zaktualizowaną: odkładamy ją na bok; powłoka startuje wtedy z nowej wersji
 static const char *AFTER = /*pl*/"; if [ -n \"$ok\" ]; then d=\"$HOME/.local/share/rosway/dev\"; [ ! -e \"$d\" ] || mv \"$d\" \"$d-$(date +%Y%m%d-%H%M%S)\"; pkill -u \"$(id -u)\" -f '^rosway shell$'; echo 'Wyloguj się i zaloguj ponownie, aby zaktualizować także menedżer okien.'; else echo; echo 'Aktualizacja się nie powiodła. Poprzednia wersja działa dalej.'; fi";
 
 class UpdateWindow : public QDialog {
 public:
-    Updates u{this}; Release rel; QLabel *rs = new QLabel, *ps = new QLabel; QPushButton *ri = new QPushButton(TR("Zainstaluj &Firesktop…")), *pi = new QPushButton(TR("Zainstaluj &pakiety…")), *chk = new QPushButton(TR("&Sprawdź teraz")); QTextBrowser *notes = new QTextBrowser; QTreeWidget *tr = new QTreeWidget; int busy = 0;
+    Updates u{this}; Release rel; QLabel *rs = new QLabel, *ps = new QLabel; QPushButton *ri = new QPushButton(TR("Zainstaluj &AtomDE…")), *pi = new QPushButton(TR("Zainstaluj &pakiety…")), *chk = new QPushButton(TR("&Sprawdź teraz")); QTextBrowser *notes = new QTextBrowser; QTreeWidget *tr = new QTreeWidget; int busy = 0;
     UpdateWindow() {
         setWindowTitle(TR("Aktualizacje automatyczne")); setWindowIcon(icon("shell47")); resize(560, 540); auto v = new QVBoxLayout(this);
-        auto h = new QHBoxLayout; v->addLayout(h); auto ic = new QLabel; ic->setPixmap(icon("shell47").pixmap(32, 32)); h->addWidget(ic, 0, Qt::AlignTop); auto t = new QLabel(TR("Firesktop może sprawdzać, czy są nowe wersje pulpitu i pakietów systemu. Przed instalacją zawsze pyta o zgodę i hasło administratora.")); t->setWordWrap(true); h->addWidget(t, 1);
-        auto g = new QGroupBox("Firesktop"); v->addWidget(g); auto gl = new QGridLayout(g); rs->setWordWrap(true); gl->addWidget(rs, 0, 0); gl->addWidget(ri, 0, 1, Qt::AlignTop); gl->setColumnStretch(0, 1); notes->setMaximumHeight(110); notes->setOpenLinks(false); notes->hide(); gl->addWidget(notes, 1, 0, 1, 2);
-        auto c1 = new QCheckBox(TR("Powiadamiaj o nowych &wersjach Firesktop")); gl->addWidget(c1, 2, 0, 1, 2);
+        auto h = new QHBoxLayout; v->addLayout(h); auto ic = new QLabel; ic->setPixmap(icon("shell47").pixmap(32, 32)); h->addWidget(ic, 0, Qt::AlignTop); auto t = new QLabel(TR("AtomDE może sprawdzać, czy są nowe wersje pulpitu i pakietów systemu. Przed instalacją zawsze pyta o zgodę i hasło administratora.")); t->setWordWrap(true); h->addWidget(t, 1);
+        auto g = new QGroupBox("AtomDE"); v->addWidget(g); auto gl = new QGridLayout(g); rs->setWordWrap(true); gl->addWidget(rs, 0, 0); gl->addWidget(ri, 0, 1, Qt::AlignTop); gl->setColumnStretch(0, 1); notes->setMaximumHeight(110); notes->setOpenLinks(false); notes->hide(); gl->addWidget(notes, 1, 0, 1, 2);
+        auto c1 = new QCheckBox(TR("Powiadamiaj o nowych &wersjach AtomDE")); gl->addWidget(c1, 2, 0, 1, 2);
         auto s = new QGroupBox(TR("Pakiety systemu (apt)")); v->addWidget(s, 1); auto sl = new QGridLayout(s); ps->setWordWrap(true); sl->addWidget(ps, 0, 0); sl->addWidget(pi, 0, 1, Qt::AlignTop); sl->setColumnStretch(0, 1); sl->addWidget(tr, 1, 0, 1, 2); tr->setHeaderLabels({TR("Pakiet"), TR("Zainstalowana"), TR("Nowa"), TR("Rodzaj")}); tr->setRootIsDecorated(false); tr->setColumnWidth(0, 170); tr->setColumnWidth(1, 120); tr->setColumnWidth(2, 120);
         auto c2 = new QCheckBox(TR("Powiadamiaj o nowych p&akietach")); sl->addWidget(c2, 2, 0, 1, 2); s->setVisible(hasApt());
         for (auto [c, k] : {std::pair(c1, "update/rosway"), std::pair(c2, "update/apt")}) { c->setChecked(cfg().value(k, true).toBool()); connect(c, &QCheckBox::toggled, this, [k = QString(k)](bool b) { cfg().setValue(k, b); cfg().sync(); }); }
@@ -132,7 +132,7 @@ public:
     void tick() {
         bool r = cfg().value("update/rosway", true).toBool(), a = hasApt() && cfg().value("update/apt", true).toBool(); QFileInfo s(stamp()); if ((!r && !a) || (s.exists() && s.lastModified().secsTo(QDateTime::currentDateTime()) < 23 * 3600)) return;
         text.clear(); sig.clear(); if (!r) { apt(a, false); return; }
-        u.release([=, this](Release x, QString e) { if (x.newer) { text = "Firesktop " + x.version; sig = x.version + ";"; } apt(a, !e.isEmpty()); });
+        u.release([=, this](Release x, QString e) { if (x.newer) { text = "AtomDE " + x.version; sig = x.version + ";"; } apt(a, !e.isEmpty()); });
     }
     void apt(bool on, bool failed) {
         if (!on) { finish(failed); return; }

@@ -21,4 +21,4 @@ git apply "$P"
 meson setup ../build --buildtype=release -Dxwayland=enabled -Dnls=disabled --wrap-mode=nofallback >/dev/null
 ninja -C ../build >/dev/null
 sudo install -m755 ../build/labwc /opt/rosway/bin/labwc
-echo "Installed /opt/rosway/bin/labwc (animations start at the next Firesktop login)"
+echo "Installed /opt/rosway/bin/labwc (animations start at the next AtomDE login)"

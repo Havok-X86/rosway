@@ -1,14 +1,14 @@
-# Firesktop
+# Atom Desktop Environment (AtomDE)
 
 A ReactOS-style desktop for Wayland: taskbar, Start menu, Explorer, Control Panel, Notepad, Paint, Minesweeper and more. It runs on the [labwc](https://github.com/labwc/labwc) compositor, is written in C++ and Qt 6, and installs as an additional session next to GNOME, KDE or any other desktop.
 
-![Firesktop with the Start menu and Explorer open](docs/desktop.jpg)
+![AtomDE with the Start menu and Explorer open](docs/desktop.jpg)
 
 This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The project is not affiliated with the ReactOS team.
 
 **This project was vibe coded**: the code was written by Claude (Anthropic) in [Claude Code](https://claude.com/claude-code), following ideas, directions and testing by [Havok-X86](https://github.com/Havok-X86).
 
-*Formerly RosWay. The package, the `rosway` command and the settings folders keep the old name so that updates continue to work.*
+*Formerly RosWay, FireDesktop and Firesktop. The package, the `rosway` command and the settings folders keep the old name so that updates continue to work.*
 
 | | |
 |---|---|
@@ -17,17 +17,17 @@ This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The projec
 
 ## Installation
 
-Firesktop supports **Ubuntu 26.04** (64-bit) only.
+AtomDE supports **Ubuntu 26.04** (64-bit) only.
 
 ### .deb package
 
 Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
-sudo apt install ./rosway_1.8.1_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_1.8.2_ubuntu26.04_amd64.deb
 ```
 
-Log out and choose the **Firesktop** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove Firesktop after a Qt update, build it from source instead.
+Log out and choose the **AtomDE** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove AtomDE after a Qt update, build it from source instead.
 
 ### From source
 
@@ -37,7 +37,7 @@ Run this as a regular user (the installer asks for the sudo password itself):
 ./instaluj.sh
 ```
 
-Then log out and choose the **Firesktop** session on the login screen. The installer gets packages from the Ubuntu repositories and compiles the program on your computer, so it needs an internet connection and a few minutes.
+Then log out and choose the **AtomDE** session on the login screen. The installer gets packages from the Ubuntu repositories and compiles the program on your computer, so it needs an internet connection and a few minutes.
 
 Other systems are not supported: older Ubuntu releases and Linux Mint have a Qt that is too old. The installer checks the system before it changes anything.
 
@@ -99,7 +99,7 @@ Move the pointer to the top right corner of the screen and click the square that
 
 **Display → Desktop → Browse** accepts videos (MP4, WebM, MKV). They loop without sound and pause when a window covers them. This needs the `gstreamer1.0-plugins-good` and `gstreamer1.0-libav` packages.
 
-**Animated Wallpapers** browses and downloads wallpapers from [motionbgs.com](https://motionbgs.com). Firesktop is not affiliated with that site, and the wallpapers belong to their authors.
+**Animated Wallpapers** browses and downloads wallpapers from [motionbgs.com](https://motionbgs.com). AtomDE is not affiliated with that site, and the wallpapers belong to their authors.
 
 Animated wallpapers and effects (animations, Flip 3D) need a graphics card with Vulkan support. Without it, their buttons are greyed out and a balloon explains why. `rosway vulkan-test` checks the support.
 
@@ -111,8 +111,8 @@ Animated wallpapers and effects (animations, Flip 3D) need a graphics card with 
 
 ## Updates and safety
 
-- Control Panel → **Automatic Updates** checks for new Firesktop versions on GitHub and new apt packages. Nothing is installed without your consent and the administrator password, and a downloaded file must match its SHA-256 checksum.
-- A `.desktop` file can run any command. Shortcuts of installed programs start right away; for any other one, Firesktop shows the full command and asks first.
+- Control Panel → **Automatic Updates** checks for new AtomDE versions on GitHub and new apt packages. Nothing is installed without your consent and the administrator password, and a downloaded file must match its SHA-256 checksum.
+- A `.desktop` file can run any command. Shortcuts of installed programs start right away; for any other one, AtomDE shows the full command and asks first.
 
 ## Troubleshooting
 
@@ -139,7 +139,7 @@ Manual build: `cmake -S . -B build -G Ninja && cmake --build build`.
 
 - [ReactOS](https://github.com/reactos/reactos) assets: GPL (`LICENSE`, `assets/licenses/`)
 - [RetroBar](https://github.com/dremin/RetroBar) taskbar themes: Apache 2.0 (`assets/retrobar/LICENSE-RetroBar`)
-- [LiberNT](https://github.com/LiberNT/LiberNT) colors and sizes: GPL-2.0-or-later, design by Earzu Chan. Firesktop is not affiliated with LiberNT and does not use its logo.
+- [LiberNT](https://github.com/LiberNT/LiberNT) colors and sizes: GPL-2.0-or-later, design by Earzu Chan. AtomDE is not affiliated with LiberNT and does not use its logo.
 - [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons): MIT (`assets/liber/LICENSE-Fluent`)
 - [Files](https://github.com/files-community/Files) icons: MIT (`assets/files/LICENSE-Files`)
 - [materia-theme](https://github.com/nana-4/materia-theme) colors and sizes: GPL-2.0

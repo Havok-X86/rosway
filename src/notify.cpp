@@ -131,7 +131,7 @@ public:
     }
 public slots:
     QStringList GetCapabilities() { return {"body", "body-markup", "actions", "icon-static", "persistence"}; }
-    QString GetServerInformation(QString &vendor, QString &version, QString &spec) { vendor = "Firesktop"; version = "1.0"; spec = "1.2"; return "Firesktop"; }
+    QString GetServerInformation(QString &vendor, QString &version, QString &spec) { vendor = "AtomDE"; version = "1.0"; spec = "1.2"; return "AtomDE"; }
     uint Notify(const QString &app, uint replaces, const QString &icon, const QString &summary, const QString &body, const QStringList &actions, const QVariantMap &hints, int timeout) {
         Note n; n.app = app; n.icon = icon; n.summary = summary; n.actions = actions; n.timeout = timeout;
         n.body = body.contains('<') || body.contains('&') ? QTextDocumentFragment::fromHtml(QString(body).replace("\n", "<br>")).toPlainText() : body;

@@ -24,7 +24,7 @@ FireDesktop supports **Ubuntu 26.04** (64-bit) only.
 Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
-sudo apt install ./rosway_1.7_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_1.8_ubuntu26.04_amd64.deb
 ```
 
 Log out and choose the **FireDesktop** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove FireDesktop after a Qt update, build it from source instead.

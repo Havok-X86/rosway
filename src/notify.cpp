@@ -175,4 +175,16 @@ void notify(const QString &app, const QString &icon, const QString &summary, con
     QDBusInterface n("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications");
     n.asyncCall("Notify", app, 0u, icon, summary, body, QStringList(), QVariantMap(), -1);
 }
+// powiadomienie powłoki z przyciskami: f(klucz) po kliknięciu („default”: klik w chmurkę)
+void notifyAct(const QString &app, const QString &icon, const QString &summary, const QString &body, const QStringList &actions, std::function<void(QString)> f) {
+    if (!server) { notify(app, icon, summary, body); return; }
+    static QHash<uint, std::function<void(QString)>> cbs;
+    static bool wired = [] {
+        QObject::connect(server, &Server::ActionInvoked, server, [](uint id, const QString &k) { if (auto f = cbs.take(id)) f(k); });
+        QObject::connect(server, &Server::NotificationClosed, server, [](uint id, uint) { QTimer::singleShot(0, [id] { cbs.remove(id); }); });   // po ActionInvoked
+        return true;
+    }();
+    Q_UNUSED(wired);
+    uint id = server->Notify(app, 0, icon, summary, body, actions, {}, 20000); cbs[id] = f;
+}
 #include "notify.moc"

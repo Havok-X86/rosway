@@ -390,7 +390,21 @@ class Taskbar;
 class TaskButton : public QAbstractButton {
 public:
     QList<Toplevel *> w; QString text, pin; QIcon pinIcon;   // pin: przypięty program (tylko pasek w stylu LiberNT), w puste = nieuruchomiony
-    explicit TaskButton(QWidget *p) : QAbstractButton(p) { setAttribute(Qt::WA_Hover); }
+    // przeciąganie wzdłuż paska: pasek dostaje położenie przycisku, a na końcu wiadomość, że go puszczono
+    QString key; bool dragging = false; QPoint pressAt; std::function<void(QPoint)> dragged; std::function<void()> dropped; QPropertyAnimation slide{this, "geometry"};
+    explicit TaskButton(QWidget *p) : QAbstractButton(p) { setAttribute(Qt::WA_Hover); slide.setDuration(180); slide.setEasingCurve(QEasingCurve::OutCubic); }
+    void put(const QRect &r, bool anim) {
+        if (slide.state() == QAbstractAnimation::Running && slide.endValue().toRect() == r) return; slide.stop();
+        if (!anim || !animationsOn() || !isVisible() || geometry() == r) { setGeometry(r); return; } slide.setStartValue(geometry()); slide.setEndValue(r); slide.start();
+    }
+    void mousePressEvent(QMouseEvent *e) override { pressAt = e->position().toPoint(); QAbstractButton::mousePressEvent(e); }
+    void mouseMoveEvent(QMouseEvent *e) override {
+        if (!dragging) { if (!(e->buttons() & Qt::LeftButton) || !dragged || !isDown() || (e->position().toPoint() - pressAt).manhattanLength() < QApplication::startDragDistance()) return QAbstractButton::mouseMoveEvent(e); dragging = true; slide.stop(); setDown(false); raise(); }
+        if (!(e->buttons() & Qt::LeftButton)) return drop();   // puszczenie przycisku nie dotarło
+        dragged(mapToParent(e->position().toPoint()) - pressAt);
+    }
+    void drop() { dragging = false; update(); if (dropped) dropped(); }
+    void mouseReleaseEvent(QMouseEvent *e) override { if (!dragging) return QAbstractButton::mouseReleaseEvent(e); if (e->button() == Qt::LeftButton) drop(); }   // upuszczenie nie jest kliknięciem
     bool active() const { for (auto t : w) if (t->active) return true; return false; }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); auto &t = Theme::get(); bool on = active();
@@ -448,6 +462,15 @@ static QString fold(const QString &s) {
     QString d = s.toLower().normalized(QString::NormalizationForm_D), r;
     for (QChar c : d) { if (c.category() == QChar::Mark_NonSpacing) continue; r += c == QChar(0x0142) ? QChar('l') : c; }
     return r;
+}
+static QList<const AppEntry *> findApps(const QString &text) {   // najlepiej pasujące na początku
+    const QString q = fold(text.trimmed()); struct Hit { int rank; const AppEntry *e; }; QList<Hit> hits; if (q.isEmpty()) return {};
+    for (auto &e : appEntries()) {
+        QString n = fold(e.name), id = fold(entryId(e)), cmd = fold(QFileInfo(e.exec.section(' ', 0, 0)).fileName());
+        int rank = n.startsWith(q) ? 0 : QRegularExpression("\\b" + QRegularExpression::escape(q)).match(n).hasMatch() ? 1 : n.contains(q) ? 2 : (id.contains(q) || cmd.startsWith(q)) ? 3 : -1;
+        if (rank >= 0) hits << Hit{rank, &e};
+    }
+    std::stable_sort(hits.begin(), hits.end(), [](auto &a, auto &b) { return a.rank < b.rank; }); QList<const AppEntry *> l; for (auto &h : hits) l << h.e; return l;
 }
 static bool typeKey(QKeyEvent *e, bool searching) {
     if (e->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) return false;
@@ -517,10 +540,12 @@ QStringList nmFields(const QString &l) {          // nmcli -t: pola oddzielone '
     QStringList r{QString()}; for (int i = 0; i < l.size(); i++) { if (l[i] == '\\' && i + 1 < l.size()) r.last() += l[++i]; else if (l[i] == ':') r << QString(); else r.last() += l[i]; } return r;
 }
 
+#include "start10.h"
+
 class Taskbar : public QWidget {
 public:
-    int lb = liber::bar(), H = lb >= 0 ? 48 : 30; int pos = taskbarPos(); bool vert() const { return pos > 1; }   // pos: 0 dół, 1 góra, 2 lewo, 3 prawo
-    void yield(int px) { ls->setMargins(QMargins(0, 0, px, 0)); update(); if (windowHandle()) windowHandle()->requestUpdate(); }   // program w panelu bocznym sięga do dołu ekranu, więc pasek kończy się przed nim
+    int lb = liber::bar(); int H = height_(); static int height_() { return liber::bar() >= 0 ? 48 : 30; } int pos = taskbarPos(); bool vert() const { return pos > 1; }   // pos: 0 dół, 1 góra, 2 lewo, 3 prawo
+    void yield(int px) { if (pos == 2) px = 0; ls->setMargins(QMargins(0, 0, px, 0)); update(); if (windowHandle()) windowHandle()->requestUpdate(); }   // program w panelu bocznym sięga do dołu ekranu, więc pasek kończy się przed nim
     int thick() const { return vert() ? qMax(72, startW()) : H; }
     int startW() const { return lb >= 0 ? 56 : Skin::get().on() ? Skin::get().startWidth(H) : qMax(43, Theme::get().partSize("Start::Button").width()) + 4; }
     int at(QWidget *w, int d = 0) { QPoint p = w->mapTo(this, QPoint(0, 0)); return vert() ? p.y() : p.x() + d; }   // miejsce wzdłuż paska
@@ -532,7 +557,7 @@ public:
         ql->setContentsMargins(vert() ? QMargins(0, 4, 0, 4) : QMargins(4, 0, 4, 0)); tray->layout()->setContentsMargins(vert() ? QMargins(0, 8, 0, 6) : QMargins(10, 0, 8, 0)); clock->setAlignment(vert() ? Qt::AlignCenter : lb >= 0 ? Qt::AlignRight | Qt::AlignVCenter : Qt::AlignLeft | Qt::AlignVCenter); clock->setMargin(lb >= 0 ? 4 : 0);
         if (on) show();
     }
-    QPixmap glassPm; TrayIcon *bell; Toplevels tops; Desktop *desk; QWidget *start, *band, *tray; QHBoxLayout *ql; QWidget *qlw; QLabel *clock; TrayIcon *net, *vol, *bat, *bri, *bt; QAbstractButton *showDesk; StartMenu *sm = nullptr; VolumePopup *vp; BrightnessPopup *bp;
+    QPixmap glassPm; TrayIcon *bell; Toplevels tops; Desktop *desk; QWidget *start, *band, *tray; QHBoxLayout *ql; QWidget *qlw; QLabel *clock; TrayIcon *net, *vol, *bat, *bri, *bt, *prn; QAbstractButton *showDesk; StartMenu *sm = nullptr; QPointer<start10::Menu> s10; bool startOpen() const { return sm || s10; } VolumePopup *vp; BrightnessPopup *bp;
     AppSwitch *sw = nullptr; QList<Toplevel *> mru;   // okna od ostatnio aktywnego
     void trackMru() {
         for (int i = mru.size() - 1; i >= 0; i--) if (!tops.list.contains(mru[i])) mru.removeAt(i);
@@ -542,7 +567,8 @@ public:
     void altTab(bool back) { trackMru(); if (sw->isVisible() || !flip3d(back, sw->source, desk)) sw->step(back); }
     QList<TaskButton *> btn; QList<Toplevel *> hidden; QElapsedTimer closedAt; LW *ls;
     Taskbar(Desktop *d) : desk(d) {
-        setWindowTitle(TR("Pasek zadań")); resize(800, H);
+        QCoreApplication::setAttribute(Qt::AA_DontCreateNativeWidgetSiblings);   // inaczej winId() menu zamienia przyciski paska w osobne, nieprzezroczyste powierzchnie
+        setAttribute(Qt::WA_TranslucentBackground); setWindowTitle(TR("Pasek zadań")); resize(800, H);
         Skin::get().load(cfg().value("taskbar/skin").toString());   // motyw RetroBar (pusty: motyw ReactOS)
         ls = layer(this, LW::LayerTop, "taskbar"); ls->setKeyboardInteractivity(LW::KeyboardInteractivityOnDemand);
         start = new QWidget(this); start->setAttribute(Qt::WA_Hover); start->installEventFilter(this); start->setToolTip(TR("Kliknij tutaj, aby rozpocząć"));
@@ -551,14 +577,15 @@ public:
         band = new QWidget(this); tray = new QWidget(this); tray->installEventFilter(this); band->installEventFilter(this);
         auto tl = new QHBoxLayout(tray); tl->setContentsMargins(10, 0, 8, 0); tl->setSpacing(2);
         net = new TrayIcon(tray); bat = new TrayIcon(tray); bat->hide(); bri = new TrayIcon(tray); bri->setIcon(sunIcon()); bri->hide(); vol = new TrayIcon(tray); vol->setIcon(icon("sndvol32")); vol->setToolTip(TR("Głośność")); clock = new QLabel(tray); clock->installEventFilter(this);
-        bt = new TrayIcon(tray); bt->hide(); bell = new TrayIcon(tray); bell->hide(); bell->setToolTip(TR("Powiadomienia")); connect(bell, &QToolButton::clicked, this, [this] { if (!side("notes")) notifyMenu(); });
+        bt = new TrayIcon(tray); bt->hide(); prn = new TrayIcon(tray); prn->hide(); bell = new TrayIcon(tray); bell->hide(); bell->setToolTip(TR("Powiadomienia")); connect(bell, &QToolButton::clicked, this, [this] { if (!side("notes")) notifyMenu(); });
         desk->wallChanged = [this] { glassPm = {}; update(); };
-        tl->addWidget(net); tl->addWidget(bt); tl->addWidget(bat); tl->addWidget(bri); tl->addWidget(vol); tl->addSpacing(4); tl->addWidget(clock); tl->addWidget(bell);
+        tl->addWidget(prn); tl->addWidget(net); tl->addWidget(bt); tl->addWidget(bat); tl->addWidget(bri); tl->addWidget(vol); tl->addSpacing(4); tl->addWidget(clock); tl->addWidget(bell);
         dock();
         struct SD : QAbstractButton { using QAbstractButton::QAbstractButton; void paintEvent(QPaintEvent *) override { QPainter p(this); if (int lb = liber::bar(); lb >= 0) { QColor c = liber::text(lb); c.setAlphaF(underMouse() ? .9 : .45); if (width() > height()) p.fillRect(width() / 2 - 7, height() - 5, 14, 1, c); else p.fillRect(width() - 5, height() / 2 - 7, 1, 14, c); return; } if (Theme::get().classic()) { Theme::get().edge(&p, width() > height() ? rect().adjusted(3, 1, -3, -1) : rect().adjusted(1, 4, -1, -3), isDown() ? Theme::ThinSunken : Theme::ThinRaised); return; } if (underMouse()) p.fillRect(rect(), QColor(255, 255, 255, isDown() ? 30 : 60)); p.setPen(QColor(255, 255, 255, 70)); if (width() > height()) p.drawLine(2, 0, width() - 3, 0); else p.drawLine(0, 2, 0, height() - 3); } };
         showDesk = new SD(this); showDesk->setAttribute(Qt::WA_Hover); showDesk->setToolTip(str("explorer", "IDS_TRAYDESKBTN_TOOLTIP")); connect(showDesk, &QAbstractButton::clicked, this, [this] { toggleDesktop(); });
         // ikony programów (StatusNotifierItem) na lewo od ikon systemowych
         startTray(tray, tl, [this](QMenu *m, QWidget *b) { popup(m, at(b, -40)); }, [this] { QTimer::singleShot(0, this, [this] { arrange(); }); });
+        startPrintMonitor(prn, [this] { QTimer::singleShot(0, this, [this] { arrange(); }); }); startPrinterDiscovery();
         startBluetooth(bt, [this](QMenu *m) { popup(m, at(bt, -40)); }, [this] { QTimer::singleShot(0, this, [this] { arrange(); }); });
         // chmurki powiadomień: ogonek do ikony programu w zasobniku (po nazwie programu), inaczej do zegara
         startNotifications([this](const QString &app) {
@@ -634,7 +661,8 @@ public:
         m->addSeparator(); if (!l.isEmpty()) m->addAction(TR("&Wyczyść wszystkie"), [] { notifyForget(0); });
         auto d = m->addAction(TR("&Nie przeszkadzać"), this, [this] { cfg().setValue("notify/dnd", !dnd()); cfg().sync(); trayLook(); if (dnd()) notifyHide(); }); d->setCheckable(true); d->setChecked(dnd()); popup(m, at(bell, -40));
     }
-    void reload() { Skin::get().load(cfg().value("taskbar/skin").toString()); const int was = lb; lb = liber::bar(); const int h = lb >= 0 ? 48 : 30; glassPm = {}; trayLook(); if (int n = taskbarPos(); n != pos || h != H || (was < 0) != (lb < 0) || (vert() && width() != thick())) { pos = n; H = h; dock(); } desk->setUnder(lb < 0 ? QMargins() : pos == 0 ? QMargins(0, 0, 0, H) : pos == 1 ? QMargins(0, H, 0, 0) : pos == 2 ? QMargins(thick(), 0, 0, 0) : QMargins(0, 0, thick(), 0)); clock->setText({}); tick(); rebuildQuick(); qlw->setVisible(lb < 0 && cfg().value("taskbar/quickLaunch", true).toBool()); ls->setLayer(cfg().value("taskbar/onTop", true).toBool() ? LW::LayerTop : LW::LayerBottom); arrange(); rebuild(); update(); desk->reload(); desk->viewport()->update(); }
+    void reload() { Skin::get().load(cfg().value("taskbar/skin").toString()); const int was = lb; lb = liber::bar(); const int h = height_(); glassPm = {}; trayLook(); if (int n = taskbarPos(); n != pos || h != H || (was < 0) != (lb < 0) || (vert() && width() != thick())) { pos = n; H = h; dock(); } desk->setUnder(lb < 0 ? QMargins() : pos == 0 ? QMargins(0, 0, 0, H) : pos == 1 ? QMargins(0, H, 0, 0) : pos == 2 ? QMargins(thick(), 0, 0, 0) : QMargins(0, 0, thick(), 0)); clock->setText({}); tick(); rebuildQuick(); qlw->setVisible(lb < 0 && cfg().value("taskbar/quickLaunch", true).toBool()); ls->setLayer(level()); arrange(); rebuild(); update(); desk->reload(); desk->viewport()->update(); }
+    static LW::Layer level() { return cfg().value("taskbar/onTop", true).toBool() ? LW::LayerTop : LW::LayerBottom; }
     void arrange() {
         for (QLayout *l : {static_cast<QLayout *>(ql), tray->layout()}) for (int i = 0; i < l->count(); i++) if (auto it = l->itemAt(i); it->widget() && it->widget() != clock) it->setAlignment(vert() ? Qt::AlignHCenter : Qt::Alignment());
         for (auto b : tray->findChildren<QToolButton *>(Qt::FindDirectChildrenOnly)) b->setFixedSize(lb >= 0 ? QSize(28, 32) : QSize(20, 22));
@@ -649,10 +677,26 @@ public:
         tray->adjustSize(); tray->setGeometry(width() - tray->width() - dw, 0, tray->width(), height());
         int x = lb >= 0 ? start->width() : qlw->isHidden() ? start->width() + 4 : qlw->geometry().right() + 4; band->setGeometry(x, 0, tray->x() - x - 4, height()); layoutButtons();
     }
-    void layoutButtons() {
-        if (btn.isEmpty()) return;
-        if (lb >= 0) { const int n = btn.size(), z = qMin(48, (vert() ? band->height() : band->width()) / n); for (int i = 0; i < n; i++) btn[i]->setGeometry(vert() ? QRect((band->width() - 48) / 2, i * z, 48, z) : QRect(i * z, 0, z, band->height())); reportRects(); return; }
-        if (vert()) { int h = qMin(28, band->height() / int(btn.size())); for (int i = 0; i < btn.size(); i++) btn[i]->setGeometry(2, i * h, band->width() - 4, h - 1); reportRects(); return; } int w = qMin(160, band->width() / int(btn.size())); for (int i = 0; i < btn.size(); i++) btn[i]->setGeometry(i * w, 2, w - 2, height() - 3); reportRects(); }
+    QRect slot(int i) const {   // miejsce i-tego przycisku
+        const int n = qMax(1, int(btn.size())), W = band->width(), L = band->height();
+        if (lb >= 0) { const int z = qMin(48, (vert() ? L : W) / n); return vert() ? QRect((W - 48) / 2, i * z, 48, z) : QRect(i * z, 0, z, L); }
+        if (vert()) { const int h = qMin(28, L / n); return QRect(2, i * h, W - 4, h - 1); } const int w = qMin(160, W / n); return QRect(i * w, 2, w - 2, height() - 3);
+    }
+    void layoutButtons(bool anim = false) { if (btn.isEmpty()) return; for (int i = 0; i < btn.size(); i++) if (!btn[i]->dragging) btn[i]->put(slot(i), anim); reportRects(); }
+    // ---- kolejność przycisków, jak w Windows 10: przypięte i uruchomione można dowolnie mieszać. Kolejność przypiętych zostaje w [quicklaunch/items],
+    // miejsca pozostałych programów pamięta działająca powłoka
+    QStringList order;
+    void dragButton(TaskButton *b, QPoint p) {
+        int i = btn.indexOf(b); if (i < 0) return; const QRect s = slot(i);
+        if (vert()) b->move(s.x(), qBound(0, p.y(), qMax(0, band->height() - b->height()))); else b->move(qBound(0, p.x(), qMax(0, band->width() - b->width())), s.y());
+        const int step = qMax(1, vert() ? slot(1).y() - slot(0).y() : slot(1).x() - slot(0).x()), to = qBound(0, ((vert() ? b->y() : b->x()) + step / 2) / step, int(btn.size()) - 1);
+        if (to != i) { btn.move(i, to); order.clear(); for (auto x : btn) order << x->key; layoutButtons(true); }
+    }
+    void dropButton() {
+        layoutButtons(true); QStringList pins; for (auto x : btn) if (!x->pin.isEmpty()) pins << x->pin;
+        QStringList l = quickItems(); int k = 0; for (auto &id : l) if (pins.contains(id)) id = pins[k++]; if (l == quickItems()) return;
+        setQuickItems(l); rebuildQuick();
+    }
     QList<QuickButton *> quicks() const { QList<QuickButton *> r; for (int i = 0; i < ql->count(); i++) if (auto q = dynamic_cast<QuickButton *>(ql->itemAt(i)->widget())) r << q; return r; }
     // położenie przycisku okna dla kompozytora (set_rectangle): tam leci okno przy minimalizowaniu
     QHash<Toplevel *, QRect> sentRect;
@@ -661,14 +705,14 @@ public:
         if (!ww || !ww->wlSurface()) return;
         for (auto b : btn) for (auto t : b->w) {
             if (!tops.list.contains(t)) continue;
-            QRect r(band->x() + b->x(), b->y(), b->width(), b->height());
+            const QRect r = (b->slide.state() == QAbstractAnimation::Running ? b->slide.endValue().toRect() : b->geometry()).translated(band->pos());
             if (sentRect.value(t) == r) continue;
             sentRect[t] = r; t->set_rectangle(ww->wlSurface(), r.x(), r.y(), r.width(), r.height());
         }
         for (auto it = sentRect.begin(); it != sentRect.end();) it = tops.list.contains(it.key()) ? std::next(it) : sentRect.erase(it);
     }
     void rebuild() {
-        QList<QList<Toplevel *>> g; QMap<QString, int> count; QStringList pins;
+        QList<QList<Toplevel *>> g; QMap<QString, int> count; QStringList pins, keys;
         if (lb >= 0 && cfg().value("taskbar/quickLaunch", true).toBool()) for (auto q : quicks()) if (q->id != "@desktop") { pins << q->id; g << QList<Toplevel *>(); }   // przypięte programy stoją pierwsze, ich okna pod tą samą ikoną
         for (auto t : tops.list) if (t->ready && !t->child) count[t->appId]++;
         bool grp = lb >= 0 || cfg().value("taskbar/group", true).toBool() && (vert() ? tops.list.size() * 28 > band->height() : tops.list.size() * 160 > band->width()); QHash<QString, int> at;
@@ -678,25 +722,33 @@ public:
             if (grp && count[t->appId] > 1) { if (at.contains(t->appId)) { g[at[t->appId]] << t; continue; } at[t->appId] = g.size(); }
             g << QList<Toplevel *>{t};
         }
-        while (btn.size() > g.size()) btn.takeLast()->deleteLater();
-        while (btn.size() < g.size()) {
-            auto b = new TaskButton(band); btn << b; b->setContextMenuPolicy(Qt::CustomContextMenu); b->show();
-            connect(b, &TaskButton::clicked, this, [=, this] { click(b); }); connect(b, &QWidget::customContextMenuRequested, this, [=, this](QPoint) { menu(b); });
-        }
+        // klucz przycisku: program (wspólny dla przypiętego i uruchomionego), a przy oknach bez grupowania także okno
         for (int i = 0; i < g.size(); i++) {
-            btn[i]->pin = pins.value(i); btn[i]->pinIcon = {}; if (i < pins.size()) for (auto q : quicks()) if (q->id == pins[i]) { btn[i]->pinIcon = q->icon(); if (g[i].isEmpty()) btn[i]->text = q->toolTip(); }
-            if (g[i].isEmpty()) { btn[i]->w.clear(); btn[i]->setToolTip(btn[i]->text); btn[i]->update(); continue; }
-            btn[i]->w = g[i]; btn[i]->text = g[i].size() > 1 ? QString("%1 %2").arg(g[i].size()).arg(groupName(g[i][0]->appId)) : g[i][0]->title; btn[i]->setToolTip(btn[i]->text); btn[i]->update(); }
-        reportRects();
+            const QString app = i < pins.size() ? QString() : g[i][0]->appId; auto e = i < pins.size() ? findEntry(pins[i]) : entryForApp(app); QString k = e ? entryId(*e) : i < pins.size() ? pins[i] : app;
+            if (i >= pins.size() && !grp) k += QString("#%1").arg(quintptr(g[i][0])); if (keys.contains(k)) k += "#" + (app.isEmpty() ? QString::number(i) : app); while (keys.contains(k)) k += "'"; keys << k;
+        }
+        order.removeIf([&](const QString &k) { return !keys.contains(k); }); for (auto &k : keys) if (!order.contains(k)) order << k;
+        if (std::none_of(btn.begin(), btn.end(), [](auto b) { return b->dragging; })) { int n = 0; for (auto &k : order) if (keys.indexOf(k) < pins.size()) k = keys[n++]; }   // przypięte między sobą w kolejności z ustawień
+        QList<TaskButton *> old = btn; btn.clear();
+        for (auto &k : order) {
+            TaskButton *b = nullptr; for (auto x : old) if (x->key == k) b = x; if (b) { old.removeOne(b); btn << b; continue; }
+            b = new TaskButton(band); b->key = k; btn << b; b->setContextMenuPolicy(Qt::CustomContextMenu); b->show(); b->dragged = [=, this](QPoint p) { dragButton(b, p); }; b->dropped = [this] { dropButton(); };
+            connect(b, &TaskButton::clicked, this, [=, this] { click(b); }); connect(b, &QWidget::customContextMenuRequested, this, [=, this](QPoint) { if (!b->dragging) menu(b); });
+        }
+        for (auto x : old) { x->hide(); x->deleteLater(); }
+        for (auto b : btn) {
+            const int i = keys.indexOf(b->key); b->pin = pins.value(i); b->pinIcon = {}; if (i < pins.size()) for (auto q : quicks()) if (q->id == pins[i]) { b->pinIcon = q->icon(); if (g[i].isEmpty()) b->text = q->toolTip(); }
+            b->w = g[i]; if (!g[i].isEmpty()) b->text = g[i].size() > 1 ? QString("%1 %2").arg(g[i].size()).arg(groupName(g[i][0]->appId)) : g[i][0]->title; b->setToolTip(b->text); b->update();
+        }
         layoutButtons();
     }
     // Wayland nie zna pozycji globalnych – okienko kotwiczymy do górnej krawędzi paska
     void anchor(QWidget *w, int x) {
-        place();
+        place(); const bool V = vert();
         // Skrót klawiszowy zaraz po starcie: Qt bez wcześniejszego zdarzenia wejścia zrobiłoby z menu zwykłe okno
         if (auto ww = dynamic_cast<QtWaylandClient::QWaylandWindow *>(windowHandle()->handle())) if (auto d = ww->display(); !d->lastInputDevice() && d->defaultInputDevice()) d->setLastInputDevice(d->defaultInputDevice(), 0, ww);
-        w->winId(); auto h = w->windowHandle(); h->setTransientParent(windowHandle()); QSize s = w->sizeHint(); x = vert() ? qBound(0, x, qMax(0, height() - s.height())) : qBound(0, x, qMax(0, width() - s.width()));
-        h->setProperty("_q_waylandPopupAnchorRect", vert() ? QRect(0, x, width(), 1) : QRect(x, 0, 1, H));
+        w->winId(); auto h = w->windowHandle(); h->setTransientParent(windowHandle()); QSize s = w->sizeHint(); x = V ? qBound(0, x, qMax(0, height() - s.height())) : qBound(0, x, qMax(0, width() - s.width()));
+        h->setProperty("_q_waylandPopupAnchorRect", V ? QRect(0, x, width(), 1) : QRect(x, 0, 1, height()));
         h->setProperty("_q_waylandPopupAnchor", QVariant::fromValue(Qt::Edges(pos == 1 ? Qt::BottomEdge | Qt::LeftEdge : pos == 2 ? Qt::TopEdge | Qt::RightEdge : Qt::TopEdge | Qt::LeftEdge)));
         h->setProperty("_q_waylandPopupGravity", QVariant::fromValue(Qt::Edges(pos == 0 ? Qt::TopEdge | Qt::RightEdge : pos == 3 ? Qt::BottomEdge | Qt::LeftEdge : Qt::BottomEdge | Qt::RightEdge)));
     }
@@ -816,17 +868,10 @@ public:
     void showResults() {
         if (res) { res->disconnect(this); res->close(); res = nullptr; }
         if (!sm || query.trimmed().isEmpty()) { query.clear(); return; }
-        QString q = fold(query.trimmed()); struct Hit { int rank; const AppEntry *e; }; QList<Hit> hits;
-        for (auto &e : appEntries()) {
-            QString n = fold(e.name), id = fold(entryId(e)), cmd = fold(QFileInfo(e.exec.section(' ', 0, 0)).fileName());
-            int rank = n.startsWith(q) ? 0 : QRegularExpression("\\b" + QRegularExpression::escape(q)).match(n).hasMatch() ? 1 : n.contains(q) ? 2 : (id.contains(q) || cmd.startsWith(q)) ? 3 : -1;
-            if (rank >= 0) hits << Hit{rank, &e};
-        }
-        std::stable_sort(hits.begin(), hits.end(), [](auto &a, auto &b) { return a.rank < b.rank; });
         auto r = new QMenu(sm); res = r; r->setAttribute(Qt::WA_DeleteOnClose); r->installEventFilter(this);
         auto head = r->addAction(icon("shell23"), QString(TR("Wyszukiwanie: „%1”")).arg(query.trimmed())); head->setEnabled(false); r->addSeparator();
         QAction *first = nullptr;
-        for (auto &h : hits.mid(0, 20)) { AppEntry en = *h.e; auto a = r->addAction(entryIcon(en.icon), QString(en.name).replace("&", "&&"), [en] { runEntry(en); }); a->setData(entryId(en)); if (!first) first = a; }
+        for (auto h : findApps(query).mid(0, 20)) { AppEntry en = *h; auto a = r->addAction(entryIcon(en.icon), QString(en.name).replace("&", "&&"), [en] { runEntry(en); }); a->setData(entryId(en)); if (!first) first = a; }
         if (!first) r->addAction(TR("(Nie znaleziono programów)"))->setEnabled(false);
         connect(r, &QMenu::triggered, this, [this](QAction *a) { if (!a->data().toString().isEmpty() && sm) sm->close(); });
         connect(r, &QMenu::aboutToHide, this, [this, r] { if (res == r) { query.clear(); res = nullptr; } });   // Esc: z powrotem zwykłe menu
@@ -834,10 +879,16 @@ public:
         h->setProperty("_q_waylandPopupAnchorRect", QRect(0, 0, sm->width(), 1)); h->setProperty("_q_waylandPopupAnchor", QVariant::fromValue(Qt::Edges(Qt::TopEdge | Qt::RightEdge))); h->setProperty("_q_waylandPopupGravity", QVariant::fromValue(Qt::Edges(Qt::BottomEdge | Qt::RightEdge)));
         r->popup(sm->mapToGlobal(QPoint(sm->width(), 0))); if (first) r->setActiveAction(first);
     }
+    Toplevel *activeTop() const { for (auto t : tops.list) if (t->active && !t->minimized) return t; return nullptr; }
     void startMenu() {
-        if (sm) { sm->close(); return; }
+        if (sm) { sm->close(); return; } if (s10) { s10->leave(); return; }
         query.clear();
         if (closedAt.isValid() && closedAt.elapsed() < 250) return;      // kliknięcie, które właśnie zamknęło menu
+        if (start10On()) {   // styl Windows 10
+            appEntries(true); const QSize z = screen() ? screen()->geometry().size() : QSize(1280, 800), av = vert() ? QSize(z.width() - width(), z.height()) : QSize(z.width(), z.height() - height());
+            auto m = new start10::Menu(this, desk->wall, pos, av, pos == 0 ? QPoint(0, -1 - height()) : pos == 1 ? QPoint(0, height()) : pos == 2 ? QPoint(width(), 0) : QPoint(-1 - width(), 0));
+            s10 = m; m->subs = [this](QMenu *x) { anchorSubs(x); }; m->closed = [this] { closedAt.start(); QTimer::singleShot(0, this, [this] { start->update(); }); }; anchor(m, 0); m->show(); m->setFocus(); start->update(); return;
+        }
         appEntries(true); auto s = new StartMenu(this); sm = s; Menus x; x.build(s, "explorer", "IDM_STARTMENU");
         auto first = s->actions().value(0);
         for (auto &e : appEntries()) if (QStringList{"explorer", "firefox-esr", "firefox", "firefox_firefox", "cmd"}.contains(QFileInfo(e.file).completeBaseName())) { auto a = new QAction(entryIcon(e.icon), e.name, s); a->setData(entryId(e)); connect(a, &QAction::triggered, this, [e] { runEntry(e); }); s->insertAction(first, a); }
@@ -906,9 +957,14 @@ public:
             QTimer::singleShot(0, this, [this] { rebuildQuick(); }); return true;
         }
         if (o == start) {
-            if (e->type() == QEvent::Paint) { QPainter p(start); bool up = start->underMouse(); if (lb >= 0) liber::start(&p, start->rect(), lb, sm ? 3 : up ? 2 : 1); else if (Skin::get().on()) Skin::get().start(&p, start->rect(), sm ? 3 : up ? 2 : 1); else Theme::get().draw(&p, start->rect(), "Start::Button", sm ? 3 : up ? 2 : 1); return true; }
-            if (e->type() == QEvent::MouseButtonPress) { startMenu(); return true; }
-            if (e->type() == QEvent::ContextMenu) { auto m = new QMenu(this); m->addAction(TR("&Eksploruj"), [] { launch("explorer"); }); m->addAction(str("explorer", "IDS_PROPERTIES"), [] { launch("control taskbar"); }); popup(m, 0); return true; }
+            if (e->type() == QEvent::Paint) { QPainter p(start); bool up = start->underMouse(); if (lb >= 0) liber::start(&p, start->rect(), lb, startOpen() ? 3 : up ? 2 : 1); else if (Skin::get().on()) Skin::get().start(&p, start->rect(), startOpen() ? 3 : up ? 2 : 1); else Theme::get().draw(&p, start->rect(), "Start::Button", startOpen() ? 3 : up ? 2 : 1); return true; }
+            if (e->type() == QEvent::MouseButtonPress) { if (static_cast<QMouseEvent *>(e)->button() == Qt::LeftButton) startMenu(); return true; }
+            if (e->type() == QEvent::ContextMenu) { auto m = new QMenu(this);
+                if (start10On()) {   // skróty spod Win+X
+                    m->addAction(TR("Połączenia sieciowe"), [] { launch("nm-connection-editor"); }); m->addAction(TR("Zasilanie"), [] { launch("control powercfg"); }); m->addSeparator(); m->addAction(TR("Wiersz poleceń"), [] { launch("cmd"); }); m->addAction(TR("Menedżer zadań"), [] { launch("taskmgr"); }); m->addAction(TR("Ustawienia"), [] { launch("control"); });
+                    m->addAction(TR("Eksplorator plików"), [] { launch("explorer"); }); m->addAction(TR("U&ruchom…"), [] { launch("rosway run"); }); m->addSeparator(); m->addAction(TR("Zamknij lub wyloguj…"), [] { launch("rosway shutdown"); }); m->addAction(TR("Pokaż pulpit"), this, [this] { toggleDesktop(); }); m->addSeparator();
+                } else m->addAction(TR("&Eksploruj"), [] { launch("explorer"); });
+                m->addAction(str("explorer", "IDS_PROPERTIES"), [] { launch("control taskbar"); }); popup(m, 0); return true; }
         }
         if (o == tray && e->type() == QEvent::Paint) { if (lb >= 0) return true; QPainter p(tray); if (Skin::get().on()) { if (vert()) { p.translate(tray->width(), 0); p.rotate(90); Skin::get().tray(&p, QRect(0, 0, tray->height(), tray->width())); } else Skin::get().tray(&p, tray->rect()); } else Theme::get().draw(&p, tray->rect(), vert() ? "TrayNotifyVert::TrayNotify.Background" : "TrayNotifyHoriz::TrayNotify.Background"); return true; }
         if (o == clock && e->type() == QEvent::MouseButtonDblClick) { launch("control date"); return true; }
@@ -916,6 +972,7 @@ public:
     }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); static const char *bg[]{"TaskBar.BackgroundBottom", "TaskBar.BackgroundTop", "TaskBar.BackgroundLeft", "TaskBar.BackgroundRight"};
+        p.fillRect(rect(), palette().color(QPalette::Window));   // okno jest przezroczyste, więc tło trzeba położyć samemu
         if (lb >= 0 && !desk->wall.isNull()) {
             if (glassPm.isNull() || glassPm.deviceIndependentSize().toSize() != size()) {
                 const QSize z = desk->wall.deviceIndependentSize().toSize(); const QRect s(pos == 3 ? z.width() - width() : 0, pos == 0 ? z.height() - height() : 0, width(), height());
@@ -930,7 +987,7 @@ public:
     }
 };
 static QPointer<Taskbar> g_bar;
-void taskbarYield(QScreen *s, int px) { if (g_bar && (!px || g_bar->screen() == s) && taskbarPos() != 2) g_bar->yield(px); }
+void taskbarYield(QScreen *s, int px) { if (g_bar && (!px || g_bar->screen() == s) ) g_bar->yield(px); }
 
 // po ekranie logowania: tło logowania z oknem stanu przykrywa pulpit, dopóki się nie wczyta, a potem płynnie znika
 class LogonFade : public QWidget {
@@ -960,18 +1017,18 @@ public:
 
 int desktopMain() {
     qApp->setQuitOnLastWindowClosed(false); QGuiApplication::setDesktopFileName("rosway-shell");
-    vulkanRefresh();   // sterownik mógł dojść od poprzedniego logowania
+    retireOldStyles(); vulkanRefresh();   // sterownik mógł dojść od poprzedniego logowania
     // tylko przy pierwszym starcie powłoki w sesji z ekranu logowania (nie po jej wznowieniu)
     QString faded = qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-logon-faded-" + qEnvironmentVariable("LABWC_PID"); LogonFade *lf = nullptr;   // znacznik: raz na sesję labwc
     if (animationsOn() && qEnvironmentVariableIsSet("ROSWAY_FROM_LOGON") && !QFile::exists(faded)) { QFile(faded).open(QIODevice::WriteOnly); lf = new LogonFade; lf->show(); QCoreApplication::processEvents(); }
     applyLocale(); startSetup(); applyAnimations(); applyAppScheme(); QTimer::singleShot(0, [] { applyDisplayModes(); applyPower(); applyIconClicks(); }); QTimer::singleShot(1500, [] { startAutoMount(); startUpdates(); }); QTimer::singleShot(2500, [] { startAutostart(); });   // + wyłączanie ekranu, uśpienie i blokada (Opcje zasilania)   // jasne/ciemne programy, zapisana rozdzielczość i odświeżanie
     auto d = new Desktop; auto l = layer(d, LW::LayerBackground, "desktop"); d->ls = l;
     l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); l->setExclusiveZone(0); l->setKeyboardInteractivity(LW::KeyboardInteractivityOnDemand); d->show();
-    refreshWebApps(); auto t = new Taskbar(d); g_bar = t; t->show(); t->reload(); applySidePanel();
+    refreshWebApps(); applyNightLight(); auto t = new Taskbar(d); g_bar = t; t->show(); t->reload(); applySidePanel();
     auto srv = new QLocalServer(qApp); QString path = qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell"; QLocalServer::removeServer(path); srv->listen(path);
-    QObject::connect(srv, &QLocalServer::newConnection, t, [=] { auto s = srv->nextPendingConnection(); QObject::connect(s, &QLocalSocket::readyRead, t, [=] { QByteArray c = s->readAll().trimmed(); if (c == "start") t->startByKey(); else if (c == "desktop") t->toggleDesktop(); else if (c == "alttab") t->altTab(false); else if (c == "alttab-back") t->altTab(true); else if (c == "drag") windowDragged(); }); QObject::connect(s, &QLocalSocket::disconnected, s, &QObject::deleteLater); });
+    QObject::connect(srv, &QLocalServer::newConnection, t, [=] { auto s = srv->nextPendingConnection(); QObject::connect(s, &QLocalSocket::readyRead, t, [=] { QByteArray c = s->readAll().trimmed(); if (c == "start") t->startByKey(); else if (c == "nightlight") nightLightToggle(); else if (c == "desktop") t->toggleDesktop(); else if (c == "alttab") t->altTab(false); else if (c == "alttab-back") t->altTab(true); else if (c == "drag") windowDragged(); }); QObject::connect(s, &QLocalSocket::disconnected, s, &QObject::deleteLater); });
     auto fw = new QFileSystemWatcher({QFileInfo(cfg().fileName()).path()}, qApp); auto tm = new QTimer(qApp); tm->setSingleShot(true); tm->setInterval(250);
-    QObject::connect(fw, &QFileSystemWatcher::directoryChanged, tm, qOverload<>(&QTimer::start)); QObject::connect(tm, &QTimer::timeout, t, [t] { cfg().sync(); applyTheme(); applyAppScheme(); applyPower(); applyAnimations(); applySidePanel(); t->reload(); });
+    QObject::connect(fw, &QFileSystemWatcher::directoryChanged, tm, qOverload<>(&QTimer::start)); QObject::connect(tm, &QTimer::timeout, t, [t] { cfg().sync(); applyTheme(); applyAppScheme(); applyPower(); applyAnimations(); applySidePanel(); applyNightLight(); t->reload(); });
     if (lf) QTimer::singleShot(1200, lf, [lf] { lf->fade(); });   // tapeta i pasek zadań zdążą się narysować
     else QTimer::singleShot(800, [] { playSound("ReactOS_Startup.wav"); });
     return qApp->exec();

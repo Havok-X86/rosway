@@ -2,6 +2,7 @@
 // GPL-2.0-or-later, język projektowy: Earzu Chan); rysowane w kodzie. Logo LiberNT nie jest używane (znak zastrzeżony).
 #include "ros.h"
 #include <QFontDatabase>
+#include <QHash>
 namespace ros {
 void Theme::loadLiber(int n) {
     m_name = n ? liberDarkName() : liberName(); m_scheme = 0; m_sec.clear(); m_img.clear(); const bool d = n == 1;
@@ -95,14 +96,14 @@ void cell(QPainter *p, const QRect &r, bool d, bool on, bool hover, bool down, i
     }
     p->restore();
 }
+static QPixmap mark(const QColor &k) {   // znak z przycisku Start w jednym kolorze: jasność obrazka jako przezroczystość
+    static QHash<QRgb, QPixmap> have; QPixmap &im = have[k.rgb()]; if (!im.isNull()) return im; QImage g = bmp("shellreactos_flag").toImage().convertToFormat(QImage::Format_ARGB32);
+    for (int y = 0; y < g.height(); y++) for (int x = 0; x < g.width(); x++) g.setPixelColor(x, y, QColor(k.red(), k.green(), k.blue(), qBound(0, (qGray(g.pixel(x, y)) - 45) * 255 / 200, 255)));
+    return im = QPixmap::fromImage(g);
+}
 void start(QPainter *p, const QRect &r, bool d, int st) {
-    cell(p, r, d, false, st == 2, st == 3, 0); static QPixmap flag[2]; QPixmap &im = flag[d];
-    if (im.isNull()) {   // znak ReactOS w kolorze akcentu: jasność obrazka jako przezroczystość
-        QImage g = bmp("shellreactos_flag").toImage().convertToFormat(QImage::Format_ARGB32); const QColor k = d ? QColor(0x4c, 0xc2, 0xff) : QColor(0, 0x71, 0xe0);
-        for (int y = 0; y < g.height(); y++) for (int x = 0; x < g.width(); x++) g.setPixelColor(x, y, QColor(k.red(), k.green(), k.blue(), qBound(0, (qGray(g.pixel(x, y)) - 45) * 255 / 200, 255)));
-        im = QPixmap::fromImage(g);
-    }
-     const double h = qMin(24., r.height() * .6), w = h * im.width() / qMax(1, im.height());
+    cell(p, r, d, false, st == 2, st == 3, 0); const QPixmap im = mark(d ? QColor(0x4c, 0xc2, 0xff) : QColor(0, 0x71, 0xe0));
+    const double h = qMin(24., r.height() * .6), w = h * im.width() / qMax(1, im.height());
     p->save(); p->setRenderHint(QPainter::SmoothPixmapTransform); p->drawPixmap(QRectF(QRectF(r).center().x() - w / 2, QRectF(r).center().y() - h / 2, w, h), im, QRectF(im.rect())); p->restore();
 }
 QIcon glyph(const QString &n, bool d) {   // symbol z assets/liber w kolorze tekstu

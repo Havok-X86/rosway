@@ -12,7 +12,7 @@ J=$(awk '/^MemAvailable/{print int($2/1500000)}' /proc/meminfo); N=$(nproc); [ "
 cmake --build "$T/b" -j "$J"; DESTDIR="$R" cmake --install "$T/b" --strip >/dev/null
 mkdir -p "$R"/usr/share/{rosway,themes,icons,wayland-sessions,xdg-desktop-portal,fonts/truetype/rosway,doc/rosway} "$R"/opt/rosway/share/{applications,labwc,mcp} "$R/etc/pam.d"
 cp -rT assets "$R/usr/share/rosway"; rm -r "$R/usr/share/rosway/labwc-themes" "$R/usr/share/rosway/cursors"
-cp -r assets/labwc-themes/* "$R/usr/share/themes/"; cp -a assets/cursors/ReactOS "$R/usr/share/icons/ReactOS"
+cp -r assets/labwc-themes/* "$R/usr/share/themes/"; cp -a assets/cursors/* "$R/usr/share/icons/"
 cp assets/fonts/*.ttf "$R/usr/share/fonts/truetype/rosway/"; cp data/foot.ini "$R/usr/share/rosway/"
 A="$R/opt/rosway/share/applications"; cp data/applications/*.desktop "$A/"
 for a in foot footclient foot-server; do printf '[Desktop Entry]\nType=Application\nName=foot\nExec=foot\nNoDisplay=true\n' > "$A/$a.desktop"; done

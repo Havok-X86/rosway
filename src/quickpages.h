@@ -18,7 +18,7 @@ struct Opt : Button {   // wiersz opcji: symbol, nazwa z podpisem, a na końcu p
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); if (!isEnabled()) p.setOpacity(.4); squeeze(p); frame(p, wash(isEnabled() ? 14 + 20 * hov.v + 10 * prs.v : 14)); int x = 12, r = width() - 12;
         if (!pic.isNull()) { pic.paint(&p, QRect(12, (height() - 24) / 2, 24, 24)); x = 46; } else if (ic) { p.drawPixmap(12, (height() - 24) / 2, glyph(ic, fore(), 24)); x = 46; }
-        if (end == Switch) { const QRect s(r - 40, (height() - 16) / 2, 40, 16); p.fillRect(s.adjusted(2, 2, -2, -2), mix(wash(60), bright(), lit.v)); p.setPen(QPen(wash(150), 1)); p.setBrush(Qt::NoBrush); p.drawRect(s.adjusted(0, 0, -1, -1)); p.fillRect(QRectF(s.x() + lit.v * 30, s.y() - 1, 10, 18), fore()); r -= 50; }
+        if (end == Switch) { knob(p, QRect(r - 40, (height() - 16) / 2, 40, 16), lit.v); r -= 50; }
         else if (end == Arrow) { arrow(p, QPointF(r - 5, height() / 2.0), 5, false, wash(170)); r -= 20; } else if (end == Check) { if (lit.v > 0) { p.save(); p.setOpacity(p.opacity() * lit.v); p.drawPixmap(r - 18, (height() - 18) / 2, glyph("rw_check", bright(), 18)); p.restore(); } r -= 26; }
         const QRect t(x, sub.isEmpty() ? 0 : 7, r - x, sub.isEmpty() ? height() : 19); p.setPen(fore()); p.setFont(metro(13)); p.drawText(t, Qt::AlignVCenter, QFontMetrics(metro(13)).elidedText(text(), Qt::ElideRight, t.width()));
         if (!sub.isEmpty()) { p.setPen(wash(170)); p.setFont(metro(12)); p.drawText(QRect(x, 26, r - x, 18), Qt::AlignVCenter, QFontMetrics(metro(12)).elidedText(sub, Qt::ElideRight, r - x)); }
@@ -83,7 +83,7 @@ struct OptionsPage : QWidget {
     void timeout(const QString &name, const QString &key) { v->addWidget(caption(name)); const int cur = powerMinutes(key); auto l = minutes(); bool has = false; for (auto &x : l) has = has || x.first == cur; if (!has) l[1] = {cur, QString("%1 min").arg(cur)}; v->addWidget(chips(l, cur, [key](int m) { setPowerMinutes(key, m); })); }
     QString build() {
         if (id == "sound") return sound(); if (id == "net") return net(); if (id == "bt") return bluetooth(); if (id == "power") return power(); if (id == "display") return display();
-        if (id == "dnd") return quiet(); if (id == "awake") return awake(); if (id == "anim") return effects(); if (id == "dark") return dark(); if (id == "shot") return shot(); if (id == "lock") return lock(); if (id == "off") return off(); if (id == "update") return update_();
+        if (id == "dnd") return quiet(); if (id == "awake") return awake(); if (id == "anim") return effects(); if (id == "dark") return dark(); if (id == "night") return night(); if (id == "shot") return shot(); if (id == "lock") return lock(); if (id == "off") return off(); if (id == "update") return update_();
         if (id.startsWith("ha:")) return home(); if (id.startsWith("app:")) return program();
         if (auto k = quickKind(id)) { open(TR("Otwórz"), k->cmd, k->ic, k->about); return k->name; } return {};
     }
@@ -183,6 +183,12 @@ struct OptionsPage : QWidget {
     QString display() {
         if (brightnessPct() >= 0) light(); apps(); motion(); timeout(TR("Wyłącz ekran po"), powerOnAC() ? "monAC" : "monDC"); v->addSpacing(10);
         open(TR("Tapeta"), "control desk", "rw_image", TR("Obraz, film i kolor pulpitu")); open(TR("Motyw i ikony"), "control desk appearance", "rw_brush"); open(TR("Rozdzielczość i odświeżanie"), "control desk settings", "desktop"); return TR("Ekran");
+    }
+    QString night() {   // nocne światło: włącznik, barwa i harmonogram
+        const int m = cfg().value("nightlight/mode", 0).toInt();
+        toggle(TR("Nocne światło"), TR("Cieplejsze barwy, mniej światła niebieskiego"), "rw_night", m != 0, [](bool b) { if (b != (cfg().value("nightlight/mode", 0).toInt() != 0)) nightLightToggle(); applyNightLight(); });
+        v->addWidget(para(m == 2 ? TR("Włącza się według godzin z ustawień.") : m == 3 ? TR("Włącza się od zachodu do wschodu słońca.") : TR("Harmonogram (godziny albo od zachodu słońca) i barwę ustawisz w opcjach."), 170, 300)); v->addSpacing(8);
+        open(TR("Ustawienia nocnego światła…"), "control desk nightlight", "rw_settings", TR("Barwa i harmonogram")); return TR("Nocne światło");
     }
     QString dark() { apps(); v->addWidget(para(TR("Dotyczy programów uruchomionych od teraz. Kolory okien i paska zadań zależą od motywu."), 170, 300)); v->addSpacing(8); open(TR("Motyw i ikony"), "control desk appearance", "rw_brush"); return TR("Ciemne programy"); }
     QString effects() { motion(); open(TR("Efekty…"), "control desk appearance", "rw_settings", TR("Flip 3D i inne opcje wyglądu")); return TR("Animacje"); }

@@ -53,6 +53,10 @@ QColor back() { auto &t = Theme::get(); return t.flat() ? t.palette().color(QPal
 QColor fore() { auto &t = Theme::get(); return t.flat() ? t.palette().color(QPalette::WindowText) : t.palette().color(QPalette::HighlightedText); }
 QColor onBack() { auto &t = Theme::get(); return t.palette().color(t.flat() ? QPalette::Highlight : QPalette::HighlightedText); }   // włączone
 QColor onFore() { auto &t = Theme::get(); return t.palette().color(t.flat() ? QPalette::HighlightedText : QPalette::Highlight); }
+void ring(QPainter &p, const QRect &r) { p.save(); p.setBrush(Qt::NoBrush); p.setPen(QPen(fore(), 1, Qt::DotLine)); p.drawRect(r.adjusted(0, 0, -1, -1)); p.restore(); }
+void knob(QPainter &p, const QRect &s, double on) {   // przełącznik 40×16
+    QColor a = fore(), b = fore(); a.setAlpha(60); b.setAlpha(150); p.fillRect(s.adjusted(2, 2, -2, -2), mix(a, onBack(), on)); p.setPen(QPen(b, 1)); p.setBrush(Qt::NoBrush); p.drawRect(s.adjusted(0, 0, -1, -1)); p.fillRect(QRectF(s.x() + on * 30, s.y() - 1, 10, 18), fore());
+}
 QColor bright() { return onBack(); }    // wskazówki i paski
 
 // ---- ruch jak w Windows 8: cubic-bezier(0.1, 0.9, 0.2, 1), treść wjeżdża z 40 px rzędami, naciśnięty kafelek maleje do 97,5%
@@ -94,7 +98,7 @@ struct Button : QAbstractButton {   // wspólne: najechanie, obwódka fokusu
     void enterEvent(QEnterEvent *e) override { hov.to(1); QAbstractButton::enterEvent(e); }
     void leaveEvent(QEvent *e) override { hov.to(0); QAbstractButton::leaveEvent(e); }
     void squeeze(QPainter &p) { if (prs.v <= 0) return; const double k = 1 - .025 * prs.v; p.setRenderHint(QPainter::SmoothPixmapTransform); p.translate(width() / 2.0, height() / 2.0); p.scale(k, k); p.translate(-width() / 2.0, -height() / 2.0); }
-    void frame(QPainter &p, const QColor &bg) { p.fillRect(rect(), bg); if (hasFocus()) { p.setPen(QPen(fore(), 1, Qt::DotLine)); p.drawRect(rect().adjusted(0, 0, -1, -1)); } }
+    void frame(QPainter &p, const QColor &bg) { p.fillRect(rect(), bg); if (hasFocus()) ring(p, rect()); }
 };
 struct Tab : Button {   // nagłówki jak w Metro: duży cienki napis, nieaktywny przygaszony
     int count = 0;
@@ -250,7 +254,7 @@ struct HassRow : Button {   // jedno urządzenie: nazwa, stan albo przełącznik
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); if (two() || fire()) frame(p, wash(22 * hov.v + 14 * prs.v)); if (!e.ok()) p.setOpacity(.5); p.drawPixmap(4, 10, glyph(sign(), mix(fore(), bright(), lit.v * (Theme::get().flat() ? 1 : 0)), 20)); p.setFont(metro(13)); p.setPen(fore()); const QFontMetrics m(metro(13)); int r = width() - 4; const QString v = value();
         if (two() && e.ok()) {   // przełącznik Windows 8: płaska ramka i prostokątny uchwyt
-            const QRect s(r - 40, 12, 40, 16); p.fillRect(s.adjusted(2, 2, -2, -2), mix(wash(60), bright(), lit.v)); p.setPen(QPen(wash(150), 1)); p.setBrush(Qt::NoBrush); p.drawRect(s.adjusted(0, 0, -1, -1)); p.fillRect(QRectF(s.x() + lit.v * 30, s.y() - 1, 10, 18), fore()); r -= 48;
+            knob(p, QRect(r - 40, 12, 40, 16), lit.v); r -= 48;
         } else if (less && !less->isHidden()) { p.drawText(QRect(width() - 84, 0, 56, 40), Qt::AlignCenter, QLocale(english() ? "en_GB" : "pl_PL").toString(send.isActive() ? want : e.attr["temperature"].toDouble(), 'f', 1) + "°"); r -= 114; }
         else { const QString t = flash ? TR("Wysłano") : fire() && e.ok() ? TR("Uruchom") : v; const QString c = m.elidedText(t, Qt::ElideRight, 120); p.setPen(wash(190)); p.drawText(QRect(0, 0, r, 40), Qt::AlignRight | Qt::AlignVCenter, c); r -= m.horizontalAdvance(c) + 8; }
         p.setPen(fore()); p.drawText(QRect(32, 0, r - 32, 40), Qt::AlignVCenter, m.elidedText(e.name(), Qt::ElideRight, r - 32));
@@ -311,7 +315,7 @@ QList<GadgetKind> gadgetKinds() {
     return {{"clock", TR("Zegar"), TR("Tarcza zegara i dzisiejsza data"), [] { return new ClockGadget; }}, {"calendar", TR("Kalendarz"), TR("Miesiąc z zaznaczonym dniem"), [] { return new CalendarGadget; }},
             {"load", TR("Obciążenie komputera"), TR("Procesor, pamięć i miejsce na dysku"), [] { return new LoadGadget; }}, {"note", TR("Notatka"), TR("Krótki tekst, zapisuje się sam"), [] { return new NoteGadget; }}, {"hass", "Home Assistant", TR("Światła, gniazdka, sceny i czujniki"), [] { return new HassGadget; }}};
 }
-struct Plate : QWidget { void paintEvent(QPaintEvent *) override { QPainter p(this); p.setRenderHint(QPainter::Antialiasing); p.setPen(Qt::NoPen); p.setBrush(wash(22)); p.drawRect(rect()); } };
+struct Plate : QWidget { void paintEvent(QPaintEvent *) override { QPainter p(this); p.fillRect(rect(), wash(22)); } };
 struct Choice : Button {   // pozycja na liście do dodania
     QString about; QIcon pic; const char *ic = nullptr; Choice(const GadgetKind &k) : Choice(k.name, k.about) {} Choice(const QString &n, const QString &a) : about(a) { setText(n); setToolTip(a); setAccessibleName(n); setFixedHeight(50); setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); }
     QSize sizeHint() const override { return {200, 50}; }
@@ -350,7 +354,7 @@ struct Gadgets : QWidget {
 // ---- kafelki szybkich ustawień: kolejność w shell.conf [sidepanel] tiles; także „app:plik.desktop” i „ha:urządzenie”
 struct QuickKind { const char *id, *ic; QString name, about, cmd; };   // cmd: polecenie uruchamiane po schowaniu panelu; puste: przełącznik
 const QList<QuickKind> &quickKinds() {
-    static const QList<QuickKind> l{{"net", "wifi_1", TR("Sieć"), TR("Wi-Fi albo połączenia sieciowe"), {}}, {"bt", "bluetooth", "Bluetooth", TR("Włącza i wyłącza Bluetooth"), {}}, {"dnd", "alert_snooze", TR("Nie przeszkadzać"), TR("Powiadomienia bez chmurek"), {}}, {"dark", "rw_dark", TR("Ciemne programy"), TR("Ciemny wygląd programów"), {}},
+    static const QList<QuickKind> l{{"net", "wifi_1", TR("Sieć"), TR("Wi-Fi albo połączenia sieciowe"), {}}, {"bt", "bluetooth", "Bluetooth", TR("Włącza i wyłącza Bluetooth"), {}}, {"dnd", "alert_snooze", TR("Nie przeszkadzać"), TR("Powiadomienia bez chmurek"), {}}, {"dark", "rw_dark", TR("Ciemne programy"), TR("Ciemny wygląd programów"), {}}, {"night", "rw_night", TR("Nocne światło"), TR("Filtr światła niebieskiego"), {}},
         {"shot", "rw_camera", TR("Zrzut ekranu"), TR("Otwiera program do zrzutów"), "rosway screenshot"}, {"lock", "rw_lock", TR("Zablokuj"), TR("Blokada ekranu"), "rosway lock"}, {"off", "rw_power", TR("Zamknij system"), TR("Wyłączanie i wylogowanie"), "rosway shutdown"},
         {"mic", "rw_mic", TR("Mikrofon"), TR("Włącza i wycisza mikrofon"), {}}, {"awake", "rw_cup", TR("Nie usypiaj"), TR("Komputer i ekran nie zasypiają"), {}}, {"anim", "rw_motion", TR("Animacje"), TR("Animacje okien i pulpitu"), {}}, {"region", "rw_crop", TR("Wycinek ekranu"), TR("Zrzut zaznaczonego obszaru"), "rosway screenshot --region"}, {"sleep", "rw_moon", TR("Uśpij"), TR("Usypia komputer od razu"), "systemctl suspend"},
         {"mixer", "speaker_2", TR("Mikser"), TR("Głośność programów i głośniki"), "sndvol32"}, {"display", "desktop", TR("Ekran"), TR("Motyw, tapeta i rozdzielczość"), "control desk"}, {"power", "battery_charge", TR("Zasilanie"), TR("Kiedy gasić ekran i usypiać"), "control powercfg"}, {"update", "rw_update", TR("Aktualizacje"), TR("Aktualizacje AtomDE i systemu"), "wupdmgr"}, {"tasks", "rw_gauge", TR("Menedżer zadań"), TR("Uruchomione programy"), "taskmgr"}};
@@ -370,7 +374,7 @@ struct Song : Button {   // okładka, tytuł i wykonawca; kliknięcie pokazuje o
     void cover(const QImage &im) { old = art; art = {}; if (!im.isNull()) { const double r = devicePixelRatioF(); const int n = qRound(Z * r); QImage k = im.scaled(n, n, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation); art = QPixmap::fromImage(k.copy((k.width() - n) / 2, (k.height() - n) / 2, n, n)); art.setDevicePixelRatio(r); } swap.a.stop(); swap.v = swap.goal = 0; swap.to(1); update(); }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); squeeze(p); frame(p, wash(22 * hov.v)); auto pic = [&](const QPixmap &m, double o) { p.setOpacity(o); if (m.isNull()) { p.fillRect(0, 0, Z, Z, wash(30)); p.drawPixmap((Z - 28) / 2, (Z - 28) / 2, glyph("rw_music", wash(200), 28)); } else p.drawPixmap(0, 0, m); p.setOpacity(1); };
-        if (swap.v < 1) pic(old, 1 - swap.v); pic(art, swap.v); const int x = Z + 12, w = width() - x - 4; auto put = [&](int y, int px, int a, const QString &t) { const QFont f = metro(px); p.setFont(f); p.setPen(wash(a)); p.drawText(QRect(x, y, w, 20), Qt::AlignVCenter, QFontMetrics(f).elidedText(t, Qt::ElideRight, w)); };
+        if (swap.v < 1) pic(old, 1 - swap.v); pic(art, swap.v); p.setClipping(false); const int x = Z + 12, w = width() - x - 4; auto put = [&](int y, int px, int a, const QString &t) { const QFont f = metro(px); p.setFont(f); p.setPen(wash(a)); p.drawText(QRect(x, y, w, 20), Qt::AlignVCenter, QFontMetrics(f).elidedText(t, Qt::ElideRight, w)); };
         const bool two = !artist.isEmpty(); put(two ? 1 : 10, 15, 255, text()); if (two) put(21, 13, 200, artist); put(two ? 40 : 31, 12, 140, app);
     }
 };
@@ -415,7 +419,7 @@ struct Quick : QWidget {
     std::function<void(std::function<void()>)> leave;   // zamknij panel, potem zrób
     Tile *net = new Tile("wifi_1", TR("Sieć")), *bt = new Tile("bluetooth", "Bluetooth"), *dnd = new Tile("alert_snooze", TR("Nie przeszkadzać")), *dark = new Tile("rw_dark", TR("Ciemne programy"));
     QHash<QString, Tile *> tiles; QGridLayout *g = new QGridLayout; Tile *edit = new Tile("rw_add", TR("Dodaj")); Fold *picker = nullptr; QVBoxLayout *col = nullptr; std::function<void(QWidget *)> reveal; static int &mic() { static int m = -1; return m; }
-    static QStringList list() { if (!cfg().contains("sidepanel/tiles")) return {"net", "bt", "dnd", "dark", "shot", "lock", "off"}; QStringList l = cfg().value("sidepanel/tiles").toStringList(); l.removeAll(QString()); l.removeDuplicates(); return l; }
+    static QStringList list() { if (!cfg().contains("sidepanel/tiles")) return {"net", "bt", "dnd", "dark", "night", "shot", "lock", "off"}; QStringList l = cfg().value("sidepanel/tiles").toStringList(); l.removeAll(QString()); l.removeDuplicates(); return l; }
     Tile *tile(const QString &id) {   // nullptr: nie ma już takiego programu albo opcji
         if (auto t = tiles.value(id)) return t; Tile *t = nullptr;
         if (id == "net") t = net; else if (id == "bt") t = btState() >= 0 ? bt : nullptr; else if (id == "dnd") t = dnd; else if (id == "dark") t = dark; else if (auto k = quickKind(id)) t = new Tile(k->ic, k->name);
@@ -433,7 +437,7 @@ struct Quick : QWidget {
     void drop(const QString &id) { auto l = list(); l.removeAll(id); store(l); arrange(); if (refill) refill(); }
     void run(const QString &id) {
         if (id == "net") { if (wifi) { QProcess::startDetached("nmcli", {"radio", "wifi", radio ? "off" : "on"}); QTimer::singleShot(700, this, [this] { refresh(); }); } else leave([] { launch("nm-connection-editor"); }); }
-        else if (id == "bt") btPower(btState() != 1); else if (id == "dnd") { setQuiet(!cfg().value("notify/dnd", false).toBool()); refresh(); } else if (id == "dark") { flip("apps/dark"); applyAppScheme(); }
+        else if (id == "bt") btPower(btState() != 1); else if (id == "dnd") { setQuiet(!cfg().value("notify/dnd", false).toBool()); refresh(); } else if (id == "dark") { flip("apps/dark"); applyAppScheme(); } else if (id == "night") { nightLightToggle(); applyNightLight(); refresh(); }
         else if (id == "mic") { QProcess::startDetached("wpctl", {"set-mute", "@DEFAULT_AUDIO_SOURCE@", mic() == 1 ? "1" : "0"}); QTimer::singleShot(150, this, [this] { refresh(); }); }
         else if (id == "awake") { setAwake(!keepAwake()); refresh(); } else if (id == "anim") { cfg().setValue("effects/animations", !animationsOn()); cfg().sync(); applyAnimations(); refresh(); }
         else if (auto k = quickKind(id)) leave([c = k->cmd] { launch(c); }); else if (id.startsWith("app:")) { if (insidePanel(id) && embed) return embed(id); for (auto &e : appEntries()) if (appId(e) == id) { leave([e] { runEntry(e); }); break; } }
@@ -483,6 +487,7 @@ struct Quick : QWidget {
     void hass() { for (auto it = tiles.begin(); it != tiles.end(); ++it) if (it.key().startsWith("ha:")) { auto e = Hass::get().ents.value(it.key().mid(3)); if (e.id.isEmpty()) continue; it.value()->setText(e.name()); it.value()->set(e.ok() && hassTwo(e.domain()) && hassOn(e), e.ok() ? hassTwo(e.domain()) ? onOff(hassOn(e)) : TR("Uruchom") : TR("Niedostępne")); } }
     void refresh() {
         bool d = cfg().value("notify/dnd", false).toBool(), k = cfg().value("apps/dark", false).toBool(); dnd->set(d, onOff(d)); dark->set(k, onOff(k));
+        if (auto t = tiles.value("night")) { const int m = cfg().value("nightlight/mode", 0).toInt(); t->set(m != 0, m == 2 ? TR("Według godzin") : m == 3 ? TR("Od zachodu słońca") : onOff(m != 0)); }
         if (auto t = tiles.value("awake")) t->set(keepAwake(), onOff(keepAwake())); if (auto t = tiles.value("anim")) t->set(animationsOn(), vulkan() ? onOff(animationsOn()) : TR("Niedostępne")); hass(); if (!Hass::get().extra.isEmpty()) Hass::get().refresh();
         auto micShow = [this] { if (auto t = tiles.value("mic")) t->set(mic() == 1, mic() < 0 ? TR("Brak mikrofonu") : onOff(mic() == 1)); }; micShow(); ask(this, "wpctl", {"get-volume", "@DEFAULT_AUDIO_SOURCE@"}, [micShow](const QString &o) { mic() = !o.startsWith("Volume:") ? -1 : o.contains("MUTED") ? 0 : 1; micShow(); });
         QString w; int b = btState(&w); if (b >= 0) bt->set(b, b && !w.isEmpty() ? w : onOff(b), b && !w.isEmpty());
@@ -512,7 +517,7 @@ struct Card : QWidget {
         label(n.title, true, 255); if (!n.body.isEmpty()) label(n.body, false, 210); label(n.time.date() == QDate::currentDate() ? n.time.toString("HH:mm") : QLocale().toString(n.time, QLocale::ShortFormat), false, 140);
         auto x = new Small("rw_dismiss", TR("Usuń"), 24); h->addWidget(x, 0, Qt::AlignTop); connect(x, &Button::clicked, this, [id = n.id] { QTimer::singleShot(0, qApp, [id] { notifyForget(id); }); });
     }
-    void paintEvent(QPaintEvent *) override { QPainter p(this); p.setRenderHint(QPainter::Antialiasing); p.setPen(Qt::NoPen); p.setBrush(wash(22)); p.drawRect(rect()); }
+    void paintEvent(QPaintEvent *) override { QPainter p(this); p.fillRect(rect(), wash(22)); }
 };
 struct Notes : QWidget {
     QScrollArea *area = new QScrollArea; QLabel *none = new QLabel(TR("Brak nowych powiadomień")); Small *clear = new Small(nullptr, TR("Wyczyść wszystkie"));

@@ -6,7 +6,7 @@ int main(int argc, char **argv) {
     QString me = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName(); QStringList a;
     for (int i = 1; i < argc; i++) a << QString::fromLocal8Bit(argv[i]);
     if (me == "rosway" && !a.isEmpty()) me = a.takeFirst();
-    if (me == "start" || me == "desktop" || me == "alttab" || me == "alttab-back" || me == "drag") {     // polecenie dla działającej powłoki
+    if (me == "start" || me == "desktop" || me == "alttab" || me == "alttab-back" || me == "drag" || me == "nightlight") {     // polecenie dla działającej powłoki
         QCoreApplication app(argc, argv); QLocalSocket s; s.connectToServer(qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell");
         if (!s.waitForConnected(500)) return 1; s.write(me.toUtf8()); s.waitForBytesWritten(500); return 0;
     }

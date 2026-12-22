@@ -63,6 +63,8 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 - **Alt+Tab** shows the ReactOS switcher or **Flip 3D** as in Windows 7, with live window previews in perspective. Turn it on in Display → Appearance → Effects. It needs the patched labwc (included in the Ubuntu 26.04 package, or built by `tools/build-labwc.sh`).
 - **Desktop icons**: right-click the desktop → **View** to change their size or hide them. Ctrl + mouse wheel also changes the size.
 - **Title bar icon**: a click opens the window menu, a double-click closes the window.
+- **Taskbar buttons** can be dragged into any order, pinned and running programs alike. The order of pinned programs is remembered.
+- **Start menu styles**: Control Panel → **Choose a style** switches between the ReactOS menu and a Windows 10-style one with an app list, letter jump, search, and tiles you can drag, resize and group. Tiles are stored in `~/.local/share/rosway/start10.json`.
 - **Startup programs** are managed in Control Panel → **Startup**, or by right-clicking a program in the Start menu. Entries made by other programs (`~/.config/autostart`) are listed too; those that existed before are off at first.
 
 ## Themes and icons
@@ -106,11 +108,14 @@ Animated wallpapers and effects (animations, Flip 3D) need a graphics card with 
 ## Drives and pictures
 
 - **My Computer** shows connected drives, including unmounted ones. A double-click mounts and opens a drive, and asks for the password if it is encrypted (LUKS). Removable drives mount by themselves; you can turn this off in the drive's menu.
+- **Night light** warms the screen colors: a tile in the side panel, with a schedule by hours or sunset in Display Properties. It needs a compositor and monitor output with gamma control.
+- **Printers** (CUPS): Control Panel → **Printers and Faxes** has the queue, default printer, test page and a wizard that finds printers on the network. Notepad, Paint and the picture viewer print directly.
 - **Web apps**: **Microsoft 365** (Word, Excel, Outlook, Teams…) and **iCloud** (Pages, Photos, Notes, Mail, Drive…) with **Apple Music** run in windows of their own on a built-in Chromium engine (Qt WebEngine), independent of the browsers you use, and stay signed in. Choose them in Control Panel.
 - **Picture and Fax Viewer** opens pictures: next and previous, zoom (Ctrl + mouse wheel), rotation, slide show (F11) and printing.
 
 ## Updates and safety
 
+- Control Panel → **Mouse** turns on natural scrolling for the mouse and the touchpad. The Windows 11 layout has the same switch under Bluetooth & devices.
 - Control Panel → **Automatic Updates** checks for new AtomDE versions on GitHub and new apt packages. Nothing is installed without your consent and the administrator password, and a downloaded file must match its SHA-256 checksum.
 - A `.desktop` file can run any command. Shortcuts of installed programs start right away; for any other one, AtomDE shows the full command and asks first.
 

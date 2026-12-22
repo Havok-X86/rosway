@@ -12,8 +12,10 @@ This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The projec
 
 | | |
 |---|---|
+| ![Windows 10-style Start menu with tiles](docs/start-menu.jpg) | ![Search in the Windows 10-style Start menu](docs/start-search.jpg) |
 | ![Control Panel in the Windows 11 layout](docs/control-panel.jpg) | ![Side panel with quick settings and gadgets](docs/side-panel.jpg) |
 | ![The Classic theme with Control Panel and Calculator](docs/classic.jpg) | ![Theme page of the setup wizard](docs/setup-wizard.jpg) |
+| ![Choosing the style of Explorer, Control Panel and the Start menu](docs/styles.jpg) | |
 
 ## Installation
 
@@ -24,7 +26,7 @@ AtomDE supports **Ubuntu 26.04** (64-bit) only.
 Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
-sudo apt install ./rosway_1.8.2_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_1.9_ubuntu26.04_amd64.deb
 ```
 
 Log out and choose the **AtomDE** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove AtomDE after a Qt update, build it from source instead.

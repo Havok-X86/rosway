@@ -27,7 +27,7 @@ PAKIETY="labwc swaybg grim wtype wlr-randr foot xwayland swayidle wlopm udisks2 
   qt6-base-dev qt6-base-private-dev qt6-wayland qt6-wayland-dev layer-shell-qt liblayershellqtinterface-dev qt6-svg-dev
   qt6-wayland-private-dev"
 # bez nich AtomDE działa, ale uboższy (motywy, tłumaczenia Qt, programy internetowe)
-DODATKOWE="papirus-icon-theme libvulkan1 mesa-vulkan-drivers qt6-gtk-platformtheme qt6-image-formats-plugins qt6-translations-l10n qt6-webengine-dev"
+DODATKOWE="papirus-icon-theme libvulkan1 mesa-vulkan-drivers qt6-gtk-platformtheme qt6-image-formats-plugins qt6-translations-l10n qt6-webengine-dev gstreamer1.0-plugins-good gstreamer1.0-libav gstreamer1.0-plugins-ugly"
 dostepne() { apt-cache policy "$@" | awk '/^[a-z0-9]/{p=$1; sub(/:$/,"",p)} /Candidate:/&&$2!="(none)"{print p}'; }
 
 echo "System: ${PRETTY_NAME:-$ID}"

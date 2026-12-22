@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Screen Recorder
+Name[pl]=Nagrywanie ekranu
+Comment=Film z całego ekranu lub zaznaczonego obszaru
+Exec=rosway record
+Icon=camera-video
+Categories=Utility;

@@ -15,7 +15,7 @@ This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The projec
 | ![Windows 10-style Start menu with tiles](docs/start-menu.jpg) | ![Search in the Windows 10-style Start menu](docs/start-search.jpg) |
 | ![Control Panel in the Windows 11 layout](docs/control-panel.jpg) | ![Side panel with quick settings and gadgets](docs/side-panel.jpg) |
 | ![The Classic theme with Control Panel and Calculator](docs/classic.jpg) | ![Theme page of the setup wizard](docs/setup-wizard.jpg) |
-| ![Choosing the style of Explorer, Control Panel and the Start menu](docs/styles.jpg) | |
+| ![Choosing the style of Explorer, Control Panel and the Start menu](docs/styles.jpg) | ![Screen Recorder](docs/screen-recorder.jpg) |
 
 ## Installation
 
@@ -26,7 +26,7 @@ AtomDE supports **Ubuntu 26.04** (64-bit) only.
 Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
-sudo apt install ./rosway_1.9_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_2.0.0.0_ubuntu26.04_amd64.deb
 ```
 
 Log out and choose the **AtomDE** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove AtomDE after a Qt update, build it from source instead.
@@ -87,9 +87,9 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 
 ## Side panel
 
-Move the pointer to the top right corner of the screen and click the square that appears. The panel has:
+Move the pointer to the top right corner of the screen and click the square that appears below it. The corner itself still belongs to the window, so a click there closes a maximized one. The panel has:
 
-- **Quick settings**: network, Bluetooth, do not disturb, dark apps, screenshot, lock, shutdown, volume and brightness. **Add** lets you add or remove tiles, including programs and Home Assistant devices.
+- **Quick settings**: network, Bluetooth, do not disturb, dark apps, screenshot, screen recording, lock, shutdown, volume and brightness. **Add** lets you add or remove tiles, including programs and Home Assistant devices.
 - **Options for each tile**: right-click a tile to open its options across the whole panel: Wi-Fi networks and VPN, volume of each program and device selection, Bluetooth devices, power timeouts, timed do not disturb and more.
 - **Programs in the panel**: a pinned program can run in its own window or inside the side panel (right-click its tile). The panel is then 30% wider (drag its left edge to change the width, remembered for each program), the program fills its whole height and stays above other windows. The handle on the left edge hides it, returns to the tiles, moves the program to its own window or closes it.
 - **Drag a window into the panel**: while you drag a window by its title bar, a square appears in the top right corner of the screen. Drop the window there to dock it in the panel. This lasts until you move it back to its own window or close it.
@@ -110,6 +110,7 @@ Animated wallpapers and effects (animations, Flip 3D) need a graphics card with 
 ## Drives and pictures
 
 - **My Computer** shows connected drives, including unmounted ones. A double-click mounts and opens a drive, and asks for the password if it is encrypted (LUKS). Removable drives mount by themselves; you can turn this off in the drive's menu.
+- **Screen Recorder** saves the entire screen or a selected area to an MP4 file, with computer sound, the microphone or both. Start and stop it with the **Record screen** tile in the side panel or the red icon next to the clock; right-click the tile for options.
 - **Night light** warms the screen colors: a tile in the side panel, with a schedule by hours or sunset in Display Properties. It needs a compositor and monitor output with gamma control.
 - **Printers** (CUPS): Control Panel → **Printers and Faxes** has the queue, default printer, test page and a wizard that finds printers on the network. Notepad, Paint and the picture viewer print directly.
 - **Web apps**: **Microsoft 365** (Word, Excel, Outlook, Teams…) and **iCloud** (Pages, Photos, Notes, Mail, Drive…) with **Apple Music** run in windows of their own on a built-in Chromium engine (Qt WebEngine), independent of the browsers you use, and stay signed in. Choose them in Control Panel.

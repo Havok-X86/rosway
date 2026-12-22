@@ -50,7 +50,7 @@ Priority: optional
 Maintainer: AtomDE <noreply@users.noreply.github.com>
 Installed-Size: $(du -sk "$R" | cut -f1)
 Depends: $ZAL$QTW, labwc, swaybg, grim, wtype, wlr-randr, foot, xwayland, swayidle, wlopm, udisks2, brightnessctl, pipewire-bin, wireplumber, xdg-user-dirs, xdg-utils, xdg-desktop-portal-gtk, fontconfig, dbus-user-session
-Recommends: gnome-keyring, libvulkan1, mesa-vulkan-drivers, papirus-icon-theme, gstreamer1.0-plugins-good, gstreamer1.0-libav, xdg-desktop-portal-wlr, qt6-image-formats-plugins, qt6-translations-l10n, qt6-gtk-platformtheme, qt6-svg-plugins, libqt6webenginewidgets6, cups, cups-client, cups-bsd
+Recommends: gnome-keyring, libvulkan1, mesa-vulkan-drivers, papirus-icon-theme, gstreamer1.0-plugins-good, gstreamer1.0-libav, gstreamer1.0-plugins-ugly, xdg-desktop-portal-wlr, qt6-image-formats-plugins, qt6-translations-l10n, qt6-gtk-platformtheme, qt6-svg-plugins, libqt6webenginewidgets6, cups, cups-client, cups-bsd
 Suggests: materia-gtk-theme, fonts-roboto
 Description: Atom Desktop Environment: a ReactOS-style desktop for Wayland
  Taskbar, Start menu, Explorer, Control Panel and ReactOS-style programs on the

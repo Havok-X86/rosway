@@ -30,6 +30,7 @@ QList<Opt> options() {
         {"system", "battery_charge", TR("Zasilanie"), TR("Wygaszanie ekranu, usypianie, blokada"), "control powercfg"},
         {"system", "rw_gauge", TR("Menedżer zadań"), TR("Uruchomione programy i obciążenie komputera"), "taskmgr"},
         {"system", "rw_camera", TR("Zrzut ekranu"), TR("Cały ekran, okno albo zaznaczony obszar"), "rosway screenshot"},
+        {"system", "rw_record", TR("Nagrywanie ekranu"), TR("Film z całego ekranu albo zaznaczonego obszaru"), "rosway record"},
         {"system", "rw_term", TR("Wiersz poleceń"), TR("Okno poleceń systemu"), "cmd"},
         {"system", "rw_info", TR("Informacje"), TR("Wersja AtomDE i systemu"), "winver"},
         {"devices", "bluetooth", "Bluetooth", {}, {}, [] { return btState() == 1; }, [](bool on) { btPower(on); }},

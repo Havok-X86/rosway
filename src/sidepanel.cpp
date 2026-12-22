@@ -42,7 +42,7 @@ using LW = LayerShellQt::Window;
 bool startsUp(const AppEntry &e); void setStartsUp(const AppEntry &e, bool on);
 
 namespace {
-const int kCorner = 2, kHint = 56, kWidth = 345;
+const int kCorner = 2, kHint = 56, kBelow = 48, kWidth = 345;
 
 LW *layer(QWidget *w, QScreen *s, LW::Layer l, const char *scope, LW::Anchors a) {
     w->setAttribute(Qt::WA_TranslucentBackground); w->setWindowFlag(Qt::FramelessWindowHint); w->winId(); w->windowHandle()->setScreen(s);
@@ -355,7 +355,7 @@ struct Gadgets : QWidget {
 struct QuickKind { const char *id, *ic; QString name, about, cmd; };   // cmd: polecenie uruchamiane po schowaniu panelu; puste: przełącznik
 const QList<QuickKind> &quickKinds() {
     static const QList<QuickKind> l{{"net", "wifi_1", TR("Sieć"), TR("Wi-Fi albo połączenia sieciowe"), {}}, {"bt", "bluetooth", "Bluetooth", TR("Włącza i wyłącza Bluetooth"), {}}, {"dnd", "alert_snooze", TR("Nie przeszkadzać"), TR("Powiadomienia bez chmurek"), {}}, {"dark", "rw_dark", TR("Ciemne programy"), TR("Ciemny wygląd programów"), {}}, {"night", "rw_night", TR("Nocne światło"), TR("Filtr światła niebieskiego"), {}},
-        {"shot", "rw_camera", TR("Zrzut ekranu"), TR("Otwiera program do zrzutów"), "rosway screenshot"}, {"lock", "rw_lock", TR("Zablokuj"), TR("Blokada ekranu"), "rosway lock"}, {"off", "rw_power", TR("Zamknij system"), TR("Wyłączanie i wylogowanie"), "rosway shutdown"},
+        {"shot", "rw_camera", TR("Zrzut ekranu"), TR("Otwiera program do zrzutów"), "rosway screenshot"}, {"rec", "rw_record", TR("Nagraj ekran"), TR("Film z całego ekranu, z dźwiękiem"), {}}, {"lock", "rw_lock", TR("Zablokuj"), TR("Blokada ekranu"), "rosway lock"}, {"off", "rw_power", TR("Zamknij system"), TR("Wyłączanie i wylogowanie"), "rosway shutdown"},
         {"mic", "rw_mic", TR("Mikrofon"), TR("Włącza i wycisza mikrofon"), {}}, {"awake", "rw_cup", TR("Nie usypiaj"), TR("Komputer i ekran nie zasypiają"), {}}, {"anim", "rw_motion", TR("Animacje"), TR("Animacje okien i pulpitu"), {}}, {"region", "rw_crop", TR("Wycinek ekranu"), TR("Zrzut zaznaczonego obszaru"), "rosway screenshot --region"}, {"sleep", "rw_moon", TR("Uśpij"), TR("Usypia komputer od razu"), "systemctl suspend"},
         {"mixer", "speaker_2", TR("Mikser"), TR("Głośność programów i głośniki"), "sndvol32"}, {"display", "desktop", TR("Ekran"), TR("Motyw, tapeta i rozdzielczość"), "control desk"}, {"power", "battery_charge", TR("Zasilanie"), TR("Kiedy gasić ekran i usypiać"), "control powercfg"}, {"update", "rw_update", TR("Aktualizacje"), TR("Aktualizacje AtomDE i systemu"), "wupdmgr"}, {"tasks", "rw_gauge", TR("Menedżer zadań"), TR("Uruchomione programy"), "taskmgr"}};
     return l;
@@ -364,6 +364,7 @@ const QuickKind *quickKind(const QString &id) { for (auto &k : quickKinds()) if 
 QString appId(const AppEntry &e) { return "app:" + QFileInfo(e.file).completeBaseName(); }
 
 bool insidePanel(const QString &id); void setInsidePanel(const QString &id, bool on);
+QPointer<QScreen> g_panelScreen;
 #include "quickpages.h"
 #include "dockapp.h"
 
@@ -419,14 +420,15 @@ struct Quick : QWidget {
     std::function<void(std::function<void()>)> leave;   // zamknij panel, potem zrób
     Tile *net = new Tile("wifi_1", TR("Sieć")), *bt = new Tile("bluetooth", "Bluetooth"), *dnd = new Tile("alert_snooze", TR("Nie przeszkadzać")), *dark = new Tile("rw_dark", TR("Ciemne programy"));
     QHash<QString, Tile *> tiles; QGridLayout *g = new QGridLayout; Tile *edit = new Tile("rw_add", TR("Dodaj")); Fold *picker = nullptr; QVBoxLayout *col = nullptr; std::function<void(QWidget *)> reveal; static int &mic() { static int m = -1; return m; }
-    static QStringList list() { if (!cfg().contains("sidepanel/tiles")) return {"net", "bt", "dnd", "dark", "night", "shot", "lock", "off"}; QStringList l = cfg().value("sidepanel/tiles").toStringList(); l.removeAll(QString()); l.removeDuplicates(); return l; }
+    static QStringList list() { if (!cfg().contains("sidepanel/tiles")) return {"net", "bt", "dnd", "dark", "night", "shot", "rec", "lock", "off"}; QStringList l = cfg().value("sidepanel/tiles").toStringList(); l.removeAll(QString()); l.removeDuplicates(); return l; }
     Tile *tile(const QString &id) {   // nullptr: nie ma już takiego programu albo opcji
         if (auto t = tiles.value(id)) return t; Tile *t = nullptr;
         if (id == "net") t = net; else if (id == "bt") t = btState() >= 0 ? bt : nullptr; else if (id == "dnd") t = dnd; else if (id == "dark") t = dark; else if (auto k = quickKind(id)) t = new Tile(k->ic, k->name);
         else if (id.startsWith("app:")) { for (auto &e : appEntries()) if (appId(e) == id) { t = new Tile("window", e.name); t->pic = entryIcon(e.icon); if (t->pic.isNull()) t->pic = icon("window"); break; } }
         else if (id.startsWith("ha:")) { const QString e = id.mid(3); t = new Tile(hassSign(e.section('.', 0, 0)), Hass::get().ents.value(e, {e, {}, {}}).name()); }
-        if (!t) return nullptr; tiles[id] = row(t); if (id == "anim") needsVulkan(t); connect(t, &Button::clicked, this, [this, id] { if (picker) drop(id); else if (easyMode() && deepen) deepen(id, true); else run(id); }); t->more = [this, id] { if (picker) return; if (easyMode()) run(id); else if (deepen) deepen(id, true); }; t->setToolTip(t->text() + "\n" + moreTip()); return t;
+        if (!t) return nullptr; tiles[id] = row(t); if (id == "anim") needsVulkan(t); if (id == "rec") { auto s = new QTimer(t); connect(s, &QTimer::timeout, t, [this] { recShow(); }); s->start(1000); recShow(); } connect(t, &Button::clicked, this, [this, id] { if (picker) drop(id); else if (easyMode() && deepen) deepen(id, true); else run(id); }); t->more = [this, id] { if (picker) return; if (easyMode()) run(id); else if (deepen) deepen(id, true); }; t->setToolTip(t->text() + "\n" + moreTip()); return t;
     }
+    void recShow() { if (auto t = tiles.value("rec")) { const qint64 s = recordingSince(); t->set(s, s ? TR("Stop") + " · " + recordingTime(s) : onOff(false), s); } }
     void arrange(const QString &fresh = {}) {
         while (auto i = g->takeAt(0)) delete i; int n = 0; QSet<Tile *> used; QStringList ha;
         for (auto &id : list()) if (auto t = tile(id)) { g->addWidget(t, n / 3, n % 3); n++; used << t; t->show(); t->del.to(picker ? 1 : 0); if (id == fresh && animationsOn()) { t->pop.v = 0; t->pop.goal = 0; t->pop.to(1); } if (id.startsWith("ha:")) ha << id.mid(3); }
@@ -439,6 +441,7 @@ struct Quick : QWidget {
         if (id == "net") { if (wifi) { QProcess::startDetached("nmcli", {"radio", "wifi", radio ? "off" : "on"}); QTimer::singleShot(700, this, [this] { refresh(); }); } else leave([] { launch("nm-connection-editor"); }); }
         else if (id == "bt") btPower(btState() != 1); else if (id == "dnd") { setQuiet(!cfg().value("notify/dnd", false).toBool()); refresh(); } else if (id == "dark") { flip("apps/dark"); applyAppScheme(); } else if (id == "night") { nightLightToggle(); applyNightLight(); refresh(); }
         else if (id == "mic") { QProcess::startDetached("wpctl", {"set-mute", "@DEFAULT_AUDIO_SOURCE@", mic() == 1 ? "1" : "0"}); QTimer::singleShot(150, this, [this] { refresh(); }); }
+        else if (id == "rec") { if (recordingSince()) { stopRecording(); leave([] {}); } else leave([n = screen()->name()] { launch("rosway record --full --screen=" + n); }); }
         else if (id == "awake") { setAwake(!keepAwake()); refresh(); } else if (id == "anim") { cfg().setValue("effects/animations", !animationsOn()); cfg().sync(); applyAnimations(); refresh(); }
         else if (auto k = quickKind(id)) leave([c = k->cmd] { launch(c); }); else if (id.startsWith("app:")) { if (insidePanel(id) && embed) return embed(id); for (auto &e : appEntries()) if (appId(e) == id) { leave([e] { runEntry(e); }); break; } }
         else if (id.startsWith("ha:")) hassAct(Hass::get().ents.value(id.mid(3)));
@@ -537,6 +540,7 @@ struct SidePanel : QWidget {
     QWidget *body; double open = 0, from = 0, goal = 0, now = 0; bool closing = false, running = false; Bands shot; QElapsedTimer clock; QPointer<QWidget> fwd;
     QStackedWidget *deep = nullptr; Quick *quick = nullptr; QPointer<OptionsPage> page; bool direct = false; // page: opcje na cały panel; direct: otwarte ikoną z paska zadań
     SidePanel(QScreen *s, const QString &first = {}) {
+        g_panelScreen = s;
         appEntries(true);   // programy zainstalowane od ostatniego razu (np. iCloud z Panelu sterowania)
         setAttribute(Qt::WA_DeleteOnClose); resize(s->size());
         auto l = layer(this, s, LW::LayerOverlay, "side-panel", LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight));
@@ -643,18 +647,19 @@ void watchDocked() {   // schowane okno przywrócone z paska zadań wraca razem 
 }
 
 struct Hint : QWidget {
-    Fade seen{this, 180}, hot{this, 160}; QTimer hide_; bool over = false; QScreen *scr; QWidget *corner = nullptr;
+    Fade seen{this, 180}, hot{this, 160}; QTimer hide_; bool over = false; QScreen *scr;
     Hint(QScreen *s) : scr(s) {
         setFixedSize(kHint, kHint); auto l = layer(this, s, LW::LayerTop, "side-panel-hint", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
-        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone);   // sam kąt, także nad paskiem zadań
-        hide_.setSingleShot(true); hide_.setInterval(260); connect(&hide_, &QTimer::timeout, this, [this] { if (corner->underMouse()) hide_.start(); else gone(); });   // zasłania przycisk „Zamknij” zmaksymalizowanego okna, więc znika zaraz po zjechaniu
-        connect(&seen.a, &QVariantAnimation::finished, this, [this] { if (seen.goal == 0) hide(); });
+        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone); l->setMargins({0, kBelow, 0, 0});   // pod belką tytułu, żeby nie zasłaniać przycisku „Zamknij” zmaksymalizowanego okna
+        hide_.setSingleShot(true); hide_.setInterval(1300); connect(&hide_, &QTimer::timeout, this, [this] { gone(); });
+        connect(&seen.a, &QVariantAnimation::finished, this, [this] { if (seen.goal == 0) shut(); });
     }
+    std::function<void()> closed; void shut() { hide(); if (closed) closed(); }
     void pop() { over = false; hide_.start(); show(); seen.to(1); }
-    void gone() { seen.to(0); if (!animationsOn()) hide(); }
+    void gone() { seen.to(0); if (!animationsOn()) shut(); }
     void enterEvent(QEnterEvent *) override { over = true; hide_.stop(); seen.to(1); hot.to(1); }
     void leaveEvent(QEvent *) override { over = false; hide_.start(); hot.to(0); }
-    void activate() { hide_.stop(); over = false; hide(); seen.to(0); hot.to(0); if (!g_panel) g_panel = new SidePanel(scr); }
+    void activate() { hide_.stop(); over = false; seen.to(0); hot.to(0); shut(); if (!g_panel) g_panel = new SidePanel(scr); }
     void mousePressEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton) activate(); }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this); p.setOpacity(seen.v); p.translate(kHint * .4 * (1 - seen.v), 0); p.fillRect(rect(), mix(back(), fore(), .16 * hot.v)); p.setPen(wash(70)); p.drawRect(rect().adjusted(0, 0, -1, -1));
@@ -664,15 +669,17 @@ struct Hint : QWidget {
 
 // warstwa Top: pod oknami na pełnym ekranie (gry, filmy), więc róg tam nie przeszkadza
 struct Corner : QWidget {
-    Hint hint; QTimer dwell;
+    Hint hint; QTimer dwell; QElapsedTimer armed;   // po dotknięciu rogu powierzchnia znika, więc kliknięcie trafia w okno pod nią; wraca, gdy zniknie przycisk panelu
     Corner(QScreen *s) : hint(s) {
-        hint.corner = this; setFixedSize(kCorner, kCorner); auto l = layer(this, s, LW::LayerTop, "side-panel-corner", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
+        hint.closed = [this] { arm(); }; setFixedSize(kCorner, kCorner); auto l = layer(this, s, LW::LayerTop, "side-panel-corner", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
         l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone);
-        dwell.setSingleShot(true); dwell.setInterval(120); connect(&dwell, &QTimer::timeout, this, [this] { if (!g_panel) hint.pop(); }); show();
+        dwell.setSingleShot(true); dwell.setInterval(120); connect(&dwell, &QTimer::timeout, this, [this] { if (g_panel) arm(); else hint.pop(); }); show();
     }
-    void enterEvent(QEnterEvent *) override { dwell.start(); }
-    void leaveEvent(QEvent *) override { dwell.stop(); }
-    void mousePressEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton && hint.isVisible()) hint.activate(); }   // kliknięcie bez ruszenia wskaźnika po pokazaniu kwadratu
+    void arm() { armed.start(); show(); }
+    void enterEvent(QEnterEvent *) override {
+        const bool still = armed.isValid() && armed.elapsed() < 250; hide();   // wskaźnik cały czas stoi w rogu: bez ponownego pokazywania
+        if (still) QTimer::singleShot(1500, this, [this] { arm(); }); else dwell.start();
+    }
 };
 QHash<QScreen *, Corner *> g_corners;
 

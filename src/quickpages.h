@@ -69,7 +69,7 @@ struct OptionsPage : QWidget {
         area->setWidgetResizable(true); area->setFrameShape(QFrame::NoFrame); area->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff); area->setFocusPolicy(Qt::NoFocus); area->viewport()->setAutoFillBackground(false); thinBars(area); o->addWidget(area, 1); auto in = new QWidget; v = new QVBoxLayout(in); v->setContentsMargins(20, 8, 20, 12); v->setSpacing(4);
         QString name = build(); head->setText(QFontMetrics(metro(22, true)).elidedText(name, Qt::ElideRight, 270)); v->addStretch(); area->setWidget(in); in->setAutoFillBackground(false);
         if (removable) { auto f = new QHBoxLayout; f->setContentsMargins(20, 10, 20, 20); auto x = new Small(nullptr, TR("Usuń z szybkich ustawień")); x->link = true; x->setCursor(Qt::PointingHandCursor); f->addWidget(x); f->addStretch(); o->addLayout(f); connect(x, &Button::clicked, this, [this] { if (drop) drop(); back(); }); }
-        if (tick) { connect(&poll, &QTimer::timeout, this, [this] { tick(); }); poll.start(id == "sound" ? 1000 : 4000); tick(); }
+        if (tick) { connect(&poll, &QTimer::timeout, this, [this] { tick(); }); poll.start(id == "sound" || id == "rec" ? 1000 : 4000); tick(); }
     }
     void done() { if (changed) changed(); }
     Opt *add(Opt *o) { v->addWidget(o); return o; }
@@ -83,7 +83,7 @@ struct OptionsPage : QWidget {
     void timeout(const QString &name, const QString &key) { v->addWidget(caption(name)); const int cur = powerMinutes(key); auto l = minutes(); bool has = false; for (auto &x : l) has = has || x.first == cur; if (!has) l[1] = {cur, QString("%1 min").arg(cur)}; v->addWidget(chips(l, cur, [key](int m) { setPowerMinutes(key, m); })); }
     QString build() {
         if (id == "sound") return sound(); if (id == "net") return net(); if (id == "bt") return bluetooth(); if (id == "power") return power(); if (id == "display") return display();
-        if (id == "dnd") return quiet(); if (id == "awake") return awake(); if (id == "anim") return effects(); if (id == "dark") return dark(); if (id == "night") return night(); if (id == "shot") return shot(); if (id == "lock") return lock(); if (id == "off") return off(); if (id == "update") return update_();
+        if (id == "dnd") return quiet(); if (id == "awake") return awake(); if (id == "anim") return effects(); if (id == "dark") return dark(); if (id == "night") return night(); if (id == "shot") return shot(); if (id == "rec") return record(); if (id == "lock") return lock(); if (id == "off") return off(); if (id == "update") return update_();
         if (id.startsWith("ha:")) return home(); if (id.startsWith("app:")) return program();
         if (auto k = quickKind(id)) { open(TR("Otwórz"), k->cmd, k->ic, k->about); return k->name; } return {};
     }
@@ -204,6 +204,12 @@ struct OptionsPage : QWidget {
         v->addWidget(caption(TR("Włącz na czas"))); v->addWidget(chips({{30, "30 min"}, {60, TR("1 godz.")}, {120, TR("2 godz.")}, {240, TR("4 godz.")}}, 0, [o](int m) { setAwake(true, m); o->set(true); o->say(until(awakeLater().at)); })); v->addSpacing(10); open(TR("Opcje zasilania…"), "control powercfg", "rw_settings"); return TR("Nie usypiaj");
     }
     QString shot() { open(TR("Cały ekran"), "rosway screenshot --full", "desktop"); open(TR("Zaznaczony obszar"), "rosway screenshot --region", "rw_crop"); open(TR("Program do zrzutów"), "rosway screenshot", "rw_camera", TR("Opóźnienie, zapis i kopiowanie")); return TR("Zrzut ekranu"); }
+    QString record() {   // nagrywanie ekranu: start, źródło dźwięku i okno programu
+        if (recordingSince()) { auto o = add(new Opt(TR("Zakończ nagrywanie"), " ", "rw_record")); connect(o, &Button::clicked, this, [this] { stopRecording(); leave([] {}); }); tick = [o] { const qint64 s = recordingSince(); o->say(s ? TR("Trwa od %1").arg(recordingTime(s)) : TR("Zapisywanie…")); o->setEnabled(s); };}
+        else { open(TR("Cały ekran"), "rosway record --full --screen=" + (g_panelScreen ? g_panelScreen->name() : QString()), "desktop"); open(TR("Zaznaczony obszar"), "rosway record --region", "rw_crop"); v->addWidget(caption(TR("Dźwięk")));
+            v->addWidget(chips({{0, TR("Brak")}, {1, TR("Komputer")}, {2, TR("Mikrofon")}, {3, TR("Oba")}}, cfg().value("record/sound", 1).toInt(), [](int x) { cfg().setValue("record/sound", x); cfg().sync(); })); v->addSpacing(10); open(TR("Program do nagrywania"), "rosway record", "rw_film", TR("Opóźnienie, płynność i wskaźnik")); }
+        return TR("Nagraj ekran");
+    }
     QString lock() { open(TR("Zablokuj teraz"), "rosway lock", "rw_lock"); password(); open(TR("Opcje zasilania…"), "control powercfg", "rw_settings"); return TR("Blokada ekranu"); }
     QString off() {
         open(TR("Uśpij"), "systemctl suspend", "rw_moon"); open(TR("Zablokuj"), "rosway lock", "rw_lock"); twice(TR("Wyloguj"), "rw_side", [] { QProcess::startDetached("labwc", {"--exit"}); }); twice(TR("Uruchom ponownie"), "rw_update", [] { QProcess::startDetached("systemctl", {"reboot"}); }); twice(TR("Wyłącz komputer"), "rw_power", [] { QProcess::startDetached("systemctl", {"poweroff"}); }); open(TR("Okno zamykania systemu"), "rosway shutdown", "desktop"); return TR("Zamknij system");

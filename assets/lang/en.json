@@ -1050,5 +1050,12 @@
  "Opóźnienie, płynność i wskaźnik": "Delay, smoothness and pointer",
  "Nagraj ekran": "Record screen",
  "Film z całego ekranu, z dźwiękiem": "Video of the entire screen, with sound",
- "Stop": "Stop"
+ "Stop": "Stop",
+ "Pulpity": "Desktops",
+ "Pulpit %1": "Desktop %1",
+ "Pełny ekran na osobnym pulpicie": "Full screen on its own desktop",
+ "Program w trybie pełnoekranowym dostaje własny pulpit": "A full-screen program gets its own desktop",
+ "Podgląd pulpitów i okien, też pod Win+Tab": "Overview of desktops and windows, also with Win+Tab",
+ "Lewy górny róg": "Top left corner",
+ "Dotknięcie rogu ekranu otwiera podgląd pulpitów": "Touching the corner of the screen opens the desktop overview"
 }

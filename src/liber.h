@@ -21,7 +21,7 @@ public:
         switch (e) {
         case PE_PanelMenu: if (rounded(w)) round(p, o->rect, t().sys("menu"), mix(t().sys("menu"), t().ink(.14)), 8); else p->fillRect(o->rect, t().sys("menu")); return;
         case PE_FrameMenu: if (!rounded(w)) border(p, o->rect, mix(t().sys("menu"), t().ink(.14))); return;
-        case PE_PanelButtonTool: if (w && w->property("flatImage").toBool()) { if (o->state & (State_MouseOver | State_Sunken)) liber::cell(p, o->rect.adjusted(-3, -4, 3, 4), liber::bar() != 0, false, true, o->state & State_Sunken, 0); return; } break;
+        case PE_PanelButtonTool: if (w && w->property("flatImage").toBool()) { if (o->state & (State_MouseOver | State_Sunken)) liber::cell(p, o->rect.adjusted(-3, -4, 3, 4), liber::bar() != 0, false, true, o->state & State_Sunken); return; } break;
         case PE_PanelLineEdit: {
             auto f = qstyleoption_cast<const QStyleOptionFrame *>(o); if (f && f->lineWidth > 0) { field(p, o->rect, o->state); return; } break;
         }

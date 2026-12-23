@@ -64,7 +64,7 @@ bool Theme::drawLiber(QPainter *p, const QRect &r, const QString &cls, int st) c
 
     // pasek zadań, gdy rysuje go ktoś inny niż powłoka (podgląd w Właściwościach ekranu)
     if (c.startsWith("taskbar.background")) { liber::panel(p, r, d); return true; }
-    if (c == "taskband::toolbar.button") { liber::cell(p, r, d, st == 3 || st >= 5, st == 2 || st == 6, st == 3, 0); return true; }
+    if (c == "taskband::toolbar.button") { liber::task(p, r, d, st >= 5, st == 2 || st == 6, st == 3, 1); return true; }
     if (c == "start::button") { liber::start(p, r, d, st); return true; }
     if (c.startsWith("traynotify")) return true;
     if (c == "window.caption") { p->setClipRect(r); round(QRectF(r).adjusted(0, 0, 0, 14), sys(st == 1 ? "activecaption" : "inactivecaption"), 8); ring(QRectF(r).adjusted(0, 0, 0, 14), ink(d ? .12 : .1), 8); return true; }
@@ -85,16 +85,23 @@ int bar() {
 }
 QColor text(bool d) { return d ? QColor(Qt::white) : QColor(23, 24, 25); }
 void panel(QPainter *p, const QRect &r, bool d) { p->fillRect(r, d ? QColor(20, 20, 22, 158) : QColor(238, 244, 253, 190)); p->fillRect(r.x(), r.y(), r.width(), 1, d ? QColor(255, 255, 255, 26) : QColor(255, 255, 255, 128)); }
-void cell(QPainter *p, const QRect &r, bool d, bool on, bool hover, bool down, int windows) {
+void cell(QPainter *p, const QRect &r, bool d, bool on, bool hover, bool down) {
     p->save(); p->setRenderHint(QPainter::Antialiasing); QRectF q = QRectF(r).adjusted(3, 4, -3, -4); p->setPen(Qt::NoPen);
     auto w = [](double a) { QColor c(Qt::white); c.setAlphaF(a); return c; };
     if (on || hover || down) { p->setBrush(w(d ? (on ? (hover ? .14 : .102) : down ? .04 : .0588) : on ? (hover ? .7 : .55) : down ? .25 : .4)); p->drawRoundedRect(q, 4, 4); }
     if (on) { p->setBrush(Qt::NoBrush); p->setPen(QPen(w(d ? .1 : .6), 1)); p->drawRoundedRect(q.adjusted(.5, .5, -.5, -.5), 4, 4); p->setPen(Qt::NoPen); }
-    if (const int n = qMin(windows, 3); n > 0) {   // kropki otwartych okien
-        const double z = 4, g = 3; double x = q.center().x() - (n * z + (n - 1) * g) / 2; p->setBrush(on ? (d ? QColor(0x4c, 0xc2, 0xff) : QColor(0, 0x71, 0xe0)) : over(d, d ? .7735 : .55));
-        for (int i = 0; i < n; i++, x += z + g) p->drawEllipse(QRectF(x, r.bottom() - 5, z, z));
-    }
     p->restore();
+}
+// Przycisk programu jak w Windows 10: prostokątne pole na całą grubość paska i kreska w kolorze akcentu przy krawędzi ekranu. Kreska uruchomionego programu
+// jest krótsza od pola, a aktywnego i wskazanego pełna; przy kilku oknach pole ma z boku oddzielny, ciemniejszy brzeg. pos: krawędź paska jak w Taskbar.
+void task(QPainter *p, const QRect &r, bool d, bool on, bool hover, bool down, int windows, int pos) {
+    auto w = [&](double a) { QColor c(Qt::white); c.setAlphaF(a); return c; }; const bool side = pos > 1, many = windows > 1; QRect f = r, tail;
+    if (many) { tail = side ? QRect(r.x(), r.bottom() - 3, r.width(), 4) : QRect(r.right() - 3, r.y(), 4, r.height()); f = side ? r.adjusted(0, 0, 0, -5) : r.adjusted(0, 0, -5, 0); }
+    const double a = d ? (down ? .1 : on ? (hover ? .25 : .18) : hover ? .1 : 0) : (down ? .35 : on ? (hover ? .85 : .7) : hover ? .45 : 0);
+    if (a > 0) { p->fillRect(f, w(a)); if (many) p->fillRect(tail, w(a * .6)); }
+    if (windows < 1) return; const QColor k = d ? QColor(0x4c, 0xc2, 0xff) : QColor(0, 0x71, 0xe0); const int in = on || hover ? 0 : 4, T = 3;
+    auto line = [&](QRect q, int from, int to) { q = side ? q.adjusted(0, from, 0, -to) : q.adjusted(from, 0, -to, 0); return pos == 1 ? QRect(q.x(), q.y(), q.width(), T) : pos == 2 ? QRect(q.x(), q.y(), T, q.height()) : pos == 3 ? QRect(q.right() - T + 1, q.y(), T, q.height()) : QRect(q.x(), q.bottom() - T + 1, q.width(), T); };
+    p->fillRect(line(f, in, many ? 0 : in), k); if (many) { QColor z = k; z.setAlphaF(.6); p->fillRect(line(tail.translated(side ? 0 : -in, side ? -in : 0), 0, 0), z); }
 }
 static QPixmap mark(const QColor &k) {   // znak z przycisku Start w jednym kolorze: jasność obrazka jako przezroczystość
     static QHash<QRgb, QPixmap> have; QPixmap &im = have[k.rgb()]; if (!im.isNull()) return im; QImage g = bmp("shellreactos_flag").toImage().convertToFormat(QImage::Format_ARGB32);
@@ -102,7 +109,7 @@ static QPixmap mark(const QColor &k) {   // znak z przycisku Start w jednym kolo
     return im = QPixmap::fromImage(g);
 }
 void start(QPainter *p, const QRect &r, bool d, int st) {
-    cell(p, r, d, false, st == 2, st == 3, 0); const QPixmap im = mark(d ? QColor(0x4c, 0xc2, 0xff) : QColor(0, 0x71, 0xe0));
+    cell(p, r, d, false, st == 2, st == 3); const QPixmap im = mark(d ? QColor(0x4c, 0xc2, 0xff) : QColor(0, 0x71, 0xe0));
     const double h = qMin(24., r.height() * .6), w = h * im.width() / qMax(1, im.height());
     p->save(); p->setRenderHint(QPainter::SmoothPixmapTransform); p->drawPixmap(QRectF(QRectF(r).center().x() - w / 2, QRectF(r).center().y() - h / 2, w, h), im, QRectF(im.rect())); p->restore();
 }

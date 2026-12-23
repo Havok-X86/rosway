@@ -85,7 +85,7 @@ public:
 
 class Window : public QOpenGLWindow, protected QOpenGLFunctions {
 public:
-    Player *pl; QString mode; QColor back; QOpenGLShaderProgram prog; GLuint tex[3] = {}; std::shared_ptr<Frame> cur; QSize size_[3]; bool told = false, playing = true, covered = false;
+    Player *pl; QString mode; QColor back; QOpenGLShaderProgram prog; GLuint tex[3] = {}; std::shared_ptr<Frame> cur; QSize size_[3]; double lean = 0; bool told = false, playing = true, covered = false;
     void initializeGL() override {
         initializeOpenGLFunctions(); glGenTextures(3, tex); for (auto t : tex) { glBindTexture(GL_TEXTURE_2D, t); for (auto [k, v] : {std::pair(GL_TEXTURE_MIN_FILTER, GL_LINEAR), std::pair(GL_TEXTURE_MAG_FILTER, GL_LINEAR), std::pair(GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE), std::pair(GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE)}) glTexParameteri(GL_TEXTURE_2D, k, v); }
         prog.addShaderFromSourceCode(QOpenGLShader::Vertex, "attribute highp vec2 pos; attribute highp vec2 uv; varying highp vec2 t; void main() { gl_Position = vec4(pos, 0.0, 1.0); t = uv; }");
@@ -102,7 +102,7 @@ public:
         std::shared_ptr<Frame> f; { QMutexLocker l(&pl->mx); f = pl->last; } if (!f) return; const int w = f->w, h = f->h, sy = (w + 3) & ~3, h2 = (h + 1) & ~1, cw = (w + 1) / 2, sc = f->nv12 ? sy : (((w + 1) & ~1) / 2 + 3) & ~3;
         if (f != cur) { if (f->m.size < size_t(sy) * h2 * 3 / 2) return; const uchar *d = f->m.data, *c = d + size_t(sy) * h2; up(0, GL_LUMINANCE, sy, h, d); if (f->nv12) up(1, GL_LUMINANCE_ALPHA, sc / 2, h2 / 2, c); else { up(1, GL_LUMINANCE, sc, h2 / 2, c); up(2, GL_LUMINANCE, sc, h2 / 2, c + size_t(sc) * (h2 / 2)); } cur = f; }
         double x = 1, y = 1; const double k = (double(w) / h) / (W / H); if (mode == "center") { x = w / W; y = h / H; } else if (mode == "fit") { if (k > 1) y = 1 / k; else x = k; } else if (mode != "stretch") { if (k > 1) x = k; else y = 1 / k; }
-        const GLfloat p[] = {GLfloat(-x), GLfloat(-y), GLfloat(x), GLfloat(-y), GLfloat(-x), GLfloat(y), GLfloat(x), GLfloat(y)}; static const GLfloat t[] = {0, 1, 1, 1, 0, 0, 1, 0};
+        const double o = -2 * lean / qMax(1, width()); const GLfloat p[] = {GLfloat(o - x), GLfloat(-y), GLfloat(o + x), GLfloat(-y), GLfloat(o - x), GLfloat(y), GLfloat(o + x), GLfloat(y)}; static const GLfloat t[] = {0, 1, 1, 1, 0, 0, 1, 0};
         prog.bind(); for (int i = 0; i < 3; i++) { glActiveTexture(GL_TEXTURE0 + i); glBindTexture(GL_TEXTURE_2D, tex[i]); } prog.setUniformValue("y", 0); prog.setUniformValue("u", 1); prog.setUniformValue("v", 2); prog.setUniformValue("nv", f->nv12); prog.setUniformValue("hd", h >= 720);
         prog.setUniformValue("sy", QVector2D(float(w) / sy, 1)); prog.setUniformValue("sc", QVector2D(float(cw) / (f->nv12 ? sc / 2 : sc), 1));
         prog.enableAttributeArray(0); prog.enableAttributeArray(1); prog.setAttributeArray(0, p, 2); prog.setAttributeArray(1, t, 2); glDrawArrays(GL_TRIANGLE_STRIP, 0, 4); prog.disableAttributeArray(0); prog.disableAttributeArray(1); prog.release();
@@ -119,7 +119,11 @@ int wallVideoMain(const QStringList &a) {   // plik tryb strefa ekran kolor
     Window w; w.pl = &pl; w.mode = a.value(1); w.back = QColor(a.value(4, "#000000")); QSurfaceFormat f; f.setRenderableType(QSurfaceFormat::OpenGLES); f.setVersion(2, 0); f.setSwapInterval(0); f.setAlphaBufferSize(0); w.setFormat(f); w.setFlags(Qt::FramelessWindowHint | Qt::WindowTransparentForInput);
     for (auto s : qApp->screens()) if (s->name() == a.value(3)) w.setScreen(s); w.resize(w.screen()->size());
     auto l = LW::get(&w); l->setLayer(LW::LayerBackground); l->setScope("wallpaper-video"); l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); l->setExclusiveZone(a.value(2).toInt()); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone);
-    QSocketNotifier in(0, QSocketNotifier::Read); QObject::connect(&in, &QSocketNotifier::activated, &w, [&] { char c[16]; const auto n = read(0, c, sizeof c); if (n <= 0) { in.setEnabled(false); return; } w.covered = c[n - 1] == 'p'; w.check(); });   // powłoka: p = zatrzymaj, g = graj
+    QSocketNotifier in(0, QSocketNotifier::Read); QObject::connect(&in, &QSocketNotifier::activated, &w, [&w, &in, num = QByteArray(), shift = false]() mutable {   // powłoka: p = zatrzymaj, g = graj, s<dziesiąte piksela>\n = przesuń obraz w lewo
+        char c[256]; const auto n = read(0, c, sizeof c); if (n <= 0) { in.setEnabled(false); return; }
+        for (int i = 0; i < n; i++) { if (c[i] == 's') { shift = true; num.clear(); } else if (shift && c[i] == '\n') { shift = false; if (const double v = num.toInt() / 10.0; v != w.lean) { w.lean = v; w.update(); } } else if (shift) num += c[i]; else w.covered = c[i] == 'p'; }
+        w.check();
+    });
     pl.ready = [&w] { QMetaObject::invokeMethod(&w, [&w] { if (!w.isVisible()) w.show(); w.update(); }, Qt::QueuedConnection); }; QObject::connect(&pl, &QThread::finished, qApp, [] { qApp->exit(4); }); pl.start();   // okno dopiero z pierwszą klatką
     const int r = qApp->exec(); pl.stop = true; pl.wait(3000); return r;
 }

@@ -53,7 +53,13 @@ QList<AppEntry> &appEntries(bool reload = false);
 QIcon entryIcon(const QString &icon);
 void runEntry(const AppEntry &e);
 QString entryIdForApp(const QString &appId);   // app_id okna → nazwa pliku .desktop
-void taskbarYield(QScreen *s, int px);        // ustąp miejsca z prawej programowi w panelu bocznym; 0: cały pasek
+// flip3d.cpp: obrazy okien z labwc z łatką AtomDE; odpowiedzi idą do ostatnio ustawionego odbiorcy
+void thumbSink(std::function<void(uint32_t, QImage)> f); bool thumbAsk(Toplevel *t, uint32_t serial, QSize max);
+// desks.cpp: pulpity wirtualne
+void startDesks(std::function<QPixmap()> wall, std::function<void()> changed); void desksCommand(const QByteArray &c); bool onDesk(Toplevel *t); void deskCorner(); void deskDrag(bool on);
+bool isDocked(const Toplevel *t);             // okno pod panelem bocznym: widać je na każdym pulpicie
+QRegion barRegion(QScreen *s);                // miejsce paska zadań na ekranie
+bool taskbarYield(QScreen *s, int px);        // ustąp miejsca z prawej programowi w panelu bocznym; 0: cały pasek; true: pasek stoi z prawej i sam rezerwuje to miejsce
 // autostart.cpp: programy uruchamiane po zalogowaniu
 struct StartupItem { QString id, name, exec, icon; bool terminal = false, on = true, own = false; int delay = 0; };
 QList<StartupItem> startupItems();

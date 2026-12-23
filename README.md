@@ -62,6 +62,7 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 ## Desktop
 
 - The **taskbar** can be at the bottom, top, left or right: right-click it to choose the position, or drag it when it is unlocked.
+- **Virtual desktops** with an overview like Mission Control in macOS: **Win+Tab**, or pushing the pointer into the top left corner of the screen, shows all desktops and live previews of the windows. Drag a window onto another desktop, add desktops with **+** and close them with **×**. **Win+Ctrl+Left/Right** switches desktops. A program that goes full screen gets its own desktop: the desktop freezes, fades to black and comes back with the program in place. When the program leaves full screen, it fades back to the desktop it came from (single monitor only; can be turned off in Control Panel → Personalization). Live previews need the patched labwc; without it the overview shows icons.
 - **Alt+Tab** shows the ReactOS switcher or **Flip 3D** as in Windows 7, with live window previews in perspective. Turn it on in Display → Appearance → Effects. It needs the patched labwc (included in the Ubuntu 26.04 package, or built by `tools/build-labwc.sh`).
 - **Desktop icons**: right-click the desktop → **View** to change their size or hide them. Ctrl + mouse wheel also changes the size.
 - **Title bar icon**: a click opens the window menu, a double-click closes the window.

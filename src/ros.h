@@ -104,7 +104,7 @@ void applyTheme();       // wczytuje motyw z ustawień i śledzi jego zmiany
 // pasek zadań w stylu LiberNT (liber.cpp); bar(): 1 ciemny, 0 jasny, -1 wyłączony
 namespace liber {
 int bar(); QColor text(bool dark); QIcon glyph(const QString &name, bool dark); QPixmap glass(const QPixmap &wall, const QRect &strip, bool dark, Qt::Edge top);
-void panel(QPainter *p, const QRect &r, bool dark); void start(QPainter *p, const QRect &r, bool dark, int state); void cell(QPainter *p, const QRect &r, bool dark, bool on, bool hover, bool down, int windows);
+void panel(QPainter *p, const QRect &r, bool dark); void start(QPainter *p, const QRect &r, bool dark, int state); void cell(QPainter *p, const QRect &r, bool dark, bool on, bool hover, bool down); void task(QPainter *p, const QRect &r, bool dark, bool active, bool hover, bool down, int windows, int pos = 0);
 }
 
 // gpu.cpp: animowane tapety i efekty tylko z kartą obsługującą Vulkana

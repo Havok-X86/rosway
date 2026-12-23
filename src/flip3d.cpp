@@ -149,6 +149,8 @@ bool flip3dSupported() {
     static bool done = false; if (!done && display()) { done = true; auto r = wl_display_get_registry(display()); wl_registry_add_listener(r, &kReg, nullptr); wl_display_roundtrip(display()); if (g_thumbs) rosway_thumbnails_v1_add_listener(g_thumbs, &kThumbs, nullptr); }
     return g_thumbs;
 }
+void thumbSink(std::function<void(uint32_t, QImage)> f) { g_got = f; }
+bool thumbAsk(Toplevel *t, uint32_t n, QSize z) { if (!flip3dSupported()) return false; rosway_thumbnails_v1_capture(g_thumbs, wl_proxy_get_id(reinterpret_cast<wl_proxy *>(t->object())), n, z.width(), z.height()); wl_display_flush(display()); return true; }
 bool flip3d(bool back, std::function<QList<Toplevel *>()> source, QWidget *desktop) {
     static Flip3D *f = nullptr; if (f && f->isVisible()) { f->step(back ? -1 : 1); return true; }
     if (!cfg().value("effects/flip3d", false).toBool() || !flip3dSupported() || !vulkan()) return false;

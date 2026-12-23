@@ -1,3 +1,4 @@
+#include <QFileSystemWatcher>
 // Panel boczny na wzór paska funkcji (charms) z Windows 8: wskaźnik w prawym górnym rogu pokazuje kwadrat, kliknięcie kwadratu wysuwa panel.
 // Na górze panelu są zakładki: szybkie ustawienia (kafelki i suwaki) i powiadomienia (ta sama historia co pod dzwonkiem na pasku LiberNT).
 #include <QVariantAnimation>
@@ -367,6 +368,20 @@ bool insidePanel(const QString &id); void setInsidePanel(const QString &id, bool
 QPointer<QScreen> g_panelScreen;
 #include "quickpages.h"
 #include "dockapp.h"
+// Miejsce zajęte przez program w panelu: niewidoczny pasek przy prawej krawędzi rezerwuje je w labwc, więc zmaksymalizowane i przyciągnięte okna kończą się
+// przed panelem. Warstwa tła jest układana po pasku zadań, dlatego rezerwacja nie przesuwa go drugi raz (sam ustępuje w taskbarYield).
+struct Reserve : QWidget {
+    LW *ls; Reserve(QScreen *s, int px) {
+        setAttribute(Qt::WA_TransparentForMouseEvents); setWindowFlag(Qt::WindowTransparentForInput); resize(1, s->size().height()); ls = layer(this, s, LW::LayerBackground, "side-panel-space", LW::Anchors(LW::AnchorTop | LW::AnchorRight | LW::AnchorBottom));
+        ls->setKeyboardInteractivity(LW::KeyboardInteractivityNone); ls->setExclusiveZone(px); show();
+    }
+    void set(int px) { if (ls->exclusionZone() == px) return; ls->setExclusiveZone(px); update(); windowHandle()->requestUpdate(); }
+};
+QPointer<Reserve> g_space;
+void makeRoom(QScreen *s, int px) {   // 0: cały ekran z powrotem dla okien
+    const bool byBar = taskbarYield(s, px);   // pasek przy prawej krawędzi odsuwa się od niej razem ze swoją rezerwacją
+    if (!px || byBar) { delete g_space; return; } if (g_space && g_space->screen() != s) delete g_space; if (g_space) g_space->set(px); else g_space = new Reserve(s, px);
+}
 
 // ---- odtwarzacz na dole panelu: tylko gdy coś gra; po wstrzymaniu zostaje do zamknięcia panelu, żeby dało się wznowić
 struct Song : Button {   // okładka, tytuł i wykonawca; kliknięcie pokazuje okno odtwarzacza
@@ -547,6 +562,7 @@ struct SidePanel : QWidget {
         ls = l; l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityExclusive); windowHandle()->installEventFilter(this);
         connect(&wide.a, &QVariantAnimation::valueChanged, this, [this] { if (!running) { body->setGeometry(strip()); follow(); } }); connect(&seat, &QTimer::timeout, this, [this] { sit(); }); late.setSingleShot(true); connect(&late, &QTimer::timeout, this, [this] { if (waiting && app) { waiting = false; if (splash) return dismiss(); app->say(TR("Program nie otworzył nowego okna. Możliwe, że już działa.")); } });
         body = new QWidget(this); { QPalette p(fore(), back()); for (auto r : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) p.setColor(r, fore()); body->setPalette(p); } body->setGeometry(width() - kWidth, 0, kWidth, height()); if (!first.isEmpty()) g_tab = first == "notes"; fill(); if (first.startsWith("app:")) embed(first); else if (!first.isEmpty() && first != "notes") { direct = true; go(first, false); }
+        again.setSingleShot(true); again.setInterval(500); connect(&again, &QTimer::timeout, this, [this] { reseat(); }); auto fw = new QFileSystemWatcher({qEnvironmentVariable("ROSWAY_LABWC_DIR", QDir::homePath() + "/.config/labwc")}, this); connect(fw, &QFileSystemWatcher::directoryChanged, &again, qOverload<>(&QTimer::start));
         setFocusPolicy(Qt::StrongFocus); slide(1); show(); setFocus();
     }
     // ---- program w panelu: panel szerszy o 30% (albo tyle, ile ustawiono krawędzią), okno programu pod otworem (dockapp.h)
@@ -555,7 +571,7 @@ struct SidePanel : QWidget {
     QRect hole() const { const int w = qMin(width(), appW); return {width() - w, 0, w, height()}; }
     static constexpr int kApp = kWidth * 13 / 10; int appW = kApp; QPointer<Edge> rim; QElapsedTimer keyed;
     int fit(int w) const { return qBound(360, w, qMax(360, screen()->geometry().width() * 7 / 10)); }   // 360: tyle mieszczą najwęższe okna GTK
-    void keys() { taskbarYield(screen(), hole().width()); dockKeys(hole().translated(screen()->geometry().topLeft()), screen()->geometry()); keyed.start(); }
+    void keys() { makeRoom(screen(), hole().width()); dockKeys(hole().translated(screen()->geometry().topLeft()), screen()->geometry()); keyed.start(); }
     void follow() { const int x = strip().x(); if (rim) rim->setGeometry(x - Edge::Z, 0, Edge::Z, height()); if (grip) grip->at(x); }
     void frameOn() { if (!grip) return; follow(); rim->show(); rim->raise(); grip->show(); grip->raise(); }
     void stretch() {   // w czasie przeciągania program zakrywa zasłona, a okno dostaje rozmiar po puszczeniu
@@ -580,21 +596,24 @@ struct SidePanel : QWidget {
     }
     void sit() {   // okno jest aktywne, a panel stoi: ustaw je pod otworem i odsłoń
         if (!win || !app) return seat.stop(); if (running || wide.v < 1 || keyed.elapsed() < 450 || !win->active || win->minimized) { if (++tries % 20 == 0 && !running) win->raise(); if (tries > 120) { seat.stop(); app->say(TR("Nie można uruchomić programu")); } return; }
-        seat.stop(); dockPress("F19"); QTimer::singleShot(260, app, [this] { if (!win || closing) return; placed = true; grip->pop->setEnabled(true); aim(); veil.to(0); });
+        seat.stop(); dockPress("F19"); QTimer::singleShot(260, app, [this] { if (!win || closing) return; placed = true; grip->pop->setEnabled(true); aim(); veil.to(0); if (user) user->raise(); user = nullptr; });
     }
+    // labwc po wczytaniu ustawień (np. zmiana motywu) układa przyciągnięte okna od nowa, więc program wraca pod panel, a aktywne zostaje okno, w którym się pracuje
+    QTimer again; QPointer<Toplevel> user;
+    void reseat() { if (!win || !placed || closing || seat.isActive()) return; user = nullptr; for (auto t : Toplevels::first->list) if (t->active && t != win) user = t; tries = 0; win->raise(); seat.start(50); }
     void watch() {
         if (closing || !app) return; const auto &l = Toplevels::first->list;
         if (waiting) { for (auto t : l) if (!before.contains(t) && t->ready && !t->child && !dialogApp(t->appId)) return take(t); return; }
         if (!win || !placed) return; if (win->minimized) { win->active = false; return dismiss(); }
     }
-    void cover() { windowHandle()->setMask({}); veil.a.stop(); veil.v = veil.goal = 1; seat.stop(); late.stop(); placed = waiting = false; taskbarYield(screen(), 0); if (rim) { rim->hide(); rim->deleteLater(); rim = nullptr; } if (grip) { grip->hide(); grip->deleteLater(); grip = nullptr; } }
+    void cover() { windowHandle()->setMask({}); veil.a.stop(); veil.v = veil.goal = 1; seat.stop(); late.stop(); placed = waiting = false; makeRoom(screen(), 0); if (rim) { rim->hide(); rim->deleteLater(); rim = nullptr; } if (grip) { grip->hide(); grip->deleteLater(); grip = nullptr; } }
     void unembed() {   // strzałka wstecz: program zostaje schowany, panel wraca do kafelków
         cover(); if (win) win->set_minimized(); win = nullptr; auto a = app; app = nullptr; deep->setCurrentIndex(0); QTimer::singleShot(0, a, [a] { a->hide(); a->deleteLater(); }); wide.to(0); ls->setKeyboardInteractivity(LW::KeyboardInteractivityExclusive); quick->refresh(); update(); setFocus();
     }
     void release() { if (!win) return; win->raise(); dockPress("F20"); g_docked.remove(appTile); win = nullptr; QTimer::singleShot(120, this, [this] { dismiss(); }); }   // z powrotem zwykłe okno
     void leaveWith(std::function<void()> f) { after = f; dismiss(); }
 
-    ~SidePanel() override { if (app) taskbarYield(screen(), 0); g_leave = {}; notifyWatch({}); }
+    ~SidePanel() override { if (app) makeRoom(screen(), 0); g_leave = {}; notifyWatch({}); }
     void fill() {
         body->setFont(metro(13)); auto out = new QVBoxLayout(body); out->setContentsMargins(0, 0, 0, 0); deep = new QStackedWidget; out->addWidget(deep); auto base = new QWidget; deep->addWidget(base); auto v = new QVBoxLayout(base); v->setContentsMargins(0, 0, 0, 0); v->setSpacing(0); auto h = new QHBoxLayout; h->setContentsMargins(20, 18, 8, 8); h->setSpacing(16); v->addLayout(h); auto st = new QStackedWidget; v->addWidget(st, 1);
         auto q = quick = new Quick; q->deepen = [this](const QString &id, bool tile) { direct = false; go(id, tile); }; q->embed = [this](const QString &id) { embed(id); }; auto n = new Notes; st->addWidget(q); st->addWidget(n); Tab *a = new Tab(TR("Szybkie ustawienia")), *b = new Tab(TR("Powiadomienia")); h->addWidget(a); h->addWidget(b); h->addStretch(); q->changed = [this] { if (running && !closing) shot.take(body); };
@@ -701,7 +720,7 @@ struct Drop : QWidget {
     }
     static void done(std::function<void()> f) { for (auto d : std::as_const(all)) { d->tired.stop(); d->hide(); d->deleteLater(); } all.clear(); if (f) QTimer::singleShot(0, qApp, f); }
     void enterEvent(QEnterEvent *e) override {
-        if (all.isEmpty()) return; const QPointF p = e->position(); if (p.x() < width() - Z || p.y() > Z) return done({});
+        if (all.isEmpty()) return; const QPointF p = e->position(); if (p.x() > 8 || p.y() > 8) deskDrag(false); if (p.x() < width() - Z || p.y() > Z) return done({});
         done([s = QPointer<QScreen>(screen())] { Toplevel *t = nullptr; const QString id = target(&t); if (id.isEmpty()) return; g_docked[id] = t; openSidePanel(id, s); });
     }
     void paintEvent(QPaintEvent *) override {
@@ -715,6 +734,7 @@ void dragKeys() {   // belki okien w rc.xml z wersji bez przypinania
 }
 }
 
+bool isDocked(const Toplevel *t) { return t && std::any_of(g_docked.cbegin(), g_docked.cend(), [t](const QPointer<Toplevel> &d) { return d == t; }); }
 void windowDragged() {
     if (!cfg().value("sidepanel/enabled", true).toBool()) return; Drop::done({}); Toplevel *t = nullptr; if (Drop::target(&t).isEmpty()) return; for (auto s : qApp->screens()) if (!s->name().isEmpty()) new Drop(s);
 }

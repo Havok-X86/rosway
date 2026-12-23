@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Terminal with tabs and panes
+Comment[pl]=Terminal z kartami i panelami
+Exec=terminal
+Icon=/usr/share/rosway/icons/48/shell3.png
+Categories=System;TerminalEmulator;
+MimeType=

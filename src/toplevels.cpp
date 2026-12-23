@@ -50,7 +50,7 @@ QList<AppEntry> &appEntries(bool reload) {
     std::sort(l.begin(), l.end(), [](auto &a, auto &b) { return QString::localeAwareCompare(a.name, b.name) < 0; });
     return l;
 }
-void runEntry(const AppEntry &e) { if (!launch(e.terminal ? "foot " + e.exec : e.exec)) QMessageBox::warning(nullptr, e.name, str("shell32", "IDS_INVALID_PROGRAM")); }
+void runEntry(const AppEntry &e) { if (!launch(e.terminal ? (newTerminal() ? "cmd " : "foot ") + e.exec : e.exec)) QMessageBox::warning(nullptr, e.name, str("shell32", "IDS_INVALID_PROGRAM")); }
 QIcon Toplevel::icon() const {
     if (QIcon w = webAppIcon(appId, title); !w.isNull()) return w;   // Microsoft 365 z przeglądarki: ikona po tytule
     for (auto &e : appEntries()) if (QFileInfo(e.file).completeBaseName().compare(appId, Qt::CaseInsensitive) == 0) return entryIcon(e.icon);

@@ -49,7 +49,7 @@ void setStartsUp(const AppEntry &e, bool on) {
 }
 bool runStartup(const StartupItem &i) {   // Exec według specyfikacji XDG: cudzysłowy jak w powłoce, bez kodów %f %U…
     QString c = i.exec; c.replace("%%", QChar(1)); c.remove(QRegularExpression("%[a-zA-Z]")); c.replace(QChar(1), "%");
-    return QProcess::startDetached("/bin/sh", {"-c", (i.terminal ? "exec foot " : "exec ") + c.trimmed()}, QDir::homePath());
+    return QProcess::startDetached("/bin/sh", {"-c", (i.terminal ? newTerminal() ? "exec cmd " : "exec foot " : "exec ") + c.trimmed()}, QDir::homePath());
 }
 // raz na sesję: powłoka bywa uruchamiana ponownie (zmiana ikon, aktualizacja), programy nie mogą wtedy ruszyć drugi raz
 void startAutostart() {

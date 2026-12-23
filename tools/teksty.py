@@ -8,7 +8,7 @@ TOK = re.compile(r'//[^\n]*|/\*.*?\*/|^[ \t]*#[^\n]*|\'(?:\\.|[^\'\\])\'|R"\((.*
 def lits(t):
     for m in TOK.finditer(t):
         if m[2]:
-            g = m[2].rstrip(); v = ''.join(json.loads('"' + re.sub(r"(?<!\\)\\'", "'", x) + '"') if '\\x' not in x else '' for x in re.findall(r'"((?:\\.|[^"\\])*)"', g)); yield m.start(), m.start() + len(g), g, v
+            g = m[2].rstrip(); v = ''.join(json.loads('"' + re.sub(r"(?<!\\)\\'", "'", x) + '"') if not re.search(r'\\[x0-7]', x) else '' for x in re.findall(r'"((?:\\.|[^"\\])*)"', g)); yield m.start(), m.start() + len(g), g, v
 if __name__ == '__main__':
     c = sys.argv[1]; fs = sorted([*R.glob('src/*.cpp'), *R.glob('src/*.h')]); D = R / 'assets/lang/en.json'; d = json.loads(D.read_text()) if D.exists() else {}
     if c == 'lista':

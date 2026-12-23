@@ -587,7 +587,7 @@ struct SidePanel : QWidget {
         quit = splash = false; if (!running && isVisible()) frameOn(); else { grip->hide(); rim->hide(); }
         ls->setKeyboardInteractivity(LW::KeyboardInteractivityNone); deep->addWidget(app); deep->setCurrentWidget(app); if (isVisible()) wide.to(1); else wide.v = wide.goal = 1; keys(); since.start();
         connect(all, &Toplevels::changed, app, [this] { watch(); }); for (auto t : all->list) if (!t->child && (g_docked.value(id) == t || (!g_docked.contains(id) && ownerOf(id, t)))) return take(t);   // już uruchomiony
-        before = QSet<Toplevel *>(all->list.begin(), all->list.end()); waiting = true; late.start(25000); if (!launch(e->terminal ? "foot " + e->exec : e->exec)) { waiting = false; late.stop(); app->say(TR("Nie można uruchomić programu")); }
+        before = QSet<Toplevel *>(all->list.begin(), all->list.end()); waiting = true; late.start(25000); if (!launch(e->terminal ? (newTerminal() ? "cmd " : "foot ") + e->exec : e->exec)) { waiting = false; late.stop(); app->say(TR("Nie można uruchomić programu")); }
     }
     void take(Toplevel *t) {
         waiting = false; late.stop(); win = t; g_docked[appTile] = t; if (entryIdForApp(t->appId) != appTile.mid(4)) { cfg().setValue("sidepanel/appid/" + appTile.mid(4), t->appId); cfg().sync(); }

@@ -172,7 +172,8 @@ int setupMain() {
 void startSetup() {
     bool fresh = !cfg().contains("setup/done") && !cfg().contains("theme") && !cfg().contains("wallpaper") && !cfg().contains("quicklaunch/items");
     if (!cfg().contains("theme")) {   // nowe konto dostaje motyw domyślny; kto używał RosWay przed zmianą domyślnego, zostaje przy Mizu
-        cfg().setValue("theme", fresh ? Theme::defaultName() : QString("Mizu")); if (fresh) cfg().setValue("apps/dark", Theme::defaultName() == Theme::liberDarkName());
+        cfg().setValue("theme", fresh ? Theme::defaultName() : QString("Mizu")); if (fresh) { cfg().setValue("apps/dark", Theme::defaultName() == Theme::liberDarkName());
+            for (auto [k, v] : {std::pair("explorer/style", "files"), {"control/style", "win11"}, {"start/style", "win10"}, {"terminal/style", "wt"}}) if (!cfg().contains(k)) cfg().setValue(k, v); }   // style nowych kont; istniejące zostają przy swoich
         cfg().sync(); applyTheme(); if (fresh) applyLabwcTheme(Theme::labwcName(Theme::defaultName(), 0));
     }
     if (cfg().contains("setup/done")) return;

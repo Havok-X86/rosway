@@ -121,6 +121,7 @@ struct VideoView : QWidget {   // podgląd filmu w pętli, bez dźwięku
 protected: void paintEvent(QPaintEvent *) override;
 private: struct Data; Data *d;
 };
+bool newTerminal(); void commandPrompt(const QStringList &a); int terminalMain(const QStringList &a);   // newTerminal(): „cmd” otwiera Terminal zamiast foota
 void stylesDialog();   // „Wybór stylu”: Eksplorator, Panel sterowania i menu Start
 QString motionDialog(QWidget *parent);   // okno „Animowane tapety”; zwraca ustawiony plik
 int wallVideoMain(const QStringList &); bool isVideo(const QString &file); QString videoPoster(const QString &file, bool make = false, int *code = nullptr);

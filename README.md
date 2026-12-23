@@ -69,6 +69,7 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 - **Desktop icons**: right-click the desktop → **View** to change their size or hide them. Ctrl + mouse wheel also changes the size.
 - **Title bar icon**: a click opens the window menu, a double-click closes the window.
 - **Taskbar buttons** can be dragged into any order, pinned and running programs alike. The order of pinned programs is remembered.
+- **Default styles**: a new account starts with the Earzu Dark theme, the Files-style Explorer, the Windows 11-style Control Panel, the Windows 10-style Start menu and the Windows Terminal-style terminal. The ReactOS versions are one click away in Control Panel → **Choose a style**. Updating keeps the styles of an existing account.
 - **Start menu styles**: Control Panel → **Choose a style** switches between the ReactOS menu and a Windows 10-style one with an app list, letter jump, search, and tiles you can drag, resize and group. Tiles are stored in `~/.local/share/rosway/start10.json`.
 - **Startup programs** are managed in Control Panel → **Startup**, or by right-clicking a program in the Start menu. Entries made by other programs (`~/.config/autostart`) are listed too; those that existed before are off at first.
 
@@ -86,6 +87,7 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 **Control Panel → Choose a style** sets the look of each one separately:
 
 - **Explorer**: the ReactOS window, or a layout modelled on [Files](https://github.com/files-community/Files) with tabs, pinned folders, a breadcrumb path, thumbnails, search and a home page. Shortcuts: Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+L, Ctrl+F, Ctrl+H.
+- **Terminal**: an alternative to Command Prompt modelled on [Windows Terminal](https://github.com/microsoft/terminal): tabs in the title bar, split panes, its color schemes and shortcuts, search, clickable links and a settings page. Choose it in Control Panel → **Choose a style**. Shortcuts: Ctrl+Shift+T, Ctrl+Shift+W, Ctrl+Shift+F, Alt+Shift+Plus, Alt+Shift+Minus, Ctrl+comma.
 - **Control Panel**: a folder of icons as in ReactOS, or a window modelled on Windows 11 Settings with categories, search and switches.
 
 ## Side panel
@@ -153,6 +155,7 @@ Manual build: `cmake -S . -B build -G Ninja && cmake --build build`.
 - [RetroBar](https://github.com/dremin/RetroBar) taskbar themes: Apache 2.0 (`assets/retrobar/LICENSE-RetroBar`)
 - [LiberNT](https://github.com/LiberNT/LiberNT) colors and sizes: GPL-2.0-or-later, design by Earzu Chan. AtomDE is not affiliated with LiberNT and does not use its logo.
 - [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons): MIT (`assets/liber/LICENSE-Fluent`)
+- [Windows Terminal](https://github.com/microsoft/terminal) color schemes: MIT (`assets/licenses/COPYING.WindowsTerminal`)
 - [Files](https://github.com/files-community/Files) icons: MIT (`assets/files/LICENSE-Files`)
 - [materia-theme](https://github.com/nana-4/materia-theme) colors and sizes: GPL-2.0
 - [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) icons: GPL-3.0 (`assets/papirus/LICENSE-Papirus`)

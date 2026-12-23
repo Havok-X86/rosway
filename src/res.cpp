@@ -88,7 +88,7 @@ static void openDesktop(const QFileInfo &fi) {
     QHash<QString, QString> k; bool in = false; for (QString s : QString::fromUtf8(data).split('\n')) { if (s.startsWith('[')) { in = s.startsWith("[Desktop Entry]"); continue; } int e = s.indexOf('='); if (in && e > 0) k[s.left(e).trimmed()] = s.mid(e + 1).trimmed(); }
     if (k["Type"] == "Link") { const QUrl u(k["URL"], QUrl::StrictMode); if (u.isValid() && (u.scheme() == "https" || u.scheme() == "http")) { QProcess::startDetached("xdg-open", {u.toString(QUrl::FullyEncoded)}); return; } }
     QStringList a = execArgs(k["Exec"]); if (k["Type"] != "Application" || a.isEmpty()) { QProcess::startDetached("notepad", {fi.absoluteFilePath()}); return; }
-    if (k["Terminal"] == "true") a.prepend("foot");
+    if (k["Terminal"] == "true") a.prepend(newTerminal() ? "cmd" : "foot");
     if (!installedEntry(fi) && !allowDesktop(fi, data, k["Name"], a)) return;
     const QString prog = a.takeFirst(); if (QStandardPaths::findExecutable(prog).isEmpty() || !QProcess::startDetached(prog, a, QDir::homePath())) QMessageBox::warning(QApplication::activeWindow(), fi.fileName(), str("shell32", "IDS_INVALID_PROGRAM"));
 }

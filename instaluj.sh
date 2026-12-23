@@ -63,7 +63,6 @@ sudo cp data/foot.ini /usr/share/rosway/foot.ini
 # programy AtomDE są w menu i w PATH tylko w sesji AtomDE (ustawia to rosway-session)
 A=/opt/rosway/share/applications; sudo cp data/applications/*.desktop $A/
 for a in foot footclient foot-server; do printf '[Desktop Entry]\nType=Application\nName=foot\nExec=foot\nNoDisplay=true\n' | sudo tee $A/$a.desktop >/dev/null; done
-printf '#!/bin/sh\nT="Command Prompt"; grep -q "^language=pl$" "${XDG_CONFIG_HOME:-$HOME/.config}/rosway/shell.conf" 2>/dev/null && T="Wiersz poleceń"\nexec foot -c /usr/share/rosway/foot.ini -T "$T" -a cmd "$@"\n' | sudo tee /opt/rosway/bin/cmd >/dev/null
 printf '#!/bin/sh\nexec rosway screenshot --full "$@"\n' | sudo tee /opt/rosway/bin/zrzut-ekranu >/dev/null
 sudo cp data/labwc/{rc.xml,menu.xml,menu.pl.xml,environment,autostart} /opt/rosway/share/labwc/
 # układ klawiatury taki jak w systemie
@@ -71,7 +70,7 @@ UK=$(localectl status 2>/dev/null | awk -F': *' '/X11 Layout/{print $2; exit}' |
 [ -n "$UK" ] || UK=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([a-z,]*\).*/\1/p' /etc/default/keyboard 2>/dev/null || true)
 case "$UK" in ''|*[!a-z,]*) UK=us ;; esac
 sudo sed -i "s/^XKB_DEFAULT_LAYOUT=.*/XKB_DEFAULT_LAYOUT=$UK/" /opt/rosway/share/labwc/environment
-sudo install -m 755 data/session/rosway-session /opt/rosway/bin/rosway-session; sudo chmod 755 /opt/rosway/bin/{cmd,zrzut-ekranu}
+sudo install -m 755 data/session/rosway-session /opt/rosway/bin/rosway-session; sudo chmod 755 /opt/rosway/bin/zrzut-ekranu
 sudo install -m 644 data/session/rosway.desktop /usr/share/wayland-sessions/rosway.desktop
 sudo install -m 644 data/session/rosway-portals.conf /usr/share/xdg-desktop-portal/rosway-portals.conf
 sudo install -m 755 mcp/rosway_mcp.py /opt/rosway/share/mcp/rosway_mcp.py

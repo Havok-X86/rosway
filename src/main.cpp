@@ -10,6 +10,7 @@ int main(int argc, char **argv) {
         QCoreApplication app(argc, argv); QLocalSocket s; s.connectToServer(qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell");
         if (!s.waitForConnected(500)) return me.startsWith("volume-") ? volumeAlone(me.toUtf8()) : 1; s.write(me.toUtf8()); s.waitForBytesWritten(500); return 0;
     }
+    if (me == "cmd" && !newTerminal()) { commandPrompt(a); return 127; }
     if (me == "vulkan-test") return vulkanTestMain();
     // okna RosWay mają własny motyw: bez wtyczki gtk3 ustawianej dla innych programów Qt (wraca do środowiska dla procesów potomnych)
     if (me == "lock") lockPrefork(a);   // blokada rysuje poza ekranem; z -f rodzic czeka na zablokowanie
@@ -37,6 +38,7 @@ int main(int argc, char **argv) {
     if (me == "shutdown") { shutdownDialog(); return 0; }
     if (me == "winver") { about(nullptr, "Atom Desktop Environment", icon("explorer100")); return 0; }
     if (me == "explorer") return explorerMain(a);
+    if (me == "terminal" || me == "cmd") return terminalMain(a);
     if (me == "notepad") return notepadMain(a);
     if (me == "calc") return calcMain();
     if (me == "mspaint") return paintMain(a);

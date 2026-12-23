@@ -1,6 +1,7 @@
 // Eksplorator plików (menu i teksty z browseui/shell32).
 #include "ros.h"
 #include "disks.h"
+#include "model3d.h"
 #include "secrets.h"
 #include <QFileSystemModel>
 #include <QDirIterator>
@@ -50,6 +51,11 @@ public:
     }
 };
 
+struct SolidIcons : QStyledItemDelegate {   // układ ReactOS: duże ikony modeli 3D pokazują model
+    QListView *lv; QFileSystemModel *md; mutable m3::Stills stills; SolidIcons(QListView *l, QFileSystemModel *m) : QStyledItemDelegate(l), lv(l), md(m), stills([l] { l->viewport()->update(); }) { new m3::Peek(l, [m](const QModelIndex &i) { return m->filePath(i); }, [l] { return l->gridSize(); }, [l] { return l->viewMode() == QListView::IconMode; }); }
+    void initStyleOption(QStyleOptionViewItem *o, const QModelIndex &i) const override { QStyledItemDelegate::initStyleOption(o, i); if (lv->viewMode() != QListView::IconMode) return; const QFileInfo f = md->fileInfo(i); if (!m3::is(f)) return; const QPixmap p = stills.get(f, lv->iconSize().width()); if (!p.isNull()) o->icon = QIcon(p); }
+};
+
 static void properties(const QString &path, QWidget *parent) {
     QFileInfo f(path); Dialog d("shell32", "IDD_FILE_PROPERTIES", parent); d.setWindowTitle(TR("Właściwości: ") + f.fileName()); d.setFixedHeight(d.height() + 34);
     QStringList val = {f.fileName(), Icons().type(f), f.absolutePath(), humanSize(f.size()) + " (" + QLocale().toString(f.size()) + TR(" bajtów)"), QLocale().toString(f.birthTime(), QLocale::LongFormat), QLocale().toString(f.lastModified(), QLocale::LongFormat), QLocale().toString(f.lastRead(), QLocale::LongFormat)};
@@ -92,7 +98,7 @@ public:
             connect(v, &QAbstractItemView::activated, this, [this](const QModelIndex &i) { QString p = md->filePath(i); if (QFileInfo(p).isDir()) go(p); else openPath(p); });
             connect(v, &QWidget::customContextMenuRequested, this, [this, v](QPoint p) { if (!v->indexAt(p).isValid()) tv->clearSelection(); context(v->viewport()->mapToGlobal(p)); });
         }
-        lv->setSelectionModel(tv->selectionModel()); connect(tv->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { status(); });
+        if (!embed) lv->setItemDelegate(new SolidIcons(lv, md)); lv->setSelectionModel(tv->selectionModel()); connect(tv->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { status(); });
         pc->setHeaderLabels({S("IDS_SHV_COLUMN_NAME"), S("IDS_SHV_COLUMN_TYPE"), S("IDS_SHV_COLUMN_DISK_CAPACITY"), S("IDS_SHV_COLUMN_DISK_AVAILABLE")}); pc->setRootIsDecorated(false); pc->setIconSize({32, 32}); pc->setColumnWidth(0, 205); pc->setColumnWidth(1, 195); pc->setColumnWidth(2, 95); pc->setTextElideMode(Qt::ElideRight);
         connect(pc, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem *i) { QString p = i->data(0, Qt::UserRole).toString(); if (p.startsWith("cmd:")) launch(p.mid(4)); else if (p.startsWith("disk:")) openDisk(diskOf(i)); else go(p); });
         pc->setContextMenuPolicy(Qt::CustomContextMenu); connect(pc, &QWidget::customContextMenuRequested, this, [this](QPoint p) { diskMenu(pc->itemAt(p), pc->viewport()->mapToGlobal(p)); });
@@ -223,7 +229,7 @@ public:
             if (tr) { m.setDefaultAction(m.addAction(TR("&Przywróć"), this, [this] { restore(); })); m.addAction(TR("&Usuń"), this, [this] { del(); }); }
             else {
                 m.setDefaultAction(m.addAction(TR("&Otwórz"), this, [=, this] { for (auto &p : s) if (QFileInfo(p).isDir() && s.size() == 1) go(p); else openPath(p); }));
-                if (s.size() == 1) openWithMenu(&m, s[0]);
+                extractMenu(&m, s); if (s.size() == 1) openWithMenu(&m, s[0]);
                 m.addSeparator(); m.addAction(TR("Wy&tnij"), this, [this] { clip(true); }); m.addAction(TR("&Kopiuj"), this, [this] { clip(false); }); m.addSeparator(); m.addAction(TR("&Usuń"), this, [this] { del(); }); m.addAction(TR("Z&mień nazwę"), this, [this] { rename(); });
             }
             m.addSeparator(); m.addAction(TR("&Właściwości"), this, [this] { props(); });

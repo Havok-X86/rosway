@@ -114,7 +114,7 @@ constexpr int WhyRole = Qt::UserRole + 77;                                      
 void needsVulkan(QWidget *w); void explainDisabled(QWidget *w, const QString &why);   // wyszarzona opcja pokazuje po najechaniu chmurkę z powodem
 
 // openwith.cpp: „Otwórz za pomocą”
-void openFile(const QString &path); void openWithMenu(QMenu *m, const QString &path); int openWithMain(const QStringList &);
+void openFile(const QString &path); void openWithMenu(QMenu *m, const QString &path); int openWithMain(const QStringList &); bool isArchive(const QString &path); void extractHere(const QStringList &files); void extractMenu(QMenu *m, const QStringList &files); int extractMain(const QStringList &);
 bool openWithInfo(const QString &path, QString &name, QIcon &icon); bool openWithCanChange(const QString &path); bool openWithChange(const QString &path, QWidget *parent);
 
 // programy

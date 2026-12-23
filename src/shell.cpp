@@ -1,5 +1,6 @@
 // Powłoka: pulpit, pasek zadań, menu Start, obszar powiadomień (na podstawie base/shell/explorer).
 #include <QVariantAnimation>
+#include "model3d.h"
 #include "disks.h"
 #include "toplevels.h"
 #include "skin.h"
@@ -119,12 +120,12 @@ void taskbarProperties() {
 class IconDelegate : public QStyledItemDelegate {
 public:
     using QStyledItemDelegate::QStyledItemDelegate;
-    QSize cell{90, 84};
+    QSize cell{90, 84}; std::function<QPixmap(const QString &, int)> solid;
     QSize sizeHint(const QStyleOptionViewItem &, const QModelIndex &) const override { return cell - QSize(6, 4); }
     void paint(QPainter *p, const QStyleOptionViewItem &o, const QModelIndex &i) const override {
         bool sel = o.state & QStyle::State_Selected;
         const int z = o.decorationSize.width(); QRect ir(o.rect.center().x() - z / 2, o.rect.top() + 6, z, z); const qreal dpr = p->device()->devicePixelRatioF();
-        QPixmap pm = i.data(Qt::DecorationRole).value<QIcon>().pixmap(QSize(z, z), dpr, sel ? QIcon::Selected : QIcon::Normal); QSizeF ps = pm.deviceIndependentSize();
+        QPixmap pm = i.data(Qt::DecorationRole).value<QIcon>().pixmap(QSize(z, z), dpr, sel ? QIcon::Selected : QIcon::Normal); if (solid) if (QPixmap s = solid(i.data(Qt::UserRole).toString(), z); !s.isNull()) pm = s; QSizeF ps = pm.deviceIndependentSize();
         if (!pm.isNull()) {   // ikony ReactOS mają najwyżej 48 px: większe powstają przez powiększenie
             if (qMax(ps.width(), ps.height()) < z) { pm = pm.scaled(QSize(z, z) * dpr, Qt::KeepAspectRatio, Qt::SmoothTransformation); pm.setDevicePixelRatio(dpr); ps = pm.deviceIndependentSize(); }
             p->drawPixmap(QPointF(ir.x() + qRound((z - ps.width()) / 2), ir.y() + qRound((z - ps.height()) / 2)), pm);
@@ -196,7 +197,9 @@ public:
     }
     Desktop() {
         setAttribute(Qt::WA_TranslucentBackground); setWindowTitle(TR("Pulpit")); setFrameShape(NoFrame); setViewMode(IconMode); setFlow(TopToBottom); setWrapping(true); setMovement(Free); setDragEnabled(false); setResizeMode(Adjust);
-        setItemDelegate(new IconDelegate(this)); setSelectionMode(ExtendedSelection); setEditTriggers(NoEditTriggers);
+        auto del = new IconDelegate(this); setItemDelegate(del); new m3::Peek(this, [](const QModelIndex &i) { return i.data(Qt::UserRole).toString(); }, [this] { return gridSize(); });
+        del->solid = [stills = std::make_shared<m3::Stills>([this] { viewport()->update(); })](const QString &p, int z) { if (p.startsWith("cmd:")) return QPixmap(); return stills->get(QFileInfo(p), z); };
+        setSelectionMode(ExtendedSelection); setEditTriggers(NoEditTriggers);
         setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff); setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff); viewport()->setAutoFillBackground(false);
         QDir().mkpath(desktopDir()); QDir().mkpath(trashDir());
         fw.addPaths({desktopDir(), trashDir()});
@@ -298,7 +301,7 @@ public:
             QAction *o = m.addAction(TR("&Otwórz"), [=] { openItem(it); }); m.setDefaultAction(o);
             if (t.endsWith("trash:")) m.addAction(TR("Opróżnij &Kosz"), [] { launch("explorer --empty-trash"); })->setEnabled(!QDir(trashDir()).isEmpty());
             else if (!t.startsWith("cmd:")) {
-                openWithMenu(&m, t); m.addSeparator(); m.addAction(TR("&Usuń"), [t] { QFile::moveToTrash(t); playSound("ReactOS_Recycle.wav"); });
+                extractMenu(&m, {t}); openWithMenu(&m, t); m.addSeparator(); m.addAction(TR("&Usuń"), [t] { QFile::moveToTrash(t); playSound("ReactOS_Recycle.wav"); });
                 m.addAction(TR("Z&mień nazwę"), [=, this] { bool ok; QFileInfo f(t); QString n = QInputDialog::getText(this, TR("Zmiana nazwy"), TR("Nowa nazwa:"), QLineEdit::Normal, f.fileName(), &ok); if (ok && !n.isEmpty() && !n.contains('/')) QFile::rename(t, f.path() + "/" + n); });
             } else if (t.endsWith("computer:")) { m.addSeparator(); m.addAction(strip(str("explorer", "IDS_PROPERTIES")), [] { launch("winver"); }); }
             m.exec(e->globalPos()); return;

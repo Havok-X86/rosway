@@ -57,9 +57,14 @@ static void properties(const QString &path, QWidget *parent) {
     for (auto w : d.findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly)) delete w;
     auto v = new QVBoxLayout(&d); auto g = new QGridLayout; v->addLayout(g); auto ic = new QLabel; ic->setPixmap(Icons().icon(f).pixmap(32)); g->addWidget(ic, 0, 0);
     auto nm = new QLineEdit(f.fileName()); g->addWidget(nm, 0, 1); QStringList lab = {"", TR("Typ:"), TR("Lokalizacja:"), TR("Rozmiar:"), TR("Utworzony:"), TR("Zmodyfikowany:"), TR("Ostatnio używany:")};
-    for (int i = 1; i < lab.size(); i++) { g->addWidget(new QLabel(lab[i]), i, 0); auto l = new QLabel(val[i]); l->setTextInteractionFlags(Qt::TextSelectableByMouse); l->setWordWrap(true); g->addWidget(l, i, 1); }
-    g->addWidget(new QLabel(TR("Właściciel:")), 7, 0); g->addWidget(new QLabel(f.owner() + " : " + f.group()), 7, 1); g->addWidget(new QLabel(TR("Atrybuty:")), 8, 0);
-    auto h = new QHBoxLayout; auto ro = new QCheckBox(TR("Tylko do &odczytu")), ex = new QCheckBox(TR("Wykonywalny")); ro->setChecked(!(f.permissions() & QFile::WriteOwner)); ex->setChecked(f.permissions() & QFile::ExeOwner); ex->setEnabled(!f.isDir()); h->addWidget(ro); h->addWidget(ex); g->addLayout(h, 8, 1); g->setColumnStretch(1, 1);
+    for (int i = 1; i < lab.size(); i++) { g->addWidget(new QLabel(lab[i]), i + (i > 1), 0); auto l = new QLabel(val[i]); l->setTextInteractionFlags(Qt::TextSelectableByMouse); l->setWordWrap(true); g->addWidget(l, i + (i > 1), 1); }
+    if (std::pair<QString, QIcon> o; openWithInfo(path, o.first, o.second)) {   // jak w Windows: program, który otwiera ten typ plików
+        auto h = new QHBoxLayout; auto ai = new QLabel, al = new QLabel; auto ch = new QPushButton(TR("&Zmień…")); ch->setAutoDefault(false); ch->setEnabled(openWithCanChange(path)); al->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+        auto show = [=] { QString n; QIcon i; openWithInfo(path, n, i); ai->setPixmap(i.pixmap(16)); ai->setVisible(!i.isNull()); al->setText(n); al->setToolTip(n.toHtmlEscaped()); }; h->addWidget(ai); h->addWidget(al, 1); h->addWidget(ch); g->addWidget(new QLabel(TR("Otwierany za pomocą:")), 2, 0); g->addLayout(h, 2, 1); show();
+        QObject::connect(ch, &QPushButton::clicked, &d, [=, &d] { if (openWithChange(path, &d)) show(); }); d.setFixedHeight(d.height() + 34);
+    }
+    g->addWidget(new QLabel(TR("Właściciel:")), 8, 0); g->addWidget(new QLabel(f.owner() + " : " + f.group()), 8, 1); g->addWidget(new QLabel(TR("Atrybuty:")), 9, 0);
+    auto h = new QHBoxLayout; auto ro = new QCheckBox(TR("Tylko do &odczytu")), ex = new QCheckBox(TR("Wykonywalny")); ro->setChecked(!(f.permissions() & QFile::WriteOwner)); ex->setChecked(f.permissions() & QFile::ExeOwner); ex->setEnabled(!f.isDir()); h->addWidget(ro); h->addWidget(ex); g->addLayout(h, 9, 1); g->setColumnStretch(1, 1);
     auto bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel); v->addStretch(); v->addWidget(bb); QObject::connect(bb, &QDialogButtonBox::accepted, &d, &QDialog::accept); QObject::connect(bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
     if (d.exec() != QDialog::Accepted) return;
     auto p = f.permissions(); p.setFlag(QFile::WriteOwner, !ro->isChecked()); p.setFlag(QFile::WriteUser, !ro->isChecked()); if (!f.isDir()) { p.setFlag(QFile::ExeOwner, ex->isChecked()); p.setFlag(QFile::ExeUser, ex->isChecked()); }
@@ -218,7 +223,7 @@ public:
             if (tr) { m.setDefaultAction(m.addAction(TR("&Przywróć"), this, [this] { restore(); })); m.addAction(TR("&Usuń"), this, [this] { del(); }); }
             else {
                 m.setDefaultAction(m.addAction(TR("&Otwórz"), this, [=, this] { for (auto &p : s) if (QFileInfo(p).isDir() && s.size() == 1) go(p); else openPath(p); }));
-                if (s.size() == 1 && QFileInfo(s[0]).isFile()) { auto o = m.addMenu(TR("Otwórz &za pomocą")); o->addAction(icon("notepad"), TR("Notatnik"), [s] { QProcess::startDetached("notepad", s); }); o->addAction(icon("shimgvw"), TR("Przeglądarka obrazów i faksów"), [s] { QProcess::startDetached("shimgvw", s); }); o->addAction(icon("mspaint"), "Paint", [s] { QProcess::startDetached("mspaint", s); }); }
+                if (s.size() == 1) openWithMenu(&m, s[0]);
                 m.addSeparator(); m.addAction(TR("Wy&tnij"), this, [this] { clip(true); }); m.addAction(TR("&Kopiuj"), this, [this] { clip(false); }); m.addSeparator(); m.addAction(TR("&Usuń"), this, [this] { del(); }); m.addAction(TR("Z&mień nazwę"), this, [this] { rename(); });
             }
             m.addSeparator(); m.addAction(TR("&Właściwości"), this, [this] { props(); });

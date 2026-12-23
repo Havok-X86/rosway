@@ -55,6 +55,7 @@ QIcon Toplevel::icon() const {
     if (QIcon w = webAppIcon(appId, title); !w.isNull()) return w;   // Microsoft 365 z przeglądarki: ikona po tytule
     for (auto &e : appEntries()) if (QFileInfo(e.file).completeBaseName().compare(appId, Qt::CaseInsensitive) == 0) return entryIcon(e.icon);
     if (appId == "run") return ros::icon("shell25");
+    if (appId == "openwith") return ros::icon("shell1");
     if (appId == "shutdown") return ros::icon("shell28");
     QIcon i = QIcon::fromTheme(appId);
     return i.isNull() ? ros::icon("window") : i;

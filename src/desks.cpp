@@ -35,19 +35,21 @@ wl_display *display() { auto a = qApp->nativeInterface<QNativeInterface::QWaylan
 
 struct Space { int slot = 0; bool full = false; QPointer<Toplevel> win; int from = 0; };   // full: pulpit programu pełnoekranowego, from: skąd przyszedł
 
-// ---- obraz pulpitu sprzed chwili. O pełnym ekranie wiadomo dopiero po fakcie, więc dwa ostatnie obrazy czekają w pamięci (nigdy na dysku). Labwc oddaje nowy dopiero, gdy coś się zmieniło,
-// i najwyżej dwa razy na sekundę; przy programie na pełnym ekranie przechwytywanie jest wyłączone, bo blokowałoby wyświetlanie gry wprost na ekran.
+// ---- obraz pulpitu sprzed chwili. O pełnym ekranie wiadomo dopiero po fakcie, a program zdążył już pokazać na pulpicie swoje okno, więc gaśnie obraz sprzed 3 s: ostatnie obrazy czekają w pamięci (nigdy na dysku). Labwc oddaje nowy dopiero, gdy coś się zmieniło,
+// i najwyżej raz na sekundę; przy programie na pełnym ekranie przechwytywanie jest wyłączone, bo blokowałoby wyświetlanie gry wprost na ekran.
 struct Keep : QObject {
-    struct Buf { wl_buffer *b = nullptr; uchar *mem = nullptr; size_t len = 0; qint64 at = -1; } buf[3]; int cur = -1; uint32_t w = 0, h = 0, fmt = 0, nw = 0, nh = 0, nfmt = 0; bool tried = false; QElapsedTimer clock; qint64 seen = -1; QTimer again, begin;
+    static constexpr int Ago = 3000, Every = 1000, Count = Ago / Every + 2;   // jeden obraz właśnie powstaje, z pozostałych najstarszy ma co najmniej Ago
+    struct Buf { wl_buffer *b = nullptr; uchar *mem = nullptr; size_t len = 0; qint64 at = -1; } buf[Count]; int cur = -1; uint32_t w = 0, h = 0, fmt = 0, nw = 0, nh = 0, nfmt = 0; bool tried = false; QElapsedTimer clock; qint64 seen = -1; QTimer again, begin;
     wl_shm *shm = nullptr; ext_output_image_capture_source_manager_v1 *srcs = nullptr; ext_image_copy_capture_manager_v1 *man = nullptr; ext_image_copy_capture_session_v1 *ses = nullptr; ext_image_copy_capture_frame_v1 *frame = nullptr;
     static bool good(uint32_t f) { return f == WL_SHM_FORMAT_XRGB8888 || f == WL_SHM_FORMAT_ARGB8888 || f == WL_SHM_FORMAT_XBGR8888 || f == WL_SHM_FORMAT_ABGR8888; }
     Keep() {
-        clock.start(); again.setSingleShot(true); again.setInterval(500); connect(&again, &QTimer::timeout, this, [this] { ask(); }); begin.setSingleShot(true); begin.setInterval(600); connect(&begin, &QTimer::timeout, this, [this] { open(); });   // po animacjach zmiany pulpitu
+        clock.start(); again.setSingleShot(true); again.setInterval(Every); connect(&again, &QTimer::timeout, this, [this] { ask(); }); begin.setSingleShot(true); begin.setInterval(600); connect(&begin, &QTimer::timeout, this, [this] { open(); });   // po animacjach zmiany pulpitu
     }
     void run(bool on) { if (!on) { begin.stop(); stop(); } else if (!ses && !begin.isActive()) begin.start(); }
     void mark(bool full) { if (!full) seen = -1; else if (seen < 0) seen = clock.elapsed(); }
-    QImage shot() const {   // najnowszy obraz, który na pewno powstał przed wejściem w pełny ekran
-        const qint64 t = (seen < 0 ? clock.elapsed() : seen) - 100; const Buf *b = nullptr; for (auto &x : buf) if (x.b && x.at >= 0 && x.at <= t && (!b || x.at > b->at)) b = &x;
+    QImage shot() const {   // najnowszy obraz sprzed co najmniej 3 s; gdy pulpit widać krócej, najstarszy
+        const qint64 t = seen < 0 ? clock.elapsed() : seen; const Buf *b = nullptr, *old = nullptr; for (auto &x : buf) if (x.b && x.at >= 0) { if (x.at <= t - Ago && (!b || x.at > b->at)) b = &x; if (x.at <= t - 100 && (!old || x.at < old->at)) old = &x; }
+        if (!b) b = old;
         return b ? QImage(b->mem, int(w), int(h), fmt == WL_SHM_FORMAT_XRGB8888 || fmt == WL_SHM_FORMAT_ARGB8888 ? QImage::Format_RGB32 : QImage::Format_RGBX8888).copy() : QImage();
     }
 private:
@@ -79,7 +81,7 @@ private:
         auto pool = wl_shm_create_pool(shm, fd, int(x.len)); x.b = wl_shm_pool_create_buffer(pool, 0, int(w), int(h), int(w) * 4, fmt); wl_shm_pool_destroy(pool); ::close(fd); return true;
     }
     void ask() {
-        if (!ses || frame || !w || !h || !good(fmt)) return; int i = 0; for (int k = 1; k < 3; k++) if (buf[k].at < buf[i].at) i = k; if (!memory(buf[i])) return; buf[i].at = -1; cur = i;   // najstarszy; dwa nowsze zostają
+        if (!ses || frame || !w || !h || !good(fmt)) return; int i = 0; for (int k = 1; k < Count; k++) if (buf[k].at < buf[i].at) i = k; if (!memory(buf[i])) return; buf[i].at = -1; cur = i;   // najstarszy; nowsze zostają
         frame = ext_image_copy_capture_session_v1_create_frame(ses);
         static const ext_image_copy_capture_frame_v1_listener l = {[](void *, ext_image_copy_capture_frame_v1 *, uint32_t) {}, [](void *, ext_image_copy_capture_frame_v1 *, int32_t, int32_t, int32_t, int32_t) {}, [](void *, ext_image_copy_capture_frame_v1 *, uint32_t, uint32_t, uint32_t) {},
             [](void *d, ext_image_copy_capture_frame_v1 *) { auto k = static_cast<Keep *>(d); k->buf[k->cur].at = k->clock.elapsed(); k->drop(); k->again.start(); }, [](void *d, ext_image_copy_capture_frame_v1 *, uint32_t) { auto k = static_cast<Keep *>(d); k->drop(); k->again.start(); }};

@@ -15,6 +15,7 @@ QString str(const char *module, const QString &id);          // tekst z STRINGTA
 QString strip(QString s);                                     // usuwa znaki & (skróty)
 QSettings &cfg();                                             // ~/.config/rosway/shell.conf
 bool launch(const QString &cmd, const QString &dir = {});
+QStringList execArgs(const QString &value, const QString &file = {}, const QString &name = {}, const QString &entry = {});   // res.cpp: Exec z pliku .desktop
 void plainLabels();   // etykiety i dymki nie traktują cudzych tekstów jak HTML
 void openPath(const QString &path);                           // otwiera plik lub folder
 void playSound(const QString &file);
@@ -111,6 +112,10 @@ void panel(QPainter *p, const QRect &r, bool dark); void start(QPainter *p, cons
 bool vulkan(); void vulkanRefresh(); QString vulkanWhy(); int vulkanTestMain();
 constexpr int WhyRole = Qt::UserRole + 77;                                       // powód przy wyszarzonej pozycji listy
 void needsVulkan(QWidget *w); void explainDisabled(QWidget *w, const QString &why);   // wyszarzona opcja pokazuje po najechaniu chmurkę z powodem
+
+// openwith.cpp: „Otwórz za pomocą”
+void openFile(const QString &path); void openWithMenu(QMenu *m, const QString &path); int openWithMain(const QStringList &);
+bool openWithInfo(const QString &path, QString &name, QIcon &icon); bool openWithCanChange(const QString &path); bool openWithChange(const QString &path, QWidget *parent);
 
 // programy
 struct ControlItem { QString name; QIcon icon; QString cmd, why; };   // why: powód, dla którego pozycja jest wyszarzona

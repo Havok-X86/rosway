@@ -16,8 +16,7 @@ This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The projec
 | ![Control Panel in the Windows 11 layout](docs/control-panel.jpg) | ![Side panel with quick settings and gadgets](docs/side-panel.jpg) |
 | ![The Classic theme with Control Panel and Calculator](docs/classic.jpg) | ![Theme page of the setup wizard](docs/setup-wizard.jpg) |
 | ![Choosing the style of Explorer, Control Panel and the Start menu](docs/styles.jpg) | ![Screen Recorder](docs/screen-recorder.jpg) |
-
-![Overview of three virtual desktops](docs/virtual-desktops.jpg)
+| ![Open with: choosing a program for a file type](docs/open-with.jpg) | ![Overview of three virtual desktops](docs/virtual-desktops.jpg) |
 
 ## Installation
 
@@ -28,7 +27,7 @@ AtomDE supports **Ubuntu 26.04** (64-bit) only.
 Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
-sudo apt install ./rosway_2.1_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_2.1.0.0_ubuntu26.04_amd64.deb
 ```
 
 Log out and choose the **AtomDE** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove AtomDE after a Qt update, build it from source instead.
@@ -87,6 +86,7 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 **Control Panel → Choose a style** sets the look of each one separately:
 
 - **Explorer**: the ReactOS window, or a layout modelled on [Files](https://github.com/files-community/Files) with tabs, pinned folders, a breadcrumb path, thumbnails, search and a home page. Shortcuts: Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+L, Ctrl+F, Ctrl+H.
+- **Open with**: right-click a file in Explorer or on the desktop to open it in another program, as in Windows 10. **Choose another app** lists suitable programs, then all installed ones, and lets you pick any program from the disk. **Always use this app** makes it the default for that file type, also for other programs (saved in `~/.config/mimeapps.list`). The default is shown in the file's Properties and can be changed there.
 - **Terminal**: an alternative to Command Prompt modelled on [Windows Terminal](https://github.com/microsoft/terminal): tabs in the title bar, split panes, its color schemes and shortcuts, search, clickable links and a settings page. Choose it in Control Panel → **Choose a style**. Shortcuts: Ctrl+Shift+T, Ctrl+Shift+W, Ctrl+Shift+F, Alt+Shift+Plus, Alt+Shift+Minus, Ctrl+comma.
 - **Control Panel**: a folder of icons as in ReactOS, or a window modelled on Windows 11 Settings with categories, search and switches.
 

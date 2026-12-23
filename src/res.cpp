@@ -54,18 +54,18 @@ static bool installedEntry(const QFileInfo &f) {   // leży w katalogu programó
     for (auto &p : {f.absoluteFilePath(), f.symLinkTarget(), f.canonicalFilePath()}) if (!p.isEmpty() && real.contains(QFileInfo(QFileInfo(p).absolutePath()).canonicalFilePath())) return true;
     return false;
 }
-static QStringList execArgs(const QString &value) {   // Exec według specyfikacji: \\ i \s w wartości, potem argumenty w cudzysłowach; bez kodów %f %U
+QStringList execArgs(const QString &value, const QString &file, const QString &name, const QString &entry) {   // Exec według specyfikacji: \\ i \s w wartości, potem argumenty w cudzysłowach; kody %f %U tylko z plikiem do otwarcia
     QString s; for (int i = 0; i < value.size(); i++) { if (value[i] != '\\' || i + 1 == value.size()) { s += value[i]; continue; } QChar c = value[++i]; if (c == 's') s += ' '; else if (c == 'n') s += '\n'; else if (c == 't') s += '\t'; else if (c == 'r') s += '\r'; else if (c == '\\') s += c; else { s += '\\'; s += c; } }
-    QStringList r; QString cur; bool q = false, any = false;
+    QStringList r; QString cur; bool q = false, any = false, used = file.isEmpty();
     for (int i = 0; i < s.size(); i++) {
         const QChar c = s[i];
         if (c == '\\' && i + 1 < s.size()) { cur += s[++i]; any = true; }
         else if (c == '"') { q = !q; any = true; }
         else if (c.isSpace() && !q) { if (any) r << cur; cur.clear(); any = false; }
-        else if (c == '%' && i + 1 < s.size()) { if (s[++i] == '%') { cur += '%'; any = true; } }
+        else if (c == '%' && i + 1 < s.size()) { const QChar k = s[++i]; QString v; if (k == '%') v = "%"; else if (!file.isEmpty()) { if (k == 'f' || k == 'F') v = file; else if (k == 'u' || k == 'U') v = QUrl::fromLocalFile(file).toString(QUrl::FullyEncoded); else if (k == 'c') v = name; else if (k == 'k') v = entry; used |= QString("fFuU").contains(k); } if (!v.isEmpty()) { cur += v; any = true; } }
         else { cur += c; any = true; }
     }
-    if (any) r << cur; return r;
+    if (any) r << cur; if (!used) r << file; return r;
 }
 static bool allowDesktop(const QFileInfo &f, const QByteArray &data, const QString &name, const QStringList &args) {
     const QString mark = QCryptographicHash::hash(f.canonicalFilePath().toUtf8() + '\0' + data, QCryptographicHash::Sha256).toHex(); cfg().sync(); QStringList ok = cfg().value("explorer/allowed").toStringList(); if (ok.contains(mark)) return true;
@@ -107,9 +107,7 @@ void openPath(const QString &path) {
     if (fi.isExecutable() && (mime.contains("executable") || mime.contains("sharedlib") || mime.contains("shellscript"))) {
         QProcess::startDetached(path, {}, fi.absolutePath()); return;
     }
-    if (mime.startsWith("image/") && QImageReader::supportedMimeTypes().contains(mime.toLatin1())) QProcess::startDetached("shimgvw", {path});
-    else if (mime.startsWith("text/") || fi.size() == 0 || mime.contains("json") || mime.contains("xml")) QProcess::startDetached("notepad", {path});
-    else QProcess::startDetached("xdg-open", {path});
+    if (fi.isFile()) openFile(fi.absoluteFilePath()); else QProcess::startDetached("xdg-open", {path});
 }
 void playSound(const QString &f) { QProcess::startDetached("pw-play", {dataDir() + "/sounds/" + f}); }
 QString humanSize(qint64 b) { return QLocale().formattedDataSize(b, 2, QLocale::DataSizeTraditionalFormat); }

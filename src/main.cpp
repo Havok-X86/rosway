@@ -31,6 +31,7 @@ int main(int argc, char **argv) {
     if (me == "screenshot") return screenshotMain(a);
     QHash<QString, QString> ic = {{"explorer", "shell4"}, {"notepad", "notepad"}, {"calc", "calc"}, {"mspaint", "mspaint"}, {"shimgvw", "shimgvw"}, {"wupdmgr", "shell47"}, {"winmine", "winmine"}, {"taskmgr", "taskmgr"}, {"control", "shell137"}, {"charmap", "charmap"}, {"sndvol32", "sndvol32"}, {"winver", "explorer100"}};
     app.setWindowIcon(icon(ic.value(me, "shell3")));
+    if (me == "openwith") return openWithMain(a);
     if (me == "webapp") return webAppMain(a);
     if (me == "setup") return setupMain();
     if (me == "themefade") return themeFadeMain(a);

@@ -298,7 +298,7 @@ public:
             QAction *o = m.addAction(TR("&Otwórz"), [=] { openItem(it); }); m.setDefaultAction(o);
             if (t.endsWith("trash:")) m.addAction(TR("Opróżnij &Kosz"), [] { launch("explorer --empty-trash"); })->setEnabled(!QDir(trashDir()).isEmpty());
             else if (!t.startsWith("cmd:")) {
-                m.addSeparator(); m.addAction(TR("&Usuń"), [t] { QFile::moveToTrash(t); playSound("ReactOS_Recycle.wav"); });
+                openWithMenu(&m, t); m.addSeparator(); m.addAction(TR("&Usuń"), [t] { QFile::moveToTrash(t); playSound("ReactOS_Recycle.wav"); });
                 m.addAction(TR("Z&mień nazwę"), [=, this] { bool ok; QFileInfo f(t); QString n = QInputDialog::getText(this, TR("Zmiana nazwy"), TR("Nowa nazwa:"), QLineEdit::Normal, f.fileName(), &ok); if (ok && !n.isEmpty() && !n.contains('/')) QFile::rename(t, f.path() + "/" + n); });
             } else if (t.endsWith("computer:")) { m.addSeparator(); m.addAction(strip(str("explorer", "IDS_PROPERTIES")), [] { launch("winver"); }); }
             m.exec(e->globalPos()); return;

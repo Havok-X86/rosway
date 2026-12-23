@@ -1093,5 +1093,21 @@
  "Zamknąć wszystkie karty (%1)?": "Close all %1 tabs?",
  "W tym oknie nadal działa program. Zamknąć je?": "A program is still running in this window. Close it?",
  "Nowa karta (Ctrl+Shift+T)": "New tab (Ctrl+Shift+T)",
- "W stylu Windows Terminal": "Windows Terminal style"
+ "W stylu Windows Terminal": "Windows Terminal style",
+ "Otwórz &za pomocą…": "Open &with…",
+ "&Wybierz inną aplikację…": "&Choose another app…",
+ "Otwórz za pomocą": "Open with",
+ "Jak chcesz otworzyć ten plik?": "How do you want to open this file?",
+ "Jak od teraz otwierać pliki %1?": "How do you want to open %1 files from now on?",
+ "Kontynuuj korzystanie z tej aplikacji": "Keep using this app",
+ "Obecnie używana aplikacja": "Current app",
+ "Inne opcje": "Other options",
+ "Więcej aplikacji": "More apps",
+ "Wyszukaj inną aplikację na tym komputerze…": "Look for another app on this PC…",
+ "&Zawsze używaj tej aplikacji do otwierania plików %1": "&Always use this app to open %1 files",
+ "Ten plik nie jest programem. Wybierz plik, który można uruchomić.": "This file isn't a program. Choose a file that can be run.",
+ "Nie udało się zapisać wyboru programu.": "Couldn't save your choice of app.",
+ "Nieznana aplikacja": "Unknown app",
+ "Otwierany za pomocą:": "Opens with:",
+ "&Zmień…": "&Change…"
 }

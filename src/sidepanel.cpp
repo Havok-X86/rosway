@@ -4,6 +4,7 @@
 #include <QVariantAnimation>
 #include "ros.h"
 #include "motion.h"
+#include "cornerhint.h"
 #include "hass.h"
 #include "media.h"
 #include "toplevels.h"
@@ -38,20 +39,15 @@
 #include <QFileInfo>
 using namespace ros;
 using namespace motion;
+using namespace edge;
 using LW = LayerShellQt::Window;
 
 bool startsUp(const AppEntry &e); void setStartsUp(const AppEntry &e, bool on);
 
 namespace {
-const int kCorner = 2, kHint = 56, kBelow = 48, kWidth = 345;
+const int kWidth = 345;
 
-LW *layer(QWidget *w, QScreen *s, LW::Layer l, const char *scope, LW::Anchors a) {
-    w->setAttribute(Qt::WA_TranslucentBackground); w->setWindowFlag(Qt::FramelessWindowHint); w->winId(); w->windowHandle()->setScreen(s);
-    auto x = LW::get(w->windowHandle()); x->setLayer(l); x->setScope(scope); x->setAnchors(a); return x;
-}
 // układ jak w Windows 8 (ostre krawędzie, cienkie duże nagłówki), kolory z motywu RosWay
-QColor back() { auto &t = Theme::get(); return t.flat() ? t.palette().color(QPalette::Window) : t.palette().color(QPalette::Highlight); }
-QColor fore() { auto &t = Theme::get(); return t.flat() ? t.palette().color(QPalette::WindowText) : t.palette().color(QPalette::HighlightedText); }
 QColor onBack() { auto &t = Theme::get(); return t.palette().color(t.flat() ? QPalette::Highlight : QPalette::HighlightedText); }   // włączone
 QColor onFore() { auto &t = Theme::get(); return t.palette().color(t.flat() ? QPalette::HighlightedText : QPalette::Highlight); }
 void ring(QPainter &p, const QRect &r) { p.save(); p.setBrush(Qt::NoBrush); p.setPen(QPen(fore(), 1, Qt::DotLine)); p.drawRect(r.adjusted(0, 0, -1, -1)); p.restore(); }
@@ -665,66 +661,44 @@ void watchDocked() {   // schowane okno przywrócone z paska zadań wraca razem 
     QObject::connect(Toplevels::first, &Toplevels::changed, qApp, [] { if (g_panel) return; for (auto i = g_docked.cbegin(); i != g_docked.cend(); ++i) if (auto t = i.value(); t && t->active && !t->minimized) { const QString id = i.key(); openSidePanel(id, nullptr); return; } });
 }
 
-struct Hint : QWidget {
-    Fade seen{this, 180}, hot{this, 160}; QTimer hide_; bool over = false; QScreen *scr;
-    Hint(QScreen *s) : scr(s) {
-        setFixedSize(kHint, kHint); auto l = layer(this, s, LW::LayerTop, "side-panel-hint", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
-        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone); l->setMargins({0, kBelow, 0, 0});   // pod belką tytułu, żeby nie zasłaniać przycisku „Zamknij” zmaksymalizowanego okna
-        hide_.setSingleShot(true); hide_.setInterval(1300); connect(&hide_, &QTimer::timeout, this, [this] { gone(); });
-        connect(&seen.a, &QVariantAnimation::finished, this, [this] { if (seen.goal == 0) shut(); });
-    }
-    std::function<void()> closed; void shut() { hide(); if (closed) closed(); }
-    void pop() { over = false; hide_.start(); show(); seen.to(1); }
-    void gone() { seen.to(0); if (!animationsOn()) shut(); }
-    void enterEvent(QEnterEvent *) override { over = true; hide_.stop(); seen.to(1); hot.to(1); }
-    void leaveEvent(QEvent *) override { over = false; hide_.start(); hot.to(0); }
-    void activate() { hide_.stop(); over = false; seen.to(0); hot.to(0); shut(); if (!g_panel) g_panel = new SidePanel(scr); }
-    void mousePressEvent(QMouseEvent *e) override { if (e->button() == Qt::LeftButton) activate(); }
-    void paintEvent(QPaintEvent *) override {
-        QPainter p(this); p.setOpacity(seen.v); p.translate(kHint * .4 * (1 - seen.v), 0); p.fillRect(rect(), mix(back(), fore(), .16 * hot.v)); p.setPen(wash(70)); p.drawRect(rect().adjusted(0, 0, -1, -1));
-        p.setRenderHint(QPainter::Antialiasing); p.setPen(QPen(fore(), 2.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin)); QPointF m = QRectF(rect()).center(); p.drawPolyline(QPolygonF{m + QPointF(4, -9), m + QPointF(-5, 0), m + QPointF(4, 9)});
-    }
-};
-
-// warstwa Top: pod oknami na pełnym ekranie (gry, filmy), więc róg tam nie przeszkadza
-struct Corner : QWidget {
-    Hint hint; QTimer dwell; QElapsedTimer armed;   // po dotknięciu rogu powierzchnia znika, więc kliknięcie trafia w okno pod nią; wraca, gdy zniknie przycisk panelu
-    Corner(QScreen *s) : hint(s) {
-        hint.closed = [this] { arm(); }; setFixedSize(kCorner, kCorner); auto l = layer(this, s, LW::LayerTop, "side-panel-corner", LW::Anchors(LW::AnchorTop | LW::AnchorRight));
-        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone);
-        dwell.setSingleShot(true); dwell.setInterval(120); connect(&dwell, &QTimer::timeout, this, [this] { if (g_panel) arm(); else hint.pop(); }); show();
-    }
-    void arm() { armed.start(); show(); }
-    void enterEvent(QEnterEvent *) override {
-        const bool still = armed.isValid() && armed.elapsed() < 250; hide();   // wskaźnik cały czas stoi w rogu: bez ponownego pokazywania
-        if (still) QTimer::singleShot(1500, this, [this] { arm(); }); else dwell.start();
-    }
-};
 QHash<QScreen *, Corner *> g_corners;
 
 // ---- okno przeciągnięte w prawy górny róg trafia do panelu. Tylko to okno: bez kafelka i bez zmiany sposobu uruchamiania programu. Początek przeciągania zgłasza belka okna (rc.xml: „rosway drag”). W trakcie labwc nie mówi
 // nikomu, gdzie jest wskaźnik, ale po puszczeniu od razu oddaje go powierzchni pod nim: przezroczysta warstwa na cały ekran dowiaduje się więc, że okno
-// puszczono i gdzie, po czym znika.
+// puszczono i gdzie, po czym znika. Okno o stałym rozmiarze nie wypełniłoby panelu: nie wchodzi do niego, a przy samym rogu widać znak X.
+// Programy GTK rysują własną belkę i mają duże najmniejsze szerokości, więc w panelu bywają przycięte. Przeglądarki, Electron, Qt i Telegram też wczytują
+// bibliotekę GTK (motyw, okna wyboru plików), ale rysują się same.
+bool usesGtk(int pid) {
+    QFile f(QString("/proc/%1/maps").arg(pid)); if (pid <= 0 || !f.open(QIODevice::ReadOnly)) return false; const QByteArray m = f.readAll(); if (!m.contains("/libgtk-3") && !m.contains("/libgtk-4")) return false;
+    for (auto k : {"libQt5Core", "libQt6Core", "libxul", "icudtl.dat", "v8_context", ".pak", "elegram"}) if (m.contains(k)) return false; return true;
+}
 struct Drop : QWidget {
-    Fade seen{this, 180}; QTimer tired; static inline QList<Drop *> all; static constexpr int Z = kHint + 16;
-    Drop(QScreen *s) {
+    Fade seen{this, 180}, warn{this, 180}; bool gtk = false; QTimer tired; static inline QList<Drop *> all; static constexpr int Z = kHint + 16; bool fixed;
+    Drop(QScreen *s, bool f, bool g) : gtk(g), fixed(f) {
         all << this; setAttribute(Qt::WA_DeleteOnClose); auto l = layer(this, s, LW::LayerOverlay, "side-panel-drop", LW::Anchors(LW::AnchorTop | LW::AnchorRight | LW::AnchorBottom | LW::AnchorLeft)); resize(s->size());
-        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone); tired.setSingleShot(true); connect(&tired, &QTimer::timeout, this, [] { done({}); }); tired.start(120000); show(); seen.to(1);
+        l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone); tired.setSingleShot(true); connect(&tired, &QTimer::timeout, this, [] { done({}); }); tired.start(120000); show(); near();
     }
+    void near() { warn.to(gtk && windowMove().on && windowMove().corner ? 1 : 0); seen.to(!fixed || (windowMove().on && windowMove().corner) ? 1 : 0); }
     ~Drop() override { all.removeAll(this); }
     static QString target(Toplevel **w) {   // kafelek aktywnego okna; pusto: nie da się go przypiąć
         if (!Toplevels::first) return {}; for (auto t : Toplevels::first->list) if (t->active && !t->minimized) {
-            if (t->child || t->full || t->appId.isEmpty()) return {}; QString id = webAppId(t->appId, t->title); if (id.isEmpty()) id = entryIdForApp(t->appId); if (id.isEmpty()) return {}; id = "app:" + id;
+            if (t->child || t->full || t->appId.isEmpty()) return {}; QString id = webAppId(t->appId, t->title); if (id.isEmpty()) id = entryIdForApp(t->appId); if (id.isEmpty()) id = entryIdForProcess(windowMove().pid); if (id.isEmpty()) return {}; id = "app:" + id;
             if (auto d = g_docked.value(id); d && d != t) return {}; bool known = false; for (auto &e : appEntries()) known |= appId(e) == id; if (!known) return {}; *w = t; return id; }
         return {};
     }
     static void done(std::function<void()> f) { for (auto d : std::as_const(all)) { d->tired.stop(); d->hide(); d->deleteLater(); } all.clear(); if (f) QTimer::singleShot(0, qApp, f); }
     void enterEvent(QEnterEvent *e) override {
-        if (all.isEmpty()) return; const QPointF p = e->position(); if (p.x() > 8 || p.y() > 8) deskDrag(false); if (p.x() < width() - Z || p.y() > Z) return done({});
+        if (all.isEmpty()) return; const QPointF p = e->position(); if (p.x() > 8 || p.y() > 8) deskDrag(false); if (p.x() < width() - Z || p.y() > Z || fixed) return done({});
         done([s = QPointer<QScreen>(screen())] { Toplevel *t = nullptr; const QString id = target(&t); if (id.isEmpty()) return; g_docked[id] = t; openSidePanel(id, s); });
     }
     void paintEvent(QPaintEvent *) override {
-        QPainter p(this); const QRect r(width() - kHint, 0, kHint, kHint); p.setOpacity(seen.v); p.translate(kHint * .4 * (1 - seen.v), 0); p.fillRect(r, back()); p.setPen(wash(70)); p.drawRect(r.adjusted(0, 0, -1, -1)); p.drawPixmap(r.center() - QPoint(11, 11), glyph("rw_side", fore(), 24));
+        QPainter p(this); const QRect r(width() - kHint, 0, kHint, kHint); p.setOpacity(seen.v); p.translate(kHint * .4 * (1 - seen.v), 0); p.fillRect(r, back()); p.setPen(wash(70)); p.drawRect(r.adjusted(0, 0, -1, -1)); if (!fixed) { p.drawPixmap(r.center() - QPoint(11, 11), glyph("rw_side", fore(), 24)); p.resetTransform(); if (warn.v <= 0) return;
+            const QString a = TR("Program GTK"), b = TR("W panelu bocznym może nie wyglądać najlepiej"); QFont big = font(); big.setBold(true); const int w = qMax(QFontMetrics(big).horizontalAdvance(a), fontMetrics().horizontalAdvance(b)) + 58; const QRectF q(r.left() - w - 8, 0, w, kHint);
+            p.setRenderHint(QPainter::Antialiasing); p.setOpacity(warn.v); p.translate(16 * (1 - warn.v), 0); p.fillRect(q, back()); p.setPen(wash(70)); p.drawRect(q.adjusted(.5, .5, -.5, -.5)); const QPointF c(q.left() + 24, q.center().y());
+            p.setPen(QPen(QColor(0xff, 0xb9, 0x00), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin)); p.setBrush(Qt::NoBrush); p.drawPolygon(QPolygonF({c + QPointF(0, -10), c + QPointF(11, 9), c + QPointF(-11, 9)})); p.drawLine(c + QPointF(0, -3), c + QPointF(0, 2)); p.drawPoint(c + QPointF(0, 6));
+            p.setPen(fore()); p.setFont(big); p.drawText(QRectF(q.left() + 46, q.top() + 8, w, 20), Qt::AlignVCenter, a); p.setFont(font()); p.drawText(QRectF(q.left() + 46, q.top() + 28, w, 20), Qt::AlignVCenter, b); return;
+        }
+        p.setRenderHint(QPainter::Antialiasing); p.setPen(QPen(QColor(0xe8, 0x3b, 0x3b), 4, Qt::SolidLine, Qt::RoundCap)); const QPointF c = QRectF(r).center(); p.drawLine(c - QPointF(9, 9), c + QPointF(9, 9)); p.drawLine(c + QPointF(-9, 9), c + QPointF(9, -9));
     }
 };
 void dragKeys() {   // belki okien w rc.xml z wersji bez przypinania
@@ -736,17 +710,18 @@ void dragKeys() {   // belki okien w rc.xml z wersji bez przypinania
 
 bool isDocked(const Toplevel *t) { return t && std::any_of(g_docked.cbegin(), g_docked.cend(), [t](const QPointer<Toplevel> &d) { return d == t; }); }
 void windowDragged() {
-    if (!cfg().value("sidepanel/enabled", true).toBool()) return; Drop::done({}); Toplevel *t = nullptr; if (Drop::target(&t).isEmpty()) return; for (auto s : qApp->screens()) if (!s->name().isEmpty()) new Drop(s);
+    if (!cfg().value("sidepanel/enabled", true).toBool()) return; Drop::done({}); const bool fixed = windowMove().on && windowMove().fixed; Toplevel *t = nullptr; if (!fixed && Drop::target(&t).isEmpty()) return; for (auto s : qApp->screens()) if (!s->name().isEmpty()) new Drop(s, fixed, !fixed && usesGtk(windowMove().pid));
 }
 
 void applySidePanel() {
     static bool once = false;
     if (!once) {
-        once = true; watchDocked(); dragKeys(); resumeQuiet(); (new Driver)->install(); Media::get(); QObject::connect(qApp, &QGuiApplication::screenAdded, qApp, [] { applySidePanel(); });
+        once = true; windowMoved([] {   // każde przesuwanie, także okien GTK i Qt z własną belką, o których rc.xml nie wie; chwila zwłoki, bo wiadomość o aktywnym oknie przychodzi osobno
+            static bool was = false; const bool on = windowMove().on; if (on && !was) { deskDrag(true); QTimer::singleShot(40, qApp, [] { if (windowMove().on) windowDragged(); }); } was = on; for (auto d : std::as_const(Drop::all)) d->near(); }); watchDocked(); dragKeys(); resumeQuiet(); (new Driver)->install(); Media::get(); QObject::connect(qApp, &QGuiApplication::screenAdded, qApp, [] { applySidePanel(); });
         QObject::connect(qApp, &QGuiApplication::screenRemoved, qApp, [](QScreen *s) { delete g_corners.take(s); if (g_panel && g_panel->screen() == s) delete g_panel; });
     }
     if (!cfg().value("sidepanel/enabled", true).toBool()) { qDeleteAll(g_corners); g_corners.clear(); return; }
-    for (auto s : qApp->screens()) if (!g_corners.contains(s) && !s->name().isEmpty()) g_corners[s] = new Corner(s);
+    for (auto s : qApp->screens()) if (!g_corners.contains(s) && !s->name().isEmpty()) g_corners[s] = new Corner(s, false, [s] { if (!g_panel) g_panel = new SidePanel(s); }, [] { return !g_panel.isNull(); });
 }
 bool openSidePanel(const QString &page, QScreen *s) {
     if (!cfg().value("sidepanel/enabled", true).toBool()) return false; if (!s) s = qApp->primaryScreen(); if (!s) return false; watchDocked(); if (g_panel && g_panel->app && !g_panel->closing) { g_panel->leaveWith([page, s = QPointer<QScreen>(s)] { openSidePanel(page, s); }); return true; } if (!g_panel) g_panel = new SidePanel(s, page); return true;

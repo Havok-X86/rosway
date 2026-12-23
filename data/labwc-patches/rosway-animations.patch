@@ -65,17 +65,21 @@ index 58ea3e1..9d0a758 100644
  enum lab_justification {
 diff --git a/include/thumbnails.h b/include/thumbnails.h
 new file mode 100644
-index 0000000..03bab02
+index 0000000..9817dd3
 --- /dev/null
 +++ b/include/thumbnails.h
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,13 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_THUMBNAILS_H
 +#define LABWC_THUMBNAILS_H
 +
 +struct server;
++struct view;
 +
 +void thumbnails_init(struct server *server);
++
++/* Tells the shell about an interactive move; view is NULL when it ends */
++void thumbnails_drag(struct server *server, struct view *view);
 +
 +#endif /* LABWC_THUMBNAILS_H */
 diff --git a/include/view.h b/include/view.h
@@ -124,13 +128,13 @@ index 80269be..a4da890 100644
  	'wlr-output-power-management-unstable-v1.xml',
 diff --git a/protocols/rosway-thumbnails-v1.xml b/protocols/rosway-thumbnails-v1.xml
 new file mode 100644
-index 0000000..a367d59
+index 0000000..bd579f3
 --- /dev/null
 +++ b/protocols/rosway-thumbnails-v1.xml
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,44 @@
 +<?xml version="1.0" encoding="UTF-8"?>
 +<protocol name="rosway_thumbnails_v1">
-+  <interface name="rosway_thumbnails_v1" version="1">
++  <interface name="rosway_thumbnails_v1" version="2">
 +    <description summary="scaled images of toplevel windows for the RosWay shell">
 +      Renders a window, with its decorations and also when it is minimized,
 +      into a shared memory image. Used by the Flip 3D window switcher.
@@ -158,6 +162,17 @@ index 0000000..a367d59
 +    </event>
 +    <event name="failed">
 +      <arg name="serial" type="uint"/>
++    </event>
++    <event name="drag" since="2">
++      <description summary="the user moves a window with the pointer">
++        Sent when an interactive move begins, when the pointer enters or
++        leaves the top right corner of an output during the move, and when
++        the move ends.
++      </description>
++      <arg name="active" type="uint" summary="0: the move has ended"/>
++      <arg name="fixed" type="uint" summary="1: the window cannot be resized"/>
++      <arg name="corner" type="uint" summary="1: the pointer is near the top right corner"/>
++      <arg name="pid" type="uint" summary="process of the window, 0: unknown"/>
 +    </event>
 +  </interface>
 +</protocol>
@@ -921,7 +936,7 @@ index f5b5811..8dad3c5 100644
  	wl_signal_add(&wlr_toplevel->handle->events.destroy, &wlr_toplevel->on.handle_destroy);
  
 diff --git a/src/input/cursor.c b/src/input/cursor.c
-index 29409be..480b68f 100644
+index 29409be..5dc2f65 100644
 --- a/src/input/cursor.c
 +++ b/src/input/cursor.c
 @@ -3,6 +3,7 @@
@@ -932,7 +947,23 @@ index 29409be..480b68f 100644
  #include <wlr/backend/libinput.h>
  #include <wlr/types/wlr_cursor.h>
  #include <wlr/types/wlr_cursor_shape_v1.h>
-@@ -1150,6 +1151,20 @@ cursor_process_button_press(struct seat *seat, uint32_t button, uint32_t time_ms
+@@ -35,6 +36,7 @@
+ #include "resistance.h"
+ #include "resize-outlines.h"
+ #include "ssd.h"
++#include "thumbnails.h"
+ #include "view.h"
+ #include "xwayland.h"
+ 
+@@ -625,6 +627,7 @@ cursor_process_motion(struct server *server, uint32_t time, double *sx, double *
+ 	/* If the mode is non-passthrough, delegate to those functions. */
+ 	if (server->input_mode == LAB_INPUT_STATE_MOVE) {
+ 		process_cursor_move(server, time);
++		thumbnails_drag(server, server->grabbed_view);
+ 		return false;
+ 	} else if (server->input_mode == LAB_INPUT_STATE_RESIZE) {
+ 		process_cursor_resize(server, time);
+@@ -1150,6 +1153,20 @@ cursor_process_button_press(struct seat *seat, uint32_t button, uint32_t time_ms
  	}
  
  	if (server->input_mode == LAB_INPUT_STATE_MENU) {
@@ -954,10 +985,18 @@ index 29409be..480b68f 100644
  		 * If menu was already opened on press, set a very small value
  		 * so subsequent release always closes menu or selects menu item.
 diff --git a/src/interactive.c b/src/interactive.c
-index 03c4ad5..9a350e3 100644
+index 03c4ad5..6273363 100644
 --- a/src/interactive.c
 +++ b/src/interactive.c
-@@ -102,7 +102,7 @@ interactive_begin(struct view *view, enum input_mode mode, enum lab_edge edges)
+@@ -8,6 +8,7 @@
+ #include "output.h"
+ #include "regions.h"
+ #include "resize-indicator.h"
++#include "thumbnails.h"
+ #include "view.h"
+ #include "window-rules.h"
+ 
+@@ -102,7 +103,7 @@ interactive_begin(struct view *view, enum input_mode mode, enum lab_edge edges)
  		cursor_shape = LAB_CURSOR_GRAB;
  		break;
  	case LAB_INPUT_STATE_RESIZE: {
@@ -966,6 +1005,24 @@ index 03c4ad5..9a350e3 100644
  				view->maximized == VIEW_AXIS_BOTH) {
  			/*
  			 * We don't allow resizing while shaded,
+@@ -147,6 +148,9 @@ interactive_begin(struct view *view, enum input_mode mode, enum lab_edge edges)
+ 	server->resize_edges = edges;
+ 
+ 	seat_focus_override_begin(seat, mode, cursor_shape);
++	if (mode == LAB_INPUT_STATE_MOVE) {
++		thumbnails_drag(server, view);
++	}
+ 
+ 	/*
+ 	 * Un-tile maximized/tiled view immediately if <unSnapThreshold> is
+@@ -338,6 +342,7 @@ interactive_cancel(struct view *view)
+ 	resize_indicator_hide(view);
+ 
+ 	view->server->grabbed_view = NULL;
++	thumbnails_drag(view->server, NULL);
+ 
+ 	/* Restore keyboard/pointer focus */
+ 	seat_focus_override_end(&view->server->seat);
 diff --git a/src/meson.build b/src/meson.build
 index a9afdc4..195940b 100644
 --- a/src/meson.build
@@ -1334,10 +1391,10 @@ index f6684ee..ef48825 100644
  		zdrop(&theme->window[active].corner_top_left_normal);
 diff --git a/src/thumbnails.c b/src/thumbnails.c
 new file mode 100644
-index 0000000..1563955
+index 0000000..09afafb
 --- /dev/null
 +++ b/src/thumbnails.c
-@@ -0,0 +1,254 @@
+@@ -0,0 +1,302 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* RosWay: window images for the Flip 3D switcher (rosway-thumbnails-v1) */
 +#define _GNU_SOURCE
@@ -1352,7 +1409,9 @@ index 0000000..1563955
 +#include <wlr/render/wlr_renderer.h>
 +#include <wlr/render/wlr_texture.h>
 +#include <wlr/types/wlr_foreign_toplevel_management_v1.h>
++#include <wlr/types/wlr_cursor.h>
 +#include <wlr/types/wlr_output.h>
++#include <wlr/types/wlr_output_layout.h>
 +#include <wlr/types/wlr_scene.h>
 +#include "common/border.h"
 +#include "labwc.h"
@@ -1362,6 +1421,10 @@ index 0000000..1563955
 +#include "view.h"
 +
 +#define MAX_SIZE 2048
++#define CORNER_SIZE 150
++
++static struct wl_list resources;	/* wl_resource_get_link() */
++static uint32_t drag_active, drag_fixed, drag_corner;
 +
 +static void
 +render_tree(struct server *server, struct wlr_render_pass *pass,
@@ -1575,6 +1638,12 @@ index 0000000..1563955
 +};
 +
 +static void
++handle_resource_destroy(struct wl_resource *resource)
++{
++	wl_list_remove(wl_resource_get_link(resource));
++}
++
++static void
 +bind(struct wl_client *client, void *data, uint32_t version, uint32_t id)
 +{
 +	struct wl_resource *resource = wl_resource_create(client,
@@ -1583,14 +1652,50 @@ index 0000000..1563955
 +		wl_client_post_no_memory(client);
 +		return;
 +	}
-+	wl_resource_set_implementation(resource, &impl, data, NULL);
++	wl_resource_set_implementation(resource, &impl, data, handle_resource_destroy);
++	wl_list_insert(&resources, wl_resource_get_link(resource));
 +}
 +
 +void
 +thumbnails_init(struct server *server)
 +{
++	wl_list_init(&resources);
 +	wl_global_create(server->wl_display, &rosway_thumbnails_v1_interface,
-+		1, server, bind);
++		2, server, bind);
++}
++
++void
++thumbnails_drag(struct server *server, struct view *view)
++{
++	uint32_t active = view != NULL, fixed = 0, corner = 0;
++	if (view) {
++		struct output *output = output_nearest_to_cursor(server);
++		struct wlr_box box = {0};
++		if (output_is_usable(output)) {
++			wlr_output_layout_get_box(server->output_layout,
++				output->wlr_output, &box);
++		}
++		fixed = view_is_fixed_size(view);
++		corner = !wlr_box_empty(&box)
++			&& server->seat.cursor->x >= box.x + box.width - CORNER_SIZE
++			&& server->seat.cursor->y < box.y + CORNER_SIZE;
++	}
++	if (active == drag_active && fixed == drag_fixed && corner == drag_corner) {
++		return;
++	}
++	drag_active = active;
++	drag_fixed = fixed;
++	drag_corner = corner;
++
++	pid_t pid = view && view->impl->get_pid ? view->impl->get_pid(view) : 0;
++	struct wl_resource *resource;
++	wl_resource_for_each(resource, &resources) {
++		if (wl_resource_get_version(resource)
++				>= ROSWAY_THUMBNAILS_V1_DRAG_SINCE_VERSION) {
++			rosway_thumbnails_v1_send_drag(resource,
++				active, fixed, corner, pid > 0 ? pid : 0);
++		}
++	}
 +}
 diff --git a/src/view.c b/src/view.c
 index c439b44..f5b38ff 100644

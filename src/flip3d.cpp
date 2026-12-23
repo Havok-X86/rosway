@@ -14,18 +14,20 @@ using LW = LayerShellQt::Window;
 
 namespace {
 rosway_thumbnails_v1 *g_thumbs = nullptr;
-std::function<void(uint32_t, QImage)> g_got;
+std::function<void(uint32_t, QImage)> g_got, g_peek;
+void give(uint32_t n, const QImage &im) { auto &f = n & 0x80000000u ? g_peek : g_got; if (f) f(n, im); }
 
+WindowMove g_move; std::function<void()> g_moved;
 void onThumb(void *, rosway_thumbnails_v1 *, uint32_t serial, int32_t fd, uint32_t w, uint32_t h, uint32_t stride) {
     QImage im; size_t n = size_t(stride) * h;
     if (void *d = mmap(nullptr, n, PROT_READ, MAP_SHARED, fd, 0); d != MAP_FAILED) { im = QImage(static_cast<uchar *>(d), w, h, stride, QImage::Format_ARGB32_Premultiplied).copy(); munmap(d, n); }
     close(fd); if (qEnvironmentVariableIsSet("ROSWAY_TEST_HOLD_ALT")) fprintf(stderr, "obraz %u: %dx%d, narozniki %08x srodek %08x, t=%lld\n", serial & 0xfff, w, h, im.isNull() ? 0 : im.pixel(2, 2), im.isNull() ? 0 : im.pixel(w / 2, h / 2), QDateTime::currentMSecsSinceEpoch() % 100000);
-    if (g_got) g_got(serial, im);
+    give(serial, im);
 }
-void onFailed(void *, rosway_thumbnails_v1 *, uint32_t serial) { if (g_got) g_got(serial, QImage()); }
-const rosway_thumbnails_v1_listener kThumbs = {onThumb, onFailed};
-void onGlobal(void *, wl_registry *r, uint32_t name, const char *iface, uint32_t) {
-    if (!strcmp(iface, rosway_thumbnails_v1_interface.name)) g_thumbs = static_cast<rosway_thumbnails_v1 *>(wl_registry_bind(r, name, &rosway_thumbnails_v1_interface, 1));
+void onFailed(void *, rosway_thumbnails_v1 *, uint32_t serial) { give(serial, QImage()); }
+const rosway_thumbnails_v1_listener kThumbs = {onThumb, onFailed, [](void *, rosway_thumbnails_v1 *, uint32_t on, uint32_t fixed, uint32_t corner, uint32_t pid) { g_move = {on != 0, fixed != 0, corner != 0, true, on ? int(pid) : g_move.pid}; if (g_moved) g_moved(); }};
+void onGlobal(void *, wl_registry *r, uint32_t name, const char *iface, uint32_t v) {
+    if (!strcmp(iface, rosway_thumbnails_v1_interface.name)) g_thumbs = static_cast<rosway_thumbnails_v1 *>(wl_registry_bind(r, name, &rosway_thumbnails_v1_interface, qMin(v, 2u)));
 }
 const wl_registry_listener kReg = {onGlobal, [](void *, wl_registry *, uint32_t) {}};
 wl_display *display() { auto a = qApp->nativeInterface<QNativeInterface::QWaylandApplication>(); return a ? a->display() : nullptr; }
@@ -149,6 +151,9 @@ bool flip3dSupported() {
     static bool done = false; if (!done && display()) { done = true; auto r = wl_display_get_registry(display()); wl_registry_add_listener(r, &kReg, nullptr); wl_display_roundtrip(display()); if (g_thumbs) rosway_thumbnails_v1_add_listener(g_thumbs, &kThumbs, nullptr); }
     return g_thumbs;
 }
+WindowMove windowMove() { return g_move; }
+void windowMoved(std::function<void()> f) { flip3dSupported(); g_moved = f; }
+void thumbPeek(std::function<void(uint32_t, QImage)> f) { g_peek = f; }
 void thumbSink(std::function<void(uint32_t, QImage)> f) { g_got = f; }
 bool thumbAsk(Toplevel *t, uint32_t n, QSize z) { if (!flip3dSupported()) return false; rosway_thumbnails_v1_capture(g_thumbs, wl_proxy_get_id(reinterpret_cast<wl_proxy *>(t->object())), n, z.width(), z.height()); wl_display_flush(display()); return true; }
 bool flip3d(bool back, std::function<QList<Toplevel *>()> source, QWidget *desktop) {

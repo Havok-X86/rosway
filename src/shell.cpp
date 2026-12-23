@@ -402,17 +402,19 @@ public:
     void mouseReleaseEvent(QMouseEvent *e) override { int i = itemAt(e->position().toPoint()); if (i >= 0) { sel = i; finish(true); } }
 };
 
+#include "taskpeek.h"
 class Taskbar;
 class TaskButton : public QAbstractButton {
 public:
     QList<Toplevel *> w; QString text, pin; QIcon pinIcon;   // pin: przypięty program (tylko pasek w stylu LiberNT), w puste = nieuruchomiony
     // przeciąganie wzdłuż paska: pasek dostaje położenie przycisku, a na końcu wiadomość, że go puszczono
-    QString key; bool dragging = false; QPoint pressAt; std::function<void(QPoint)> dragged; std::function<void()> dropped; QPropertyAnimation slide{this, "geometry"};
+    QString key; bool dragging = false; QPoint pressAt; std::function<void(QPoint)> dragged; std::function<void()> dropped; std::function<void(bool)> hover; QPropertyAnimation slide{this, "geometry"};
     explicit TaskButton(QWidget *p) : QAbstractButton(p) { setAttribute(Qt::WA_Hover); slide.setDuration(180); slide.setEasingCurve(QEasingCurve::OutCubic); }
     void put(const QRect &r, bool anim) {
         if (slide.state() == QAbstractAnimation::Running && slide.endValue().toRect() == r) return; slide.stop();
         if (!anim || !animationsOn() || !isVisible() || geometry() == r) { setGeometry(r); return; } slide.setStartValue(geometry()); slide.setEndValue(r); slide.start();
     }
+    void enterEvent(QEnterEvent *e) override { QAbstractButton::enterEvent(e); if (hover) hover(true); } void leaveEvent(QEvent *e) override { QAbstractButton::leaveEvent(e); if (hover) hover(false); }
     void mousePressEvent(QMouseEvent *e) override { pressAt = e->position().toPoint(); QAbstractButton::mousePressEvent(e); }
     void mouseMoveEvent(QMouseEvent *e) override {
         if (!dragging) { if (!(e->buttons() & Qt::LeftButton) || !dragged || !isDown() || (e->position().toPoint() - pressAt).manhattanLength() < QApplication::startDragDistance()) return QAbstractButton::mouseMoveEvent(e); dragging = true; slide.stop(); setDown(false); raise(); }
@@ -460,7 +462,16 @@ static const AppEntry *entryForApp(const QString &appId) {
     if (appId.isEmpty()) return nullptr; const QString web = webAppId(appId, {}); QString a = (web.isEmpty() ? appId : web).toLower();
     for (auto &e : appEntries()) { QString b = entryId(e).toLower(); if (b == a || b.endsWith("." + a) || b.endsWith("_" + a)) return &e; }
     for (auto &e : appEntries()) if (QFileInfo(e.exec.section(' ', 0, 0)).fileName().toLower() == a) return &e;
+    for (auto &e : appEntries()) if (!e.ids.isEmpty() && (e.ids[0] == a || a.endsWith("." + e.ids[0]))) return &e;
+    for (auto &e : appEntries()) if (e.ids.contains(a)) return &e;
     return nullptr;
+}
+QString entryIdForProcess(int pid) {   // np. Steam ze Snapa: okno „steamwebhelper”, grupa „snap.steam.steam-….scope”
+    QFile f(QString("/proc/%1/cgroup").arg(pid)); if (pid <= 0 || !f.open(QIODevice::ReadOnly)) return {}; const QString g = f.readAll();
+    static const QRegularExpression snap("/snap\\.([^./]+)\\.([^./]+?)[-.][0-9a-f]{8}-[0-9a-f]{4}-"), flat("/app-flatpak-(.+)-\\d+\\.scope");
+    if (auto m = snap.match(g); m.hasMatch()) { if (auto e = findEntry(m.captured(1) + "_" + m.captured(2))) return entryId(*e); for (auto &e : appEntries()) if (entryId(e).startsWith(m.captured(1) + "_")) return entryId(e); }
+    if (auto m = flat.match(g); m.hasMatch()) if (auto e = findEntry(m.captured(1).replace("\\x2d", "-"))) return entryId(*e);
+    return {};
 }
 QString entryIdForApp(const QString &appId) { auto e = entryForApp(appId); return e ? entryId(*e) : QString(); }
 // podpis grupy okien na pasku: nazwa programu z menu zamiast app_id
@@ -574,6 +585,7 @@ public:
         if (on) show();
     }
     QPixmap glassPm; TrayIcon *bell; Toplevels tops; Desktop *desk; QWidget *start, *band, *tray; QHBoxLayout *ql; QWidget *qlw; QLabel *clock; TrayIcon *net, *vol, *bat, *bri, *bt, *prn; QAbstractButton *showDesk; StartMenu *sm = nullptr; QPointer<start10::Menu> s10; bool startOpen() const { return sm || s10; } VolumePopup *vp; BrightnessPopup *bp;
+    TaskPeek *peek = nullptr; void peekAt(TaskButton *b, bool now = false) { if (!peek) peek = new TaskPeek; const QPoint c = b->mapTo(this, b->rect().center()); peek->enter(b, b->w, vert() ? c.y() : c.x(), pos, now); }   // podgląd okien przycisku
     AppSwitch *sw = nullptr; QList<Toplevel *> mru;   // okna od ostatnio aktywnego
     void trackMru() {
         for (int i = mru.size() - 1; i >= 0; i--) if (!tops.list.contains(mru[i])) mru.removeAt(i);
@@ -704,6 +716,7 @@ public:
     // miejsca pozostałych programów pamięta działająca powłoka
     QStringList order;
     void dragButton(TaskButton *b, QPoint p) {
+        if (peek) peek->shut();
         int i = btn.indexOf(b); if (i < 0) return; const QRect s = slot(i);
         if (vert()) b->move(s.x(), qBound(0, p.y(), qMax(0, band->height() - b->height()))); else b->move(qBound(0, p.x(), qMax(0, band->width() - b->width())), s.y());
         const int step = qMax(1, vert() ? slot(1).y() - slot(0).y() : slot(1).x() - slot(0).x()), to = qBound(0, ((vert() ? b->y() : b->x()) + step / 2) / step, int(btn.size()) - 1);
@@ -749,13 +762,13 @@ public:
         QList<TaskButton *> old = btn; btn.clear();
         for (auto &k : order) {
             TaskButton *b = nullptr; for (auto x : old) if (x->key == k) b = x; if (b) { old.removeOne(b); btn << b; continue; }
-            b = new TaskButton(band); b->key = k; btn << b; b->setContextMenuPolicy(Qt::CustomContextMenu); b->show(); b->dragged = [=, this](QPoint p) { dragButton(b, p); }; b->dropped = [this] { dropButton(); };
+            b = new TaskButton(band); b->key = k; btn << b; b->setContextMenuPolicy(Qt::CustomContextMenu); b->show(); b->dragged = [=, this](QPoint p) { dragButton(b, p); }; b->dropped = [this] { dropButton(); }; b->hover = [=, this](bool in) { if (in && !b->dragging) peekAt(b); else if (peek) peek->leave(); };
             connect(b, &TaskButton::clicked, this, [=, this] { click(b); }); connect(b, &QWidget::customContextMenuRequested, this, [=, this](QPoint) { if (!b->dragging) menu(b); });
         }
-        for (auto x : old) { x->hide(); x->deleteLater(); }
+        for (auto x : old) { if (peek) peek->drop(x); x->hide(); x->deleteLater(); }
         for (auto b : btn) {
             const int i = keys.indexOf(b->key); b->pin = pins.value(i); b->pinIcon = {}; if (i < pins.size()) for (auto q : quicks()) if (q->id == pins[i]) { b->pinIcon = q->icon(); if (g[i].isEmpty()) b->text = q->toolTip(); }
-            b->w = g[i]; if (!g[i].isEmpty()) b->text = g[i].size() > 1 ? QString("%1 %2").arg(g[i].size()).arg(groupName(g[i][0]->appId)) : g[i][0]->title; b->setToolTip(b->text); b->update();
+            b->w = g[i]; if (!g[i].isEmpty()) b->text = g[i].size() > 1 ? QString("%1 %2").arg(g[i].size()).arg(groupName(g[i][0]->appId)) : g[i][0]->title; b->setToolTip(b->w.isEmpty() || !TaskPeek::on() ? b->text : QString()); if (peek) peek->sync(b, b->w); b->update();
         }
         layoutButtons();
     }
@@ -790,10 +803,12 @@ public:
     void popup(QMenu *m, int x) { anchorSubs(m); m->setAttribute(Qt::WA_DeleteOnClose); m->ensurePolished(); anchor(m, x); m->popup(mapToGlobal(vert() ? QPoint(0, x) : QPoint(x, 0))); }
     void click(TaskButton *b) {
         if (b->w.isEmpty()) { for (auto q : quicks()) if (q->id == b->pin) { q->click(); break; } return; }
+        if (b->w.size() > 1 && TaskPeek::on()) { peekAt(b, true); return; } if (peek) peek->shut();
         if (b->w.size() > 1) { auto m = new QMenu(this); for (auto t : b->w) m->addAction(t->icon(), QString(t->title).replace("&", "&&"), t, [t] { t->raise(); }); popup(m, at(b)); return; }
         auto t = b->w[0]; if (t->active && !t->minimized) t->set_minimized(); else t->raise();
     }
     void menu(TaskButton *b) {
+        if (peek) peek->shut();
         if (b->w.isEmpty()) { for (auto q : quicks()) if (q->id == b->pin) { quickMenu(q, b); break; } return; }
         auto m = new QMenu(this); auto all = b->w;
         auto each = [=, this](std::function<void(Toplevel *)> f) { return [=, this] { for (auto t : all) if (tops.list.contains(t)) f(t); }; };
@@ -1045,7 +1060,7 @@ int desktopMain() {
     l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityOnDemand); d->show();
     startVolumeKeys(); refreshWebApps(); applyNightLight(); auto t = new Taskbar(d); g_bar = t; t->show(); t->reload(); applySidePanel(); deskCorner();
     auto srv = new QLocalServer(qApp); QString path = qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell"; QLocalServer::removeServer(path); srv->listen(path);
-    QObject::connect(srv, &QLocalServer::newConnection, t, [=] { auto s = srv->nextPendingConnection(); QObject::connect(s, &QLocalSocket::readyRead, t, [=] { QByteArray c = s->readAll().trimmed(); if (c == "start") t->startByKey(); else if (c == "nightlight") nightLightToggle(); else if (c == "desktop") t->toggleDesktop(); else if (c == "alttab") t->altTab(false); else if (c == "alttab-back") t->altTab(true); else if (c == "drag") { deskDrag(true); windowDragged(); } else if (c.startsWith("volume-")) volumeKey(c); else if (c.startsWith("desk")) desksCommand(c); }); QObject::connect(s, &QLocalSocket::disconnected, s, &QObject::deleteLater); });
+    QObject::connect(srv, &QLocalServer::newConnection, t, [=] { auto s = srv->nextPendingConnection(); QObject::connect(s, &QLocalSocket::readyRead, t, [=] { QByteArray c = s->readAll().trimmed(); if (c == "start") t->startByKey(); else if (c == "nightlight") nightLightToggle(); else if (c == "desktop") t->toggleDesktop(); else if (c == "alttab") t->altTab(false); else if (c == "alttab-back") t->altTab(true); else if (c == "drag") { if (!windowMove().known) { deskDrag(true); windowDragged(); } }   /* nowszy labwc sam zgłasza przesuwanie */ else if (c.startsWith("volume-")) volumeKey(c); else if (c.startsWith("desk")) desksCommand(c); }); QObject::connect(s, &QLocalSocket::disconnected, s, &QObject::deleteLater); });
     auto fw = new QFileSystemWatcher({QFileInfo(cfg().fileName()).path()}, qApp); auto tm = new QTimer(qApp); tm->setSingleShot(true); tm->setInterval(250);
     QObject::connect(fw, &QFileSystemWatcher::directoryChanged, tm, qOverload<>(&QTimer::start)); QObject::connect(tm, &QTimer::timeout, t, [t] { cfg().sync(); applyTheme(); applyAppScheme(); applyPower(); applyAnimations(); applySidePanel(); applyNightLight(); t->reload(); deskCorner(); });
     if (lf) QTimer::singleShot(1200, lf, [lf] { lf->fade(); });   // tapeta i pasek zadań zdążą się narysować

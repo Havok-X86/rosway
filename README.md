@@ -17,6 +17,7 @@ This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The projec
 | ![The Classic theme with Control Panel and Calculator](docs/classic.jpg) | ![Theme page of the setup wizard](docs/setup-wizard.jpg) |
 | ![Choosing the style of Explorer, Control Panel and the Start menu](docs/styles.jpg) | ![Screen Recorder](docs/screen-recorder.jpg) |
 | ![Open with: choosing a program for a file type](docs/open-with.jpg) | ![Overview of three virtual desktops](docs/virtual-desktops.jpg) |
+| ![Live previews of windows above the taskbar](docs/taskbar-preview.jpg) | |
 
 ## Installation
 
@@ -27,7 +28,7 @@ AtomDE supports **Ubuntu 26.04** (64-bit) only.
 Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
-sudo apt install ./rosway_2.1.0.0_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_2.2.0.0_ubuntu26.04_amd64.deb
 ```
 
 Log out and choose the **AtomDE** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove AtomDE after a Qt update, build it from source instead.
@@ -63,11 +64,12 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 ## Desktop
 
 - The **taskbar** can be at the bottom, top, left or right: right-click it to choose the position, or drag it when it is unlocked.
-- **Virtual desktops** with an overview like Mission Control in macOS: **Win+Tab**, or pushing the pointer into the top left corner of the screen, shows all desktops and live previews of the windows. Drag a window onto another desktop, add desktops with **+** and close them with **×**. **Win+Ctrl+Left/Right** switches desktops. A program that goes full screen gets its own desktop: the desktop freezes, fades to black and comes back with the program in place. When the program leaves full screen, it fades back to the desktop it came from (single monitor only; can be turned off in Control Panel → Personalization). Live previews need the patched labwc; without it the overview shows icons.
+- **Virtual desktops** with an overview like Mission Control in macOS: **Win+Tab**, or a click on the button that appears when the pointer touches the top left corner of the screen, shows all desktops and live previews of the windows. Drag a window onto another desktop, add desktops with **+** and close them with **×**. **Win+Ctrl+Left/Right** switches desktops. A program that goes full screen gets its own desktop: the desktop freezes, fades to black and comes back with the program in place. When the program leaves full screen, it fades back to the desktop it came from (single monitor only; can be turned off in Control Panel → Personalization). Live previews need the patched labwc; without it the overview shows icons.
 - **Alt+Tab** shows the ReactOS switcher or **Flip 3D** as in Windows 7, with live window previews in perspective. Turn it on in Display → Appearance → Effects. It needs the patched labwc (included in the Ubuntu 26.04 package, or built by `tools/build-labwc.sh`).
 - **Desktop icons**: right-click the desktop → **View** to change their size or hide them. Ctrl + mouse wheel also changes the size.
 - **Title bar icon**: a click opens the window menu, a double-click closes the window.
 - **Taskbar buttons** can be dragged into any order, pinned and running programs alike. The order of pinned programs is remembered.
+- **Taskbar previews**: rest the pointer on a taskbar button to see live pictures of its windows, as in Windows 10. Click a picture to switch to that window, or close the window with **×**. Turn it off in Control Panel. The pictures need the patched labwc.
 - **Default styles**: a new account starts with the Earzu Dark theme, the Files-style Explorer, the Windows 11-style Control Panel, the Windows 10-style Start menu and the Windows Terminal-style terminal. The ReactOS versions are one click away in Control Panel → **Choose a style**. Updating keeps the styles of an existing account.
 - **Start menu styles**: Control Panel → **Choose a style** switches between the ReactOS menu and a Windows 10-style one with an app list, letter jump, search, and tiles you can drag, resize and group. Tiles are stored in `~/.local/share/rosway/start10.json`.
 - **Startup programs** are managed in Control Panel → **Startup**, or by right-clicking a program in the Start menu. Entries made by other programs (`~/.config/autostart`) are listed too; those that existed before are off at first.
@@ -97,7 +99,7 @@ Move the pointer to the top right corner of the screen and click the square that
 - **Quick settings**: network, Bluetooth, do not disturb, dark apps, screenshot, screen recording, lock, shutdown, volume and brightness. **Add** lets you add or remove tiles, including programs and Home Assistant devices.
 - **Options for each tile**: right-click a tile to open its options across the whole panel: Wi-Fi networks and VPN, volume of each program and device selection, Bluetooth devices, power timeouts, timed do not disturb and more.
 - **Programs in the panel**: a pinned program can run in its own window or inside the side panel (right-click its tile). The panel is then 30% wider (drag its left edge to change the width, remembered for each program), the program fills its whole height and stays above other windows. The handle on the left edge hides it, returns to the tiles, moves the program to its own window or closes it.
-- **Drag a window into the panel**: while you drag a window by its title bar, a square appears in the top right corner of the screen. Drop the window there to dock it in the panel. This lasts until you move it back to its own window or close it.
+- **Drag a window into the panel**: while you drag a window, a square appears in the top right corner of the screen. Drop the window there to dock it in the panel. This lasts until you move it back to its own window or close it. Windows that cannot be resized do not fit the panel, so they get a red **×** near the corner instead. GTK programs show a warning that they may not look their best there. Windows that draw their own title bar (GTK programs, Firefox) and the red × need the patched labwc.
 - **Easy mode** (Control Panel, Personalization or Taskbar): a left click on a tile opens its options and a right click switches it.
 - **Volume indicator**: the volume keys on the keyboard show a small bar in the top right corner of the screen for a moment, an idea from the Nintendo Switch.
 - **System icons on the taskbar** (network, Bluetooth, battery, brightness, volume, notifications) open their page in this panel. If the side panel is turned off, they show their own menus.
@@ -125,7 +127,7 @@ Animated wallpapers and effects (animations, Flip 3D) need a graphics card with 
 ## Updates and safety
 
 - Control Panel → **Mouse** turns on natural scrolling for the mouse and the touchpad. The Windows 11 layout has the same switch under Bluetooth & devices.
-- Control Panel → **Automatic Updates** checks for new AtomDE versions on GitHub and new apt packages. Nothing is installed without your consent and the administrator password, and a downloaded file must match its SHA-256 checksum.
+- Control Panel → **Automatic Updates** checks for new AtomDE versions on GitHub and new apt, Snap and Flatpak packages, which you can select and install there. Nothing is installed without your consent and the administrator password, and a downloaded file must match its SHA-256 checksum.
 - A `.desktop` file can run any command. Shortcuts of installed programs start right away; for any other one, AtomDE shows the full command and asks first.
 
 ## Troubleshooting

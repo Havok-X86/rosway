@@ -44,6 +44,9 @@ QList<AppEntry> &appEntries(bool reload) {
             QString c = ";" + k["Categories"] + ";";
             a.category = c.contains(";Game;") ? TR("Gry") : c.contains(";System;") || c.contains(";Settings;") ? TR("Narzędzia systemowe") : c.contains(";Office;") ? TR("Biuro") : c.contains(";Graphics;") ? TR("Grafika") : c.contains(";Development;") ? TR("Programowanie") : c.contains(";Network;") ? "Internet"
                        : c.contains(";AudioVideo;") || c.contains(";Audio;") ? TR("Multimedia") : TR("Akcesoria");
+            if (const QString w = k["StartupWMClass"].toLower(); !w.isEmpty()) a.ids << w;
+            if (const QString n = k["X-SnapInstanceName"]; !n.isEmpty())   // Snap zmienia nazwy plików .desktop, a okna przedstawiają się pierwotną (org.telegram.desktop)
+                for (auto d : {"usr/share", "share"}) for (auto &x : QDir("/snap/" + n + "/current/" + d + "/applications").entryList({"*.desktop"}, QDir::Files)) a.ids << x.chopped(8).toLower();
             l << a;
         }
     }

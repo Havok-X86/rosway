@@ -1,8 +1,9 @@
-// Pulpity wirtualne w stylu Mission Control z macOS: podgląd pod Win+Tab i w lewym górnym rogu ekranu, przełączanie Win+Ctrl+strzałki, a program w trybie pełnoekranowym dostaje własny pulpit.
+// Pulpity wirtualne w stylu Mission Control z macOS: podgląd pod Win+Tab i pod przyciskiem w lewym górnym rogu ekranu, przełączanie Win+Ctrl+strzałki, a program w trybie pełnoekranowym dostaje własny pulpit.
 // labwc ma stałą pulę pulpitów (miejsca 1–16 w rc.xml), a kolejność i to, które istnieją, zna powłoka, więc dodanie albo zamknięcie pulpitu nie wymaga wczytywania
 // ustawień od nowa. Przełącza je ext-workspace-v1; okna przenoszą skróty dopisane do rc.xml, które wciska wtype (jak w dockapp.h), więc działa to też na zwykłym labwc.
 // Protokół listy okien nie mówi, na którym pulpicie jest okno: powłoka pamięta to sama, a aktywne okno zawsze jest na aktywnym pulpicie.
 #include "toplevels.h"
+#include "cornerhint.h"
 #include "ext-workspace-v1-client-protocol.h"
 #include "ext-image-copy-capture-v1-client-protocol.h"
 #include "ext-image-capture-source-v1-client-protocol.h"
@@ -266,7 +267,7 @@ struct Overview : QWidget {
     Overview(QScreen *s) : fn(font()) {
         setAttribute(Qt::WA_DeleteOnClose); setAttribute(Qt::WA_TranslucentBackground); setWindowFlag(Qt::FramelessWindowHint); setMouseTracking(true); setWindowTitle(TR("Pulpity")); resize(s->size()); winId(); windowHandle()->setScreen(s);
         ls = LW::get(windowHandle()); ls->setLayer(LW::LayerOverlay); ls->setScope("desks"); ls->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorBottom | LW::AnchorLeft | LW::AnchorRight)); ls->setExclusiveZone(-1); ls->setKeyboardInteractivity(LW::KeyboardInteractivityExclusive);
-        fn.setPixelSize(13); wall = g->wall ? g->wall() : QPixmap(); round = 0x80000 | (++rounds & 0x7ffff);
+        fn.setPixelSize(13); wall = g->wall ? g->wall() : QPixmap(); round = 0x40000 | (++rounds & 0x3ffff);   // najwyższy bit numeru należy do podglądu nad paskiem zadań (taskpeek.h)
         thumbSink([this](uint32_t n, QImage im) { got(n, im); }); gather(); opening.start(); live.setInterval(80); connect(&live, &QTimer::timeout, this, [this] { if (closing || wins.isEmpty()) return; liveAt = (liveAt + 1) % wins.size(); ask(liveAt); }); live.start(); show();
     }
     ~Overview() override { thumbSink({}); g_quiet.start(); }
@@ -374,18 +375,9 @@ struct Overview : QWidget {
 };
 QPointer<Overview> g_view;
 
-// ---- lewy górny róg jak w KDE. Warstwa Top leży pod oknami na pełnym ekranie, więc w grach i filmach róg nie działa.
-QElapsedTimer g_drag;   // okno przeciągane za belkę: puszczone w rogu przyciąga się do niego i nie otwiera podglądu
-struct Corner : QWidget {
-    QTimer dwell; QScreen *scr;
-    Corner(QScreen *s) : scr(s) {
-        setAttribute(Qt::WA_TranslucentBackground); setWindowFlag(Qt::FramelessWindowHint); setFixedSize(2, 2); winId(); windowHandle()->setScreen(s); auto l = LW::get(windowHandle()); l->setLayer(LW::LayerTop); l->setScope("desks-corner"); l->setAnchors(LW::Anchors(LW::AnchorTop | LW::AnchorLeft)); l->setExclusiveZone(-1); l->setKeyboardInteractivity(LW::KeyboardInteractivityNone);
-        dwell.setSingleShot(true); dwell.setInterval(120); connect(&dwell, &QTimer::timeout, this, [] { if (corner() && !g_view) desksCommand("desks"); }); show();
-    }
-    void enterEvent(QEnterEvent *) override { if (g_quiet.isValid() && g_quiet.elapsed() < 600) return; if (g_drag.isValid()) { const bool now = g_drag.elapsed() < 20000; g_drag.invalidate(); if (now) return; } dwell.start(); }
-    void leaveEvent(QEvent *) override { dwell.stop(); }
-    void paintEvent(QPaintEvent *) override { QPainter p(this); p.fillRect(rect(), QColor(0, 0, 0, 1)); }
-};
+// ---- lewy górny róg: dotknięcie pokazuje przycisk, kliknięcie przycisku otwiera podgląd (tak samo jak panel boczny po prawej)
+QElapsedTimer g_drag;   // okno przeciągane za belkę: puszczone w rogu przyciąga się do niego i nie pokazuje przycisku
+bool ignoreCorner() { if (g_quiet.isValid() && g_quiet.elapsed() < 600) return true; if (!g_drag.isValid()) return false; const bool now = g_drag.elapsed() < 20000; g_drag.invalidate(); return now; }
 
 // ---- przejście Win+Ctrl+strzałka: obraz opuszczanego pulpitu odsuwa się i odsłania nowy; pasek zadań stoi w miejscu
 struct Slide : QWidget {
@@ -410,9 +402,9 @@ void Desks::step(int d) {
 // przeciąganie okna: początek (rc.xml: „rosway drag”) i koniec, jeśli warstwa panelu bocznego go zauważyła (tylko poza rogiem)
 void deskDrag(bool on) { if (on) g_drag.start(); else g_drag.invalidate(); }
 void deskCorner() { if (g && g->ready) g->watch();   // powierzchnia rogu istnieje tylko przy włączonej opcji
-    static QHash<QScreen *, Corner *> all; for (auto s : all.keys()) if (!corner() || !qApp->screens().contains(s)) delete all.take(s);
+    static QHash<QScreen *, edge::Corner *> all; for (auto s : all.keys()) if (!corner() || !qApp->screens().contains(s)) delete all.take(s);
     g_quiet.start(); for (auto c : all) { c->hide(); c->show(); }   // pokazany na nowo leży nad paskiem zadań
-    if (corner() && g && g->man) for (auto s : qApp->screens()) if (!s->name().isEmpty() && !all.contains(s)) all[s] = new Corner(s);
+    if (corner() && g && g->man) for (auto s : qApp->screens()) if (!s->name().isEmpty() && !all.contains(s)) all[s] = new edge::Corner(s, true, [] { if (!g_view) desksCommand("desks"); }, [] { return !g_view.isNull(); }, ignoreCorner);
 }
 bool onDesk(Toplevel *t) { return !g || !g->ready || isDocked(t) || g->of(t) == g->active; }
 void startDesks(std::function<QPixmap()> wall, std::function<void()> changed) {

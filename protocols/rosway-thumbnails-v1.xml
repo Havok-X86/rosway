@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <protocol name="rosway_thumbnails_v1">
-  <interface name="rosway_thumbnails_v1" version="1">
+  <interface name="rosway_thumbnails_v1" version="2">
     <description summary="scaled images of toplevel windows for the RosWay shell">
       Renders a window, with its decorations and also when it is minimized,
       into a shared memory image. Used by the Flip 3D window switcher.
@@ -28,6 +28,17 @@
     </event>
     <event name="failed">
       <arg name="serial" type="uint"/>
+    </event>
+    <event name="drag" since="2">
+      <description summary="the user moves a window with the pointer">
+        Sent when an interactive move begins, when the pointer enters or
+        leaves the top right corner of an output during the move, and when
+        the move ends.
+      </description>
+      <arg name="active" type="uint" summary="0: the move has ended"/>
+      <arg name="fixed" type="uint" summary="1: the window cannot be resized"/>
+      <arg name="corner" type="uint" summary="1: the pointer is near the top right corner"/>
+      <arg name="pid" type="uint" summary="process of the window, 0: unknown"/>
     </event>
   </interface>
 </protocol>

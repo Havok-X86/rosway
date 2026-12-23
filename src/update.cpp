@@ -1,4 +1,4 @@
-// Aktualizacje automatyczne: nowe wydania RosWay z GitHuba i nowe pakiety systemu z repozytoriów apt.
+// Aktualizacje automatyczne: nowe wydania RosWay z GitHuba oraz nowe pakiety deb (apt), Snap i Flatpak.
 // Sprawdzanie działa bez uprawnień administratora; instalacja odbywa się w wierszu poleceń, gdzie sudo pyta o hasło.
 #include "ros.h"
 #include <QtDBus>
@@ -11,7 +11,11 @@ static bool hasApt() { static bool h = !QStandardPaths::findExecutable("apt-get"
 static QString run(const QString &p, const QStringList &a) { QProcess q; q.start(p, a); q.waitForFinished(5000); return QString::fromUtf8(q.readAllStandardOutput()).trimmed(); }
 
 struct Release { QString version, notes, file, url, sha; qint64 size = 0; bool newer = false; };
-struct Package { QString name, from, to; bool security = false; };
+struct Package { QString name, from, to; bool security = false; QString size, id; };
+enum Source { Deb, Snap, Flatpak, Sources };
+static bool has(int s) { static const bool h[]{hasApt(), !QStandardPaths::findExecutable("snap").isEmpty(), !QStandardPaths::findExecutable("flatpak").isEmpty()}; return h[s]; }
+static bool hasAny() { return has(Deb) || has(Snap) || has(Flatpak); }
+static QString sourceName(int s) { return s == Deb ? TR("Pakiety deb (apt)") : s == Snap ? "Snap" : "Flatpak"; }
 
 class Updates : public QObject {
 public:
@@ -68,6 +72,26 @@ public:
             list(bad ? TR("Nie udało się sprawdzić wszystkich repozytoriów. Sprawdź połączenie z internetem.") : QString());
         });
     }
+    // Snap i Flatpak pytają swoje serwery bez uprawnień administratora
+    void snaps(std::function<void(QList<Package>, QString)> done) {
+        sh("echo '== list'; snap list; echo '== refresh'; timeout 90 snap refresh --list; echo \"kod=$?\"", [done](int, QString out) {
+            QList<Package> l; QHash<QString, QString> have; const QString now = out.section("== refresh\n", 0, 0), later = out.section("== refresh\n", 1); static const QRegularExpression sp("\\s+");
+            for (auto &x : now.split('\n')) if (auto c = x.split(sp, Qt::SkipEmptyParts); c.size() >= 3) have[c[0]] = c[1];
+            bool in = false; for (auto &x : later.split('\n')) { auto c = x.split(sp, Qt::SkipEmptyParts); if (c.size() >= 4 && c[0] == "Name" && c[1] == "Version") { in = true; continue; } if (in && c.size() >= 5 && !x.startsWith("kod=")) l << Package{c[0], have.value(c[0]), c[1], false, c[3], c[0]}; }
+            done(l, later.contains("kod=0") ? QString() : TR("Nie udało się sprawdzić pakietów Snap."));
+        });
+    }
+    void flatpaks(std::function<void(QList<Package>, QString)> done) {   // osobno instalacja systemowa i użytkownika
+        sh("flatpak list --columns=installation,ref,version; for s in system user; do echo \"== $s\"; timeout 90 flatpak remote-ls --updates --$s --columns=ref,name,version,branch,download-size; echo \"kod=$?\"; done", [done](int, QString out) {
+            QList<Package> l; QHash<QString, QString> have; QString where; bool bad = false; for (auto &x : out.split('\n')) {
+                if (x.startsWith("== ")) { where = x.mid(3); continue; } if (x.startsWith("kod=")) { bad |= x != "kod=0"; continue; } auto c = x.split('\t'); for (auto &y : c) y = y.simplified();
+                if (where.isEmpty()) { if (c.size() >= 3) have[c[0] + " " + c[1]] = c[2]; continue; } if (c.size() < 5) continue; QString ref = c[0]; for (auto k : {"app/", "runtime/"}) if (ref.startsWith(k)) ref.remove(0, int(strlen(k)));
+                const QString old = have.value(where + " " + ref); QString to = c[2].isEmpty() ? c[3] : c[2]; if (to == old || c[2].isEmpty()) to += TR(" (nowa kompilacja)"); l << Package{c[1].isEmpty() ? ref.section('/', 0, 0) : c[1], old.isEmpty() ? c[3] : old, to, false, c[4], ref + "=" + to};
+            }
+            std::stable_sort(l.begin(), l.end(), [](auto &a, auto &b) { return a.name.compare(b.name, Qt::CaseInsensitive) < 0; }); done(l, bad ? TR("Nie udało się sprawdzić programów Flatpak.") : QString());
+        });
+    }
+    void source(int s, bool refresh, std::function<void(QList<Package>, QString)> done) { if (s == Deb) packages(refresh, done); else if (s == Snap) snaps(done); else flatpaks(done); }
 };
 
 static void terminal(QObject *ctx, const QString &script, const QString &arg, std::function<void()> done) {   // okno zostaje otwarte do naciśnięcia Enter
@@ -80,20 +104,26 @@ static const char *AFTER = /*pl*/"; if [ -n \"$ok\" ]; then d=\"$HOME/.local/sha
 
 class UpdateWindow : public QDialog {
 public:
-    Updates u{this}; Release rel; QLabel *rs = new QLabel, *ps = new QLabel; QPushButton *ri = new QPushButton(TR("Zainstaluj &AtomDE…")), *pi = new QPushButton(TR("Zainstaluj &pakiety…")), *chk = new QPushButton(TR("&Sprawdź teraz")); QTextBrowser *notes = new QTextBrowser; QTreeWidget *tr = new QTreeWidget; int busy = 0;
+    Updates u{this}; Release rel; QLabel *rs = new QLabel, *ps = new QLabel; QPushButton *ri = new QPushButton(TR("Zainstaluj &AtomDE…")), *pi = new QPushButton(TR("Zainstaluj &pakiety…")), *chk = new QPushButton(TR("&Sprawdź teraz")); QTextBrowser *notes = new QTextBrowser; QTreeWidget *tr = new QTreeWidget; int busy = 0; QTreeWidgetItem *top[Sources]{}; int waiting = 0, security = 0; QStringList errors;
     UpdateWindow() {
-        setWindowTitle(TR("Aktualizacje automatyczne")); setWindowIcon(icon("shell47")); resize(560, 540); auto v = new QVBoxLayout(this);
-        auto h = new QHBoxLayout; v->addLayout(h); auto ic = new QLabel; ic->setPixmap(icon("shell47").pixmap(32, 32)); h->addWidget(ic, 0, Qt::AlignTop); auto t = new QLabel(TR("AtomDE może sprawdzać, czy są nowe wersje pulpitu i pakietów systemu. Przed instalacją zawsze pyta o zgodę i hasło administratora.")); t->setWordWrap(true); h->addWidget(t, 1);
+        setWindowTitle(TR("Aktualizacje automatyczne")); setWindowIcon(icon("shell47")); resize(620, 600); auto v = new QVBoxLayout(this);
+        auto h = new QHBoxLayout; v->addLayout(h); auto ic = new QLabel; ic->setPixmap(icon("shell47").pixmap(32, 32)); h->addWidget(ic, 0, Qt::AlignTop); auto t = new QLabel(TR("AtomDE może sprawdzać, czy są nowe wersje pulpitu, pakietów deb oraz programów Snap i Flatpak. Przed instalacją zawsze pyta o zgodę i hasło administratora.")); t->setWordWrap(true); h->addWidget(t, 1);
         auto g = new QGroupBox("AtomDE"); v->addWidget(g); auto gl = new QGridLayout(g); rs->setWordWrap(true); gl->addWidget(rs, 0, 0); gl->addWidget(ri, 0, 1, Qt::AlignTop); gl->setColumnStretch(0, 1); notes->setMaximumHeight(110); notes->setOpenLinks(false); notes->hide(); gl->addWidget(notes, 1, 0, 1, 2);
         auto c1 = new QCheckBox(TR("Powiadamiaj o nowych &wersjach AtomDE")); gl->addWidget(c1, 2, 0, 1, 2);
-        auto s = new QGroupBox(TR("Pakiety systemu (apt)")); v->addWidget(s, 1); auto sl = new QGridLayout(s); ps->setWordWrap(true); sl->addWidget(ps, 0, 0); sl->addWidget(pi, 0, 1, Qt::AlignTop); sl->setColumnStretch(0, 1); sl->addWidget(tr, 1, 0, 1, 2); tr->setHeaderLabels({TR("Pakiet"), TR("Zainstalowana"), TR("Nowa"), TR("Rodzaj")}); tr->setRootIsDecorated(false); tr->setColumnWidth(0, 170); tr->setColumnWidth(1, 120); tr->setColumnWidth(2, 120);
-        auto c2 = new QCheckBox(TR("Powiadamiaj o nowych p&akietach")); sl->addWidget(c2, 2, 0, 1, 2); s->setVisible(hasApt());
+        auto s = new QGroupBox(TR("Pakiety i programy")); v->addWidget(s, 1); auto sl = new QGridLayout(s); ps->setWordWrap(true); sl->addWidget(ps, 0, 0); sl->addWidget(pi, 0, 1, Qt::AlignTop); sl->setColumnStretch(0, 1); sl->addWidget(tr, 1, 0, 1, 2); tr->setHeaderLabels({TR("Pakiet"), TR("Zainstalowana"), TR("Nowa"), TR("Rodzaj lub rozmiar")}); tr->setColumnWidth(0, 210); tr->setColumnWidth(1, 120); tr->setColumnWidth(2, 120);
+        auto c2 = new QCheckBox(TR("Powiadamiaj o nowych p&akietach")); sl->addWidget(c2, 2, 0, 1, 2); s->setVisible(hasAny()); connect(tr, &QTreeWidget::itemChanged, this, [this] { ready(); });
+        for (int i = 0; i < Sources; i++) if (has(i)) { auto g = top[i] = new QTreeWidgetItem(tr); g->setFirstColumnSpanned(true); g->setFlags(g->flags() | Qt::ItemIsUserCheckable); g->setCheckState(0, Qt::Checked); QFont f = tr->font(); f.setBold(true); g->setFont(0, f); }
         for (auto [c, k] : {std::pair(c1, "update/rosway"), std::pair(c2, "update/apt")}) { c->setChecked(cfg().value(k, true).toBool()); connect(c, &QCheckBox::toggled, this, [k = QString(k)](bool b) { cfg().setValue(k, b); cfg().sync(); }); }
         auto b = new QHBoxLayout; v->addLayout(b); b->addWidget(chk); b->addStretch(); auto cl = new QPushButton(TR("Zamknij")); b->addWidget(cl); connect(cl, &QPushButton::clicked, this, &QDialog::accept); for (auto x : {ri, pi, chk}) x->setAutoDefault(false);
         connect(chk, &QPushButton::clicked, this, [this] { check(true); }); connect(ri, &QPushButton::clicked, this, [this] { installRosway(); });
-        connect(pi, &QPushButton::clicked, this, [this] { pi->setEnabled(false); chk->setEnabled(false); terminal(this, TR("echo 'Instalowanie aktualizacji systemu (potrzebne hasło administratora)'; sudo apt-get update -q && sudo apt-get upgrade --with-new-pkgs -y && { echo; echo 'System jest zaktualizowany.'; } || { echo; echo 'Aktualizacja się nie powiodła.'; }"), {}, [this] { check(false); }); });
+        connect(pi, &QPushButton::clicked, this, [this] {
+            QString s = "bad=; "; const char *run[]{"sudo apt-get update -q && sudo apt-get upgrade --with-new-pkgs -y", "sudo snap refresh", "sudo flatpak update --system -y && flatpak update --user -y"};
+            for (int i = 0; i < Sources; i++) if (picked(i)) s += QString("printf '\\n== %1 ==\\n'; { %2; } || bad=1; ").arg(sourceName(i), run[i]);
+            pi->setEnabled(false); chk->setEnabled(false); terminal(this, TR("echo 'Instalowanie aktualizacji (potrzebne hasło administratora)'; ") + s + TR("echo; if [ -z \"$bad\" ]; then echo 'Wszystko jest zaktualizowane.'; else echo 'Część aktualizacji się nie powiodła. Szczegóły są powyżej.'; fi"), {}, [this] { check(false); }); });
         ri->setEnabled(false); pi->setEnabled(false); check(Updates::aptChecked() < QDateTime::currentDateTime().addDays(-1));
     }
+    bool picked(int i) const { return top[i] && top[i]->childCount() && top[i]->checkState(0) == Qt::Checked; }
+    void ready() { pi->setEnabled(!waiting && (picked(Deb) || picked(Snap) || picked(Flatpak))); }
     void work(int d) { busy += d; chk->setEnabled(!busy); }
     void check(bool refresh) {
         work(1); rs->setText(TR("Sprawdzanie na GitHubie…")); ri->setEnabled(false);
@@ -101,13 +131,20 @@ public:
             work(-1); rel = r; QString have = TR("Zainstalowana wersja: ") + ROSWAY_VERSION ".\n"; notes->setVisible(r.newer);
             if (!e.isEmpty()) rs->setText(have + e); else if (!r.newer) rs->setText(have + TR("To jest najnowsza wersja.")); else if (r.file.isEmpty()) { rs->setText(have + QString(TR("Dostępna jest wersja %1, ale nie ma w niej paczki dla tego systemu.")).arg(r.version)); notes->setMarkdown(r.notes); } else { rs->setText(have + QString(TR("Dostępna jest wersja %1 (%2, %3).")).arg(r.version, r.file, humanSize(r.size))); notes->setMarkdown(r.notes); ri->setEnabled(true); }
         });
-        if (!hasApt()) return;
-        work(1); ps->setText(refresh ? TR("Pobieranie list pakietów…") : TR("Sprawdzanie pakietów…")); pi->setEnabled(false);
-        u.packages(refresh, [this](QList<Package> l, QString e) {
-            work(-1); tr->clear(); int sec = 0; for (auto &p : l) { sec += p.security; auto i = new QTreeWidgetItem(tr, {p.name, p.from.isEmpty() ? TR("(nowy)") : p.from, p.to, p.security ? TR("Zabezpieczenia") : TR("Zwykła")}); i->setIcon(0, icon(p.security ? "msgina115" : "shell271")); }
-            QString s = l.isEmpty() ? TR("Wszystkie pakiety są aktualne.") : QString(TR("Nowe pakiety: %1%2.")).arg(l.size()).arg(sec ? QString(TR(", w tym poprawki zabezpieczeń: %1")).arg(sec) : ""); auto c = Updates::aptChecked(); if (c.isValid()) s += TR(" Listy z ") + QLocale().toString(c, "d MMMM, HH:mm") + ".";
-            if (QFile::exists("/run/reboot-required")) s += TR("\nUruchom komputer ponownie, aby dokończyć poprzednią aktualizację."); if (!e.isEmpty()) s += "\n" + e; ps->setText(s); pi->setEnabled(!l.isEmpty());
-        });
+        if (!hasAny()) return; errors.clear(); security = 0; ps->setText(refresh ? TR("Pobieranie list pakietów…") : TR("Sprawdzanie pakietów…"));
+        for (int n = 0; n < Sources; n++) {
+            auto g = top[n]; if (!g) continue; work(1); waiting++; qDeleteAll(g->takeChildren()); g->setText(0, sourceName(n) + " – " + TR("sprawdzanie…"));
+            u.source(n, refresh, [this, n, g](QList<Package> l, QString e) {
+                work(-1); waiting--; for (auto &p : l) { security += p.security; auto i = new QTreeWidgetItem(g, {p.name, p.from.isEmpty() ? TR("(nowy)") : p.from, p.to, n != Deb ? p.size : p.security ? TR("Zabezpieczenia") : TR("Zwykła")}); i->setIcon(0, icon(p.security ? "msgina115" : "shell271")); i->setToolTip(0, p.id.section('=', 0, 0)); }
+                if (!e.isEmpty()) errors << e; g->setText(0, sourceName(n) + " – " + (!l.isEmpty() ? TR("do zaktualizowania: %1").arg(l.size()) : e.isEmpty() ? TR("aktualne") : TR("nie sprawdzono"))); g->setExpanded(!l.isEmpty()); if (!waiting) sum(); ready();
+            });
+        }
+        ready();
+    }
+    void sum() {
+        int all = 0; for (auto g : top) if (g) all += g->childCount();
+        QString s = all ? TR("Nowe pakiety: %1%2.").arg(all).arg(security ? TR(", w tym poprawki zabezpieczeń: %1").arg(security) : QString()) : errors.isEmpty() ? TR("Wszystkie pakiety są aktualne.") : TR("Nie znaleziono nowych pakietów."); if (auto c = Updates::aptChecked(); has(Deb) && c.isValid()) s += TR(" Listy deb z ") + QLocale().toString(c, "d MMMM, HH:mm") + ".";
+        if (QFile::exists("/run/reboot-required")) s += TR("\nUruchom komputer ponownie, aby dokończyć poprzednią aktualizację."); if (!errors.isEmpty()) s += "\n" + errors.join('\n'); ps->setText(s);
     }
     void installRosway() {
         work(1); ri->setEnabled(false); QString base = rs->text();
@@ -130,15 +167,17 @@ public:
     }
     static QString stamp() { return cacheDir() + "/update-check"; }   // data sprawdzenia; w środku to, o czym już było powiadomienie
     void tick() {
-        bool r = cfg().value("update/rosway", true).toBool(), a = hasApt() && cfg().value("update/apt", true).toBool(); QFileInfo s(stamp()); if ((!r && !a) || (s.exists() && s.lastModified().secsTo(QDateTime::currentDateTime()) < 23 * 3600)) return;
+        bool r = cfg().value("update/rosway", true).toBool(), a = hasAny() && cfg().value("update/apt", true).toBool(); QFileInfo s(stamp()); if ((!r && !a) || (s.exists() && s.lastModified().secsTo(QDateTime::currentDateTime()) < 23 * 3600)) return;
         text.clear(); sig.clear(); if (!r) { apt(a, false); return; }
         u.release([=, this](Release x, QString e) { if (x.newer) { text = "AtomDE " + x.version; sig = x.version + ";"; } apt(a, !e.isEmpty()); });
     }
     void apt(bool on, bool failed) {
         if (!on) { finish(failed); return; }
-        u.packages(Updates::aptChecked() < QDateTime::currentDateTime().addDays(-1), [=, this](QList<Package> l, QString e) {
-            if (!l.isEmpty()) { int sec = 0; QStringList n; for (auto &p : l) { sec += p.security; n << p.name + "=" + p.to; } n.sort(); if (!text.isEmpty()) text += "\n"; text += QString(TR("Nowe pakiety systemu: %1")).arg(l.size()); if (sec) text += QString(TR(", w tym poprawki zabezpieczeń: %1")).arg(sec); sig += QCryptographicHash::hash(n.join(' ').toUtf8(), QCryptographicHash::Sha256).toHex(); }
-            finish(failed || !e.isEmpty());
+        struct Sum { int left = 0, count = 0, sec = 0; bool failed; QStringList n; }; auto m = std::make_shared<Sum>(); m->failed = failed; for (int s = 0; s < Sources; s++) m->left += has(s);
+        for (int s = 0; s < Sources; s++) if (has(s)) u.source(s, Updates::aptChecked() < QDateTime::currentDateTime().addDays(-1), [this, m, s](QList<Package> l, QString e) {
+            for (auto &p : l) { m->count++; m->sec += p.security; m->n << (s ? sourceName(s) + ":" + p.id + "=" : p.name + "=") + p.to; } m->failed |= !e.isEmpty(); if (--m->left) return;
+            if (m->count) { m->n.sort(); if (!text.isEmpty()) text += "\n"; text += TR("Nowe pakiety: %1").arg(m->count); if (m->sec) text += TR(", w tym poprawki zabezpieczeń: %1").arg(m->sec); sig += QCryptographicHash::hash(m->n.join(' ').toUtf8(), QCryptographicHash::Sha256).toHex(); }
+            finish(m->failed);
         });
     }
     void finish(bool failed) {

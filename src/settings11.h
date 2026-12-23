@@ -48,9 +48,10 @@ QList<Opt> options() {
         {"look", "rw_motion", TR("Animacje"), TR("Animacje okien i pulpitu"), {}, [] { return animationsOn(); }, [](bool on) { flag("effects/animations", on); applyAnimations(); }, v},
         {"look", "rw_flip", "Flip 3D", flip3dSupported() ? TR("Alt+Tab w trójwymiarze, jak w Windows 7") : TR("Działa z labwc z łatką AtomDE, po ponownym zalogowaniu"), {}, [] { return vulkan() && cfg().value("effects/flip3d", false).toBool(); }, [](bool on) { flag("effects/flip3d", on); }, v},
         {"look", "rw_taskbar", TR("Pasek zadań i menu Start"), TR("Położenie, motyw paska i ikony zasobnika"), "control taskbar"},
+        {"look", "rw_apps", TR("Podgląd okien na pasku zadań"), TR("Miniatury okien po najechaniu na przycisk programu"), {}, is("taskbar/preview", true), [](bool on) { flag("taskbar/preview", on); }},
         {"look", "desktop", TR("Pulpity"), TR("Podgląd pulpitów i okien, też pod Win+Tab"), "rosway desks"},
         {"look", "rw_image", TR("Pełny ekran na osobnym pulpicie"), TR("Program w trybie pełnoekranowym dostaje własny pulpit"), {}, is("desks/fullscreen", true), [](bool on) { flag("desks/fullscreen", on); }},
-        {"look", "rw_crop", TR("Lewy górny róg"), TR("Dotknięcie rogu ekranu otwiera podgląd pulpitów"), {}, is("desks/corner", true), [](bool on) { flag("desks/corner", on); }},
+        {"look", "rw_crop", TR("Lewy górny róg"), TR("Dotknięcie rogu ekranu pokazuje przycisk podglądu pulpitów"), {}, is("desks/corner", true), [](bool on) { flag("desks/corner", on); }},
         {"look", "rw_side", TR("Panel boczny"), TR("Szybkie ustawienia w prawym górnym rogu ekranu"), {}, is("sidepanel/enabled", true), [](bool on) { flag("sidepanel/enabled", on); }},
         {"look", "rw_settings", TR("Tryb ułatwiony panelu bocznego"), TR("Kliknięcie kafelka otwiera jego opcje zamiast go przełączać"), {}, is("sidepanel/easy", false), [](bool on) { flag("sidepanel/easy", on); }},
         {"look", "rw_apps", TR("Ikony pulpitu"), TR("Pokazuje ikony na pulpicie"), {}, is("desktop/showIcons", true), [](bool on) { flag("desktop/showIcons", on); }},
@@ -60,7 +61,7 @@ QList<Opt> options() {
         {"apps", "rw_folder", TR("Pliki"), TR("Otwiera Eksplorator"), "explorer"},
         {"time", "rw_clock", TR("Data i godzina"), TR("Kalendarz i strefa czasowa"), "control date"},
         {"time", "rw_globe", TR("Język i klawiatura"), TR("Kreator ustawień: język, układ klawiatury, strefa czasowa"), "rosway setup"},
-        {"update", "rw_update", TR("Aktualizacje automatyczne"), TR("Nowe wersje AtomDE i pakiety systemu"), "wupdmgr", {}, {}, {}, true}};
+        {"update", "rw_update", TR("Aktualizacje automatyczne"), TR("AtomDE, pakiety deb, Snap i Flatpak"), "wupdmgr", {}, {}, {}, true}};
     l.removeIf([](const Opt &o) { return !o.cmd.isEmpty() && QStandardPaths::findExecutable(o.cmd.section(' ', 0, 0)).isEmpty(); }); return l;
 }
 struct Page { QString id, ic, name; };

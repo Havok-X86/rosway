@@ -48,13 +48,17 @@ protected:
     }
 };
 bool flip3d(bool back, std::function<QList<Toplevel *>()> source, QWidget *desktop);   // Alt+Tab z Aero; false = użyj zwykłego
-struct AppEntry { QString name, exec, icon, category, file; bool terminal = false; };
+struct AppEntry { QString name, exec, icon, category, file; bool terminal = false; QStringList ids; };   // ids: inne app_id okien tego programu (małymi literami)
 QList<AppEntry> &appEntries(bool reload = false);
 QIcon entryIcon(const QString &icon);
 void runEntry(const AppEntry &e);
 QString entryIdForApp(const QString &appId);   // app_id okna → nazwa pliku .desktop
+QString entryIdForProcess(int pid);            // to samo dla programu ze Snapa albo Flatpaka, po grupie procesu
 // flip3d.cpp: obrazy okien z labwc z łatką AtomDE; odpowiedzi idą do ostatnio ustawionego odbiorcy
 void thumbSink(std::function<void(uint32_t, QImage)> f); bool thumbAsk(Toplevel *t, uint32_t serial, QSize max);
+void thumbPeek(std::function<void(uint32_t, QImage)> f);   // osobny odbiorca numerów z najwyższym bitem: podgląd nad paskiem zadań
+// przesuwanie okna myszą, zgłaszane przez labwc z łatką AtomDE; corner: wskaźnik przy prawym górnym rogu ekranu, fixed: okno ma stały rozmiar, known: ten labwc to zgłasza
+struct WindowMove { bool on = false, fixed = false, corner = false, known = false; int pid = 0; }; WindowMove windowMove(); void windowMoved(std::function<void()> f);
 // desks.cpp: pulpity wirtualne
 void startDesks(std::function<QPixmap()> wall, std::function<void()> changed); void desksCommand(const QByteArray &c); bool onDesk(Toplevel *t); void deskCorner(); void deskDrag(bool on);
 bool isDocked(const Toplevel *t);             // okno pod panelem bocznym: widać je na każdym pulpicie

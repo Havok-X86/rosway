@@ -97,6 +97,7 @@ Move the pointer to the top right corner of the screen and click the square that
 - **Programs in the panel**: a pinned program can run in its own window or inside the side panel (right-click its tile). The panel is then 30% wider (drag its left edge to change the width, remembered for each program), the program fills its whole height and stays above other windows. The handle on the left edge hides it, returns to the tiles, moves the program to its own window or closes it.
 - **Drag a window into the panel**: while you drag a window by its title bar, a square appears in the top right corner of the screen. Drop the window there to dock it in the panel. This lasts until you move it back to its own window or close it.
 - **Easy mode** (Control Panel, Personalization or Taskbar): a left click on a tile opens its options and a right click switches it.
+- **Volume indicator**: the volume keys on the keyboard show a small bar in the top right corner of the screen for a moment, an idea from the Nintendo Switch.
 - **System icons on the taskbar** (network, Bluetooth, battery, brightness, volume, notifications) open their page in this panel. If the side panel is turned off, they show their own menus.
 - **Gadgets**: clock, calendar, computer load, note and **Home Assistant** (lights, sockets, blinds, heating, scenes and sensors). Home Assistant needs the server address and a long-lived access token; the token is stored in the keyring, not in the settings file.
 - **Notifications**: the last 10, kept until you log out.

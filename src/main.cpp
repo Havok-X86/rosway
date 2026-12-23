@@ -6,9 +6,9 @@ int main(int argc, char **argv) {
     QString me = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName(); QStringList a;
     for (int i = 1; i < argc; i++) a << QString::fromLocal8Bit(argv[i]);
     if (me == "rosway" && !a.isEmpty()) me = a.takeFirst();
-    if (me == "start" || me == "desktop" || me == "alttab" || me == "alttab-back" || me == "drag" || me == "desks" || me == "desk-next" || me == "desk-prev" || me == "nightlight") {     // polecenie dla działającej powłoki
+    if (me == "start" || me == "desktop" || me == "alttab" || me == "alttab-back" || me == "drag" || me == "desks" || me == "desk-next" || me == "desk-prev" || me == "nightlight" || me.startsWith("volume-")) {     // polecenie dla działającej powłoki
         QCoreApplication app(argc, argv); QLocalSocket s; s.connectToServer(qEnvironmentVariable("XDG_RUNTIME_DIR") + "/rosway-shell");
-        if (!s.waitForConnected(500)) return 1; s.write(me.toUtf8()); s.waitForBytesWritten(500); return 0;
+        if (!s.waitForConnected(500)) return me.startsWith("volume-") ? volumeAlone(me.toUtf8()) : 1; s.write(me.toUtf8()); s.waitForBytesWritten(500); return 0;
     }
     if (me == "vulkan-test") return vulkanTestMain();
     // okna RosWay mają własny motyw: bez wtyczki gtk3 ustawianej dla innych programów Qt (wraca do środowiska dla procesów potomnych)

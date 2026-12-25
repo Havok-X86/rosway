@@ -17,7 +17,7 @@ This is neither ReactOS nor Wine: Windows programs (.exe) do not run. The projec
 | ![The Classic theme with Control Panel and Calculator](docs/classic.jpg) | ![Theme page of the setup wizard](docs/setup-wizard.jpg) |
 | ![Choosing the style of Explorer, Control Panel and the Start menu](docs/styles.jpg) | ![Screen Recorder](docs/screen-recorder.jpg) |
 | ![Open with: choosing a program for a file type](docs/open-with.jpg) | ![Overview of three virtual desktops](docs/virtual-desktops.jpg) |
-| ![Live previews of windows above the taskbar](docs/taskbar-preview.jpg) | |
+| ![Live previews of windows above the taskbar](docs/taskbar-preview.jpg) | ![Calendar opened from the taskbar clock](docs/calendar.jpg) |
 
 ## Installation
 
@@ -28,7 +28,7 @@ AtomDE supports **Ubuntu 26.04** (64-bit) only.
 Download the `ubuntu26.04` file from [Releases](../../releases), then run this in the folder you saved it to:
 
 ```bash
-sudo apt install ./rosway_2.2.0.0_ubuntu26.04_amd64.deb
+sudo apt install ./rosway_2.2.0.1_ubuntu26.04_amd64.deb
 ```
 
 Log out and choose the **AtomDE** session on the login screen. The package fits only this Ubuntu release, because it uses the private API of its Qt version. If apt wants to remove AtomDE after a Qt update, build it from source instead.
@@ -70,6 +70,7 @@ New accounts start with the dark LiberNT-style theme and Papirus icons. If you a
 - **Title bar icon**: a click opens the window menu, a double-click closes the window.
 - **Taskbar buttons** can be dragged into any order, pinned and running programs alike. The order of pinned programs is remembered.
 - **Taskbar previews**: rest the pointer on a taskbar button to see live pictures of its windows, as in Windows 10. Click a picture to switch to that window, or close the window with **×**. Turn it off in Control Panel. The pictures need the patched labwc.
+- **Clock and calendar**: click the clock on the taskbar for a Windows 10-style calendar. Scroll through the months, click the month name to pick a month or year, and click the date to return to today.
 - **Default styles**: a new account starts with the Earzu Dark theme, the Files-style Explorer, the Windows 11-style Control Panel, the Windows 10-style Start menu and the Windows Terminal-style terminal. The ReactOS versions are one click away in Control Panel → **Choose a style**. Updating keeps the styles of an existing account.
 - **Start menu styles**: Control Panel → **Choose a style** switches between the ReactOS menu and a Windows 10-style one with an app list, letter jump, search, and tiles you can drag, resize and group. Tiles are stored in `~/.local/share/rosway/start10.json`.
 - **Startup programs** are managed in Control Panel → **Startup**, or by right-clicking a program in the Start menu. Entries made by other programs (`~/.config/autostart`) are listed too; those that existed before are off at first.

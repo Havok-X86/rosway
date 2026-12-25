@@ -568,6 +568,7 @@ QStringList nmFields(const QString &l) {          // nmcli -t: pola oddzielone '
 }
 
 #include "start10.h"
+#include "clockpop.h"
 
 class Taskbar : public QWidget {
 public:
@@ -584,7 +585,7 @@ public:
         ql->setContentsMargins(vert() ? QMargins(0, 4, 0, 4) : QMargins(4, 0, 4, 0)); tray->layout()->setContentsMargins(vert() ? QMargins(0, 8, 0, 6) : QMargins(10, 0, 8, 0)); clock->setAlignment(vert() ? Qt::AlignCenter : lb >= 0 ? Qt::AlignRight | Qt::AlignVCenter : Qt::AlignLeft | Qt::AlignVCenter); clock->setMargin(lb >= 0 ? 4 : 0);
         if (on) show();
     }
-    QPixmap glassPm; TrayIcon *bell; Toplevels tops; Desktop *desk; QWidget *start, *band, *tray; QHBoxLayout *ql; QWidget *qlw; QLabel *clock; TrayIcon *net, *vol, *bat, *bri, *bt, *prn; QAbstractButton *showDesk; StartMenu *sm = nullptr; QPointer<start10::Menu> s10; bool startOpen() const { return sm || s10; } VolumePopup *vp; BrightnessPopup *bp;
+    QPixmap glassPm; TrayIcon *bell; Toplevels tops; Desktop *desk; QWidget *start, *band, *tray; QHBoxLayout *ql; QWidget *qlw; QLabel *clock; TrayIcon *net, *vol, *bat, *bri, *bt, *prn; QAbstractButton *showDesk; StartMenu *sm = nullptr; QPointer<start10::Menu> s10; QPointer<ClockPopup> cal; bool clockDown = false; bool startOpen() const { return sm || s10; } VolumePopup *vp; BrightnessPopup *bp;
     TaskPeek *peek = nullptr; void peekAt(TaskButton *b, bool now = false) { if (!peek) peek = new TaskPeek; const QPoint c = b->mapTo(this, b->rect().center()); peek->enter(b, b->w, vert() ? c.y() : c.x(), pos, now); }   // podgląd okien przycisku
     AppSwitch *sw = nullptr; QList<Toplevel *> mru;   // okna od ostatnio aktywnego
     void trackMru() {
@@ -1000,7 +1001,9 @@ public:
                 m->addAction(str("explorer", "IDS_PROPERTIES"), [] { launch("control taskbar"); }); popup(m, 0); return true; }
         }
         if (o == tray && e->type() == QEvent::Paint) { if (lb >= 0) return true; QPainter p(tray); if (Skin::get().on()) { if (vert()) { p.translate(tray->width(), 0); p.rotate(90); Skin::get().tray(&p, QRect(0, 0, tray->height(), tray->width())); } else Skin::get().tray(&p, tray->rect()); } else Theme::get().draw(&p, tray->rect(), vert() ? "TrayNotifyVert::TrayNotify.Background" : "TrayNotifyHoriz::TrayNotify.Background"); return true; }
-        if (o == clock && e->type() == QEvent::MouseButtonDblClick) { launch("control date"); return true; }
+        if (o == clock && e->type() == QEvent::MouseButtonRelease) if (auto me = static_cast<QMouseEvent *>(e); me->button() == Qt::LeftButton && clock->rect().contains(me->position().toPoint())) {   // drugie kliknięcie zamyka kalendarz: wtedy to on dostaje naciśnięcie, a zegar samo puszczenie
+            if (cal) cal->close(); else if (clockDown) { if (peek) peek->shut(); cal = new ClockPopup(this, pos); anchor(cal, vert() ? height() : width()); cal->show(); cal->setFocus(); } clockDown = false; }
+        if (o == clock && e->type() == QEvent::MouseButtonPress) clockDown = static_cast<QMouseEvent *>(e)->button() == Qt::LeftButton;
         return QWidget::eventFilter(o, e);
     }
     void paintEvent(QPaintEvent *) override {
